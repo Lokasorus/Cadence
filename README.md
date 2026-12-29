@@ -35,7 +35,7 @@ A tablet-first Android study planner that connects coding practice, repository n
 Install JDK 17 and Android SDK 35, then run these commands from the repository root.
 
 ```sh
-./gradlew :app:assembleDebug
+sh gradlew :app:assembleDebug
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
