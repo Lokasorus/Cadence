@@ -1,0 +1,17 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'app.cadence'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'app.cadence'
+        minSdk 29
+        targetSdk 35
+        versionCode 3
+        versionName '1.2'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+dependencies { implementation 'org.jsoup:jsoup:1.21.2' }
