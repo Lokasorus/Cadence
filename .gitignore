@@ -1,0 +1,44 @@
+# Android Studio and Gradle
+.gradle/
+.idea/
+*.iml
+**/build/
+local.properties
+.externalNativeBuild/
+.cxx/
+captures/
+*.apk
+*.aab
+*.apks
+*.idsig
+*.dex
+*.class
+*.log
+.DS_Store
+Thumbs.db
+
+# Signing and local credentials
+*.p12
+*.keystore
+*.jks
+*.pem
+*.key
+*.pass
+.env
+.env.*
+key.properties
+keystore.properties
+secrets.properties
+google-services.json
+*.mobileprovision
+
+# Test output and private study data
+.venv/
+__pycache__/
+*.pyc
+sync-test/
+pulse-*.png
+*.book
+*.pdf
+Cadence-*.json
+journal
