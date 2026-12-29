@@ -1,0 +1,7 @@
+<resources>
+ <color name="pine">#26233E</color>
+ <style name="App" parent="android:style/Theme.Material.Light.NoActionBar">
+ <item name="android:windowBackground">@color/pine</item><item name="android:colorAccent">#7053EF</item>
+ <item name="android:statusBarColor">@color/pine</item><item name="android:navigationBarColor">@color/pine</item>
+ </style>
+</resources>
