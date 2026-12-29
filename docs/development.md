@@ -2,7 +2,7 @@
 
 [Overview](../README.md) · [Architecture](architecture.md)
 
-Open this project in Android Studio with JDK 17 and SDK 35. Run `./gradlew assembleDebug` on macOS or Linux or `gradlew.bat assembleDebug` on Windows. The wrapper uses Gradle 8.9. Output is in `app/build/outputs/apk/debug/`. A self-built APK cannot upgrade the personal build without its signing key. That key is intentionally excluded.
+Open this project in Android Studio with JDK 17 and SDK 35. Run `sh gradlew assembleDebug` on macOS or Linux or `gradlew.bat assembleDebug` on Windows. The wrapper uses Gradle 8.9. Output is in `app/build/outputs/apk/debug/`. A self-built APK cannot upgrade the personal build without its signing key. That key is intentionally excluded.
 
 The original personal APK uses the Android 35 build tools, Java compiler, AAPT2, D8, zipalign and apksigner. It targets API 35 and requires API 29. The package is app.cadence. The app uses Android, WebView and jsoup 1.21.2 (MIT license in app/src/main/assets/jsoup-license.txt).
 
