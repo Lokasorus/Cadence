@@ -1,5 +1,8 @@
 # Changelog
 
+## High-level design communication
+- Completed 16 articles from HTTP and HTTPS through CDNs. Added 32 diagrams, 48 answered questions, 16 tested Python examples and a pinned dependency file. HTTP, gRPC and WebSockets use real local connections, and GraphQL runs an in-process query.
+
 ## High-level design fundamentals
 - Added all 18 fundamentals chapters with 36 diagrams, 18 Python programs and 54 answered interview questions. Examples include versioned edits, a transactional outbox, stale reads, schema migration, capacity planning and error budgets.
 - Added curriculum matching tests and explicit track and module checks to prevent duplicate titles from registering in the wrong subject.

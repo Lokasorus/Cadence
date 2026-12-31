@@ -1,0 +1,4 @@
+# Development-only dependencies for the GraphQL, gRPC and WebSocket examples.
+graphql-core==3.2.6
+grpcio==1.76.0
+websockets==15.0.1

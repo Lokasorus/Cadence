@@ -1416,6 +1416,98 @@
 - [Google SRE Workbook · Implementing SLOs](https://sre.google/workbook/implementing-slos/)
 - [Google SRE · Embracing risk](https://sre.google/sre-book/embracing-risk/)
 
+## HTTP and HTTPS
+
+- [IETF · RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html)
+- [IETF · RFC9111](https://www.rfc-editor.org/rfc/rfc9111.html)
+- [IETF · RFC 8446](https://www.rfc-editor.org/rfc/rfc8446.html)
+
+## HTTP versions
+
+- [IETF · RFC9112](https://www.rfc-editor.org/rfc/rfc9112.html)
+- [IETF · RFC9113](https://www.rfc-editor.org/rfc/rfc9113.html)
+- [IETF · RFC9114](https://www.rfc-editor.org/rfc/rfc9114.html)
+- [IETF · RFC9000](https://www.rfc-editor.org/rfc/rfc9000.html)
+
+## TCP and UDP
+
+- [IETF · RFC 9293](https://www.rfc-editor.org/rfc/rfc9293.html)
+- [IETF · RFC 768](https://www.rfc-editor.org/rfc/rfc768.html)
+- [IETF · RFC8085](https://www.rfc-editor.org/rfc/rfc8085.html)
+
+## DNS
+
+- [IETF · RFC 1034](https://www.rfc-editor.org/rfc/rfc1034.html)
+- [IETF · RFC1035](https://www.rfc-editor.org/rfc/rfc1035.html)
+- [IETF · RFC2308](https://www.rfc-editor.org/rfc/rfc2308.html)
+
+## REST
+
+- [Fielding Dissertation: CHAPTER 5: Representational State Transfer (REST)](https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm)
+- [IETF · RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html)
+- [IETF · RFC9111](https://www.rfc-editor.org/rfc/rfc9111.html)
+
+## GraphQL
+
+- [Queries | GraphQL](https://graphql.org/learn/queries/)
+- [Performance | GraphQL](https://graphql.org/learn/performance/)
+
+## gRPC
+
+- [Core concepts, architecture and lifecycle | gRPC](https://grpc.io/docs/what-is-grpc/core-concepts/)
+- [Quick start | Python | gRPC](https://grpc.io/docs/languages/python/quickstart/)
+
+## WebSockets
+
+- [IETF · RFC6455](https://www.rfc-editor.org/rfc/rfc6455.html)
+- [WebSocket - Web APIs | MDN](https://developer.mozilla.org/en-US/docs/Web/API/WebSocket)
+
+## Long polling
+
+- [IETF · RFC6202](https://www.rfc-editor.org/rfc/rfc6202.html)
+- [IETF · RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html)
+
+## Server-sent events
+
+- [HTML Standard](https://html.spec.whatwg.org/multipage/server-sent-events.html)
+- [NGINX Reverse Proxy | F5 Documentation](https://docs.nginx.com/nginx/admin-guide/web-server/reverse-proxy/)
+
+## Reverse proxies
+
+- [NGINX Reverse Proxy | F5 Documentation](https://docs.nginx.com/nginx/admin-guide/web-server/reverse-proxy/)
+- [Proxy servers and tunneling - HTTP | MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Proxy_servers_and_tunneling)
+- [IETF · RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html)
+
+## Forward proxies
+
+- [Proxy servers and tunneling - HTTP | MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Proxy_servers_and_tunneling)
+- [IETF · RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html)
+- [IETF · RFC9111](https://www.rfc-editor.org/rfc/rfc9111.html)
+
+## API gateways
+
+- [API gateways - Azure Architecture Center | Microsoft Learn](https://learn.microsoft.com/en-us/azure/architecture/microservices/design/gateway)
+- [Timeouts, retries, and backoff with jitter | AWS Builder Center](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)
+- [Google SRE · Monitoring distributed systems](https://sre.google/sre-book/monitoring-distributed-systems/)
+
+## Load balancers
+
+- [Using nginx as HTTP load balancer](https://nginx.org/en/docs/http/load_balancing.html)
+- [Google SRE - Boost Efficacy with Network Load Balancer](https://sre.google/sre-book/load-balancing-datacenter/)
+- [Autoscaling Guidance - Azure Architecture Center | Microsoft Learn](https://learn.microsoft.com/en-us/azure/architecture/best-practices/auto-scaling)
+
+## Balancing algorithms
+
+- [Using nginx as HTTP load balancer](https://nginx.org/en/docs/http/load_balancing.html)
+- [Google SRE - Boost Efficacy with Network Load Balancer](https://sre.google/sre-book/load-balancing-datacenter/)
+- [Google SRE · Monitoring distributed systems](https://sre.google/sre-book/monitoring-distributed-systems/)
+
+## CDNs
+
+- [What is a CDN? | Learning Center](https://www.cloudflare.com/learning/cdn/what-is-a-cdn/)
+- [IETF · RFC9111](https://www.rfc-editor.org/rfc/rfc9111.html)
+- [IETF · RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html)
+
 ## Idempotent APIs and ambiguous retries
 
 - [AWS · Client tokens](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ECS_Idempotency.html)

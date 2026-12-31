@@ -1,6 +1,6 @@
 # Chapter progress
 
-249 implemented out of 679. 430 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
+265 implemented out of 679. 414 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
 
 |Subject|Module|Topic|Status|Article ID|
 |---|---|---|---|---|
@@ -247,22 +247,22 @@
 |High-level design|Fundamentals|Capacity estimates|Implemented|hld-capacity|
 |High-level design|Fundamentals|Back-of-envelope calculations|Implemented|hld-envelope|
 |High-level design|Fundamentals|SLA SLO SLI|Implemented|hld-slo|
-|High-level design|Communication|HTTP and HTTPS|Pending||
-|High-level design|Communication|HTTP versions|Pending||
-|High-level design|Communication|TCP and UDP|Pending||
-|High-level design|Communication|DNS|Pending||
-|High-level design|Communication|REST|Pending||
-|High-level design|Communication|GraphQL|Pending||
-|High-level design|Communication|gRPC|Pending||
-|High-level design|Communication|WebSockets|Pending||
-|High-level design|Communication|Long polling|Pending||
-|High-level design|Communication|Server-sent events|Pending||
-|High-level design|Communication|Reverse proxies|Pending||
-|High-level design|Communication|Forward proxies|Pending||
-|High-level design|Communication|API gateways|Pending||
-|High-level design|Communication|Load balancers|Pending||
-|High-level design|Communication|Balancing algorithms|Pending||
-|High-level design|Communication|CDNs|Pending||
+|High-level design|Communication|HTTP and HTTPS|Implemented|hld-http|
+|High-level design|Communication|HTTP versions|Implemented|hld-http-versions|
+|High-level design|Communication|TCP and UDP|Implemented|hld-transport|
+|High-level design|Communication|DNS|Implemented|hld-dns|
+|High-level design|Communication|REST|Implemented|hld-rest|
+|High-level design|Communication|GraphQL|Implemented|hld-graphql|
+|High-level design|Communication|gRPC|Implemented|hld-grpc|
+|High-level design|Communication|WebSockets|Implemented|hld-websockets|
+|High-level design|Communication|Long polling|Implemented|hld-poll|
+|High-level design|Communication|Server-sent events|Implemented|hld-sse|
+|High-level design|Communication|Reverse proxies|Implemented|hld-reverse|
+|High-level design|Communication|Forward proxies|Implemented|hld-forward|
+|High-level design|Communication|API gateways|Implemented|hld-gateway|
+|High-level design|Communication|Load balancers|Implemented|hld-balancer|
+|High-level design|Communication|Balancing algorithms|Implemented|hld-balancing|
+|High-level design|Communication|CDNs|Implemented|hld-cdn|
 |High-level design|Databases|SQL versus NoSQL|Pending||
 |High-level design|Databases|Relational|Pending||
 |High-level design|Databases|Document|Pending||
