@@ -1,6 +1,6 @@
 # Chapter progress
 
-202 implemented out of 679. 477 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
+231 implemented out of 679. 448 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
 
 |Subject|Module|Topic|Status|Article ID|
 |---|---|---|---|---|
@@ -199,36 +199,36 @@
 |Low-level design|Design patterns|Memento|Implemented|pattern-memento|
 |Low-level design|Design patterns|Visitor|Implemented|pattern-visitor|
 |Low-level design|Design patterns|Interpreter|Implemented|pattern-interpreter|
-|Low-level design|Machine coding|Parking lot|Pending||
-|Low-level design|Machine coding|Elevator|Pending||
-|Low-level design|Machine coding|Library|Pending||
-|Low-level design|Machine coding|Vending machine|Pending||
-|Low-level design|Machine coding|ATM|Pending||
-|Low-level design|Machine coding|Snakes and ladders|Pending||
-|Low-level design|Machine coding|Tic-tac-toe|Pending||
-|Low-level design|Machine coding|Chess|Pending||
-|Low-level design|Machine coding|Splitwise|Pending||
-|Low-level design|Machine coding|BookMyShow|Pending||
-|Low-level design|Machine coding|Food delivery|Pending||
-|Low-level design|Machine coding|Ride booking|Pending||
-|Low-level design|Machine coding|Hotel|Pending||
-|Low-level design|Machine coding|Inventory|Pending||
-|Low-level design|Machine coding|Shopping cart|Pending||
-|Low-level design|Machine coding|E-commerce|Pending||
-|Low-level design|Machine coding|Logging|Pending||
-|Low-level design|Machine coding|Notifications|Pending||
-|Low-level design|Machine coding|File system|Pending||
+|Low-level design|Machine coding|Parking lot|Implemented|mc-parking|
+|Low-level design|Machine coding|Elevator|Implemented|mc-elevator|
+|Low-level design|Machine coding|Library|Implemented|mc-library|
+|Low-level design|Machine coding|Vending machine|Implemented|mc-vending|
+|Low-level design|Machine coding|ATM|Implemented|mc-atm|
+|Low-level design|Machine coding|Snakes and ladders|Implemented|mc-snakes|
+|Low-level design|Machine coding|Tic-tac-toe|Implemented|mc-tictactoe|
+|Low-level design|Machine coding|Chess|Implemented|mc-chess|
+|Low-level design|Machine coding|Splitwise|Implemented|mc-expenses|
+|Low-level design|Machine coding|BookMyShow|Implemented|mc-seats|
+|Low-level design|Machine coding|Food delivery|Implemented|mc-food|
+|Low-level design|Machine coding|Ride booking|Implemented|mc-rides|
+|Low-level design|Machine coding|Hotel|Implemented|mc-hotel|
+|Low-level design|Machine coding|Inventory|Implemented|mc-inventory|
+|Low-level design|Machine coding|Shopping cart|Implemented|mc-cart|
+|Low-level design|Machine coding|E-commerce|Implemented|mc-commerce|
+|Low-level design|Machine coding|Logging|Implemented|mc-logging|
+|Low-level design|Machine coding|Notifications|Implemented|mc-notifications|
+|Low-level design|Machine coding|File system|Implemented|mc-files|
 |Low-level design|Machine coding|LRU cache|Implemented|lru|
-|Low-level design|Machine coding|LFU cache|Pending||
-|Low-level design|Machine coding|Rate limiter|Pending||
-|Low-level design|Machine coding|Scheduler|Pending||
-|Low-level design|Machine coding|Meeting room booking|Pending||
-|Low-level design|Machine coding|URL shortener|Pending||
-|Low-level design|Machine coding|Payment processing|Pending||
-|Low-level design|Machine coding|Social media|Pending||
-|Low-level design|Machine coding|Music streaming|Pending||
-|Low-level design|Machine coding|Car rental|Pending||
-|Low-level design|Machine coding|Pub/sub|Pending||
+|Low-level design|Machine coding|LFU cache|Implemented|mc-lfu|
+|Low-level design|Machine coding|Rate limiter|Implemented|mc-limit|
+|Low-level design|Machine coding|Scheduler|Implemented|mc-scheduler|
+|Low-level design|Machine coding|Meeting room booking|Implemented|mc-meetings|
+|Low-level design|Machine coding|URL shortener|Implemented|mc-links|
+|Low-level design|Machine coding|Payment processing|Implemented|mc-payment|
+|Low-level design|Machine coding|Social media|Implemented|mc-social|
+|Low-level design|Machine coding|Music streaming|Implemented|mc-player|
+|Low-level design|Machine coding|Car rental|Implemented|mc-rental|
+|Low-level design|Machine coding|Pub/sub|Implemented|mc-pubsub|
 |High-level design|Fundamentals|Design process|Pending||
 |High-level design|Fundamentals|Client-server|Pending||
 |High-level design|Fundamentals|Monoliths|Pending||

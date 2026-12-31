@@ -1139,11 +1139,175 @@
 - [Interpreter Design Pattern - GeeksforGeeks](https://www.geeksforgeeks.org/system-design/interpreter-design-pattern/)
 - [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
 
+## Parking lot
+
+- [Designing Parking Lot (Garage) System | System Design - GeeksforGeeks](https://www.geeksforgeeks.org/system-design/designing-parking-lot-garage-system-system-design/)
+- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
+
+## Elevator
+
+- [Elevator System Low-Level Design (LLD) - GeeksforGeeks](https://www.geeksforgeeks.org/system-design/elevator-system-low-level-design-lld/)
+- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
+
+## Library
+
+- [System Design for Library Management - GeeksforGeeks](https://www.geeksforgeeks.org/system-design/system-design-for-library-management/)
+- [LLD lecture 4 · repository notes](https://github.com/adityatandon15/Low-Level-Design-Course/blob/e9128270e1669ca45f4fe1c3b73fe46db92110fb/Lecture%2004/notes.pdf)
+- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
+
+## Vending machine
+
+- [Vending Machine: System Design - GeeksforGeeks](https://www.geeksforgeeks.org/system-design/vending-machine-high-level-system-design/)
+- [Coder Army · 32 · State](https://www.youtube.com/watch?v=bJPmvie_p4w)
+- [LLD repository · lecture 32](https://github.com/adityatandon15/Low-Level-Design-Course/tree/e9128270e1669ca45f4fe1c3b73fe46db92110fb/Lecture%2032)
+
+## ATM
+
+- [Design an ATM Machine - LeetCode](https://leetcode.com/problems/design-an-atm-machine/)
+- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
+
+## Snakes and ladders
+
+- [Design Snake and Ladder Game using OOPs in Low Level Design - GeeksforGeeks](https://www.geeksforgeeks.org/system-design/design-snake-and-ladder-game-using-python-oops/)
+- [Coder Army · Snake Ladder](https://www.youtube.com/watch?v=1NJB54UB8nE)
+- [LLD repository · lecture 34](https://github.com/adityatandon15/Low-Level-Design-Course/tree/e9128270e1669ca45f4fe1c3b73fe46db92110fb/Lecture%2034)
+
+## Tic-tac-toe
+
+- [Tic Tac Toe: Low Level Design - GeeksforGeeks](https://www.geeksforgeeks.org/system-design/low-level-design-of-tic-tac-toe-system-design/)
+- [Coder Army · Tic Tac Toe](https://www.youtube.com/watch?v=BGFzYjGtRP4)
+- [LLD repository · lecture 33](https://github.com/adityatandon15/Low-Level-Design-Course/tree/e9128270e1669ca45f4fe1c3b73fe46db92110fb/Lecture%2033)
+
+## Chess
+
+- [LLD repository · lecture 37](https://github.com/adityatandon15/Low-Level-Design-Course/tree/e9128270e1669ca45f4fe1c3b73fe46db92110fb/Lecture%2037)
+- [Coder Army · Chess](https://www.youtube.com/watch?v=eULHvaMZUks)
+- [FIDE · Laws of Chess](https://handbook.fide.com/chapter/E012023)
+- [Chess · move generation test](https://chessbio.com/term/perft)
+
+## Splitwise
+
+- [System Design of Splitwise Backend (Expense Sharing Apps) - GeeksforGeeks](https://www.geeksforgeeks.org/system-design/system-design-of-backend-for-expense-sharing-apps-like-splitwise/)
+- [LLD repository · lecture 31](https://github.com/adityatandon15/Low-Level-Design-Course/tree/e9128270e1669ca45f4fe1c3b73fe46db92110fb/Lecture%2031)
+- [Coder Army · Splitwise](https://www.youtube.com/watch?v=cWtBZUAQpcc)
+
+## BookMyShow
+
+- [Design a movie ticket booking system like Bookmyshow - GeeksforGeeks](https://www.geeksforgeeks.org/system-design/design-movie-ticket-booking-system-like-bookmyshow/)
+- [PostgreSQL: Documentation: 19: 13.3. Explicit Locking](https://www.postgresql.org/docs/current/explicit-locking.html)
+
+## Food delivery
+
+- [LLD repository · lecture 11](https://github.com/adityatandon15/Low-Level-Design-Course/tree/e9128270e1669ca45f4fe1c3b73fe46db92110fb/Lecture%2011)
+- [LLD repository · lecture 26](https://github.com/adityatandon15/Low-Level-Design-Course/tree/e9128270e1669ca45f4fe1c3b73fe46db92110fb/Lecture%2026)
+- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
+
+## Ride booking
+
+- [H3: Uber’s Hexagonal Hierarchical Spatial Index](https://www.uber.com/en-IN/blog/h3/)
+- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
+
+## Hotel
+
+- [System Design of Airbnb | Hotel Reservation System - GeeksforGeeks](https://www.geeksforgeeks.org/system-design/system-design-of-airbnb-hotel-reservation-system/)
+- [PostgreSQL: Documentation: 19: 8.17. Range Types](https://www.postgresql.org/docs/current/rangetypes.html)
+
+## Inventory
+
+- [LLD repository · lecture 26](https://github.com/adityatandon15/Low-Level-Design-Course/tree/e9128270e1669ca45f4fe1c3b73fe46db92110fb/Lecture%2026)
+- [Coder Army · Zepto](https://www.youtube.com/watch?v=FcbsppIX0bg)
+- [PostgreSQL: Documentation: 19: 13.3. Explicit Locking](https://www.postgresql.org/docs/current/explicit-locking.html)
+
+## Shopping cart
+
+- [Cart - Storefront API](https://shopify.dev/docs/api/storefront/latest/objects/Cart)
+- [LLD repository · lecture 24](https://github.com/adityatandon15/Low-Level-Design-Course/tree/e9128270e1669ca45f4fe1c3b73fe46db92110fb/Lecture%2024)
+- [Coder Army · Discount coupon](https://www.youtube.com/watch?v=jbVevoGN_pM)
+
+## E-commerce
+
+- [LLD repository · lecture 26](https://github.com/adityatandon15/Low-Level-Design-Course/tree/e9128270e1669ca45f4fe1c3b73fe46db92110fb/Lecture%2026)
+- [Transactional outbox pattern - AWS Prescriptive Guidance](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)
+- [Stripe · Payment lifecycle](https://docs.stripe.com/payments/paymentintents/lifecycle)
+
+## Logging
+
+- [Architecture :: Apache Log4j](https://logging.apache.org/log4j/2.x/manual/architecture.html)
+- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
+
+## Notifications
+
+- [Coder Army · Notification System](https://www.youtube.com/watch?v=t-4r2AsJz_Q)
+- [LLD repository · lecture 14](https://github.com/adityatandon15/Low-Level-Design-Course/tree/e9128270e1669ca45f4fe1c3b73fe46db92110fb/Lecture%2014)
+- [Transactional outbox pattern - AWS Prescriptive Guidance](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)
+
+## File system
+
+- [LLD repository · lecture 19](https://github.com/adityatandon15/Low-Level-Design-Course/tree/e9128270e1669ca45f4fe1c3b73fe46db92110fb/Lecture%2019)
+- [Coder Army · 19 · Composite](https://www.youtube.com/watch?v=xaaiMGmyDJk)
+- [Path (Java SE 17 & JDK 17)](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/nio/file/Path.html)
+- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
+
 ## LRU cache
 
 - [InterviewBit · LRU problem](https://www.interviewbit.com/problems/lru-cache/)
 - [GeeksforGeeks · Linked list design](https://www.geeksforgeeks.org/dsa/lru-cache-implementation-using-double-linked-lists/)
 - [Redis · Eviction policies](https://redis.io/docs/latest/develop/reference/eviction/)
+
+## LFU cache
+
+- [Cache Eviction Policies | System Design - GeeksforGeeks](https://www.geeksforgeeks.org/system-design/cache-eviction-policies-system-design/)
+- [LFU Cache - LeetCode](https://leetcode.com/problems/lfu-cache/)
+- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
+
+## Rate limiter
+
+- [Build 5 Rate Limiters with Redis: Algorithm Comparison Guide](https://redis.io/learn/howtos/ratelimiting)
+- [IETF · RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html)
+
+## Scheduler
+
+- [ScheduledThreadPoolExecutor (Java SE 17 & JDK 17)](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/ScheduledThreadPoolExecutor.html)
+- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
+
+## Meeting room booking
+
+- [PostgreSQL: Documentation: 19: 8.17. Range Types](https://www.postgresql.org/docs/current/rangetypes.html)
+- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
+
+## URL shortener
+
+- [URL Shortener System Design - GeeksforGeeks](https://www.geeksforgeeks.org/system-design/system-design-url-shortening-service/)
+- [IETF · RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html)
+
+## Payment processing
+
+- [Coder Army · Payment Gateway](https://www.youtube.com/watch?v=36FDqIRBGRg)
+- [LLD repository · lecture 23](https://github.com/adityatandon15/Low-Level-Design-Course/tree/e9128270e1669ca45f4fe1c3b73fe46db92110fb/Lecture%2023)
+- [Stripe · Idempotent requests](https://docs.stripe.com/api/idempotent_requests)
+- [Stripe · Payment lifecycle](https://docs.stripe.com/payments/paymentintents/lifecycle)
+- [Transactional outbox pattern - AWS Prescriptive Guidance](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)
+
+## Social media
+
+- [LeetCode · 355 · Design Twitter](https://leetcode.com/problems/design-twitter/)
+- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
+
+## Music streaming
+
+- [LLD repository · lecture 18](https://github.com/adityatandon15/Low-Level-Design-Course/tree/e9128270e1669ca45f4fe1c3b73fe46db92110fb/Lecture%2018)
+- [Design Spotify Premium | System Design - GeeksforGeeks](https://www.geeksforgeeks.org/system-design/design-spotify-premium-system-design/)
+
+## Car rental
+
+- [PostgreSQL: Documentation: 19: 8.17. Range Types](https://www.postgresql.org/docs/current/rangetypes.html)
+- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
+
+## Pub/sub
+
+- [Pub/Sub Architecture - GeeksforGeeks](https://www.geeksforgeeks.org/system-design/what-is-pub-sub/)
+- [Coder Army · 12 · Observer](https://www.youtube.com/watch?v=Jpmp4GY8r3Q)
+- [LLD repository · lecture 12](https://github.com/adityatandon15/Low-Level-Design-Course/tree/e9128270e1669ca45f4fe1c3b73fe46db92110fb/Lecture%2012)
 
 ## Idempotent APIs and ambiguous retries
 

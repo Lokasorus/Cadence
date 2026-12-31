@@ -1,5 +1,8 @@
 # Changelog
 
+## Machine coding
+- Finished the 30-case module with 29 new cases and the existing LRU chapter. Added 29 C++17 examples, 28 Java 17 equivalents, 29 diagrams and 87 answered questions. Coverage includes chess move generation, booking conflicts, callback races and payment reconciliation.
+
 ## Design patterns
 - Added 22 design pattern chapters with complete C++17 and Java 17 examples. Kept Strategy and its original progress key. Checked all new diagrams at phone width and corrected the operand ordering in the Interpreter tree.
 
