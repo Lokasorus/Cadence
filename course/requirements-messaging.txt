@@ -1,0 +1,7 @@
+# Python 3.12, Linux or Windows. Only local test transports are used.
+confluent-kafka==2.12.2
+kombu==5.5.4
+amqp==5.4.2
+packaging==26.4
+tzdata==2026.6
+vine==5.1.0

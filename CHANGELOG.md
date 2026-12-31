@@ -1,5 +1,8 @@
 # Changelog
 
+## High-level design messaging
+- Completed 13 chapters with 26 diagrams, 39 answered interview questions and 13 tested programs. Added a local Kafka client exercise and Kombu routing, and tested duplicate delivery, stale claims, late arrivals and interrupted publication.
+
 ## High-level design caching
 - Added all 13 Caching chapters with 26 diagrams, 39 answered questions and 13 Python examples. Exercises cover per-process freshness, atomic fills, interrupted journal cleanup and expiry bursts. Added a pinned offline Redis test dependency.
 

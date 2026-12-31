@@ -1738,6 +1738,79 @@
 - [AWS Builders’ Library · Caching challenges and strategies](https://aws.amazon.com/builders-library/caching-challenges-and-strategies/)
 - [Redis · Client-side caching](https://redis.io/docs/latest/develop/reference/client-side-caching/)
 
+## Queues
+
+- [Python · queue](https://docs.python.org/3/library/queue.html)
+- [Amazon SQS · Visibility timeout](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html)
+- [AWS · At-least-once delivery](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues-at-least-once-delivery.html)
+
+## Kafka
+
+- [Apache Kafka · Design](https://kafka.apache.org/41/design/design/)
+- [Confluent · Python Kafka API](https://docs.confluent.io/platform/current/clients/confluent-kafka-python/html/index.html)
+- [librdkafka · Configuration](https://github.com/confluentinc/librdkafka/blob/master/CONFIGURATION.md)
+
+## RabbitMQ
+
+- [RabbitMQ · Consumer acknowledgements and publisher confirms](https://www.rabbitmq.com/docs/confirms)
+- [RabbitMQ · Routing tutorial](https://www.rabbitmq.com/tutorials/tutorial-four-python)
+- [Kombu · In-memory transport](https://docs.celeryq.dev/projects/kombu/en/stable/reference/kombu.transport.memory.html)
+- [Kombu · Connections and transports](https://docs.celeryq.dev/projects/kombu/en/stable/userguide/connections.html)
+
+## Pub/sub
+
+- [Google Cloud · Pub/Sub](https://cloud.google.com/pubsub/docs/overview)
+- [AWS · At-least-once delivery](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues-at-least-once-delivery.html)
+
+## Event-driven systems
+
+- [Azure · Event-driven architecture](https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/event-driven)
+- [Microservices.io · Transactional outbox](https://microservices.io/patterns/data/transactional-outbox.html)
+
+## Event sourcing
+
+- [Azure · Event sourcing](https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing)
+- [sqlite3 — DB-API 2.0 interface for SQLite databases — Python 3.15.3 documentation](https://docs.python.org/3/library/sqlite3.html)
+
+## CQRS
+
+- [Azure · CQRS](https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs)
+- [Azure · Event sourcing](https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing)
+- [sqlite3 — DB-API 2.0 interface for SQLite databases — Python 3.15.3 documentation](https://docs.python.org/3/library/sqlite3.html)
+
+## Delivery guarantees
+
+- [AWS · At-least-once delivery](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues-at-least-once-delivery.html)
+- [Apache Kafka · Design](https://kafka.apache.org/41/design/design/)
+- [sqlite3 — DB-API 2.0 interface for SQLite databases — Python 3.15.3 documentation](https://docs.python.org/3/library/sqlite3.html)
+
+## Dead letters
+
+- [AWS · SQS dead-letter queues](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html)
+- [AWS · At-least-once delivery](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues-at-least-once-delivery.html)
+
+## Backpressure
+
+- [Reactive Streams](https://www.reactive-streams.org/)
+- [Python · queue](https://docs.python.org/3/library/queue.html)
+- [Google SRE · Addressing cascading failures](https://sre.google/sre-book/addressing-cascading-failures/)
+
+## Stream processing
+
+- [Apache Flink · Timely stream processing](https://nightlies.apache.org/flink/flink-docs-stable/docs/concepts/time/)
+- [Apache Beam · Programming guide](https://beam.apache.org/documentation/programming-guide/)
+
+## Batch processing
+
+- [Apache Beam · Programming guide](https://beam.apache.org/documentation/programming-guide/)
+- [sqlite3 — DB-API 2.0 interface for SQLite databases — Python 3.15.3 documentation](https://docs.python.org/3/library/sqlite3.html)
+
+## Transactional outbox
+
+- [Microservices.io · Transactional outbox](https://microservices.io/patterns/data/transactional-outbox.html)
+- [Transactional outbox pattern - AWS Prescriptive Guidance](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)
+- [sqlite3 — DB-API 2.0 interface for SQLite databases — Python 3.15.3 documentation](https://docs.python.org/3/library/sqlite3.html)
+
 ## Idempotent APIs and ambiguous retries
 
 - [AWS · Client tokens](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ECS_Idempotency.html)

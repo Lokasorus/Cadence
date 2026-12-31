@@ -1,6 +1,6 @@
 # Chapter progress
 
-305 implemented out of 679. 374 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
+318 implemented out of 679. 361 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
 
 |Subject|Module|Topic|Status|Article ID|
 |---|---|---|---|---|
@@ -303,19 +303,19 @@
 |High-level design|Caching|Penetration|Implemented|hld-penetration|
 |High-level design|Caching|Avalanche|Implemented|hld-avalanche|
 |High-level design|Caching|Distributed caching|Implemented|hld-dist-cache|
-|High-level design|Messaging|Queues|Pending||
-|High-level design|Messaging|Kafka|Pending||
-|High-level design|Messaging|RabbitMQ|Pending||
-|High-level design|Messaging|Pub/sub|Pending||
-|High-level design|Messaging|Event-driven systems|Pending||
-|High-level design|Messaging|Event sourcing|Pending||
-|High-level design|Messaging|CQRS|Pending||
-|High-level design|Messaging|Delivery guarantees|Pending||
-|High-level design|Messaging|Dead letters|Pending||
-|High-level design|Messaging|Backpressure|Pending||
-|High-level design|Messaging|Stream processing|Pending||
-|High-level design|Messaging|Batch processing|Pending||
-|High-level design|Messaging|Transactional outbox|Pending||
+|High-level design|Messaging|Queues|Implemented|hld-queues|
+|High-level design|Messaging|Kafka|Implemented|hld-kafka|
+|High-level design|Messaging|RabbitMQ|Implemented|hld-rabbit|
+|High-level design|Messaging|Pub/sub|Implemented|hld-pubsub|
+|High-level design|Messaging|Event-driven systems|Implemented|hld-eda|
+|High-level design|Messaging|Event sourcing|Implemented|hld-event-source|
+|High-level design|Messaging|CQRS|Implemented|hld-cqrs|
+|High-level design|Messaging|Delivery guarantees|Implemented|hld-delivery|
+|High-level design|Messaging|Dead letters|Implemented|hld-dlq|
+|High-level design|Messaging|Backpressure|Implemented|hld-backpressure|
+|High-level design|Messaging|Stream processing|Implemented|hld-stream|
+|High-level design|Messaging|Batch processing|Implemented|hld-batch|
+|High-level design|Messaging|Transactional outbox|Implemented|hld-outbox|
 |High-level design|Distributed systems|Consensus|Pending||
 |High-level design|Distributed systems|Leader election|Pending||
 |High-level design|Distributed systems|Raft|Pending||
