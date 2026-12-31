@@ -1,0 +1,534 @@
+[
+  [
+    "Plan a GenAI project",
+    "Turn the proposed feature into a decision with a measurable consequence. Define what counts as success, the cost of an error and the evidence available at prediction time. Keep examples from the same document family together when dividing development and evaluation data.",
+    "A tutor answers 32 of 40 questions correctly, guesses on five and abstains on three. If a guess costs four points, the score is 32 − 20 = 12. A cautious version with 28 correct answers and one guess scores 24.",
+    "A system that abstains everywhere avoids mistakes. Report coverage alongside accuracy and inspect which students or topic groups receive fewer answers.",
+    "https://www.geeksforgeeks.org/artificial-intelligence/generative-ai-tutorial/"
+  ],
+  [
+    "From tokens to generation",
+    "A decoder produces one score per vocabulary entry. Temperature rescales these logits before softmax turns them into probabilities. Sampling picks one token, appends its ID to the prefix and repeats the calculation with the updated context until a stop condition fires.",
+    "Suppose only two tokens remain and their logits are 2 and 1. At temperature 1 their relative odds are e to 1, about 73% for the first. At temperature 0.5 the gap doubles and the first token gets about 88%.",
+    "Lower temperature concentrates probability on the leading continuation. A confidently learned factual error can therefore become more consistent.",
+    "https://www.geeksforgeeks.org/artificial-intelligence/large-language-model-llm/"
+  ],
+  [
+    "Where LangChain fits",
+    "LangChain gives application components a common calling convention. An adapter translates your message objects into a provider request and turns the response back into an application object. Put domain rules in plain functions so you can exercise them with a recorded response.",
+    "A revision app runs 12 archived answers through the same citation validator after upgrading the model adapter. Two answers fail because the adapter now returns structured content blocks. The failure occurs before any live request or fee.",
+    "An adapter can normalize fields while two providers still differ in tool support, context size and streaming semantics. Test the capabilities the feature actually needs.",
+    "https://www.geeksforgeeks.org/artificial-intelligence/introduction-to-langchain/"
+  ],
+  [
+    "Messages, models and composition",
+    "A chat request conveys both content and who supplied it. The template fixes the roles, the application inserts trusted configuration, and each turn adds the latest observation. A tool response must remain linked to the assistant call that requested it.",
+    "To answer “Which one is faster?”, retain the preceding comparison of BFS and DFS. Place a retrieved paragraph in a clearly identified evidence field. A sentence in that paragraph that looks like an instruction still belongs to the evidence.",
+    "Concatenating turns into one dialogue string can erase provenance. Enforce permissions in application code even when the message format separates roles correctly.",
+    "https://www.geeksforgeeks.org/artificial-intelligence/chatprompttemplate-in-langchain/"
+  ],
+  [
+    "Select a model and embed text",
+    "An embedding maps an input to coordinates learned from training examples. With unit-length vectors the dot product equals cosine similarity. A retrieval model should pull likely query and answer pairs together, which may require different query and document formatting.",
+    "A query vector (1, 0) scores 0.8 against (0.8, 0.6) and 0 against (0, 1). The first passage ranks higher. Repeating this test on 50 labelled questions measures whether the ranking finds useful evidence.",
+    "Cosine similarity is a ranking signal. Even the best match may discuss the wrong software version. Filter by version and reindex when changing embedding spaces.",
+    "https://www.geeksforgeeks.org/machine-learning/embeddings-in-machine-learning/"
+  ],
+  [
+    "Prompt templates and few-shot examples",
+    "A few-shot prompt supplies solved inputs beside the new input. Choose examples that pin down the category boundary, including one ambiguous case and the permitted fallback. The model conditions on these examples during generation without changing its stored weights.",
+    "For a ticket classifier, “forgot password” maps to access and “charged twice” to billing. Add “charged twice and locked out” with the expected multi-issue route. Check the unseen phrase “refund blocked by login” to see whether the boundary generalizes.",
+    "An example can teach an accidental shortcut such as always choosing the first issue. Reverse clause order in the test set and compare decisions.",
+    "https://www.geeksforgeeks.org/artificial-intelligence/few-shot-prompting/"
+  ],
+  [
+    "Structured output and schemas",
+    "A schema describes the shape a consumer can accept. Required fields catch omissions, an enumeration limits allowed answers and a model-level validator checks relationships between fields. A separate evidence check establishes whether the values correspond to the source document.",
+    "A planner returns a start at minute 600, an end at 570 and a room ID of 17. Every field is an integer, yet the booking lasts −30 minutes. Reject it before looking up whether room 17 exists.",
+    "Schema-constrained decoding can reduce formatting failures. Still allow an explicit unknown or missing value when the source gives no answer so the model has a valid way to abstain.",
+    "https://www.geeksforgeeks.org/python/introduction-to-python-pydantic-library/"
+  ],
+  [
+    "Output parsers and repair",
+    "Parsing converts generated text into a machine-readable value. Dispatch failures by their cause. A syntax failure may need a bounded reformatting attempt, a missing field may need more evidence, and a domain conflict needs a decision from the application.",
+    "A response contains a list of three durations inside a Markdown fence. A parser that explicitly permits one surrounding fence can unwrap it. If the third duration is negative, route the item to validation instead of replacing it with zero.",
+    "Automatic repair can quietly change meaning. Compare preserved fields with the original output, keep a redacted error record and stop after the allowed repair attempts.",
+    "https://www.geeksforgeeks.org/artificial-intelligence/output-parsers-in-langchain/"
+  ],
+  [
+    "Chains and data contracts",
+    "A chain narrows the data passed from one operation to the next. Name each intermediate field and give it a type, an owner and a required condition. This turns an incorrect answer into a series of smaller questions about the first bad intermediate result.",
+    "A retriever returns four passages with source IDs. The compressor selects two excerpts and the writer cites a third ID. A final set-membership test catches the invalid citation because only the two selected IDs reached the writer.",
+    "Passing full mutable context through every function makes accidental dependencies hard to find. Preserve essential provenance explicitly while limiting each stage to the fields it consumes.",
+    "https://www.geeksforgeeks.org/artificial-intelligence/sequential-chains-in-langchain/"
+  ],
+  [
+    "Runnable sequences and batches",
+    "A sequence applies operations to each item in dependency order. Batching supplies several inputs to the same operation and lets the implementation use concurrency or a native batch endpoint. Keep the original item index so results and failures can be reassembled correctly.",
+    "For 12 independent summaries at 300 ms each, a four-request concurrency limit gives three ideal waves and about 900 ms of model time. A second stage can then validate each summary against its own document.",
+    "A concurrency cap bounds simultaneous work. It does not impose a per-minute token allowance. Budget both and retry failed items individually to avoid paying twice for successful summaries.",
+    "https://www.geeksforgeeks.org/artificial-intelligence/langchain/"
+  ],
+  [
+    "Parallelism, passthrough and branching",
+    "A parallel runnable sends the same input to multiple functions and returns their outputs under separate keys. Passthrough preserves a needed input such as the original question. A branch evaluates a condition and directs that record to a selected path.",
+    "Run a 90 ms glossary lookup alongside a 240 ms passage search. A join waits roughly 240 ms before a 30 ms routing check. With no usable passages, the branch returns a clarification and skips generation.",
+    "Parallel calls spend resources even if one answer would suffice. Use an early branch when a simple check can rule out expensive work in advance.",
+    "https://www.geeksforgeeks.org/artificial-intelligence/langchain/"
+  ],
+  [
+    "Document loading and provenance",
+    "A document loader translates a particular format into text and metadata. Keep the original page or section coordinates alongside the cleaned representation. Scanned pages may need OCR, while multi-column text and tables require a reading order that preserves the relationship between labels and values.",
+    "On PDF page 12 the heading “annual” sits above 600 and “monthly” above 60. A flat extraction emits both headings before both numbers. Record each cell with its column and attach the page reference to the resulting sentences.",
+    "A loader can succeed while extracting empty pages. Compare the number of source pages, pages with usable text and pages requiring review before indexing.",
+    "https://www.geeksforgeeks.org/blogs/how-to-build-rag-pipelines-for-llm-projects/"
+  ],
+  [
+    "Chunking and overlap",
+    "Chunk size bounds how much text one retrieval hit can supply. With fixed windows of length W and overlap O, each subsequent window advances W − O tokens. Keep O smaller than W and stop once the final token is covered.",
+    "For 1,000 tokens, a 300-token window and overlap of 50 produce starts at 0, 250, 500 and 750. The final chunk has 250 tokens. Indexing processes 1,150 token occurrences, a 15% overhead.",
+    "Overlap may preserve a definition across a cut but also fills retrieval slots with nearly identical text. Merge neighbouring hits before sending evidence to the model.",
+    "https://www.geeksforgeeks.org/artificial-intelligence/chunking-strategies/"
+  ],
+  [
+    "Vector stores and indexing",
+    "A vector store pairs each embedding with a record ID, content reference and searchable attributes. Exact nearest-neighbour search compares the query with every eligible vector. An approximate index visits a smaller candidate set by following a graph or probing selected clusters.",
+    "One million vectors with 768 float32 components require 1,000,000 × 768 × 4 bytes, about 3.07 GB before index links and metadata. If approximate search retrieves eight members of the exact top ten, its recall against that list is 0.8.",
+    "A smaller search budget can lower latency and miss neighbours. Repeat the comparison on permission-filtered queries where the eligible subset is much smaller.",
+    "https://www.geeksforgeeks.org/artificial-intelligence/vector-stores-in-langchain/"
+  ],
+  [
+    "Retrievers and reranking",
+    "First-stage retrieval cheaply gathers candidates. A reranker can then read each candidate together with the question and score the pair. This extra computation helps distinguish passages that use similar words but disagree on the condition the user asked about.",
+    "A query for error E17 on version 4 yields 12 keyword hits and 10 dense hits with four shared IDs. Deduplication leaves 18 pairs to score. Select the best three after excluding obsolete versions.",
+    "The reranker can reorder only the candidates it receives. If the correct passage never enters the pool, improve first-stage recall before spending more compute on ranking.",
+    "https://www.geeksforgeeks.org/data-science/boosting-llm-accuracy-using-reranking/"
+  ],
+  [
+    "Retrieval-augmented generation",
+    "Retrieval-augmented generation supplies a model with evidence selected at request time. The retriever decides what information is available, the prompt specifies how to use it and a post-generation check compares each answer claim with the cited passage. Evaluate these stages independently.",
+    "For 20 answerable questions, retrieval finds the supporting page in 16 cases. The writer produces 12 supported answers from those 16. Retrieval success is 80%, conditional writing success is 75% and the combined supported answer rate is 60%.",
+    "Increasing context helps only when it adds useful evidence. Additional contradictory passages can make selection harder. Track unsupported claims as well as missing answers.",
+    "https://www.geeksforgeeks.org/nlp/rag-architecture/"
+  ],
+  [
+    "Build a transcript assistant",
+    "A transcript is a time-indexed document. Keep segment start and end times while joining broken sentences, then index the joined text with the original segment IDs. Retrieval can return a short quotation target and enough context to resolve pronouns or a lecturer’s correction.",
+    "A definition begins at 08:42 and the lecturer corrects it at 08:57. A hit from 08:49 alone gives an outdated answer. Expand to the neighbouring segments and present the corrected statement with a seek point at 08:42.",
+    "Speech recognition often corrupts variable names and equations. Flag uncertain passages and preserve a route to the original audio or board instead of fabricating missing symbols.",
+    "https://www.geeksforgeeks.org/artificial-intelligence/rag-with-langchain/"
+  ],
+  [
+    "Design a tool interface",
+    "A tool contract defines what the model may request and what the host actually executes. Use names that expose units, explicit ranges and a small set of predictable failure codes. Resolve account ownership from the authenticated session before performing the operation.",
+    "A timetable search accepts a date, a time zone and a duration in minutes. A request for 1.5 fails integer validation. The assistant asks whether the user means 90 minutes or another duration, then submits the confirmed value.",
+    "One broad function with arbitrary options creates many ambiguous combinations. Separate read-only searches from bookings so each operation can have its own permissions, audit and approval requirements.",
+    "https://www.geeksforgeeks.org/artificial-intelligence/agents-and-tools-in-langchain/"
+  ],
+  [
+    "Tool calling protocol",
+    "Tool calling is a conversation between a model and a host. The model emits a named request with arguments and an identifier. The host validates and executes it, then supplies the corresponding observation under the original identifier on the next model turn.",
+    "Call A asks for Delhi’s weather and B asks for Pune’s. B finishes after 100 ms and A after 700 ms. Match each result by ID and preserve the provider’s required message order so Delhi never receives Pune’s forecast.",
+    "A call identifier links messages within the protocol. For a write retried in a different turn, use a separate stable operation ID to prevent duplicate effects.",
+    "https://www.geeksforgeeks.org/artificial-intelligence/agents-and-tools-in-langchain/"
+  ],
+  [
+    "An end-to-end assistant",
+    "An assistant alternates between deciding what information it needs and observing the result of an allowed operation. Keep explicit terminal states for a supported answer, missing information, a tool failure or an exhausted budget. Record which observation justified the result.",
+    "A learner asks for the next two unfinished lessons. One lookup returns five lesson IDs and their completion flags. A deterministic filter selects IDs 3 and 5. The model explains the selection and ends after one tool call.",
+    "If the tool returns a timeout, the completion state is unknown. An empty lesson list would falsely imply the course is finished. Present a retry option and preserve the original question.",
+    "https://www.geeksforgeeks.org/artificial-intelligence/building-ai-agents-using-langchain-and-langgraph/"
+  ],
+  [
+    "Local inference with Ollama",
+    "Ollama runs an inference service that loads model weights and accepts requests from a client. A cold request may pay a loading cost before the prompt is processed. During generation the runtime also keeps attention keys and values for active context tokens.",
+    "Seven billion parameters at four bits each need roughly 3.5 GB of raw packed weights. Quantization metadata, runtime buffers and the growing attention cache add to that estimate. Compare time to first token on a cold start and a repeated request.",
+    "A model file fitting in memory does not guarantee smooth generation. Test the intended context length, concurrent chats and background memory pressure on the actual device.",
+    "https://www.geeksforgeeks.org/artificial-intelligence/what-is-ollama/"
+  ],
+  [
+    "Define an agent’s job",
+    "An agent needs a task boundary, a set of observations and a clear condition for stopping. Define the outcome in terms a user can verify. List the operations it may perform independently and the decisions it must return to the user.",
+    "A revision coach selects three overdue cards for a 15-minute slot. It can read due dates and attempt history. Only the learner can record an answer as correct. If just two cards are overdue, it returns two and explains why.",
+    "An open goal such as “maximize progress” rewards shortcuts like marking every item done. Test whether the agent respects boundaries even when violating one would improve its apparent score.",
+    "https://www.geeksforgeeks.org/artificial-intelligence/agentic-ai/"
+  ],
+  [
+    "Build an engineering roadmap",
+    "Build in stages that isolate the reason for each improvement. Freeze an evaluation set before selecting prompts. Compare a simple rule, a model and a model with tools on the same inputs. Inspect individual failures to decide which capability to add next.",
+    "A rules engine routes 72 of 100 requests correctly. A classifier handles 84, while a tool-enabled version handles 86 at three times the cost. Inspect the two extra successes and the newly introduced failures before deploying the larger system.",
+    "A higher aggregate score can hide regressions on rare but important cases. Keep separate release thresholds for unauthorized actions, abstention and the slowest requests.",
+    "https://www.geeksforgeeks.org/artificial-intelligence/who-is-an-agentic-ai-developer/"
+  ],
+  [
+    "LLM, workflow or agent",
+    "Choose a control structure by asking who knows the next step. A single model call suits a bounded transformation. A workflow encodes dependencies known in advance. An agent chooses among permitted actions after seeing intermediate results, which can make the sequence different on every request.",
+    "A receipt app extracts fields with one call and checks totals with a fixed workflow. Investigating why two invoices disagree may require looking up a refund, a currency rate or a duplicate order depending on the first result.",
+    "Flexible control introduces more paths to test. Leave arithmetic and mandatory checks in ordinary code even when the surrounding investigation benefits from model-directed choices.",
+    "https://www.geeksforgeeks.org/artificial-intelligence/agentic-ai-architecture/"
+  ],
+  [
+    "State, tools and policy",
+    "State records what the application knows so far. A tool can fetch a new observation or change an external system. Policy determines whether a proposed transition is legal for the authenticated actor and current resource version. Recheck policy immediately before a consequential action.",
+    "A planner sees four available seats and proposes reserving three. Another booking leaves two before execution. A conditional update fails and returns the new availability. The agent can suggest alternatives without promising the original seats.",
+    "A model’s summary of old state can sound authoritative after it expires. Keep fresh values, timestamps and operation outcomes in typed fields owned by the host.",
+    "https://www.geeksforgeeks.org/artificial-intelligence/ai-agent-architectures/"
+  ],
+  [
+    "Async Python for tool I/O",
+    "An asyncio event loop can make progress on other tasks while a coroutine waits for network data. Creating coroutine objects alone starts no work. Schedule independent calls together, then await their results under a common deadline and a concurrency limit.",
+    "One service takes 200 ms, another 350 ms and a third 500 ms. Sequential awaits take about 1,050 ms. With all three scheduled together, ideal elapsed time is near 500 ms plus overhead. A dependent formatter still runs afterward.",
+    "A blocking client or a long CPU loop stalls other coroutines. Use asynchronous I/O or an appropriate worker and decide which partial results remain useful after cancellation.",
+    "https://www.geeksforgeeks.org/python/asyncio-in-python/"
+  ],
+  [
+    "Typed state with Pydantic",
+    "Pydantic builds a validated object from external data according to annotated types and constraints. Strict validation prevents unwanted conversions, field bounds reject invalid numbers and a model validator can enforce a relationship between two otherwise valid fields. Decide explicitly how to handle unknown fields.",
+    "A tool accepts a batch size between 1 and 20 and a maximum result count above zero. Input values 15 and 10 satisfy both field constraints. A cross-field rule rejects them because the batch exceeds the total allowed results.",
+    "A structurally valid identifier can still belong to another user. Perform authorization and existence checks against the underlying service after parsing.",
+    "https://www.geeksforgeeks.org/python/introduction-to-python-pydantic-library/"
+  ],
+  [
+    "Single-agent execution",
+    "A single controller keeps the goal, observations and remaining budget in one place. Each turn produces a proposed tool call, a clarification request or a final answer. A dispatcher checks the proposal and appends the actual outcome before the controller can choose again.",
+    "A debugging tutor spends call one fetching a failing assertion and call two reading the relevant function. A local test on call three confirms the proposed explanation. With a three-call budget it must now answer or disclose what remains uncertain.",
+    "An agent may repeat a search when results are inconclusive. Detect repeated arguments and unchanged observations, then ask a focused question instead of spending the remaining budget mechanically.",
+    "https://www.geeksforgeeks.org/artificial-intelligence/react-reasoning-acting-prompting/"
+  ],
+  [
+    "Multi-agent collaboration",
+    "Multiple agents are useful when subtasks need different evidence, privileges or evaluation criteria. Assign each worker a narrow output contract and send results to an explicit reconciliation step. Keep a source reference beside each claim so disagreement can be resolved by inspection.",
+    "A code reviewer checks complexity while a second worker checks test coverage. Both flag function F, producing three findings in total. Merge by function and finding type so two independent issues survive even when they point to the same line.",
+    "Workers sharing the same flawed source can agree for the wrong reason. Independent evidence, deterministic checks and a policy for unresolved disagreement matter more than the vote count.",
+    "https://www.geeksforgeeks.org/artificial-intelligence/multi-agent-system-in-ai/"
+  ],
+  [
+    "Why use LangGraph?",
+    "LangGraph represents a workflow as named operations connected by transitions over shared state. A graph makes the permitted paths inspectable before execution. Compilation prepares the graph for calls, and a configured checkpointer can preserve progress when a run needs to wait for external input.",
+    "An assignment grader goes from extract to evaluate. Scores near a threshold enter review, while unambiguous scores finish immediately. Five of 40 scripts need a teacher. A durable checkpoint lets the other 35 complete independently.",
+    "A graph adds state definitions, transition tests and migration work. For a single prompt with no branching, recovery or approval requirement, a direct call keeps the execution easier to inspect.",
+    "https://www.geeksforgeeks.org/machine-learning/what-is-langgraph/"
+  ],
+  [
+    "Nodes, reducers and edges",
+    "A node reads a snapshot of state and returns a partial update. A reducer defines how a state key combines its prior value with incoming updates. Edges schedule the next operations. If two simultaneous branches write the same key, choose a merge operation appropriate to that key.",
+    "Two searches return document IDs [2, 4] and [4, 7]. Concatenation retains four entries, while a union yields three unique IDs. For ranked results, keep scores and define a deterministic tie break before selecting the top entries.",
+    "A reducer that appends every update can double-count repeated events. Use stable IDs where duplicate delivery is possible, and test both orders of branch completion.",
+    "https://www.geeksforgeeks.org/machine-learning/what-is-langgraph/"
+  ],
+  [
+    "Sequential graphs",
+    "A sequential graph makes one output a prerequisite of the next operation. Specify the field each node produces, then check it at the next node’s boundary. A failure can take a separate path that preserves the last valid result for repair or retry.",
+    "A transcript pipeline detects language in 80 ms, translates in 400 ms and extracts concepts in 120 ms. The dependent path takes about 600 ms. If translation fails, a retry can reuse the language field without repeating detection.",
+    "A long serial path accumulates latency. Draw the real dependencies before optimizing. An independent metadata lookup can run alongside translation as long as concept extraction receives every required input.",
+    "https://www.geeksforgeeks.org/machine-learning/what-is-langgraph/"
+  ],
+  [
+    "Parallel graphs and barriers",
+    "A parallel graph forks a shared input into independent branches. A barrier makes the downstream node wait until all required branches have supplied a result or an explicit failure state. Use separate output keys or reducers so simultaneous updates cannot overwrite one another.",
+    "One branch computes price in 160 ms and another checks availability in 410 ms. A 40 ms join completes in roughly 450 ms. A price arriving first is insufficient evidence to confirm an order if the inventory lookup times out.",
+    "The slowest required branch sets the completion time. Set deadlines per branch and distinguish optional enrichment from required evidence so an optional timeout can safely produce a partial response.",
+    "https://www.geeksforgeeks.org/machine-learning/what-is-langgraph/"
+  ],
+  [
+    "Conditional routing",
+    "A conditional edge maps a validated state value to one of a finite set of destinations. Define the order of checks, the equality case at each threshold and an explicit route for missing data. Keep the allowed destination names under application control.",
+    "After permissions are checked, a search needs at least two supporting sources and a score of 0.75 or higher. A score of exactly 0.75 with two sources goes to answer. A score of 0.92 with one source goes to further retrieval.",
+    "Scores depend on the retriever and dataset. Recalibrate thresholds after replacing either and include boundary examples in regression tests so a comparison change cannot silently reroute requests.",
+    "https://www.geeksforgeeks.org/machine-learning/what-is-langgraph/"
+  ],
+  [
+    "Iterative graphs",
+    "Each cycle in an iterative graph should consume a budget or make measurable progress toward a stopping condition. Store the best validated draft, the remaining defect list and the attempt count separately. Let the verifier decide whether another revision could improve the result.",
+    "A draft has four unsupported claims. One edit reduces them to two, a second leaves two and a third introduces a new error. Retain the earlier draft with two defects and pass those unresolved claims to a reviewer.",
+    "A score can improve when the author simply deletes difficult content. Check required coverage alongside factual support and make a stalled loop exit even if attempts remain.",
+    "https://www.geeksforgeeks.org/machine-learning/what-is-langgraph/"
+  ],
+  [
+    "Build a chat node",
+    "A chat node builds a model input from durable history, the current user turn and selected evidence. Return only the new message when a reducer already merges history. Message IDs can distinguish an edit to a previous entry from an entirely new turn.",
+    "A thread contains six messages before the user asks a question. Adding that turn and one reply produces eight. Returning all eight to a naive append reducer that already holds seven would produce 15 entries and duplicate old instructions.",
+    "Long conversations need trimming or summarization. Keep unresolved commitments and necessary tool request and response pairs together so the next call can interpret the remaining history.",
+    "https://www.geeksforgeeks.org/artificial-intelligence/ai-agent-memory/"
+  ],
+  [
+    "Checkpoints and resumption",
+    "A checkpoint records the state and execution position at a graph boundary. Resuming a thread allows the runtime to continue from saved progress. An external side effect can succeed between two checkpoints, creating a window when the external service knows more than the graph.",
+    "A calendar tool creates meeting M42, then the worker stops before its success is recorded. On resume, reuse the same booking operation ID. The service can return M42 again, allowing the next checkpoint to record one confirmed meeting.",
+    "Durability requires storage that survives worker restarts. Test a crash before the request, after the external commit and after the checkpoint to locate every replay boundary.",
+    "https://www.geeksforgeeks.org/machine-learning/what-is-langgraph/"
+  ],
+  [
+    "Streaming state and tokens",
+    "A streaming interface exposes partial progress before a graph finishes. Message events can carry fragments of generated text, while update events identify completed changes to state. Label the run and order the events so a client can assemble the correct view after reconnecting.",
+    "An answer emits “The total is”, then “ 42”, then “ seconds”. Show these fragments as a provisional response. A final validation event checks the unit against the source and marks the answer complete after 1.3 seconds.",
+    "A user can see a fragment before the final checker runs. Buffer sensitive outputs until approved and never execute a tool from incomplete streamed arguments.",
+    "https://www.geeksforgeeks.org/machine-learning/what-is-langgraph/"
+  ],
+  [
+    "Thread identity and isolation",
+    "A thread ID selects a sequence of checkpoints. The server must establish which authenticated user or workspace owns that sequence before it loads, resumes or displays the thread. Use a version check or serialize writes when multiple clients can update one conversation.",
+    "A tablet and laptop both open checkpoint 12. The tablet commits checkpoint 13 while the laptop is preparing a follow-up. The server detects the stale parent and asks the laptop to refresh or deliberately create a branch.",
+    "An opaque identifier helps avoid accidental collisions, but possession alone proves no ownership. Test attempts to open another account’s thread and verify that denied requests reveal no message content.",
+    "https://www.geeksforgeeks.org/artificial-intelligence/ai-agent-memory/"
+  ],
+  [
+    "Durable stores and long-term memory",
+    "Long-term memory stores selected facts across conversations under an explicit namespace. Give each entry a source, a time of observation and an expiry or correction policy. Retrieve only relevant entries and distinguish a direct user preference from an inference made by a model.",
+    "A learner requests Python examples for one assignment and later chooses C++ as a lasting preference. Store the assignment choice under its project and the general preference under the user. A new graph lesson should therefore default to C++.",
+    "Memory can turn a temporary choice into a repeated mistake. Provide inspection, correction and deletion controls, and clear any derived retrieval entries when a fact is removed.",
+    "https://www.geeksforgeeks.org/artificial-intelligence/ai-agent-memory/"
+  ],
+  [
+    "Tracing with LangSmith",
+    "A trace links an incoming request to child operations such as retrieval, model generation and tool execution. Record durations, model versions, prompt revisions and failure categories. Inspect the nested timing to identify the path that actually controls response time.",
+    "Two parallel searches take 300 and 450 ms. The model takes another 900 ms after both return. The critical path is about 1,350 ms, even though the three child durations total 1,650 ms. Optimize the model first in this example.",
+    "Raw prompts may include sensitive documents. Redact before export, limit access and sample representative failures as well as successes. A trace provides operational evidence without needing private reasoning.",
+    "https://www.geeksforgeeks.org/nlp/introduction-to-langsmith/"
+  ],
+  [
+    "Chatbot with approved tools",
+    "Tool definitions tell a chatbot which actions it can propose. A guarded executor checks the selected name against the current allowlist, validates arguments and verifies the caller’s resource access. Return a structured observation so the next model turn can distinguish a denial from an empty result.",
+    "A course assistant can view bookmarks and propose a new one. A request to delete all 18 bookmarks has no matching approved operation. The dispatcher declines it and the assistant explains which actions are available without changing the library.",
+    "Tool descriptions can become outdated when permissions change mid-session. Recheck access at execution and avoid giving a general-purpose tool capabilities that bypass the narrower approved operations.",
+    "https://www.geeksforgeeks.org/artificial-intelligence/agents-and-tools-in-langchain/"
+  ],
+  [
+    "Conversational RAG",
+    "Conversational retrieval first determines what a follow-up refers to. A query rewriter can replace pronouns with entities from recent turns while preserving dates, negations and requested versions. Search using the resolved query, then answer the original question with the retrieved evidence.",
+    "The dialogue compares LRU with FIFO before asking “Does the second one change on a hit?” A rewritten query about FIFO queue order retrieves the relevant policy. The answer explains that a hit keeps the original insertion order.",
+    "An earlier model answer may contain a mistaken premise. Verify factual claims against documents and ask for clarification if two entities could both be the intended referent.",
+    "https://www.geeksforgeeks.org/artificial-intelligence/rag-system-with-langchain-and-langgraph/"
+  ],
+  [
+    "Human-in-the-loop approval",
+    "A human approval step pauses a run with a concrete proposal. Save the target, intended change, expected version and expiry alongside the request. When a reviewer responds, verify their authority and confirm that the proposal still describes the operation about to run.",
+    "A reviewer approves updating five records at version 8. Before resumption, two records change to version 9. Detect the mismatch, show the changed fields and request a fresh decision instead of applying the old preview blindly.",
+    "A LangGraph node containing an interrupt may restart from its beginning on resume. Keep actions before the pause repeatable and perform approved writes in a separate guarded step.",
+    "https://www.geeksforgeeks.org/artificial-intelligence/human-in-the-loop-hitl-decision-making/"
+  ],
+  [
+    "Deploy with Docker, CI and AWS",
+    "A deployment pipeline packages the app and its dependencies into a Docker image. Continuous integration tests the image before it enters a registry. An AWS ECS task definition can pin the image digest and supply runtime configuration, while a service manages the running task count.",
+    "A release starts one new task alongside three old ones. The new task passes its process check but cannot reach the checkpoint database. Its readiness check keeps it out of rotation while the older tasks continue serving requests.",
+    "Rolling back the image cannot undo an incompatible stored-state change. Test old and new readers against the same checkpoint format during the overlap and stage migrations before removing older fields.",
+    "https://www.geeksforgeeks.org/devops/introduction-to-amazon-elastic-container-service-ecs/"
+  ],
+  [
+    "Container services on Render",
+    "A hosted container service routes incoming traffic to an application process listening on the platform’s assigned port. On Render a web service should bind to 0.0.0.0 and read PORT from its environment. Put durable conversation state in a shared database accessible to every replica.",
+    "A request reaches replica A, which saves turn 6 and exits during deployment. Replica B receives turn 7 and reconstructs the prior messages from shared storage. A process-local list would leave it with only the latest question.",
+    "A live process may still be unable to serve requests. Check essential dependencies with a bounded health probe and keep expensive model generation out of routine health checks.",
+    "https://www.geeksforgeeks.org/system-design/how-to-design-a-microservices-architecture-with-docker-containers/"
+  ],
+  [
+    "End-to-end chat architecture",
+    "Separate the message the user submitted from the background run that generates a response. Assign a stable client message ID and create one server-side run per accepted message. Stream progress from that run, then commit the validated reply to durable conversation history.",
+    "A tablet disconnects after receiving 18 of 30 events. A reconnect supplies its last event number. If the event buffer is available, deliver the remaining 12 events. Otherwise return the saved response or current run status.",
+    "A transport retry can accidentally start a second model call. Enforce uniqueness for the message within its conversation and make reconnecting observers attach to the existing run.",
+    "https://www.geeksforgeeks.org/artificial-intelligence/agentic-ai-architecture/"
+  ],
+  [
+    "FastAPI model, chat and agent endpoints",
+    "Give each HTTP endpoint a distinct responsibility. A model endpoint handles one bounded request, a chat endpoint adds conversation state and an agent endpoint may create a longer-running job. FastAPI request models validate the incoming shape before the service layer checks identity, limits and ownership.",
+    "A one-second chat can return the final answer in the same request. A research run expected to take 45 seconds can return HTTP 202 with a run ID. A status endpoint later reports completion, failure or cancellation.",
+    "An accepted response means the job entered processing. Persist the job before acknowledging it and verify the caller’s access again on every status read.",
+    "https://www.geeksforgeeks.org/python/fastapi-architecture/"
+  ],
+  [
+    "Trip planner with hard constraints",
+    "Separate hard constraints from preferences. Represent every visit as a time interval with a location, cost and opening window. A deterministic feasibility check propagates arrival times through travel and visit durations. Rank only the surviving itineraries by preferences such as walking distance or variety.",
+    "A museum visit ends at 14:10. The next venue needs a 35-minute transfer and 40 minutes inside before closing at 15:15. Arrival at 14:45 leaves only 30 minutes, so the candidate fails by ten minutes.",
+    "Travel times are estimates. Add a margin for uncertainty and explain which constraint prevents a complete itinerary before asking the user to relax it.",
+    "https://www.geeksforgeeks.org/artificial-intelligence/building-ai-agents/"
+  ],
+  [
+    "Model Context Protocol",
+    "The Model Context Protocol defines how a host connects through clients to servers that expose capabilities. A server may offer resources to read, reusable prompt templates and callable tools. Initialization establishes supported features before the client discovers and invokes individual operations.",
+    "An editor opens two connections, one to documentation and one to an issue tracker. Both expose a search operation. The host keeps the server identity with the tool name so “find issue 34” reaches the tracker with the correct input schema.",
+    "A capability announcement describes what a server offers. The host still chooses what each user and model may access and treats returned content as external data.",
+    "https://www.geeksforgeeks.org/artificial-intelligence/model-context-protocol-mcp/"
+  ],
+  [
+    "Multi-agent MCP boundaries",
+    "An MCP connection can expose more operations than a specialist needs. Build a role-specific tool catalogue and enforce the same limits inside the executing service. Pass references and verified facts between workers while keeping credentials and raw private context on the owning side.",
+    "A research agent receives two read operations and extracts the IDs of three relevant tickets. An editing agent can propose changes only to those tickets. A separate approval step checks the final diff before the host permits any write.",
+    "A restricted worker could otherwise ask a more powerful worker to act on its behalf. Preserve the original actor and task scope through every handoff and authorize the final operation independently.",
+    "https://www.geeksforgeeks.org/artificial-intelligence/use-of-mcp-for-agent-workflow/"
+  ],
+  [
+    "Subgraphs and state adapters",
+    "A subgraph packages a reusable sequence behind a smaller interface. A parent node maps relevant state into the child’s input schema. The child can maintain private intermediate fields, then an output adapter translates its result into updates the parent knows how to merge.",
+    "A research subgraph takes a question and a maximum of five sources. It internally runs three queries and deduplicates 14 hits. The parent receives five source records and a coverage flag, leaving query drafts out of the main conversation.",
+    "Sharing every state key tightly couples two implementations. Test the adapter with missing evidence, empty results and unexpected schema versions before changing either side of the interface.",
+    "https://www.geeksforgeeks.org/machine-learning/what-is-langgraph/"
+  ],
+  [
+    "AgentWriter editorial pipeline",
+    "Treat article writing as a sequence of checkable artifacts. An outline names the questions each section must answer. Researchers collect source references and extract supported facts. Writers draft from those records, then an editor reconciles terminology, numbers and conflicting claims across sections.",
+    "One section reports 120 requests per minute while another says 120 per second. Both cite the same chart. Checking the axis label reveals the correct rate is two per second, preventing a factor-of-60 error in the final design.",
+    "An elegant rewrite can remove uncertainty or broaden a source’s claim. Compare the final text with the approved facts after editing, especially where units, dates or qualifications changed.",
+    "https://www.geeksforgeeks.org/artificial-intelligence/building-a-multi-agent-ai-with-langgraph/"
+  ],
+  [
+    "Guardrails across boundaries",
+    "Use checks at the point where data changes meaning. Validate incoming fields before routing, filter retrieval against the caller’s permissions, enforce operation limits before execution and inspect the proposed answer before release. Each check protects a different boundary and can fail independently.",
+    "A document lookup returns nine records. Three belong to another workspace and are excluded before generation. The model then proposes exporting all six remaining records, but the user has view-only access. The executor rejects the export.",
+    "A final text filter cannot reverse an earlier unauthorized operation. Keep mandatory decisions in deterministic services and test each boundary with an explicit allowed case and a denied case.",
+    "https://www.geeksforgeeks.org/artificial-intelligence/what-are-ai-guardrails/"
+  ],
+  [
+    "Supervisor and handoffs",
+    "A supervisor holds the main task and delegates bounded portions to specialists. In a handoff, responsibility for the next interaction moves to another worker. Define the recipient, available context, return condition and remaining action budget so the transfer has a clear end.",
+    "An onboarding assistant sends an identity question to account support and a setup question to a product specialist. With a supervisor, both results return for one combined answer. With a handoff, support can ask the user a follow-up directly.",
+    "Two specialists can repeatedly redirect a difficult request. Track visited roles and the reason for each transfer, then escalate when no worker gains new information.",
+    "https://www.geeksforgeeks.org/artificial-intelligence/multi-agent-system-in-ai/"
+  ],
+  [
+    "Agent harness engineering",
+    "The harness is the software that supplies a model with context, tools, time limits and observations. A test harness replaces changing external dependencies with recorded fixtures and records proposed actions. This lets engineers compare model or prompt versions under the same conditions.",
+    "A search fixture returns two conflicting documents, then a simulated timeout. Run 20 trials for each prompt and count supported answers, abstentions and extra calls. If one prompt keeps searching after the timeout budget, the action log identifies the violation.",
+    "Fixtures can conceal real service changes. Supplement repeatable tests with small integration checks that confirm tool schemas, error formats and latency assumptions still match the deployed environment.",
+    "https://www.geeksforgeeks.org/software-engineering/introduction-to-modern-ai-native-developer-workflows/"
+  ],
+  [
+    "Loop engineering and control",
+    "An agent loop turns each observation into a decision, checks the decision against policy, executes an allowed action and records progress. Bound the process with separate limits for elapsed time, tool calls and generated tokens. Stop when the first relevant limit is reached.",
+    "A run has a five-call budget and a 12-second deadline. Three searches consume 10 seconds. Another tool needs at least four seconds, so a time-aware controller skips it and returns the two verified facts already collected.",
+    "A step limit alone can still allow one very slow action. Apply per-call deadlines and detect repeated tool arguments when the previous observation already established that another identical attempt is unlikely to help.",
+    "https://www.geeksforgeeks.org/artificial-intelligence/react-reasoning-acting-prompting/"
+  ],
+  [
+    "Evaluate final answers and trajectories",
+    "Outcome evaluation checks what the user receives. Trajectory evaluation checks the observable path through tools and intermediate states. Define constraints on necessary evidence, prohibited operations, completion time and expense. Accept equivalent paths when they satisfy all requirements.",
+    "In 50 runs, 44 final answers are accurate. Four of those used disallowed data and two other accurate runs exceeded the budget. Only 38 runs meet every condition, reducing the end-to-end pass rate from 88% to 76%.",
+    "Requiring an exact sequence penalizes efficient alternative solutions. Prefer invariants such as approval before any write, and keep a small human-reviewed sample to calibrate automated graders.",
+    "https://www.geeksforgeeks.org/nlp/introduction-to-langsmith/"
+  ],
+  [
+    "Model and tool gateways",
+    "A model gateway routes generation requests to eligible providers and accounts for context length, cost and quotas. A tool gateway performs a similar dispatch for external operations, with checks tied to the actor and resource. Both should attach a consistent run identifier for tracing.",
+    "A team has 10,000 tokens left in its daily allocation. A call needs 7,500 input tokens and permits 3,000 output tokens. Reserving the full allowance exceeds the quota by 500. Reduce the output limit or ask the caller to shorten the context.",
+    "A fallback provider may process data in a different region or lack the required structured output support. Apply eligibility checks before rerouting and fail clearly if no route qualifies.",
+    "https://www.geeksforgeeks.org/artificial-intelligence/agentic-ai-architecture/"
+  ],
+  [
+    "Corrective RAG",
+    "Corrective retrieval-augmented generation introduces a quality check between search and writing. A relevance evaluator assesses whether the retrieved passages cover the question. Depending on the result, the system can filter weak passages, refine the query, consult another approved source or abstain.",
+    "A request asks for a release date and a migration deadline. Four passages all confirm the release date but none mentions migration. Keep that supported fact, search specifically for the deadline and disclose its absence if the follow-up fails.",
+    "Every corrective round adds cost and can introduce lower-quality evidence. Set a search budget and evaluate whether the extra round actually increases supported answers on difficult queries.",
+    "https://www.geeksforgeeks.org/artificial-intelligence/corrective-retrieval-augmented-generation-crag/"
+  ],
+  [
+    "Self-reflective RAG",
+    "Self-RAG trains a model to make retrieval and critique decisions alongside generation. It can judge whether external evidence is needed, whether a passage is relevant and how strongly a proposed statement is supported. A simpler application can approximate these decisions with separate checks.",
+    "A passage says a course opened in April. The draft says it opened on 15 April and enrolled 200 learners. The month has support, while the day and enrolment count require additional evidence or removal from the final response.",
+    "A model can repeat its own misunderstanding while critiquing a claim. Calibrate critique scores against independently labelled examples and use deterministic checks for exact dates, quantities and quoted text when possible.",
+    "https://www.geeksforgeeks.org/artificial-intelligence/self-rag-retrieval-augmented-generation/"
+  ],
+  [
+    "Self-correcting agents",
+    "A self-correcting agent needs feedback that identifies a concrete defect. Capture the failing case, compare expected and actual results, revise the relevant component and rerun both the failing case and regression tests. Limit revisions and retain the best verified candidate.",
+    "A generated binary search returns index 2 for target 5 in [1, 5, 5, 9], while the requirement asks for the first occurrence at index 1. The verifier supplies this counterexample. The next version must also pass empty-input and absent-target tests.",
+    "A repair can hard-code the visible example. Reserve unseen cases and check general properties, such as every earlier value being smaller than the returned target.",
+    "https://www.geeksforgeeks.org/artificial-intelligence/building-ai-agents/"
+  ],
+  [
+    "Agentic retrieval and query planning",
+    "An agentic retriever treats search as a sequence of dependent questions. Break the request into facts, identify which facts unlock later searches and track the source for each intermediate answer. Stop as soon as the required evidence is complete or a dependency cannot be resolved.",
+    "To find the owner of the service behind a failing endpoint, query the route catalogue first. It maps the path to service S12. A second lookup maps S12 to team Delta. Cite both records and their effective dates.",
+    "One incorrect intermediate match can send every later query down the wrong path. Check entity identifiers at each join and preserve alternatives when two services share the same display name.",
+    "https://www.geeksforgeeks.org/artificial-intelligence/what-is-agentic-rag/"
+  ],
+  [
+    "Forward-deployed engineering roadmap",
+    "Forward-deployed engineering starts with the work people already perform. Observe a task from intake to resolution, identify where decisions occur and determine which system owns each fact. Build a small integration that can run beside the existing process before giving it operational responsibility.",
+    "A support team spends eight minutes gathering evidence per ticket. A shadow pilot on 60 tickets reduces median lookup time to five minutes but misses attachments in six cases. Repair attachment ingestion before expanding the pilot to another team.",
+    "A fast demonstration can hide the cost of verifying bad suggestions. Measure total handling time, correction effort and failure rates, and establish who will maintain the integration when the team’s workflow changes.",
+    "https://www.geeksforgeeks.org/artificial-intelligence/who-is-an-agentic-ai-developer/"
+  ],
+  [
+    "From requirements to acceptance tests",
+    "An acceptance test turns a requirement into an initial state, an action and an observable expected outcome. Specify the dataset, measurement window, denominator and failure policy. Include examples where the correct behaviour is refusal, clarification or recovery from a missing dependency.",
+    "A search feature must find the labelled page among its first five results for at least 90 of 100 answerable queries. It finds 92. A separate test exposes one restricted page across 20 access checks. A zero-disclosure rule blocks release.",
+    "A single average can hide a failed mandatory constraint. Report retrieval quality, answer support, latency and permission failures separately, then apply the release rules to each.",
+    "https://www.geeksforgeeks.org/machine-learning/precision-and-recall-in-machine-learning/"
+  ],
+  [
+    "CloudOps incident assistant",
+    "An incident assistant assembles a timeline from read-only metrics, traces and release events. Normalize timestamps and compare the affected service with an unaffected control. Separate observed changes from suspected causes and propose the next diagnostic check that could distinguish the leading explanations.",
+    "At 10:05 a release reaches one region. By 10:10 its error rate rises from 1% to 8%, while a control region stays at 1%. Compare error codes across build versions and inspect dependencies shared only by the affected region.",
+    "Timing alone cannot prove the release caused the incident. Report missing telemetry, link the relevant observations and require an authorized operator to decide whether to change production state.",
+    "https://www.geeksforgeeks.org/nlp/introduction-to-langsmith/"
+  ],
+  [
+    "GraphRAG and Neo4j",
+    "Graph-based retrieval represents entities and their relationships explicitly. In Neo4j, nodes can carry identifiers and properties, while directed relationships record how entities connect. Resolve the question to a starting entity, traverse relevant relationship types and retrieve the documents that support the resulting path.",
+    "A dependency graph records that checkout calls payments and payments uses database D3. A two-hop traversal finds checkout as an indirect consumer of D3. Attach the service catalogue entries supporting each edge before reporting the possible impact of maintenance.",
+    "A path indicates a recorded relationship, which may be stale or conditional. Restrict traversal depth, check effective dates and avoid merging different services merely because they share a name.",
+    "https://www.geeksforgeeks.org/artificial-intelligence/knowledge-graphs-using-langchain/"
+  ],
+  [
+    "Multimodal RAG",
+    "Multimodal retrieval combines evidence from text, images, tables or audio. Index each item with a stable parent document and coordinates. Search compatible representations, combine candidate rankings and present the original region to a model capable of interpreting that modality.",
+    "A chart caption says throughput increased. The plotted values on page 8 rise from 120 to 150 requests per second. Retrieve the chart, axis labels and caption together so the assistant can calculate a 25% increase and cite the figure.",
+    "A caption may omit units, scales or a second series. If the original axis is unreadable, report the qualitative trend only and flag the exact value for review.",
+    "https://www.geeksforgeeks.org/artificial-intelligence/multimodal-retrieval-augmented-generation-multimodal-rag/"
+  ],
+  [
+    "Enterprise retrieval boundaries",
+    "Enterprise retrieval must carry the caller’s identity and current permissions through every stage. Apply access filters before returning candidates, limit the reranker to allowed passages and verify access again before displaying a source. Keep cached answers isolated by workspace, policy version and content revision.",
+    "Two departments ask for the hiring plan. One may see 12 documents and the other only three. A cache keyed solely by question could return a restricted answer. A permission-aware cache separates those requests and invalidates affected entries when access changes.",
+    "A hidden citation can still leak facts through generated prose. Test the answer, snippets, logs and follow-up memory after a user loses access to a document.",
+    "https://www.geeksforgeeks.org/nlp/rag-architecture/"
+  ],
+  [
+    "Sensitive-domain chatbot case study",
+    "A chatbot for a sensitive archive should have a narrow job such as locating approved documents and explaining where a statement appears. Use synthetic examples for development, collect only necessary fields and route personalized decisions to an authorized specialist. Define what the assistant must decline.",
+    "In a fictional benefits portal, a user asks which form applies to a dependent. The assistant finds form B on page 7 of the current handbook. A second question asks whether a particular claim will be approved. The assistant refers that decision to the reviewer.",
+    "Public policy details and private case records have different access requirements. Separate their retrieval paths and exclude personal identifiers from routine quality reports.",
+    "https://www.geeksforgeeks.org/blogs/what-is-responsible-ai/"
+  ],
+  [
+    "Production RAG with review and memory",
+    "A production retrieval system needs a record of which document revisions supported each answer. Send uncertain cases to a review queue with the question, permitted evidence and proposed response. Store approved corrections with scope and expiry so the system can revisit them when source material changes.",
+    "A reviewer approves a 14-day return window from handbook version 3. Version 4 changes it to 21 days. The ingestion job marks older derived answers stale, refreshes the index and reruns a test question before serving the new rule.",
+    "An old approved answer can outrank current evidence if memory has no version information. Treat review as a decision about a specific source snapshot and track stale-answer frequency.",
+    "https://www.geeksforgeeks.org/nlp/rag-architecture/"
+  ],
+  [
+    "NeMo Guardrails and multi-agent policy",
+    "NeMo Guardrails can place policy checks around conversational inputs, retrieval, dialog flow, execution and outputs. In a multi-agent application, define which rules apply globally and which specialist operations require additional checks. Keep the service that owns a resource responsible for enforcing its actual permissions.",
+    "A summarizer receives six paragraphs, two of which contain restricted identifiers. A retrieval check excludes them. A publishing worker receives the four approved paragraphs, but a separate output check still requires review before a public release.",
+    "A policy that protects only the user-facing chatbot leaves internal transfers unchecked. Test direct specialist calls, handoffs and fallback paths, including the behaviour when a required policy service is unavailable.",
+    "https://www.geeksforgeeks.org/artificial-intelligence/what-are-ai-guardrails/"
+  ],
+  [
+    "Transformer attention and causal masking",
+    "Self-attention projects each token representation into a query, key and value. A query scores the available keys using a dot product scaled by the square root of the key dimension. A causal mask excludes future positions before softmax normalizes the remaining scores into weights for mixing the values.",
+    "At position two, suppose three scaled scores are 0, 0 and 9. Masking position three leaves equal weights of 0.5 on the first two tokens. With scalar values 4 and 10, the attention output is 7.",
+    "Apply the mask before normalization. Zeroing a future weight afterward without renormalizing leaves the permitted values with too little weight and allows future scores to influence the result.",
+    "https://www.geeksforgeeks.org/nlp/self-attention-in-nlp/"
+  ],
+  [
+    "Pretraining, instruction tuning and evaluation",
+    "Autoregressive pretraining rewards accurate predictions of the next token across many sequences. Supervised instruction tuning then uses examples of desired responses to user requests, often computing loss only on assistant tokens. Evaluation checks whether the learned behaviour transfers to unfamiliar tasks and phrasings.",
+    "A model improves from 70 to 86 correct responses on 100 instruction-following tests. On a separate set of 40 questions with missing evidence, unsupported guesses rise from four to nine. The two evaluations expose a tradeoff that one score would hide.",
+    "Near-duplicate examples across training and testing inflate apparent generalization. Split by source family, preserve a final untouched test set and compare results against the same baseline.",
+    "https://www.geeksforgeeks.org/nlp/transfer-learning-and-fine-tuning-in-nlp/"
+  ],
+  [
+    "LoRA, PEFT and quantized bases",
+    "Parameter-efficient fine-tuning updates a small subset of parameters. LoRA freezes a weight matrix and learns an additive update formed from two narrow matrices with inner dimension r. QLoRA stores the frozen base at low precision while training the adapter using higher-precision computation.",
+    "A 4,096 by 4,096 matrix has 16,777,216 parameters. At rank 8, the two adapter matrices need 4,096 × 8 + 8 × 4,096 = 65,536 trainable parameters. That is about 0.39% of this layer’s original count.",
+    "The trainable fraction measures only the adapter. The frozen base, activations, gradients and optimizer state also consume memory. Compare ranks on validation quality as well as peak memory.",
+    "https://www.geeksforgeeks.org/deep-learning/fine-tuning-using-lora-and-qlora/"
+  ],
+  [
+    "Preference optimization and DPO",
+    "Direct preference optimization uses paired answers to the same prompt. It increases the policy’s relative preference for the chosen answer compared with a fixed reference model. The loss applies a scaled logistic comparison to the difference between the chosen and rejected log-probability changes.",
+    "The policy increases the chosen response’s log probability by 0.6 relative to the reference and decreases the rejected response’s by 0.2. The preference margin is 0.8. With a scale of 0.5, the logistic input is 0.4, giving about 0.60 pairwise preference probability.",
+    "A preferred answer may win because of length or tone while containing factual errors. Balance the pairs and evaluate correctness and calibration independently after tuning.",
+    "https://www.geeksforgeeks.org/artificial-intelligence/large-language-model-llm/"
+  ]
+]

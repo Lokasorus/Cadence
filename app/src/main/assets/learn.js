@@ -287,9 +287,9 @@ function core() {
     `<div class="stack">${lessonSet(coreTab)}${linked("CS core")}</div>`
   );
 }
-function system() {
+function classicSystem() {
   return (
-    head("System design", "Experiment with traffic, then reason through the bottleneck.") +
+    
     `<div class="stack"><div class="card stack"><div class="between"><h2>Survive the spike</h2>${btn("Reset", render, "soft", "sync")}</div><p>Keep the queue stable after one server fails. Each worker handles 100 requests per second. The database can process 160 cache misses per second.</p>
  <div class="grid"><div class="stack">${[
    ["traffic", "Requests / sec", 50, 2000, 50, 600],
@@ -311,7 +311,7 @@ function system() {
    $("#workers").value = +val("workers") - 1;
    simulation();
  })}</div></div><div class="card dark stack" id="lab"></div></div><small>Illustrative steady-state model with uniform traffic and cache-aside reads. A growing queue assumes no rejections or timeouts.</small></div>${lessonSet("System design")}${linked("System design")}
- <div class="card stack"><h3>Interactive reading</h3><div class="actions">${btn("samwho · Load balancing", () => Device.browse("https://samwho.dev/load-balancing/"), "", "link")}${btn("Bugpit · Health checks", () => Device.browse("https://www.bugpit.dev/learn/is-that-server-alive"), "", "link")}</div></div></div>`
+ </div>`
   );
 }
 function simulation() {
@@ -337,7 +337,7 @@ function studio() {
       done: {},
       url: gen
         ? "https://www.youtube.com/playlist?list=PLKnIA16_RmvaTbihpo4MtzVm4XOQa0ER0"
-        : "https://www.youtube.com/results?search_query=DS+with+Bappy+agentic+ai+playlist",
+        : "https://www.youtube.com/playlist?list=PLkz_y24mlSJZ9SFlc9O4Q4Grli5SQDbrB",
     },
     n = Object.keys(a.done).filter((i) => +i <= a.total && a.done[i]).length;
   return (

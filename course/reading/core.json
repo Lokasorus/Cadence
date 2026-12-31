@@ -1,0 +1,611 @@
+[
+  [
+    "Kernel and system calls",
+    "A library function such as read prepares a file descriptor, destination and length. A trap transfers control to a trusted entry point. The kernel resolves the descriptor in the current process, validates access and returns a byte count or an error. If data is already cached, the caller may continue immediately.",
+    "For a 130-byte file, two full 64-byte reads leave two bytes for the third call. A program reading until end of file may issue a fourth call that returns zero. The model counts only data-bearing calls.",
+    "A short read can occur before the end. Advance by the number actually returned or the next read may leave gaps.",
+    "https://www.geeksforgeeks.org/operating-systems/introduction-of-system-call/"
+  ],
+  [
+    "Processes, threads and PCB",
+    "The process control block links a process identifier to its memory mappings, open files and other resources. Each runnable thread separately needs a saved program counter, stack pointer and registers. Two threads can execute the same machine instruction while using different local variables and sharing a single work queue.",
+    "Six isolated workers need 6 × 9 = 54 MiB under these assumptions. A shared address space needs 8 + 6 = 14 MiB. The 40 MiB saving comes from avoiding five copies of the private region.",
+    "Shared mutable objects require coordination. A thread writing through a bad pointer can damage all workers in that process.",
+    "https://www.geeksforgeeks.org/operating-systems/process-control-block-in-os/"
+  ],
+  [
+    "States and context switches",
+    "A timer interrupt gives the kernel an opportunity to reschedule. The dispatcher saves the current execution state and restores the next thread’s state. A preempted thread stays eligible to run, while a thread awaiting disk data cannot proceed even on an idle CPU.",
+    "Suppose a reader blocks, a calculator runs and a completion interrupt arrives. The reader becomes ready and may wait for the next scheduling decision. At 75 switches in one millisecond, 150 microseconds go to switching and 850 remain.",
+    "A switch between address spaces can also disrupt cached translations. Measuring register save time alone may understate the cost.",
+    "https://www.geeksforgeeks.org/operating-systems/states-of-a-process-in-operating-systems/"
+  ],
+  [
+    "Fork, exec and copy-on-write",
+    "After fork, writable private mappings can initially point to the same physical frames with writes protected. On a write fault the kernel gives the writer a private copy if the frame is still shared. Successful exec loads another program under the existing process ID and discards the old mappings.",
+    "A child touches 10 of 64 shared pages. There are now 54 shared frames plus 20 private frames. Rewriting one of those ten pages a thousand times creates no further copies in this example.",
+    "Forking before exec can still cost time because mappings must be managed. Shared writable mappings intentionally behave differently.",
+    "https://www.geeksforgeeks.org/operating-systems/copy-on-write/"
+  ],
+  [
+    "FCFS and shortest job first",
+    "Waiting time excludes a job’s own execution. In a nonpreemptive queue, the first burst delays every later job. Swapping two adjacent jobs to place the shorter one first reduces their combined wait by the difference in burst lengths without changing later start times.",
+    "For bursts 12, 3 and 5, arrival order gives waits of 0, 12 and 15, averaging 9. Sorting gives waits of 0, 3 and 8, averaging 11/3. Both schedules finish at tick 20.",
+    "A scheduler rarely knows future bursts. It may estimate from history, and a poor estimate can place a long task ahead of short ones.",
+    "https://www.geeksforgeeks.org/operating-systems/cpu-scheduling-in-operating-systems/"
+  ],
+  [
+    "Round robin and preemption",
+    "A time slice limits how long one ready job keeps the processor. A job that completes early yields immediately. An unfinished job preserves its remaining time and returns to the queue. Response time measures the delay to first service, whereas turnaround ends at completion.",
+    "Set the quantum to 4. A runs four ticks, B runs four and C finishes in three. A then takes four, B finishes in one and A finishes in one. Six dispatches account for all 17 work ticks.",
+    "Tiny slices improve the first response of later jobs but add overhead. A dispatch can resume the same remaining job without changing processes.",
+    "https://www.geeksforgeeks.org/operating-systems/round-robin-scheduling-in-operating-system/"
+  ],
+  [
+    "Priority, aging and multilevel feedback",
+    "A fixed ranking makes urgent work predictable but can postpone background tasks indefinitely. Aging rewards time spent waiting. A multilevel feedback scheduler instead uses several queues, charges CPU time against each job’s allowance and periodically restores priority so old jobs get another opportunity.",
+    "Starting at priority 1, the waiting job earns five promotions by tick 15. It ties the incumbent at 6. At tick 18 its priority reaches 7, so the larger-number rule selects it outright.",
+    "A tie needs its own policy, such as FIFO. In a feedback queue, charging cumulative service prevents repeated early yields from preserving top priority.",
+    "https://www.geeksforgeeks.org/operating-systems/starvation-and-aging-in-operating-systems/"
+  ],
+  [
+    "IPC and bounded pipes",
+    "A pipe is a finite byte stream with separate read and write ends. The kernel tracks unread bytes and available space. Blocking transfers let a slow reader slow down a fast producer. A reader sees end of file only after buffered bytes drain and every write descriptor closes.",
+    "Start with 16 bytes buffered and consume six. Ten old bytes remain and the model admits six new ones, leaving 18 of 24 pending. The buffer returns to capacity without losing any accepted data.",
+    "The model admits bytes individually. Some operating systems guarantee atomic small writes, so a particular write can instead wait for enough room for the entire request.",
+    "https://www.geeksforgeeks.org/operating-systems/inter-process-communication-ipc/"
+  ],
+  [
+    "Race conditions and atomic increments",
+    "Even if separate loads and stores are atomic, incrementing requires a single indivisible read, compute and write operation to preserve updates. Atomic fetch-add returns the prior value and assigns one position to each successful update in that variable’s modification order.",
+    "Four workers load zero before any store. They each compute one and store it. Three contributions disappear. With fetch-add the returned values can be assigned to workers in any order, but together they are 0, 1, 2 and 3.",
+    "A relaxed atomic counter can count events. Publishing associated data to another thread needs an appropriate synchronization relationship as well.",
+    "https://www.geeksforgeeks.org/operating-systems/race-condition-in-operating-systems/"
+  ],
+  [
+    "Mutexes, spinlocks and semaphores",
+    "A mutex grants exclusive access to one owner. A counting semaphore grants up to a configured number of concurrent admissions. A spinlock repeatedly tests for ownership, making sense only when the holder can run and release it very soon. The protected resource determines which constraint matters.",
+    "An eight-worker server has three independent database connections. Three requests can proceed and five wait. When one returns its connection and releases a permit, one waiter can enter while the other two active requests continue.",
+    "Acquire a permit before taking a resource and release it even on errors. A leaked permit permanently reduces capacity until repaired.",
+    "https://www.geeksforgeeks.org/operating-systems/mutex-vs-semaphore/"
+  ],
+  [
+    "Condition variables and producer–consumer",
+    "The condition is a fact about shared state, such as a queue having space. A condition variable lets a thread sleep while that fact is false. Producers update the queue under its mutex and notify consumers. The waiting thread must own the mutex again before consulting the queue.",
+    "Two items occupy a six-slot queue. Offering seven items fills four slots and defers three. If a consumer removes two and wakes the producer, it can enqueue two more, leaving one deferred.",
+    "Notifications do not accumulate like permits. Checking the predicate in a loop covers both unexpected wakeups and races with other awakened consumers.",
+    "https://www.geeksforgeeks.org/c/producer-consumer-problem-in-c/"
+  ],
+  [
+    "Readers, writers and fairness",
+    "Shared ownership allows independent reads to overlap. A writer needs all readers to leave before modifying the object. A lock can close admission to new readers once a writer queues, letting existing readers drain while reserving the next exclusive turn.",
+    "A writer queues at tick zero. Readers already inside leave by tick three. Under the model, five additional overlapping arrivals extend the read interval to tick eight. Closing admission holds the writer’s wait to three ticks.",
+    "If writers arrive continuously, strict writer preference can instead delay readers. A fair queue can alternate groups of readers with individual writers.",
+    "https://www.geeksforgeeks.org/operating-systems/readers-writers-problem-set-1-introduction-and-readers-preference-solution/"
+  ],
+  [
+    "Deadlock and safe allocation",
+    "A deadlock ties up resources because each participant waits for another to release something. The banker’s safety test simulates completion using declared maximum claims. Find a job whose remaining demand fits the free pool, let it finish, return its allocation and repeat until all finish or none qualifies.",
+    "With two free units, give both to A. It returns those two plus the one it already held, so three are available for B. After B completes, all four are free. Starting with one free unit gives no guaranteed order.",
+    "An unsafe state means completion cannot be guaranteed under maximum demands. Actual jobs might still finish if they request less.",
+    "https://www.geeksforgeeks.org/operating-systems/bankers-algorithm-in-operating-system-2/"
+  ],
+  [
+    "Paging and translation",
+    "Paging decouples contiguous virtual addresses from physical placement. The CPU divides the address by page size to obtain a page index and uses the remainder as a displacement. A valid page entry supplies a frame and access permissions. The displacement stays within that frame.",
+    "For address 515, dividing by 256 gives page 2 with offset 3. Page 2 maps to frame 5, so the physical byte is 5 × 256 + 3 = 1283. Virtual addresses 511 and 512 cross from physical byte 1791 to 1280.",
+    "A translation can exist while the requested operation is forbidden. A write to a read-only mapping can still fault.",
+    "https://www.geeksforgeeks.org/operating-systems/paging-in-operating-system/"
+  ],
+  [
+    "TLB and multi-level tables",
+    "A multilevel page table divides the page number into indexes. Each step locates a lower table, allowing unused address ranges to have no lower tables at all. A translation lookaside buffer saves complete recent translations, so repeated accesses can bypass those dependent reads.",
+    "For 100 accesses at a 95% hit rate, 95 take 81 ns each and five take 401 ns. Divide the sum by 100 to obtain 97 ns per access. Each percentage point of misses adds 3.2 ns here.",
+    "A TLB miss can find a perfectly valid resident page. A page fault is a separate event and may involve far greater expense.",
+    "https://www.geeksforgeeks.org/operating-systems/translation-lookaside-buffer-tlb-in-paging/"
+  ],
+  [
+    "Page replacement • FIFO vs LRU",
+    "Replacement selects a resident page to evict when every frame is occupied. First in, first out records arrival order. Least recently used keeps a recency order, so each hit can protect a page from eviction. A fault occurs whenever the next requested page is absent.",
+    "On the lesson’s 12 references, FIFO has nine faults with three frames and ten with four. With four frames, the hits on 1 and 2 leave the arrival queue unchanged. Loading 5 then evicts 1 just before it is needed.",
+    "This capacity reversal is Belady’s anomaly. Exact LRU avoids it because adding one frame preserves the entire smaller set of most recent pages.",
+    "https://www.geeksforgeeks.org/operating-systems/page-replacement-algorithms-in-operating-systems/"
+  ],
+  [
+    "Demand paging and thrashing",
+    "Demand paging loads a page only when it is referenced. A fault handler locates or creates its contents, finds a frame, updates the mapping and restarts the faulting instruction. Thrashing occurs when useful pages are being evicted so frequently that most time goes into servicing faults.",
+    "Ten workers touch eight pages each. At 64 frames there is room for eight full working sets, leaving a 16-page deficit. Suspending two workers could let the remaining eight reuse their pages between iterations.",
+    "A high fault rate immediately after startup can be normal. Look for sustained faults together with low useful progress before diagnosing thrashing.",
+    "https://www.geeksforgeeks.org/operating-systems/virtual-memory-in-operating-system/"
+  ],
+  [
+    "Segmentation and fragmentation",
+    "A segment represents a variable-length logical region, with a base and a bound for checking offsets. Allocating contiguous regions can leave free space scattered between live segments. Fixed-sized pages can occupy separate frames but round each allocation up to a whole page.",
+    "A 25 KiB request cannot occupy any single hole of 8, 16 or 24 KiB, despite 48 KiB total free. With 4 KiB pages it needs seven frames, reserving 28 KiB and leaving 3 KiB unused inside the last page.",
+    "Compaction can combine holes if live objects can move, but moving them costs time. Adjacent free holes can often be merged more cheaply.",
+    "https://www.geeksforgeeks.org/operating-systems/segmentation-in-operating-system/"
+  ],
+  [
+    "Files, directories, inodes and links",
+    "On a Unix-like filesystem a directory entry gives an inode a name. The inode holds metadata and references to file data. A hard link adds another directory entry for that inode. An open descriptor keeps a separate reference through the kernel’s open file state.",
+    "A log has three names and two readers. Remove all names and new readers cannot locate it by those paths, yet both existing readers can continue. Closing the first leaves one reference. Closing the last makes the data eligible for reclamation.",
+    "A symbolic link stores a pathname. If that pathname disappears, the link can dangle even while the original inode survives elsewhere.",
+    "https://www.geeksforgeeks.org/operating-systems/unix-file-system/"
+  ],
+  [
+    "Disk scheduling and seek time",
+    "On a rotating disk the head must move between tracks before data can be transferred. The sum of absolute cylinder differences is a useful approximation to movement. Nearest-request scheduling chooses the smallest next movement, while arrival order protects earlier requests from continual overtaking.",
+    "Start at cylinder 50. Visiting 20, 90, 15 and 65 costs 30 + 70 + 75 + 50 = 225 cylinders. Choosing 65, 90, 20 and 15 costs 15 + 25 + 70 + 5 = 115.",
+    "Greedy selection does not guarantee the shortest complete route. Rotational delay also matters, and a stream of nearby requests can starve distant ones.",
+    "https://www.geeksforgeeks.org/operating-systems/disk-scheduling-algorithms/"
+  ],
+  [
+    "Interrupts, DMA and buffering",
+    "A driver prepares a memory buffer and tells a direct memory access controller where to transfer data. The device can then transfer a block while the CPU handles other work. An interrupt can signal completion, allowing the driver to hand the completed buffer to a consumer.",
+    "For 150 bytes with a maximum block of 64, prepare transfers of 64, 64 and 22 bytes. Double buffering lets the device fill a second block while software processes the first, provided it finishes before reuse.",
+    "Descriptor count alone cannot predict speedup. Setup, bus contention and interrupt delivery take time, and software must respect buffer ownership until completion.",
+    "https://www.geeksforgeeks.org/computer-organization-architecture/direct-memory-access-dma-controller-in-computer-architecture/"
+  ],
+  [
+    "Crash recovery and journaling",
+    "A file creation can allocate a block, initialize an inode and add a directory entry. If power fails between those writes, their final locations may disagree. A redo journal first records enough information to restore the intended state, then makes the transaction’s commit marker durable.",
+    "After five durable steps, the three log records and their commit marker are safe, but only one home location has been updated. Two changes still need installation. After only three steps, recovery finds no commit marker and discards that transaction.",
+    "Replay must tolerate another interruption. Recording final block contents allows the same update to be installed repeatedly without double allocation.",
+    "https://www.geeksforgeeks.org/operating-systems/journaling-or-write-ahead-logging/"
+  ],
+  [
+    "Virtual machines and containers",
+    "A hypervisor presents virtual hardware on which a guest kernel manages its own processes. Containers isolate groups of ordinary processes using kernel facilities. Namespaces determine what a process can see, while resource controls determine how much CPU time or memory it can consume.",
+    "Five applications in separate guests use 5 × 400 = 2000 MiB in the model. Five containers share one 300 MiB kernel and use 500 MiB for applications, totaling 800 MiB. Sharing four kernel copies explains the difference.",
+    "Actual memory also depends on cached files and shared pages. A guest kernel may be necessary when workloads require incompatible kernel behavior.",
+    "https://www.geeksforgeeks.org/computer-networks/operating-system-based-virtualization/"
+  ],
+  [
+    "Amdahl’s law and parallelism",
+    "Split elapsed time into work that must run in sequence and work that can be distributed. If the serial fraction is s, ideal speedup on p cores equals 1 divided by s + (1 − s)/p. The serial portion eventually dominates even when it started small.",
+    "For a 100-second job with 20 serial seconds, four cores give 20 + 80/4 = 40 seconds. Eight cores give 30 seconds. Even unlimited cores leave 20 seconds, so speedup cannot exceed five under these assumptions.",
+    "This is a fixed-size workload. Increasing the problem size with the core count asks a different question about throughput.",
+    "https://www.geeksforgeeks.org/computer-organization-architecture/computer-organization-amdahls-law-and-its-proof/"
+  ],
+  [
+    "ER modeling and cardinality",
+    "Start by identifying entities that exist independently. Then ask for the minimum and maximum number of partners allowed on each side of a relationship. If both sides can have many partners, model the relationship as a separate table. Facts that describe that pairing belong there.",
+    "A student in five courses needs five enrollment rows. A class of 32 students taking those courses produces 160 pairings. Changing one grade modifies exactly one pairing, while renaming a course changes one row in Course.",
+    "Cardinality sets upper bounds, while participation sets lower bounds. A foreign key alone cannot require every course to have at least one student.",
+    "https://www.geeksforgeeks.org/dbms/introduction-of-er-model/"
+  ],
+  [
+    "Keys, uniqueness and foreign keys",
+    "A superkey distinguishes every row. Remove redundant columns until no smaller subset remains unique and you have a candidate key. One candidate becomes the primary key. Other identifiers can retain uniqueness constraints, while foreign keys ensure their references point to valid rows.",
+    "A theater uses a booking number as primary key and also requires a unique pair of show and seat. Eleven attempts cycling through six seats in the same show yield six successes and five conflicts. Another show may sell those same seats.",
+    "Make both seat and show mandatory. A separate read to check availability can race another request, so handle constraint conflicts at insertion.",
+    "https://www.geeksforgeeks.org/dbms/types-of-keys-in-relational-model-candidate-super-primary-alternate-and-foreign/"
+  ],
+  [
+    "Functional dependencies and closure",
+    "A functional dependency states a rule over every permitted table instance. Compute an attribute set’s closure by repeatedly applying rules whose left side is already known. Stop when a complete pass adds nothing. Reaching every attribute proves that the starting set is a superkey.",
+    "Let A be an employee ID, B a department ID, C a building and D a campus. Assuming one department per employee, one building per department and one campus per building, A determines all four. Beginning with B never recovers A.",
+    "Two rows agreeing by accident do not establish a dependency. Check whether the business permits counterexamples such as one department spanning buildings.",
+    "https://www.geeksforgeeks.org/dbms/functional-dependency-and-attribute-closure/"
+  ],
+  [
+    "1NF, 2NF, 3NF and BCNF",
+    "First normal form gives each attribute a single domain value. In second normal form, nonprime attributes depend on whole candidate keys. Third normal form permits a non-superkey determinant only when its nontrivial dependent attribute belongs to a candidate key. BCNF removes even that exception.",
+    "In Enrollment(student, course, title, grade), the key is student plus course. Course alone determines title. Extract Course(course, title), leaving grade with the pair. Renaming a course taken by 80 students now changes one row instead of 80.",
+    "Check that joining the new tables reconstructs the original facts. Also ask whether each dependency can still be enforced within one table.",
+    "https://www.geeksforgeeks.org/dbms/normal-forms-in-dbms/"
+  ],
+  [
+    "4NF and lossless decomposition",
+    "A multivalued dependency arises when, for a fixed determinant, one set of values varies independently of another. Fourth normal form requires every nontrivial such dependency to have a superkey determinant. Splitting independent facts removes the need to update combinations individually.",
+    "A learner has three skills and speaks four languages. Storing every combination requires 12 rows. Two tables need three skill rows plus four language rows. Adding a fourth skill now takes one insert instead of four.",
+    "If each skill is taught only in particular languages, independence is false. Joining the two projections would invent teaching combinations that never existed.",
+    "https://www.geeksforgeeks.org/dbms/lossless-decomposition-in-dbms/"
+  ],
+  [
+    "Relational algebra and SQL filtering",
+    "Relational algebra describes a query through transformations on relations. Selection keeps rows satisfying a predicate, and projection keeps chosen attributes. Classical projection yields a set. SQL commonly uses bag semantics, so projecting a computed expression can preserve repeated values unless DISTINCT is present.",
+    "Filter the integers from 1 through 12 to those at least 8. The remaining five values give remainders 2, 0, 1, 2, 0 modulo three. Projecting with DISTINCT returns three values. Raising the threshold to 11 leaves just two.",
+    "Pushing a filter earlier can shrink intermediate results. Verify equivalence before moving it across an outer join or aggregation.",
+    "https://www.geeksforgeeks.org/dbms/basic-operators-in-relational-algebra-2/"
+  ],
+  [
+    "NULL and three-valued logic",
+    "NULL marks missing information. An ordinary comparison involving it can evaluate to unknown. Negating unknown still gives unknown, so neither score = 50 nor score <> 50 keeps missing scores in a WHERE filter. IS NULL tests missingness explicitly.",
+    "Ten attempts include three pending marks. The seven recorded marks sum to 490. AVG(score) gives 70 because only seven values contribute. Replacing pending marks with zeros first gives 49. Those numbers answer different questions about the same class.",
+    "When all scores are missing, AVG returns NULL. Choose how to present that state explicitly so an ungraded class cannot masquerade as a class scoring zero.",
+    "https://www.geeksforgeeks.org/sql/sql-is-null-operator/"
+  ],
+  [
+    "Inner, outer and cross joins",
+    "An inner join emits one row per matching pair, so a single parent can appear several times. A left outer join additionally emits a row for each unmatched parent with missing right-side fields. A cross join pairs every left row with every right row.",
+    "Six students include three with four submissions each. The submission table has 12 rows. An inner join by student produces 12 results, a left join gives 15 and a cross join gives 72. Counting distinct students answers a different question.",
+    "To retain students without accepted submissions, put the acceptance test in the join condition. A WHERE test on the right side would discard their placeholder rows.",
+    "https://www.geeksforgeeks.org/sql/sql-join-set-1-inner-left-right-and-full-joins/"
+  ],
+  [
+    "Grouping, HAVING and aggregates",
+    "A grouped query produces one summary per distinct grouping key. WHERE determines which individual rows participate. Once aggregates have been computed, HAVING can reject entire groups. COUNT(*) includes all contributing rows, while COUNT(column) counts only present values.",
+    "For teams of 2, 3, 5 and 8 people, a minimum of five leaves two teams with 13 members. Raising the minimum to six leaves one team with eight members. To count members in qualifying teams, sum their sizes in an outer query.",
+    "If the question concerns active members, apply that predicate before grouping. Otherwise inactive members could push a team past the qualification threshold.",
+    "https://www.geeksforgeeks.org/sql/sql-having-clause-with-examples/"
+  ],
+  [
+    "CTEs, subqueries and EXISTS",
+    "A common table expression gives a name to an intermediate query. A correlated subquery can refer to its surrounding row. EXISTS evaluates whether the inner query yields at least one match, so ten matching records need only make the outer condition true once.",
+    "To list students who submitted this week, define the week’s submissions in a CTE, then test for a matching student ID. If a linear probe finds the first match at seven out of 24, it can skip 17 candidates.",
+    "The optimizer may transform this into a semi-join. A named CTE does not universally force materialization, so inspect the engine’s plan before predicting work.",
+    "https://www.geeksforgeeks.org/sql/cte-in-sql/"
+  ],
+  [
+    "Window functions and ties",
+    "A window computes a value for each row using related rows without collapsing the group. PARTITION BY defines where numbering restarts. The ordering inside OVER defines peers for ranking. An outer ORDER BY separately determines how the final result is displayed.",
+    "Sort scores 99, 90, 90, 85 and 70 in descending order. Three rows precede 85, so its rank is four. Only two distinct scores precede it, so its dense rank is three. Filtering dense ranks through three keeps four students.",
+    "Break ties with a unique ID for deterministic ROW_NUMBER. Adding that ID inside RANK’s ordering would make equal scores different peers.",
+    "https://www.geeksforgeeks.org/sql/window-functions-in-sql/"
+  ],
+  [
+    "B+ trees and clustered indexes",
+    "A B+ tree packs many separator keys into each internal page, keeping the descent short. Data entries live at the leaves. Once the first matching leaf is found, a range query can follow neighboring leaves. Whether retrieving the actual rows costs more depends on their physical layout.",
+    "A range of 120 records needs three leaves at 50 records per leaf if it starts on a boundary. Add two internal pages for five reads. If every entry points to a distinct uncached data page, fetching the rows raises the count to 125.",
+    "Cached pages, partially filled leaves and covering indexes can all change the observed I/O. Compare page reads with returned row counts.",
+    "https://www.geeksforgeeks.org/dbms/introduction-of-b-tree/"
+  ],
+  [
+    "Composite indexes and EXPLAIN",
+    "A compound index orders entries lexicographically. With course first, all entries for one course form a continuous interval. Within that interval, score provides a second ordering. A lookup can seek to the first qualifying score and stop when the course changes.",
+    "Across 18 courses of 100 entries, a scan can visit 1800 entries. Fixing the course narrows the candidate interval to 100 before any score filter. In a plan, compare estimated rows with observed rows at the scan and at the filter.",
+    "A query using only score may need many separate ranges. EXPLAIN ANALYZE executes the query, so choose a safe read when experimenting.",
+    "https://www.geeksforgeeks.org/mysql/mysql-create-index-statement/"
+  ],
+  [
+    "Join algorithms and cost",
+    "A nested loop can scan the inner input once per outer row. A hash join organizes one input into buckets by an equality key and probes those buckets from the other input. A merge join advances through sorted inputs, potentially avoiding a separate sort when indexes supply the ordering.",
+    "For 80 outer rows and 50 inner rows, a full nested scan tests 4000 pairs. An ideal hash join performs 50 build operations and 80 probes. Both still have to emit every matching pair.",
+    "Repeated keys may produce thousands of output rows. If the hash table exceeds memory, partitioning or spilling can dominate the apparent savings.",
+    "https://www.geeksforgeeks.org/dbms/difference-between-hash-join-and-sort-merge-join/"
+  ],
+  [
+    "ACID and rollback",
+    "A transaction bundles changes behind a commit decision. Atomicity prevents partial success. Consistency relies on preserving declared constraints and business invariants. Isolation governs what overlapping operations can observe, and durability protects an acknowledged commit under the database’s configured failure assumptions.",
+    "Transfer 35 from accounts holding 100 and 40. The intermediate debit leaves 65 and 40, totaling 105. A committed credit produces 65 and 75, totaling 140. A rollback restores 100 and 40, also totaling 140.",
+    "Checking only the combined total cannot distinguish a successful transfer from rollback. Verify both individual balances and record a unique transfer identifier.",
+    "https://www.geeksforgeeks.org/dbms/acid-properties-in-dbms/"
+  ],
+  [
+    "Isolation and lost updates",
+    "Isolation failures differ by what changes between observations. A dirty read sees unfinished work. A nonrepeatable read sees a changed committed value. A phantom changes membership in a predicate result. A lost update arises when a stale computed value replaces another writer’s completed change.",
+    "Two clients see 100 and each adds 17. Both save 117, leaving one increment unrepresented. An atomic update that adds 17 to the current database value twice can produce 134, with concurrent conflicts handled according to the engine.",
+    "An optimistic alternative checks a version in the update condition. If zero rows change, reread and retry the entire decision.",
+    "https://www.geeksforgeeks.org/dbms/concurrency-control-in-dbms/"
+  ],
+  [
+    "Schedules, serializability and two-phase locking",
+    "To test conflict serializability, create one vertex per transaction. Add an edge from an earlier operation’s transaction to a later one’s if they access the same item and at least one writes. An acyclic graph admits a serial order. Two-phase locking separates lock acquisition from release.",
+    "T1 reads X before T2 writes X, giving T1 to T2. T2 reads Y before T1 writes Y, giving the reverse edge. The cycle prevents conflict serialization. In the independent-row model, ten writers spread over four rows leave six waiting.",
+    "Even a serializable locking protocol can deadlock. A consistent acquisition order or detection and retry can restore progress.",
+    "https://www.geeksforgeeks.org/dbms/lock-based-concurrency-control-protocol-in-dbms/"
+  ],
+  [
+    "MVCC, snapshots and vacuum",
+    "Multiversion concurrency control preserves enough row history for readers to select a visible version according to their snapshot. A newer committed update can coexist with a reader’s older view. Cleanup can reclaim versions only when no supported snapshot or other retention requirement still needs them.",
+    "Start with one row and apply 12 updates while cleanup is deferred. There are 13 versions, one current and 12 superseded. After old snapshots finish, cleanup can reclaim eligible space for reuse without necessarily shrinking the file.",
+    "Snapshot isolation can allow write skew. Two readers can each see two staff on call and update different rows, leaving nobody on call.",
+    "https://www.geeksforgeeks.org/dbms/what-is-multi-version-concurrency-control-mvcc-in-dbms/"
+  ],
+  [
+    "WAL, checkpoints and recovery",
+    "A write-ahead log records changes in order. Before a modified page reaches persistent storage, its corresponding log records must be durable. A commit can become durable before every changed page has been flushed. Checkpoints narrow the work needed after a restart.",
+    "The model saves a complete snapshot every 25 changes. A crash after change 68 starts from snapshot 50 and replays 18 changes. After change 75, a completed snapshot there leaves no tail. The result jumps at checkpoint boundaries.",
+    "Production checkpoints may overlap ongoing writes. Actual recovery can start earlier and must distinguish committed changes from incomplete work according to the engine’s protocol.",
+    "https://www.geeksforgeeks.org/dbms/log-based-recovery-in-dbms/"
+  ],
+  [
+    "Replication, partitioning and NoSQL",
+    "Partitioning decides which group owns each key. Replication decides how many copies each group maintains. Choose a data model around the operations that must be efficient and the invariants that need coordination. A document can keep a whole order together, while relational joins can combine independently maintained facts.",
+    "Spread 120 records evenly across seven shards. One shard holds 18 and six hold 17. Storing three copies of each record needs 360 row copies regardless of how many shards divide the primary data.",
+    "Equal row counts do not ensure equal request rates. A single popular key can saturate one shard while other machines remain idle.",
+    "https://www.geeksforgeeks.org/dbms/data-replication-in-dbms/"
+  ],
+  [
+    "OSI, TCP/IP and encapsulation",
+    "Think of a browser request moving down a protocol stack. The application defines its meaning, transport identifies communicating processes, IP addresses hosts across networks and Ethernet delivers a frame to the next hop. OSI separately describes application, presentation and session responsibilities that Internet applications often handle together.",
+    "A 1000-byte request with no transport or IP options becomes 1020 bytes after TCP and 1040 after IPv4. Adding an Ethernet header and trailer gives 1058 bytes. A router removes that frame and builds another for the next link.",
+    "The arithmetic omits link padding, preambles and interframe gaps. Actual time on a wire depends on those details too.",
+    "https://www.geeksforgeeks.org/computer-networks/open-systems-interconnection-model-osi/"
+  ],
+  [
+    "Throughput, latency and jitter",
+    "Bandwidth limits how many bits can enter a link each second. Latency includes time spent transmitting, propagating, waiting in queues and processing. Jitter measures variation in arrival timing. A faster access link can shorten serialization but cannot remove propagation across a long physical route.",
+    "At 10 million bits per second, 1500 bytes take 12000/10000000 seconds to transmit. With five equal packets ahead, the queue adds 6 ms. Adding 1.2 ms for this packet and 10 ms propagation gives 17.2 ms one way.",
+    "A playback buffer can absorb jitter but adds delay. Interactive games often tolerate less buffering than video players.",
+    "https://www.geeksforgeeks.org/computer-networks/computer-network-quality-of-service-and-multimedia/"
+  ],
+  [
+    "Ethernet switches, ARP and VLANs",
+    "The sender consults its routing table to choose the next IP hop. Within an Ethernet network, ARP maps that IPv4 address to a hardware address. A switch records where it sees source addresses and looks up the destination within the same VLAN to choose outgoing ports.",
+    "A switch receives a frame on one of nine eligible ports. If the destination is unknown it can send eight copies. Once a reply reveals the destination’s port, the next unicast needs one copy. Other VLANs never join that flood.",
+    "For a remote server the local Ethernet destination is usually the gateway. Using the server’s remote MAC address would not reach that gateway.",
+    "https://www.geeksforgeeks.org/computer-networks/virtual-lan-vlan/"
+  ],
+  [
+    "IPv4, subnetting and CIDR",
+    "IPv4 uses 32 bits. CIDR names a network by the number of leading bits fixed across its addresses. The remaining h bits give 2 raised to h possibilities. A subnet mask clears the host portion when combined with an address using bitwise AND.",
+    "Set the control to five, giving six host bits and prefix /26. Each block spans 64 addresses. Host 192.0.2.77 lies in the block starting at 192.0.2.64 and ending at 192.0.2.127. Conventional hosts occupy 65 through 126 in the last octet.",
+    "Address count and assignable count differ. Point-to-point /31 links and single-host /32 routes follow special rules outside this model.",
+    "https://www.geeksforgeeks.org/computer-networks/introduction-to-subnetting/"
+  ],
+  [
+    "IPv6 and longest-prefix match",
+    "An IPv6 route specifies a prefix and an outgoing interface or next hop. A router compares the destination’s leading bits with each eligible prefix and selects the longest match. A broad aggregate can therefore coexist with a more specific exception. Neighbor Discovery locates the next hop on the link.",
+    "A network receives a /48. Using eight additional bits creates 256 separate /56 prefixes. Each /56 can supply another 256 /64 LANs. A matching /64 route wins over its parent /56 for destinations inside that LAN.",
+    "A longer prefix describes fewer addresses. Route metrics normally compare alternatives for the same prefix after the specific destination range has been identified.",
+    "https://www.geeksforgeeks.org/computer-networks/longest-prefix-matching-in-routers/"
+  ],
+  [
+    "DHCP, NAT and ports",
+    "DHCP leases an address together with configuration such as the gateway, subnet mask and DNS resolver. A translating gateway can then rewrite the source address and port of an outgoing connection, recording the mapping so replies can be delivered to the correct internal endpoint.",
+    "Two laptops both choose source port 51000 for the same server. Their gateway assigns different external ports. With 23 simultaneous connections and a fixed pool of 16 mappings, seven requests must wait in the simplified model.",
+    "Closing a laptop does not instantly erase gateway state. Timeouts, protocol and destination reuse policies affect how long each mapping consumes capacity.",
+    "https://www.geeksforgeeks.org/computer-networks/network-address-translation-nat/"
+  ],
+  [
+    "DNS recursion and caching",
+    "A recursive resolver answers on behalf of its client. Without useful cache entries it can follow delegations from a root server through a top-level domain to an authoritative server. The resulting address record remains reusable until its time to live expires, subject to eviction or local policy.",
+    "Send one query per second for 26 seconds. With a ten-second TTL and arrivals beginning at zero, fresh lookups occur at seconds 0, 10 and 20. The other 23 requests use cached answers. A cache hit does not restart the original TTL.",
+    "A DNS change can influence which endpoint is chosen. It does not by itself reroute packets on an established connection.",
+    "https://www.geeksforgeeks.org/computer-networks/domain-name-system-dns-in-application-layer/"
+  ],
+  [
+    "Static routes, OSPF and BGP",
+    "Static routes encode an administrator’s choice. OSPF distributes link descriptions within a routing domain so routers can calculate least-cost paths. BGP exchanges reachable prefixes between autonomous systems, considering policy and path attributes. The route a network prefers can therefore differ from the route with the smallest measured delay.",
+    "The two-hop internal route costs 4 + 6 = 10. With direct cost 13, the detour wins by three. At 10 both paths tie and an implementation may distribute traffic across equal-cost paths.",
+    "After a failure, routers can briefly disagree while updates propagate. A shortest-path calculation assumes a particular view of the topology.",
+    "https://www.geeksforgeeks.org/computer-networks/open-shortest-path-first-ospf-protocol-states/"
+  ],
+  [
+    "ICMP, TTL and traceroute",
+    "A packet’s hop limit bounds how long it can circulate through routing loops. A forwarding router reduces IPv4 TTL and normally discards the packet when the counter reaches zero. Traceroute sends separate probes with increasing limits and records the addresses and response times of devices that report expiry.",
+    "With five intermediate routers, a probe starting at five expires at the fifth. A fresh probe starting at six reaches the destination with one remaining. A reply measures the trip to that responder and back along its return path.",
+    "An unanswered probe can reflect control-message filtering. If later hops respond, forwarding clearly continued for at least some subsequent probes.",
+    "https://www.geeksforgeeks.org/computer-networks/internet-control-message-protocol-icmp/"
+  ],
+  [
+    "MTU and fragmentation",
+    "An interface’s maximum transmission unit limits the IP packet it can carry. TCP chooses a payload size after allowing space for headers. A tunnel wraps the inner packet in additional headers, reducing the budget. Path MTU discovery helps endpoints adjust to the tightest link along the route.",
+    "A 1500-byte path allows 1460 bytes of TCP data with basic IPv4 and TCP headers. Add 80 bytes of tunnel overhead and only 1380 remain. Sending 14000 bytes takes eleven segments because ten carry 13800, leaving 200.",
+    "A small ping can work while larger transfers stall. Filtering packet-too-large feedback can prevent a sender from learning the usable size.",
+    "https://www.geeksforgeeks.org/computer-networks/fragmentation-network-layer/"
+  ],
+  [
+    "UDP, checksums and real-time traffic",
+    "UDP delivers separate datagrams identified by source and destination ports. The receiver can check a checksum for accidental corruption, but the protocol does not put messages back in sequence or recover missing ones. An application can attach sequence numbers and choose recovery based on what each message means.",
+    "A game sends 100 position updates and loses seven. The model counts 93 arrivals. If update 52 arrives after 53, discarding 52 may produce smoother motion than rewinding the character. A purchase confirmation would require different treatment.",
+    "Arrivals alone cannot measure usefulness. Track delivery deadlines, reordering and loss bursts, and keep the sending rate responsive to network congestion.",
+    "https://www.geeksforgeeks.org/computer-networks/user-datagram-protocol-udp/"
+  ],
+  [
+    "TCP handshake, sequence and close",
+    "TCP establishes independent byte-number spaces in each direction. A client proposes an initial sequence number in SYN. Its peer acknowledges that number plus one and proposes its own. The final ACK confirms the peer’s start. Subsequent cumulative acknowledgements point to the first missing byte.",
+    "Start at 100 and send 40 bytes after the SYN. They occupy 101 through 140. A receiver with all 40 bytes acknowledges 141. A FIN sent at 141 consumes another position, giving acknowledgement 142.",
+    "Closing one direction still permits traffic in the other. The endpoint entering TIME_WAIT can acknowledge a repeated FIN if its previous response was lost.",
+    "https://www.geeksforgeeks.org/computer-networks/tcp-3-way-handshake-process/"
+  ],
+  [
+    "Sliding windows and flow control",
+    "A sender can transmit multiple bytes before waiting for acknowledgement. As acknowledgements advance, new space opens in the sending window. The receiver’s advertised window protects its buffers. A separate congestion window protects the network. The smaller of the two bounds outstanding data in ordinary operation.",
+    "On a path with 100 ms round-trip time, a 250 kB window supports at most 2 million bits every tenth of a second, or 20 Mbps. A 1000 kB window can fill the 80 Mbps link under ideal conditions.",
+    "Doubling the window beyond the bandwidth-delay product cannot increase the link’s capacity. Loss and delayed feedback can lower actual throughput.",
+    "https://www.geeksforgeeks.org/computer-networks/tcp-connection-establishment/"
+  ],
+  [
+    "Congestion control and retransmission",
+    "A sender estimates available capacity from returning acknowledgements and signals such as loss. During simplified slow start, acknowledgement-driven growth roughly doubles the congestion window each round. Congestion avoidance grows more cautiously. Repeated acknowledgements of the same missing position can prompt retransmission before a timer fires.",
+    "The model starts at one segment. After four rounds it reaches 16. Another six rounds add six segments, giving 22 at round ten. A modeled reduction halves that allowance to 11 segments.",
+    "A retransmission timeout can trigger a stronger reduction than duplicate acknowledgements. The curve illustrates one policy, and different control algorithms respond differently to the same trace.",
+    "https://www.geeksforgeeks.org/computer-networks/congestion-control-in-computer-networks/"
+  ],
+  [
+    "HTTP methods, status and caching",
+    "HTTP methods describe the operation a client intends. Repeating a PUT should leave the requested resource in the same intended state. A successful GET can return an entity tag identifying a representation. When revalidation is needed, the client sends that tag with If-None-Match.",
+    "The first request returns status 200 with an 80 kB body. Nine later validations return 304 if the representation is unchanged. Across ten requests, response bodies consume 80 kB instead of 800 kB, saving 720 kB in the model.",
+    "A 304 still requires a round trip. A fresh reusable cached response can avoid contacting the origin until validation is required.",
+    "https://www.geeksforgeeks.org/html/what-is-http/"
+  ],
+  [
+    "HTTPS and TLS handshakes",
+    "In a typical full TLS 1.3 exchange the client offers supported parameters and a key share. The server supplies its chosen parameters and proves its identity. The client checks the certificate chain and requested hostname. Both sides derive traffic keys used to protect application records.",
+    "At a 45 ms round trip, opening TCP takes roughly 45 ms, a full TLS handshake another 45 and the first HTTP request and response another 45. An existing connection reduces that simplified 135 ms path to 45 ms.",
+    "Connection reuse helps repeated requests to a suitable origin. DNS, server processing, loss and response size can still dominate observed page time.",
+    "https://www.geeksforgeeks.org/html/explain-working-of-https/"
+  ],
+  [
+    "HTTP/2, HTTP/3 and QUIC",
+    "HTTP/2 interleaves frames from several requests over one ordered TCP connection. TCP must deliver bytes in sequence, so a missing segment can delay later frames even if they belong to other requests. HTTP/3 uses QUIC streams with independent delivery order inside each stream.",
+    "Imagine eight simultaneous image requests and a lost packet carrying only stream three. TCP could hold up data for all eight. QUIC can deliver available bytes from the other seven while it recovers what stream three lost.",
+    "Several streams can share one packet, and congestion control still covers the connection. Independent delivery cannot guarantee that other requests avoid every slowdown.",
+    "https://www.geeksforgeeks.org/javascript/quic-protocol/"
+  ],
+  [
+    "WebSockets, polling and SSE",
+    "Polling asks periodically whether state has changed. Server-sent events keep an HTTP response open and send a sequence of text events toward the browser. WebSockets support messages in both directions after setup. Choose based on how frequently data changes and whether the client also streams updates.",
+    "A score display polls every five seconds starting at second zero. It issues 12 requests before the minute ends, even if only three scores change. A push connection can send three change events after setup, with less waiting for the next poll.",
+    "Reconnects can miss events or deliver duplicates. Keep a durable event identifier and define how the client catches up.",
+    "https://www.geeksforgeeks.org/computer-networks/what-are-long-polling-websockets-server-sent-events-sse-and-comet/"
+  ],
+  [
+    "Wi-Fi contention and VPN routing",
+    "Wireless stations listen before transmitting and use randomized waiting to reduce collisions. Busy airtime and retransmissions can make delays variable even when the internet service has ample bandwidth. A VPN adds encapsulation and replaces part of the direct route with a path through an exit server.",
+    "The direct round trip is 42 ms. With 19 ms to an exit, 16 onward and two for processing, the modeled total is 37 ms. At 24 ms to the exit both routes tie. Beyond that point the direct route wins.",
+    "Compare the same game endpoint across repeated trials. Record median, high-percentile delay and loss because a nearby city label alone cannot predict route quality.",
+    "https://www.geeksforgeeks.org/computer-networks/what-is-vpn-how-it-works-types-of-vpn/"
+  ],
+  [
+    "Classes, objects and identity",
+    "A class specifies how instances are created, what data they retain and which operations are allowed. An entity is tracked by an identity that persists through state changes. A value object describes a fact, so two independently constructed values with equal contents can be interchangeable.",
+    "Seven orders go to one apartment. Each order has its own ID and delivery status. All seven can share one immutable address value. Redirecting order three creates a replacement address for that order, leaving the other six destinations unchanged.",
+    "Comparing orders by address would merge unrelated purchases. Decide what equality means before using objects as keys in a set or map.",
+    "https://www.geeksforgeeks.org/cpp/c-classes-and-objects/"
+  ],
+  [
+    "Encapsulation and invariants",
+    "An invariant is a condition that must hold whenever clients can observe the object. Encapsulation puts the responsibility for maintaining it inside operations that understand the business rule. A constructor establishes valid initial state. A public method checks its preconditions before exposing a changed state.",
+    "A wallet starts at 50. Withdrawing 32 succeeds and leaves 18. A separate request for 60 from the original wallet fails and leaves 50. A useful test checks both the returned result and the unchanged balance on rejection.",
+    "A private balance alone cannot prevent two threads from approving the same money. Protect validation and deduction as one operation.",
+    "https://www.geeksforgeeks.org/cpp/encapsulation-in-cpp/"
+  ],
+  [
+    "Abstraction and interfaces",
+    "An interface gives the caller a vocabulary for asking for a result. Its contract must also define meanings such as missing data, ordering and failure. An adapter translates a concrete implementation into that contract. Supplying the dependency when building the caller lets tests substitute a controlled implementation.",
+    "Eight clients each knowing three storage engines would create 24 direct relationships. One shared contract gives eight client dependencies and three implementations. A contract test can write, read, replace and delete the same key against each engine.",
+    "Two implementations can compile against the same interface yet disagree on whether a missing key throws. Specify and test the behavior explicitly.",
+    "https://www.geeksforgeeks.org/cpp/abstraction-in-cpp/"
+  ],
+  [
+    "Inheritance and substitution",
+    "Public inheritance promises that a derived object can fill the role advertised by its base type. A client relying on the original contract should still work. A subtype may accept additional inputs or offer stronger results, but it must preserve previously valid calls and expected outcomes.",
+    "An account contract accepts deposits of at least one unit. A payroll client deposits three. An implementation enforcing a minimum of five rejects a legal call, even though both classes provide the same signature. Testing only deposits of ten hides the defect.",
+    "If minimums legitimately vary, make eligibility explicit in the contract or represent the rule with a separate policy supplied to the account.",
+    "https://www.geeksforgeeks.org/cpp/inheritance-in-c/"
+  ],
+  [
+    "Association, aggregation and composition",
+    "A relationship describes how objects interact. An association can simply mean that one object knows another. Shared aggregation describes independently meaningful parts. Composition gives a whole exclusive responsibility for parts that belong to its lifecycle. Decide ownership separately from how an object is reached in memory.",
+    "A playlist contains nine entries. Each entry records a position and points to a catalog song. Deleting the playlist removes its nine entries, yet all nine songs can remain available to other playlists. Reordering changes entries without changing the catalog.",
+    "References alone seldom reveal ownership. Ask who may delete each object and what should survive if the parent disappears.",
+    "https://www.geeksforgeeks.org/cpp/object-composition-delegation-in-c-with-examples/"
+  ],
+  [
+    "Overloading, overriding and binding",
+    "An overload set offers the same operation name with different parameter lists. The compiler chooses a compatible signature using available static types and conversion rules. For a virtual member, runtime dispatch then selects the implementation of that chosen signature using the receiving object’s dynamic type.",
+    "A base reference points to a student pricing object. Calling its virtual price function with 75 returns 60 after a 20% discount. A nonvirtual base call would return 75. Adding a different parameter type creates another candidate signature.",
+    "Use the C++ override specifier when implementing an inherited virtual method. It catches mistakes such as a missing const qualifier that would otherwise change the signature.",
+    "https://www.geeksforgeeks.org/cpp/function-overriding-in-cpp/"
+  ],
+  [
+    "Virtual destructors and object slicing",
+    "A C++ base subobject contains only the state defined by the base class. Copying a derived object into a base value constructs that portion alone. A base reference can preserve dynamic dispatch. Destruction through a base pointer also needs a suitable virtual destructor for ordinary polymorphic deletion.",
+    "A derived record contains 16 bytes of base information and 40 bytes of extra state. Passing it by base value preserves only 16 modeled bytes. Passing a reference keeps access to the original 56-byte object and its derived methods.",
+    "A smart pointer managing a base pointer with default deletion still needs correct destruction semantics. Virtual dispatch cannot restore state already lost by slicing.",
+    "https://www.geeksforgeeks.org/cpp/pure-virtual-destructor-c/"
+  ],
+  [
+    "Constructors, lifetime and RAII",
+    "Resource acquisition is initialization ties each acquired resource to an object whose destructor releases it. Scope exit runs destructors on normal return and during exception unwinding. When construction fails, fully constructed members and base subobjects are cleaned up even though the enclosing object never completed construction.",
+    "A loader opens four files using four owning handles. Opening the fifth throws. The four existing handles close automatically in reverse construction order. A version holding four raw handles with cleanup only at the final return would skip that cleanup.",
+    "Acquire ownership immediately. A delay between opening a resource and placing it inside a guard leaves an exception path that can leak it.",
+    "https://www.geeksforgeeks.org/cpp/constructors-c/"
+  ],
+  [
+    "Copy, move and value semantics",
+    "Value semantics let a client copy an object and then modify one copy independently. A resource owner must decide whether copying duplicates the resource, shares it intentionally or is forbidden. Moving allows a destination to acquire resources from an object whose old value is no longer needed.",
+    "A 128 KiB image buffer and its independent deep copy occupy 256 KiB of payload. Transferring the original allocation to a new owner can keep that total at 128 KiB. The source object still exists and will be destroyed.",
+    "A move request can still invoke copying. Do not assume a moved-from standard library object is empty unless its contract guarantees that state.",
+    "https://www.geeksforgeeks.org/cpp/move-constructors-in-c-with-examples/"
+  ],
+  [
+    "Static, final, const and immutability",
+    "A static field belongs to the class and is shared by its instances. Immutability asks a separate question about whether observable state can change after construction. A fixed reference may still point to a mutable collection, and a read-only view can reflect changes made through another alias.",
+    "Sixteen parsers each storing a separate 64 KiB lookup table use 1024 KiB. Sharing one immutable table uses 64 KiB. If one parser receives permission to edit that table, all other parsers can suddenly interpret the same input differently.",
+    "Defensively copy caller-owned mutable data before retaining it. If its elements are also mutable, copying only the outer container leaves a path for changes.",
+    "https://www.geeksforgeeks.org/cpp/const-keyword-in-cpp/"
+  ],
+  [
+    "Generics, templates and polymorphism",
+    "Parametric polymorphism lets one algorithm operate on many types that support required operations. C++ resolves template requirements during compilation and can specialize machine code. Java commonly shares erased generic bytecode while enforcing type checks at compile time. Subtype polymorphism selects a behavior through a common interface at runtime.",
+    "Apply one maximum-finding function to five distinct numeric types. The model counts five C++ specializations and one erased body. A comparator passed to the algorithm can change the ordering without rewriting how the scan proceeds.",
+    "Specialization can aid inlining and also increase binary size. Optimizers can merge equivalent code, so measure the actual binary before assuming a fivefold cost.",
+    "https://www.geeksforgeeks.org/cpp/templates-cpp/"
+  ],
+  [
+    "Exceptions and strong guarantees",
+    "The basic exception guarantee keeps an object valid and avoids resource leaks. The strong guarantee additionally makes a failed operation appear to have had no effect on its specified state. Perform risky work on temporary state and publish it only once the final commit step cannot fail.",
+    "A settings import validates and writes eight entries before encountering an invalid ninth. Editing live settings as it goes leaves eight visible changes. Building a temporary map and swapping only after validation keeps every old setting intact when validation fails.",
+    "A memory swap cannot retract external actions such as sending an email. Delay those effects or give them an explicit recovery strategy.",
+    "https://www.geeksforgeeks.org/cpp/exception-handling-c/"
+  ],
+  [
+    "Multiple inheritance and the diamond",
+    "A diamond arises when two intermediate classes inherit the same ancestor and a final class inherits both intermediates. Ordinary C++ inheritance embeds a base subobject along each path. Virtual inheritance lets both paths refer to one common base, which the most-derived constructor initializes.",
+    "A teaching assistant inherits student and employee roles, each derived from Person. With a 24-byte Person portion, two independent paths store 48 bytes of person state. A shared virtual base stores 24, allowing both roles to observe the same identity.",
+    "Shared storage does not automatically resolve competing overrides. Decide which implementation the final class should expose and account separately for compiler-specific layout overhead.",
+    "https://www.geeksforgeeks.org/cpp/multiple-inheritance-in-c/"
+  ],
+  [
+    "Binary, hex and two’s complement",
+    "Each hexadecimal digit encodes four binary positions. The bit pattern itself carries no sign convention. Unsigned interpretation adds positive powers of two. In two’s complement the top bit contributes −(2^(n−1)). Equivalently, subtract 2 raised to n from unsigned values whose top bit is set.",
+    "The eight-bit pattern 1111 0110 is hexadecimal F6 and unsigned 246. Interpreting the same bits as signed gives 246 − 256 = −10. Eight signed bits cover −128 through 127, while unsigned values reach 255.",
+    "Negating the smallest signed value requires a wider signed result. In C++ signed overflow is undefined, so widen the operand before negating it.",
+    "https://www.geeksforgeeks.org/digital-logic/difference-between-1s-complement-representation-and-2s-complement-representation-technique/"
+  ],
+  [
+    "Boolean logic and adders",
+    "A full adder consumes two operand bits and a carry from the previous position. The low result bit is one when an odd number of inputs are one. The carry is one whenever at least two inputs are one. Together they encode an integer from zero through three.",
+    "Choose row six. Subtracting one gives binary 101, so A and carry-in are one while B is zero. Their total is two, encoded by sum zero and carry one. For row eight all inputs are one, producing both outputs high.",
+    "A ripple chain may have to wait for carry to cross many stages. Carry lookahead spends extra logic to compute those dependencies sooner.",
+    "https://www.geeksforgeeks.org/digital-logic/combinational-and-sequential-circuits/"
+  ],
+  [
+    "Floating point and precision",
+    "A normal binary32 number stores an exponent and 23 fraction bits with an implicit leading one. Between adjacent powers of two the spacing stays constant. Moving up one exponent doubles the scale of the last significant bit, so absolute precision decreases as magnitude grows.",
+    "At exponent 24, the value is 16777216 and the next larger representable value is 16777218. Adding one lands halfway between them. Rounding to nearest with ties to even returns 16777216, making the measured increment zero. At exponent 23 the increment survives.",
+    "Repeatedly adding small values to a large accumulator can lose contributions. Try wider precision or pairwise summation and compare the results.",
+    "https://www.geeksforgeeks.org/digital-logic/introduction-of-floating-point-representation/"
+  ],
+  [
+    "ISA, registers and addressing",
+    "An instruction set architecture specifies operations, registers and how instructions compute addresses. An immediate operand supplies a value inside the instruction. Register addressing reads an existing register. A memory operand can combine a base register with a scaled index and displacement to locate data.",
+    "An array starts at byte 1024 and each integer occupies four bytes. For index seven, multiply by four to obtain displacement 28. The load reads bytes 1052 through 1055 into a register. The next integer starts at 1056.",
+    "An address calculation gives a location. Reading its contents requires a load. Also check bounds before loading, because the arithmetic alone need not detect an invalid index.",
+    "https://www.geeksforgeeks.org/computer-organization-architecture/addressing-modes-1/"
+  ],
+  [
+    "Instruction cycles and CPI",
+    "Fetching, decoding and executing instructions consumes processor cycles. Average cycles per instruction, or CPI, weights each instruction class by how often it runs and includes delays such as stalls in a measured workload. Multiply the dynamic instruction count by CPI to obtain cycles, then divide by cycles per second.",
+    "One billion instructions at CPI two need two billion cycles. At 2 GHz that takes one second. A 3 GHz CPU breaks even at CPI three. Raising its CPI to four makes it take about 1.33 seconds.",
+    "Different compilers or instruction sets can change the instruction count. Compare elapsed time for the same work before declaring one processor faster.",
+    "https://www.geeksforgeeks.org/computer-organization-architecture/different-instruction-cycles/"
+  ],
+  [
+    "Pipelining and hazards",
+    "Pipelining overlaps stages of different instructions. After filling a five-stage pipeline, an ideal processor can finish one instruction each cycle. A data hazard occurs when a later instruction needs a result still being produced. Forwarding can supply it directly, but some dependencies still require stalls.",
+    "Twenty instructions taking five stages each cost 100 cycles without overlap. The pipeline needs five cycles for the first completion and another 19 for the rest. Four groups of five each add two stall cycles, raising 24 cycles to 32.",
+    "Pipelining improves throughput more directly than individual instruction latency. Resource conflicts and control hazards can create additional bubbles absent from this example.",
+    "https://www.geeksforgeeks.org/computer-organization-architecture/computer-organization-and-architecture-pipelining-set-2-dependencies-and-data-hazard/"
+  ],
+  [
+    "Branch prediction",
+    "A branch creates uncertainty about the next instruction address. A predictor chooses a direction and, when needed, a target so fetching can continue. Once the true path is known, incorrect speculative work is discarded and the pipeline resumes from the correct location. Past branch behavior can guide future guesses.",
+    "Among 100 branches, 92% accuracy leaves eight incorrect predictions. With a 12-cycle recovery cost that adds 96 cycles. Improving accuracy to 97% lowers the penalty to 36 cycles, recovering 60 cycles on this trace.",
+    "Replacing the branch with unconditional arithmetic can help when outcomes are unpredictable. Count extra computation and memory reads before assuming branchless code is faster.",
+    "https://www.geeksforgeeks.org/computer-organization-architecture/branch-prediction-in-pentium/"
+  ],
+  [
+    "Caches, locality and associativity",
+    "Spatial locality means nearby addresses are likely to be used soon. Temporal locality means the same data is likely to be reused. A cache transfers whole lines and maps each line to a set. Associativity determines how many competing lines can remain in that set at once.",
+    "A 64-byte line contains sixteen four-byte integers. Reading 40 consecutive integers from a line boundary touches three lines. Reading 40 integers spaced sixteen positions apart touches 40 different lines, assuming a cold cache without prefetching.",
+    "Even a small working set can suffer conflicts when several frequently reused lines map to one set. Extra ways can reduce those conflicts at a hardware cost.",
+    "https://www.geeksforgeeks.org/computer-organization-architecture/cache-organization-set-1-introduction/"
+  ],
+  [
+    "Memory hierarchy and AMAT",
+    "Average memory access time accounts for the lookup paid on every access and the additional work paid only on misses. For multiple levels, distinguish the fraction of all requests reaching a cache from the fraction of those requests that miss there. Mixing the denominators exaggerates deeper memory traffic.",
+    "At a 5% miss rate the first design averages 1 + 0.05 × 80 = 5 ns. The alternative averages 2 + 0.05 × 40 = 4 ns. The extra lookup cost breaks even at a 2.5% miss rate.",
+    "Below that threshold the faster common case wins. Actual processors can overlap misses, so average access latency alone does not determine program runtime.",
+    "https://www.geeksforgeeks.org/computer-organization-architecture/memory-hierarchy-design-and-its-characteristics/"
+  ],
+  [
+    "Coherence, atomics and false sharing",
+    "A coherent cache system coordinates ownership of memory lines among cores. To modify a line, a core generally needs exclusive write permission. If two cores update separate words inside the same line, each can invalidate the other’s copy despite touching a different variable. This is false sharing.",
+    "Two cores alternate 20 stores to their own counters. The first acquires the shared line and the next 19 stores each change ownership. Placing the counters on distinct lines eliminates those transfers after each core obtains its own line in this model.",
+    "Atomics establish specified access guarantees but do not remove contention over a cache line. Padding consumes memory, so profile the write-heavy data first.",
+    "https://www.geeksforgeeks.org/operating-systems/cache-coherence/"
+  ],
+  [
+    "Endianness and byte order",
+    "Byte order tells a reader where to find the most significant byte of a multibyte field. Big-endian encoding puts that byte at the lowest address. Little-endian encoding puts the least significant byte there. Both represent the same abstract integer when the reader follows the intended format.",
+    "The number 4660 equals hexadecimal 1234. Its high byte is 18 and its low byte is 52. Big-endian storage begins with 18, followed by 52. Reading those bytes as little-endian instead gives 52 × 256 + 18 = 13330.",
+    "Define the byte order for each field in a file or network protocol. Test with unequal bytes because a value such as 257 can hide a swapped implementation.",
+    "https://www.geeksforgeeks.org/dsa/little-and-big-endian-mystery/"
+  ]
+]

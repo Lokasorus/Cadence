@@ -99,7 +99,7 @@ function connections() {
           )
         : "") + btn("Add account", addAccount, "primary", "plus"),
     ) +
-    `<div class="stack"><div class="grid">${
+    `<div class="stack">${cloudUI.view()}<div class="grid">${
       accounts
         .map((a) => {
           let [s, u] = a.key.split("~"),

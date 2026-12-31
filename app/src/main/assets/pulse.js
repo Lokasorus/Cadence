@@ -12,7 +12,9 @@ function colorSet() {
   document.body.classList.toggle("quiet", !!db.quiet);
 }
 function reduce() {
-  return !!db.quiet || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  return (
+    !!db.quiet || window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
 }
 function personalize() {
   modal(
@@ -28,7 +30,8 @@ function personalize() {
               colorSet();
               personalize();
             },
-            "card palette " + (m === document.body.dataset.theme ? "chosen" : ""),
+            "card palette " +
+              (m === document.body.dataset.theme ? "chosen" : ""),
           ),
         )
         .join("")}</section>${button(
@@ -98,7 +101,8 @@ function spinSetup() {
     if (origin === null || !e.isPrimary) return;
     let dx = e.clientX - origin;
     if (Math.abs(dx) > 5) drag = true;
-    if (drag) frame(start - Math.round((dx * 36) / Math.max(btn.clientWidth, 130)));
+    if (drag)
+      frame(start - Math.round((dx * 36) / Math.max(btn.clientWidth, 130)));
   };
   btn.onpointerup = btn.onpointercancel = () => (origin = null);
   btn.onclick = (e) => {
@@ -143,7 +147,16 @@ function rewardStats() {
     streak++;
     d = offset(d, -1);
   }
-  return { total, goals, learned, focus, reviews, level: 1 + Math.floor(total / 100), streak, active };
+  return {
+    total,
+    goals,
+    learned,
+    focus,
+    reviews,
+    level: 1 + Math.floor(total / 100),
+    streak,
+    active,
+  };
 }
 function profileSheet() {
   const r = rewardStats();
@@ -172,7 +185,12 @@ function weekly() {
     dates = Array.from({ length: 7 }, (_, i) => offset(end, i - 6));
   const rows = dates.map((d) => {
     let [a, b] = stats(d);
-    return { d, a, b, v: [a, (db.logs[d] || []).length, (db.minutes || {})[d] || 0][metric] };
+    return {
+      d,
+      a,
+      b,
+      v: [a, (db.logs[d] || []).length, (db.minutes || {})[d] || 0][metric],
+    };
   });
   let top = Math.max(1, ...rows.map((t) => (metric === 0 ? t.b : t.v))),
     sum = rows.reduce((n, x) => n + x.v, 0);
@@ -196,7 +214,9 @@ function weekly() {
           },
           "Next week",
         )
-      : '<button disabled class="square clear" aria-label="Next week">' + icon("right") + "</button>"
+      : '<button disabled class="square clear" aria-label="Next week">' +
+        icon("right") +
+        "</button>"
   }</div></div>
  <div class="betweentab">${["Goals", "Reviews", "Focus"]
    .map((t, i) =>
@@ -282,9 +302,14 @@ function completeEffect(who) {
 let chosenTime = 25;
 function secondsLeft() {
   let f = db.focusTimer;
-  return f ? (f.end ? Math.max(0, Math.ceil((f.end - Date.now()) / 1000)) : f.left) : chosenTime * 60;
+  return f
+    ? f.end
+      ? Math.max(0, Math.ceil((f.end - Date.now()) / 1000))
+      : f.left
+    : chosenTime * 60;
 }
-const clockText = () => pad(Math.floor(secondsLeft() / 60)) + ":" + pad(secondsLeft() % 60);
+const clockText = () =>
+  pad(Math.floor(secondsLeft() / 60)) + ":" + pad(secondsLeft() % 60);
 function timerPanel() {
   let f = db.focusTimer,
     active = f && f.end;
@@ -366,7 +391,11 @@ function tickClock() {
   for (let arc of arcs)
     arc.setAttribute(
       "stroke-dashoffset",
-      Math.PI * 80 * (1 - secondsLeft() / ((db.focusTimer ? db.focusTimer.minutes : chosenTime) * 60)),
+      Math.PI *
+        80 *
+        (1 -
+          secondsLeft() /
+            ((db.focusTimer ? db.focusTimer.minutes : chosenTime) * 60)),
     );
 }
 function focusCard() {
@@ -396,7 +425,12 @@ function homeDesk() {
         day: "numeric",
       }),
       button(
-        icon("fire") + "<b>" + r.streak + " day" + (r.streak === 1 ? "" : "s") + "</b>",
+        icon("fire") +
+          "<b>" +
+          r.streak +
+          " day" +
+          (r.streak === 1 ? "" : "s") +
+          "</b>",
         profileSheet,
         "flame",
         "Activity streak",
@@ -434,7 +468,11 @@ function homeDesk() {
    ["ai", "AI studio", "purple"],
  ]
    .map(([i, t, c]) =>
-     button(tile(i, c) + '<span class="grow">' + t + "</span>" + icon("right"), () => go(i), "row"),
+     button(
+       tile(i, c) + '<span class="grow">' + t + "</span>" + icon("right"),
+       () => go(i),
+       "row",
+     ),
    )
    .join("")}</section></div></div>`
   );
@@ -495,7 +533,15 @@ const domains = [
     "#ffe38b",
     "ai",
   ],
-  ["Agentic AI", "Agents", /agents?|langgraph|crewai|multi.agent|autogen/i, 56, 81, "#77e3ff", "notes"],
+  [
+    "Agentic AI",
+    "Agents",
+    /agents?|langgraph|crewai|multi.agent|autogen/i,
+    56,
+    81,
+    "#77e3ff",
+    "notes",
+  ],
   [
     "Algorithms",
     "DSA",
@@ -512,22 +558,31 @@ let subject = 4,
 function topicHits(idx) {
   const [k, , rule] = domains[idx],
     links = [];
-  const add = (ico, title, detail, fn) => links.push({ ico, title, detail, fn });
+  const add = (ico, title, detail, fn) =>
+    links.push({ ico, title, detail, fn });
   if (lessons[k])
     for (let [title] of lessons[k])
-      add("book", title, db.learn[k + title] ? "Completed lesson" : "Lesson", () => {
-        if (idx < 4) coreTab = k;
-        else if (idx >= 5) aiTab = k;
-        go(idx < 4 ? "book" : idx === 4 ? "system" : "ai");
-        const hit = Array.from(document.querySelectorAll("button.lesson")).find(
-          (b) => b.querySelector("h2")?.textContent === title,
-        );
-        if (hit) hit.click();
-      });
+      add(
+        "book",
+        title,
+        db.learn[k + title] ? "Completed lesson" : "Lesson",
+        () => {
+          if (idx < 4) coreTab = k;
+          else if (idx >= 5) aiTab = k;
+          if (idx !== 4) workshop.classic(idx < 4 ? "book" : "ai");
+          go(idx < 4 ? "book" : idx === 4 ? "system" : "ai");
+          const hit = Array.from(
+            document.querySelectorAll("button.lesson"),
+          ).find((b) => b.querySelector("h2")?.textContent === title);
+          if (hit) hit.click();
+        },
+      );
   for (let n of Object.values(db.webNotes || {}))
-    if (rule.test(n.title + " " + n.body)) add("notes", n.title, "Web note", () => readNote(n));
+    if (rule.test(n.title + " " + n.body))
+      add("notes", n.title, "Web note", () => readNote(n));
   for (let b of volumes)
-    if (rule.test(b.title)) add("shelf", b.title, "Book · p. " + b.page, () => Device.readPDF(b.id));
+    if (rule.test(b.title))
+      add("shelf", b.title, "Book · p. " + b.page, () => Device.readPDF(b.id));
   for (let r of repos)
     if (
       db.tracks[r.rid] === k ||
@@ -539,9 +594,14 @@ function topicHits(idx) {
   for (let p of problems)
     if (
       idx === 7 ||
-      rule.test([p.title, p.tags, p.approach?.title, db.notes[p.id]?.intuition].join(" "))
+      rule.test(
+        [p.title, p.tags, p.approach?.title, db.notes[p.id]?.intuition].join(
+          " ",
+        ),
+      )
     )
       add("code", p.title, p.site, () => review(p));
+  workshop.map(idx, add);
   return links;
 }
 function atlas() {
@@ -631,16 +691,28 @@ function moveNodes() {
       b.setPointerCapture(e.pointerId);
     };
     b.onpointermove = (e) => {
-      if (!start || (Math.hypot(start[0] - e.clientX, start[1] - e.clientY) < 5 && !drag)) return;
+      if (
+        !start ||
+        (Math.hypot(start[0] - e.clientX, start[1] - e.clientY) < 5 && !drag)
+      )
+        return;
       drag = true;
       const r = graph.getBoundingClientRect();
-      let x = Math.min(88, Math.max(12, (100 * (e.clientX - r.left)) / r.width)),
+      let x = Math.min(
+          88,
+          Math.max(12, (100 * (e.clientX - r.left)) / r.width),
+        ),
         y = Math.min(86, Math.max(10, (100 * (e.clientY - r.top)) / r.height));
       positions[id] = [x, y];
       el.style.left = x + "%";
       el.style.top = y + "%";
       for (let line of graph.querySelectorAll("line")) {
-        let point = +line.dataset.from === id ? "1" : +line.dataset.to === id ? "2" : null;
+        let point =
+          +line.dataset.from === id
+            ? "1"
+            : +line.dataset.to === id
+              ? "2"
+              : null;
         if (point) {
           line.setAttribute("x" + point, x);
           line.setAttribute("y" + point, y);
@@ -657,7 +729,9 @@ function moveNodes() {
   }
 }
 function problemPulse() {
-  const counts = sites.slice(0, 5).map((k) => problems.filter((p) => p.site === k).length);
+  const counts = sites
+    .slice(0, 5)
+    .map((k) => problems.filter((p) => p.site === k).length);
   const colors = ["#ffb44c", "#7094ff", "#a883fa", "#ff7a92", "#26b798"];
   let start = 0,
     ranges = [];
@@ -698,7 +772,8 @@ function animatePage() {
       );
     screenBefore = page;
     const selected = $(".nav.on");
-    if (selected) selected.scrollIntoView({ block: "nearest", inline: "nearest" });
+    if (selected)
+      selected.scrollIntoView({ block: "nearest", inline: "nearest" });
   }
   if (page === "today") spinSetup();
   if (page === "atlas") moveNodes();

@@ -1,0 +1,22 @@
+# Developer handoff — Cadence Plus 1.5
+
+## Current source
+Native Java Android host plus bundled HTML, CSS and JS. The release includes the planner, coding review, web notes, bookshelf, 307 lesson notes with interactive examples and Nextcloud journal sync. The browser edition is separately hosted; this repository snapshot covers the Android source and shared lesson assets, not a verified web deployment pipeline.
+
+## Code map
+- app/src/main/java/app/cadence/ — native WebView bridge, coding profiles, PDF reader, tutor and storage.
+- Cloud.java and JournalMerge.java — Nextcloud login, conditional sync and merge logic.
+- app/src/main/assets/ — UI, learning models, simulations, planner, notes and examples.
+- course/reading/ and course/notes.py — editable course notes and compiler; other course scripts generate workshop material.
+- Coverage.csv and Reading-map.csv — coverage and reference audit.
+- tests/ — Node, Python browser and Java offline/network tests.
+
+## Known limits and next work
+- Learning models are explanatory simulations rather than general interpreters or live training systems. Verify the examples against source references.
+- Real Nextcloud login, conditional WebDAV writes and cross-device sync still need end-to-end device verification. Concurrent edits to the same field use server-wins behavior; backups exclude PDF bytes and credentials.
+- 1.5 uses a distinct application ID and signing certificate from 1.4. Avoid uninstalling the older app until migration is validated.
+- No new APK was built during the repository synchronization. Node reading and intuition tests passed on the source snapshot.
+- Cadence is a public repository: do not commit account details, keys, personal code archives, exported journals or signing files.
+
+## Maintenance
+Use SETUP.md for builds. Keep commits small, preserve attribution and notices, and update README, CHANGELOG and this file after meaningful changes. Test locally before publishing a release.

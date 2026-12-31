@@ -4,7 +4,14 @@ const $ = (s) => document.querySelector(s),
   E = (x) =>
     String(x == null ? "" : x).replace(
       /[&<>"']/g,
-      (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+      (c) =>
+        ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;",
+        })[c],
     );
 const icons = {
   atlas:
@@ -16,16 +23,19 @@ const icons = {
     "M13 3C5 2 0 10 4 17Q8 23 14 21Q16 20 14 17Q12 14 16 14H19C24 14 22 4 13 3ZM7 11H7.2M10 7H10.2M15 7H15.2M18 10H18.2",
 
   shelf: "M3 4H7V21H3ZM10 3H14V21H10ZM16 6L19 5L23 20L20 21ZM3 16H7M10 8H14",
-  notes: "M4 4H20Q22 4 22 6V16Q22 18 20 18H10L4 22V18Q2 18 2 16V6Q2 4 4 4M7 9H17M7 13H13",
+  notes:
+    "M4 4H20Q22 4 22 6V16Q22 18 20 18H10L4 22V18Q2 18 2 16V6Q2 4 4 4M7 9H17M7 13H13",
   today: "M3 10L12 3L21 10V21H15V14H9V21H3Z",
   calendar:
     "M5 5H19Q21 5 21 7V19Q21 21 19 21H5Q3 21 3 19V7Q3 5 5 5M7 3V7M17 3V7M3 10H21M8 14H9M14 14H15M8 17H9",
   code: "M7 6L2 12L7 18M17 6L22 12L17 18M14 3L10 21",
   repo: "M6 4H20V20H6C2 20 2 15 6 15H20M4 17V6Q4 4 6 4M9 8H15",
   book: "M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20",
+  lld: "M3 3H11V11H3ZM13 13H21V21H13ZM11 7H17V13M7 11V17H13",
   system: "M8 3H16V9H8ZM12 9V13M5 16V13H19V16M2 16H8V21H2ZM16 16H22V21H16Z",
   ai: "M10 3Q10 12 2 12Q10 12 10 21Q10 12 18 12Q10 12 10 3M19 2V8M16 5H22",
-  account: "M12 3A4 4 0 1 0 12 11A4 4 0 1 0 12 3M4 21V19Q4 14 12 14Q20 14 20 19V21Z",
+  account:
+    "M12 3A4 4 0 1 0 12 11A4 4 0 1 0 12 3M4 21V19Q4 14 12 14Q20 14 20 19V21Z",
   plus: "M12 5V19M5 12H19",
   minus: "M5 12H19",
   check: "M4 12L9 17L20 6",
@@ -36,7 +46,8 @@ const icons = {
   link: "M6 18L18 6M7 6H18V17",
   sync: "M20 10A8 8 0 0 0 5 8M5 3V8H10M4 14A8 8 0 0 0 19 16M19 21V16H14",
   star: "M12 2L15 9L22 10L17 15L18 22L12 19L6 22L7 15L2 10L9 9Z",
-  water: "M12 2C10 6 5 10 5 14A7 7 0 0 0 19 14C19 10 14 6 12 2ZM8 14Q8 17 11 18",
+  water:
+    "M12 2C10 6 5 10 5 14A7 7 0 0 0 19 14C19 10 14 6 12 2ZM8 14Q8 17 11 18",
   move: "M2 12H7L10 4L14 20L17 12H22",
   target: "M12 3A9 9 0 1 0 12.1 3M12 8A4 4 0 1 0 12.1 8M12 12L21 3",
   edit: "M4 16L16 4L20 8L8 20L3 21ZM14 6L18 10",
@@ -55,7 +66,8 @@ function bind(fn) {
 function button(html, fn, cls = "", name = "") {
   return `<button class="${cls}" data-act="${bind(fn)}" ${name ? 'aria-label="' + E(name) + '" title="' + E(name) + '"' : ""}>${html}</button>`;
 }
-const btn = (s, f, c = "", i = "") => button((i ? icon(i) : "") + E(s), f, "btn " + c),
+const btn = (s, f, c = "", i = "") =>
+    button((i ? icon(i) : "") + E(s), f, "btn " + c),
   sq = (i, f, n, c = "clear") => button(icon(i), f, "square " + c, n),
   link = (s, f) => button(E(s), f, "text"),
   tile = (i, c = "mint") => `<span class="tile ${c}">${icon(i)}</span>`,
@@ -99,7 +111,8 @@ function ask(title, text, yes, fn) {
       `<p>${E(text)}</p><div class="actions">${btn("Cancel", closeSheet)}${btn(yes, fn, "primary")}</div>`,
   );
 }
-const dstr = (d) => [d.getFullYear(), pad(d.getMonth() + 1), pad(d.getDate())].join("-"),
+const dstr = (d) =>
+    [d.getFullYear(), pad(d.getMonth() + 1), pad(d.getDate())].join("-"),
   pad = (n) => String(n).padStart(2, "0"),
   today = () => dstr(new Date()),
   date = (s) => new Date(s + "T12:00:00"),
@@ -108,7 +121,11 @@ const dstr = (d) => [d.getFullYear(), pad(d.getMonth() + 1), pad(d.getDate())].j
     d.setDate(d.getDate() + n);
     return dstr(d);
   },
-  fmt = (s, opts) => date(s).toLocaleDateString("en-US", opts || { month: "short", day: "numeric" }),
+  fmt = (s, opts) =>
+    date(s).toLocaleDateString(
+      "en-US",
+      opts || { month: "short", day: "numeric" },
+    ),
   uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 const empty = (s) => `<div class="empty">${E(s)}</div>`,
   bar = (a, b) =>
@@ -131,6 +148,7 @@ const nav = {
   atlas: "Study map",
   book: "CS core",
   system: "System design",
+  lld: "Low-level design",
   ai: "AI studio",
   account: "Accounts",
 };
@@ -162,7 +180,13 @@ if (db === null) throw Error("Unreadable journal");
 if (!db.version) {
   db = fresh();
   for (let title of ["Drink water", "Exercise"])
-    db.tasks.push({ id: uid(), title, start: today(), period: "Habit", target: 1 });
+    db.tasks.push({
+      id: "default-" + title.toLowerCase().replace(/ /g, "-"),
+      title,
+      start: today(),
+      period: "Habit",
+      target: 1,
+    });
   save();
 }
 function save() {
@@ -189,6 +213,8 @@ function backApp() {
     closeSheet();
     return true;
   }
+  if (workshop.has(page) && workshop.back()) return true;
+  if (page === "system" && labs.back()) return true;
   if (page !== "today") {
     go("today");
     return true;
@@ -209,7 +235,7 @@ function render() {
             ? '<div class="caption">Library</div>'
             : i === 6
               ? '<div class="caption">Learn</div>'
-              : i === 10
+              : i === 11
                 ? '<div class="grow"></div>'
                 : "") +
           button(
@@ -228,25 +254,33 @@ function render() {
     calendar: planner,
     code: coding,
     repo: repository,
-    book: core,
-    system: system,
-    ai: studio,
+    book: workshop.view,
+    lld: workshop.view,
+    system: labs.view,
+    ai: workshop.view,
     account: connections,
   }[page]();
   if (page === "shelf") shelfRows();
   if (page === "notes") noteRows();
   if (page === "code") problemRows();
-  if (page === "system") simulation();
+  if (page === "system") labs.mount();
+  if (workshop.has(page)) workshop.mount();
   if (page === "account") paintStatus();
   animatePage();
 }
 const bucket = (t, d) =>
-  t.period === "Year" ? d.slice(0, 4) : t.period === "Month" ? d.slice(0, 7) : d;
+  t.period === "Year"
+    ? d.slice(0, 4)
+    : t.period === "Month"
+      ? d.slice(0, 7)
+      : d;
 const tasks = (period, d) =>
   db.tasks.filter(
     (t) =>
       t.period === period &&
-      (period === "Habit" ? t.start <= d && (!t.end || d < t.end) : bucket(t, t.start) === bucket(t, d)),
+      (period === "Habit"
+        ? t.start <= d && (!t.end || d < t.end)
+        : bucket(t, t.start) === bucket(t, d)),
   );
 const keyFor = (t, d) => t.id + "|" + bucket(t, d),
   checked = (t, d) => db.checks[keyFor(t, d)] || 0,
@@ -267,12 +301,16 @@ function update(t, delta) {
     completeEffect(t);
     if (after.total > before.total)
       notice(
-        after.level > before.level ? "Level " + after.level + " unlocked!" : "Goal complete  ·  +10 XP",
+        after.level > before.level
+          ? "Level " + after.level + " unlocked!"
+          : "Goal complete  ·  +10 XP",
       );
   }
 }
 function taskRows(p) {
-  let a = tasks(p, day).sort((x, y) => (x.time || "99:99").localeCompare(y.time || "99:99"));
+  let a = tasks(p, day).sort((x, y) =>
+    (x.time || "99:99").localeCompare(y.time || "99:99"),
+  );
   return (
     a
       .map((t) => {
@@ -285,11 +323,18 @@ function taskRows(p) {
       })
       .join("") ||
     empty(
-      p === "Day" ? "No tasks planned. Add one for this day." : "Add a goal to start tracking progress.",
+      p === "Day"
+        ? "No tasks planned. Add one for this day."
+        : "Add a goal to start tracking progress.",
     )
   );
 }
-const plural = { Day: "Tasks", Habit: "Daily habits", Month: "Monthly goals", Year: "Yearly goals" };
+const plural = {
+  Day: "Tasks",
+  Habit: "Daily habits",
+  Month: "Monthly goals",
+  Year: "Yearly goals",
+};
 function taskCard(p) {
   return `<div class="card"><div class="between"><h2>${plural[p]}</h2>${sq("plus", () => taskForm(p), "Add " + plural[p], "soft")}</div>${taskRows(p)}</div>`;
 }
@@ -309,7 +354,13 @@ function taskForm(p, t) {
        start = val("taskDate"),
        k = val("taskKind"),
        target = Number(val("taskNum"));
-     if (!title || !start || target < 1 || target > 99999 || !Number.isInteger(target))
+     if (
+       !title ||
+       !start ||
+       target < 1 ||
+       target > 99999 ||
+       !Number.isInteger(target)
+     )
        return notice("Enter a title, valid date and whole target.");
      let a = {
        title,
@@ -340,17 +391,24 @@ function taskForm(p, t) {
      ? btn(
          "Delete goal",
          () =>
-           ask("Delete this goal?", "This removes its progress for all dates.", "Delete", () => {
-             db.tasks = db.tasks.filter((x) => x.id !== t.id);
-             for (let k in db.checks) if (k.startsWith(t.id + "|")) delete db.checks[k];
-             commit();
-           }),
+           ask(
+             "Delete this goal?",
+             "This removes its progress for all dates.",
+             "Delete",
+             () => {
+               db.tasks = db.tasks.filter((x) => x.id !== t.id);
+               for (let k in db.checks)
+                 if (k.startsWith(t.id + "|")) delete db.checks[k];
+               commit();
+             },
+           ),
          "danger",
        )
      : ""
  }`,
   );
-  const showTime = () => ($("#timeWrap").hidden = !["Day", "Habit"].includes(val("taskKind")));
+  const showTime = () =>
+    ($("#timeWrap").hidden = !["Day", "Habit"].includes(val("taskKind")));
   $("#taskKind").onchange = showTime;
   showTime();
 }
@@ -368,7 +426,11 @@ function dayPick(d) {
 function planner() {
   let first = day.slice(0, 8) + "01",
     start = (date(first).getDay() + 6) % 7,
-    last = new Date(date(first).getFullYear(), date(first).getMonth() + 1, 0).getDate();
+    last = new Date(
+      date(first).getFullYear(),
+      date(first).getMonth() + 1,
+      0,
+    ).getDate();
   function jump(n) {
     let d = date(first);
     d.setMonth(d.getMonth() + n);

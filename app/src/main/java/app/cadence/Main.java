@@ -189,6 +189,8 @@ public final class Main extends Activity {
   @Override
   protected void onResume() {
     super.onResume();
+    Cloud.schedule(this);
+    Cloud.kick(this, 800);
     if (web != null) web.evaluateJavascript("window.refreshShelf && refreshShelf()", null);
   }
 
@@ -337,23 +339,90 @@ public final class Main extends Activity {
           });
     }
 
+    JSONObject loaded;
+
     @JavascriptInterface
     public String load() {
-      try {
-        return Profiles.read(new File(getFilesDir(), "journal")).toString();
-      } catch (Exception e) {
-        return "null";
+      synchronized (Cloud.lock) {
+        try {
+          loaded = Cloud.read(Main.this);
+          return loaded.toString();
+        } catch (Exception e) {
+          return "null";
+        }
       }
     }
 
     @JavascriptInterface
     public boolean save(String json) {
+      synchronized (Cloud.lock) {
+        try {
+          if (json.getBytes("UTF-8").length > 10 * Profiles.MB) return false;
+          JSONObject input = new JSONObject(json), now = Cloud.read(Main.this);
+          JSONObject toWrite = input;
+          if (loaded != null && loaded.length() > 0 && !JournalMerge.equal(loaded, now)) {
+            JournalMerge m = new JournalMerge();
+            toWrite = m.merge(loaded, input, now);
+            if (m.conflicts > 0) Cloud.saveConflict(Main.this, input);
+            Cloud.version++;
+          }
+          Profiles.save(new File(getFilesDir(), "journal"), toWrite);
+          loaded = input;
+          Cloud.kick(Main.this, 3500);
+          return true;
+        } catch (Exception e) {
+          return false;
+        }
+      }
+    }
+
+    @JavascriptInterface
+    public String cloudStatus() {
+      return Cloud.status(Main.this);
+    }
+
+    @JavascriptInterface
+    public void cloudSync() {
+      Cloud.kick(Main.this, 0);
+    }
+
+    @JavascriptInterface
+    public void cloudLogin() {
+      runOnUiThread(
+          () -> {
+            EditText server = new EditText(Main.this);
+            server.setHint("https://cloud.example.com");
+            server.setSingleLine(true);
+            server.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
+            new AlertDialog.Builder(Main.this)
+                .setTitle("Connect Nextcloud")
+                .setMessage(
+                    "Enter your trusted Nextcloud server URL. Approve the login in your browser."
+                        + " Nextcloud grants file access through a device app password. Cadence"
+                        + " uses only its sync file.")
+                .setView(server)
+                .setPositiveButton(
+                    "Open browser", (d, w) -> Cloud.begin(Main.this, server.getText().toString()))
+                .setNegativeButton("Cancel", null)
+                .show();
+          });
+    }
+
+    @JavascriptInterface
+    public void cloudLogout() {
+      runOnUiThread(() -> Cloud.cancel(Main.this));
+    }
+
+    @JavascriptInterface
+    public void recovery() {
       try {
-        if (json.getBytes("UTF-8").length > 10 * Profiles.MB) return false;
-        Profiles.save(new File(getFilesDir(), "journal"), new JSONObject(json));
-        return true;
+        backup(
+            new JSONObject()
+                .put("cadence", 1)
+                .put("journal", Profiles.read(Cloud.file(Main.this, "sync-conflict")))
+                .toString());
       } catch (Exception e) {
-        return false;
+        notifyJS("Recovery copy unavailable");
       }
     }
 

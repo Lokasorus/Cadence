@@ -1,0 +1,208 @@
+Track,Lesson,Topic,Example,Activity,Track reference,Video
+Operating systems,1,Kernel and system calls,JavaScript,Bytes to read,https://pages.cs.wisc.edu/~remzi/OSTEP/,
+Operating systems,2,"Processes, threads and PCB",JavaScript,Workers,https://pages.cs.wisc.edu/~remzi/OSTEP/,
+Operating systems,3,States and context switches,JavaScript,Switches per millisecond,https://pages.cs.wisc.edu/~remzi/OSTEP/,
+Operating systems,4,"Fork, exec and copy-on-write",JavaScript,Pages dirtied,https://pages.cs.wisc.edu/~remzi/OSTEP/,
+Operating systems,5,FCFS and shortest job first,JavaScript,First burst,https://pages.cs.wisc.edu/~remzi/OSTEP/,
+Operating systems,6,Round robin and preemption,JavaScript,Quantum,https://pages.cs.wisc.edu/~remzi/OSTEP/,
+Operating systems,7,"Priority, aging and multilevel feedback",JavaScript,Ticks waiting,https://pages.cs.wisc.edu/~remzi/OSTEP/,
+Operating systems,8,IPC and bounded pipes,JavaScript,Bytes consumed,https://pages.cs.wisc.edu/~remzi/OSTEP/,
+Operating systems,9,Race conditions and atomic increments,JavaScript,Concurrent increments,https://pages.cs.wisc.edu/~remzi/OSTEP/,
+Operating systems,10,"Mutexes, spinlocks and semaphores",JavaScript,Permits,https://pages.cs.wisc.edu/~remzi/OSTEP/,
+Operating systems,11,Condition variables and producer–consumer,JavaScript,Items offered,https://pages.cs.wisc.edu/~remzi/OSTEP/,
+Operating systems,12,"Readers, writers and fairness",JavaScript,New readers,https://pages.cs.wisc.edu/~remzi/OSTEP/,
+Operating systems,13,Deadlock and safe allocation,JavaScript,Free units,https://pages.cs.wisc.edu/~remzi/OSTEP/,
+Operating systems,14,Paging and translation,JavaScript,Virtual address,https://pages.cs.wisc.edu/~remzi/OSTEP/,
+Operating systems,15,TLB and multi-level tables,JavaScript,Hit rate percent,https://pages.cs.wisc.edu/~remzi/OSTEP/,
+Operating systems,16,Page replacement • FIFO vs LRU,JavaScript,Physical frames,https://pages.cs.wisc.edu/~remzi/OSTEP/,
+Operating systems,17,Demand paging and thrashing,JavaScript,Frames,https://pages.cs.wisc.edu/~remzi/OSTEP/,
+Operating systems,18,Segmentation and fragmentation,JavaScript,Requested KiB,https://pages.cs.wisc.edu/~remzi/OSTEP/,
+Operating systems,19,"Files, directories, inodes and links",JavaScript,Removal or close steps,https://pages.cs.wisc.edu/~remzi/OSTEP/,
+Operating systems,20,Disk scheduling and seek time,JavaScript,Starting cylinder,https://pages.cs.wisc.edu/~remzi/OSTEP/,
+Operating systems,21,"Interrupts, DMA and buffering",JavaScript,Transferred bytes,https://pages.cs.wisc.edu/~remzi/OSTEP/,
+Operating systems,22,Crash recovery and journaling,JavaScript,Durable steps,https://pages.cs.wisc.edu/~remzi/OSTEP/,
+Operating systems,23,Virtual machines and containers,JavaScript,Applications,https://pages.cs.wisc.edu/~remzi/OSTEP/,
+Operating systems,24,Amdahl’s law and parallelism,JavaScript,Cores,https://pages.cs.wisc.edu/~remzi/OSTEP/,
+DBMS,1,ER modeling and cardinality,JavaScript,Students,https://sqlbolt.com/,
+DBMS,2,"Keys, uniqueness and foreign keys",JavaScript,Claim requests,https://sqlbolt.com/,
+DBMS,3,Functional dependencies and closure,JavaScript,Inference steps,https://sqlbolt.com/,
+DBMS,4,"1NF, 2NF, 3NF and BCNF",JavaScript,Enrollments,https://sqlbolt.com/,
+DBMS,5,4NF and lossless decomposition,JavaScript,Skills,https://sqlbolt.com/,
+DBMS,6,Relational algebra and SQL filtering,JavaScript,Minimum ID,https://sqlbolt.com/,
+DBMS,7,NULL and three-valued logic,JavaScript,Missing scores,https://sqlbolt.com/,
+DBMS,8,"Inner, outer and cross joins",JavaScript,Attempts per active student,https://sqlbolt.com/,
+DBMS,9,"Grouping, HAVING and aggregates",JavaScript,Minimum group size,https://sqlbolt.com/,
+DBMS,10,"CTEs, subqueries and EXISTS",JavaScript,First matching position,https://sqlbolt.com/,
+DBMS,11,Window functions and ties,JavaScript,Row position,https://sqlbolt.com/,
+DBMS,12,B+ trees and clustered indexes,JavaScript,Range rows,https://sqlbolt.com/,
+DBMS,13,Composite indexes and EXPLAIN,JavaScript,Courses,https://sqlbolt.com/,
+DBMS,14,Join algorithms and cost,JavaScript,Outer rows,https://sqlbolt.com/,
+DBMS,15,ACID and rollback,JavaScript,Transfer,https://sqlbolt.com/,
+DBMS,16,Isolation and lost updates,JavaScript,Each increment,https://sqlbolt.com/,
+DBMS,17,"Schedules, serializability and two-phase locking",JavaScript,Writers,https://sqlbolt.com/,
+DBMS,18,"MVCC, snapshots and vacuum",JavaScript,Updates,https://sqlbolt.com/,
+DBMS,19,"WAL, checkpoints and recovery",JavaScript,Changes,https://sqlbolt.com/,
+DBMS,20,"Replication, partitioning and NoSQL",JavaScript,Shards,https://sqlbolt.com/,
+Networks,1,"OSI, TCP/IP and encapsulation",JavaScript,Payload bytes,https://gaia.cs.umass.edu/kurose_ross/interactive/,
+Networks,2,"Throughput, latency and jitter",JavaScript,Packets ahead,https://gaia.cs.umass.edu/kurose_ross/interactive/,
+Networks,3,"Ethernet switches, ARP and VLANs",JavaScript,Other ports,https://gaia.cs.umass.edu/kurose_ross/interactive/,
+Networks,4,"IPv4, subnetting and CIDR",JavaScript,Host bits plus one reserved bit,https://gaia.cs.umass.edu/kurose_ross/interactive/,
+Networks,5,IPv6 and longest-prefix match,JavaScript,Additional prefix bits,https://gaia.cs.umass.edu/kurose_ross/interactive/,
+Networks,6,"DHCP, NAT and ports",JavaScript,Connections,https://gaia.cs.umass.edu/kurose_ross/interactive/,
+Networks,7,DNS recursion and caching,JavaScript,Seconds of requests,https://gaia.cs.umass.edu/kurose_ross/interactive/,
+Networks,8,"Static routes, OSPF and BGP",JavaScript,Direct cost,https://gaia.cs.umass.edu/kurose_ross/interactive/,
+Networks,9,"ICMP, TTL and traceroute",JavaScript,Initial TTL,https://gaia.cs.umass.edu/kurose_ross/interactive/,
+Networks,10,MTU and fragmentation,JavaScript,Tunnel bytes,https://gaia.cs.umass.edu/kurose_ross/interactive/,
+Networks,11,"UDP, checksums and real-time traffic",JavaScript,Messages lost,https://gaia.cs.umass.edu/kurose_ross/interactive/,
+Networks,12,"TCP handshake, sequence and close",JavaScript,Data bytes,https://gaia.cs.umass.edu/kurose_ross/interactive/,
+Networks,13,Sliding windows and flow control,JavaScript,Window in decimal kB,https://gaia.cs.umass.edu/kurose_ross/interactive/,
+Networks,14,Congestion control and retransmission,JavaScript,Completed RTTs,https://gaia.cs.umass.edu/kurose_ross/interactive/,
+Networks,15,"HTTP methods, status and caching",JavaScript,Requests,https://gaia.cs.umass.edu/kurose_ross/interactive/,
+Networks,16,HTTPS and TLS handshakes,JavaScript,RTT in ms,https://gaia.cs.umass.edu/kurose_ross/interactive/,
+Networks,17,"HTTP/2, HTTP/3 and QUIC",JavaScript,Concurrent streams,https://gaia.cs.umass.edu/kurose_ross/interactive/,
+Networks,18,"WebSockets, polling and SSE",JavaScript,Poll interval in seconds,https://gaia.cs.umass.edu/kurose_ross/interactive/,
+Networks,19,Wi-Fi contention and VPN routing,JavaScript,RTT to exit in ms,https://gaia.cs.umass.edu/kurose_ross/interactive/,
+OOP,1,"Classes, objects and identity",JavaScript,Orders,https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines,
+OOP,2,Encapsulation and invariants,JavaScript,Requested amount,https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines,
+OOP,3,Abstraction and interfaces,JavaScript,Clients,https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines,
+OOP,4,Inheritance and substitution,JavaScript,Deposit,https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines,
+OOP,5,"Association, aggregation and composition",JavaScript,Entries,https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines,
+OOP,6,"Overloading, overriding and binding",JavaScript,List price,https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines,
+OOP,7,Virtual destructors and object slicing,JavaScript,Derived bytes,https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines,
+OOP,8,"Constructors, lifetime and RAII",JavaScript,Acquired handles,https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines,
+OOP,9,"Copy, move and value semantics",JavaScript,Buffer KiB,https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines,
+OOP,10,"Static, final, const and immutability",JavaScript,Instances,https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines,
+OOP,11,"Generics, templates and polymorphism",JavaScript,Distinct types,https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines,
+OOP,12,Exceptions and strong guarantees,JavaScript,Tentative writes,https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines,
+OOP,13,Multiple inheritance and the diamond,JavaScript,Base bytes,https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines,
+Computer architecture,1,"Binary, hex and two’s complement",JavaScript,Bits,https://www.geeksforgeeks.org/computer-organization-architecture/computer-organization-and-architecture-tutorials/,
+Computer architecture,2,Boolean logic and adders,JavaScript,Truth table row,https://www.geeksforgeeks.org/computer-organization-architecture/computer-organization-and-architecture-tutorials/,
+Computer architecture,3,Floating point and precision,JavaScript,Binary exponent,https://www.geeksforgeeks.org/computer-organization-architecture/computer-organization-and-architecture-tutorials/,
+Computer architecture,4,"ISA, registers and addressing",JavaScript,Zero-based index,https://www.geeksforgeeks.org/computer-organization-architecture/computer-organization-and-architecture-tutorials/,
+Computer architecture,5,Instruction cycles and CPI,JavaScript,Second CPI,https://www.geeksforgeeks.org/computer-organization-architecture/computer-organization-and-architecture-tutorials/,
+Computer architecture,6,Pipelining and hazards,JavaScript,Instructions,https://www.geeksforgeeks.org/computer-organization-architecture/computer-organization-and-architecture-tutorials/,
+Computer architecture,7,Branch prediction,JavaScript,Accuracy percent,https://www.geeksforgeeks.org/computer-organization-architecture/computer-organization-and-architecture-tutorials/,
+Computer architecture,8,"Caches, locality and associativity",JavaScript,Elements read,https://www.geeksforgeeks.org/computer-organization-architecture/computer-organization-and-architecture-tutorials/,
+Computer architecture,9,Memory hierarchy and AMAT,JavaScript,Miss percent,https://www.geeksforgeeks.org/computer-organization-architecture/computer-organization-and-architecture-tutorials/,
+Computer architecture,10,"Coherence, atomics and false sharing",JavaScript,Alternating stores,https://www.geeksforgeeks.org/computer-organization-architecture/computer-organization-and-architecture-tutorials/,
+Computer architecture,11,Endianness and byte order,JavaScript,16-bit value,https://www.geeksforgeeks.org/computer-organization-architecture/computer-organization-and-architecture-tutorials/,
+Generative AI,1,Plan a GenAI project,Python,Acceptance threshold %,https://docs.langchain.com/oss/python/langchain/agents,https://www.youtube.com/watch?v=pSVk-5WemQ0
+Generative AI,2,From tokens to generation,Python,Temperature × 10,https://docs.langchain.com/oss/python/langchain/agents,https://www.youtube.com/watch?v=_3ezSpJw2E8
+Generative AI,3,Where LangChain fits,Python,Daily requests,https://docs.langchain.com/oss/python/langchain/agents,https://www.youtube.com/watch?v=nlz9j-r0U9U
+Generative AI,4,"Messages, models and composition",Python,Retrieved passages,https://docs.langchain.com/oss/python/langchain/agents,https://www.youtube.com/watch?v=-xSJA8-o6Eg
+Generative AI,5,Select a model and embed text,Python,Query angle °,https://docs.langchain.com/oss/python/langchain/agents,https://www.youtube.com/watch?v=HdcLE8JuMrA
+Generative AI,6,Prompt templates and few-shot examples,Python,Retrieved passages,https://docs.langchain.com/oss/python/langchain/agents,https://www.youtube.com/watch?v=3TGqlQxpuU0
+Generative AI,7,Structured output and schemas,Python,Payload number,https://docs.langchain.com/oss/python/langchain/agents,https://www.youtube.com/watch?v=y5EmRr1O1h4
+Generative AI,8,Output parsers and repair,Python,Payload number,https://docs.langchain.com/oss/python/langchain/agents,https://www.youtube.com/watch?v=Op6PbJZ5b2Q
+Generative AI,9,Chains and data contracts,Python,Generated tokens,https://docs.langchain.com/oss/python/langchain/agents,https://www.youtube.com/watch?v=5hjrPILA3-8
+Generative AI,10,Runnable sequences and batches,Python,Independent branches,https://docs.langchain.com/oss/python/langchain/agents,https://www.youtube.com/watch?v=u3b-W1NgYa4
+Generative AI,11,"Parallelism, passthrough and branching",Python,Independent branches,https://docs.langchain.com/oss/python/langchain/agents,https://www.youtube.com/watch?v=47nc0n-e4_w
+Generative AI,12,Document loading and provenance,Python,Retrieved passages,https://docs.langchain.com/oss/python/langchain/agents,https://www.youtube.com/watch?v=bL92ALSZ2Cg
+Generative AI,13,Chunking and overlap,Python,Overlap in tokens,https://docs.langchain.com/oss/python/langchain/agents,https://www.youtube.com/watch?v=SEWS9P4ODmc
+Generative AI,14,Vector stores and indexing,Python,Query angle °,https://docs.langchain.com/oss/python/langchain/agents,https://www.youtube.com/watch?v=k13WK0bxQP0
+Generative AI,15,Retrievers and reranking,Python,Top k,https://docs.langchain.com/oss/python/langchain/agents,https://www.youtube.com/watch?v=pJdMxwXBsk0
+Generative AI,16,Retrieval-augmented generation,Python,Top k,https://docs.langchain.com/oss/python/langchain/agents,https://www.youtube.com/watch?v=X0btK9X0Xnk
+Generative AI,17,Build a transcript assistant,Python,Overlap in tokens,https://docs.langchain.com/oss/python/langchain/agents,https://www.youtube.com/watch?v=J5_-l7WIO_w
+Generative AI,18,Design a tool interface,Python,Requested amount,https://docs.langchain.com/oss/python/langchain/agents,https://www.youtube.com/watch?v=etnLX7m2MiA
+Generative AI,19,Tool calling protocol,Python,Requested amount,https://docs.langchain.com/oss/python/langchain/agents,https://www.youtube.com/watch?v=EzYaFF7ahKw
+Generative AI,20,An end-to-end assistant,Python,Step limit,https://docs.langchain.com/oss/python/langchain/agents,https://www.youtube.com/watch?v=gm_lQG8fYjI
+Generative AI,21,Local inference with Ollama,Python,Bits per weight,https://docs.langchain.com/oss/python/langchain/agents,https://www.youtube.com/watch?v=YcAYmIFtA0o
+Agentic AI,1,Define an agent’s job,Python,Acceptance threshold %,https://github.com/entbappy/Complete-Agentic-AI-Course,https://www.youtube.com/watch?v=8pE1krNmqCo
+Agentic AI,2,Build an engineering roadmap,Python,Daily requests,https://github.com/entbappy/Complete-Agentic-AI-Course,https://www.youtube.com/watch?v=sZLZsW74uQ0
+Agentic AI,3,"LLM, workflow or agent",Python,Step limit,https://github.com/entbappy/Complete-Agentic-AI-Course,https://www.youtube.com/watch?v=swpzuGjAh-4
+Agentic AI,4,"State, tools and policy",Python,Requested amount,https://github.com/entbappy/Complete-Agentic-AI-Course,https://www.youtube.com/watch?v=Gv5HxK92vTE
+Agentic AI,5,Async Python for tool I/O,Python,Independent branches,https://github.com/entbappy/Complete-Agentic-AI-Course,https://www.youtube.com/watch?v=mkbKnB3LxCk
+Agentic AI,6,Typed state with Pydantic,Python,Payload number,https://github.com/entbappy/Complete-Agentic-AI-Course,https://www.youtube.com/watch?v=FzHbGEpak60
+Agentic AI,7,Single-agent execution,Python,Step limit,https://github.com/entbappy/Complete-Agentic-AI-Course,https://www.youtube.com/watch?v=i8zFcHHGXxI
+Agentic AI,8,Multi-agent collaboration,Python,Independent branches,https://github.com/entbappy/Complete-Agentic-AI-Course,https://www.youtube.com/watch?v=9bGYJ68qvAA
+Agentic AI,9,Why use LangGraph?,Python,Crash after step,https://github.com/entbappy/Complete-Agentic-AI-Course,https://www.youtube.com/watch?v=8YDJmN1WHWo
+Agentic AI,10,"Nodes, reducers and edges",Python,Independent branches,https://github.com/entbappy/Complete-Agentic-AI-Course,https://www.youtube.com/watch?v=l3cMKkLxSAU
+Agentic AI,11,Sequential graphs,Python,Step limit,https://github.com/entbappy/Complete-Agentic-AI-Course,https://www.youtube.com/watch?v=3w6j6sEVQ7E
+Agentic AI,12,Parallel graphs and barriers,Python,Independent branches,https://github.com/entbappy/Complete-Agentic-AI-Course,https://www.youtube.com/watch?v=aP99LusgLuc
+Agentic AI,13,Conditional routing,Python,Acceptance threshold %,https://github.com/entbappy/Complete-Agentic-AI-Course,https://www.youtube.com/watch?v=L__a_3V49so
+Agentic AI,14,Iterative graphs,Python,Step limit,https://github.com/entbappy/Complete-Agentic-AI-Course,https://www.youtube.com/watch?v=gxsv1qhxqrw
+Agentic AI,15,Build a chat node,Python,Completed turns,https://github.com/entbappy/Complete-Agentic-AI-Course,https://www.youtube.com/watch?v=_BVsXOC46wQ
+Agentic AI,16,Checkpoints and resumption,Python,Crash after step,https://github.com/entbappy/Complete-Agentic-AI-Course,https://www.youtube.com/watch?v=5uRVlHTXr0E
+Agentic AI,17,Streaming state and tokens,Python,Generated tokens,https://github.com/entbappy/Complete-Agentic-AI-Course,https://www.youtube.com/watch?v=SvAuh1fuw0M
+Agentic AI,18,Thread identity and isolation,Python,Completed turns,https://github.com/entbappy/Complete-Agentic-AI-Course,https://www.youtube.com/watch?v=wDQUpOC58sc
+Agentic AI,19,Durable stores and long-term memory,Python,Completed turns,https://github.com/entbappy/Complete-Agentic-AI-Course,https://www.youtube.com/watch?v=7cnVKyksQ64
+Agentic AI,20,Tracing with LangSmith,Python,Generated tokens,https://github.com/entbappy/Complete-Agentic-AI-Course,https://www.youtube.com/watch?v=-ua10fOAdFQ
+Agentic AI,21,Chatbot with approved tools,Python,Requested amount,https://github.com/entbappy/Complete-Agentic-AI-Course,https://www.youtube.com/watch?v=pkwVn8ZtRvE
+Agentic AI,22,Conversational RAG,Python,Top k,https://github.com/entbappy/Complete-Agentic-AI-Course,https://www.youtube.com/watch?v=p5U6uX7LDE8
+Agentic AI,23,Human-in-the-loop approval,Python,Requested amount,https://github.com/entbappy/Complete-Agentic-AI-Course,https://www.youtube.com/watch?v=9ZYxMs2pAIA
+Agentic AI,24,"Deploy with Docker, CI and AWS",Shell,Incoming jobs per second,https://github.com/entbappy/Complete-Agentic-AI-Course,https://www.youtube.com/watch?v=foyPwFATIC0
+Agentic AI,25,Container services on Render,Python,Incoming jobs per second,https://github.com/entbappy/Complete-Agentic-AI-Course,https://www.youtube.com/watch?v=zB2dA_BtprU
+Agentic AI,26,End-to-end chat architecture,Python,Crash after step,https://github.com/entbappy/Complete-Agentic-AI-Course,https://www.youtube.com/watch?v=uK-OqJobFZw
+Agentic AI,27,"FastAPI model, chat and agent endpoints",Python,Incoming jobs per second,https://github.com/entbappy/Complete-Agentic-AI-Course,https://www.youtube.com/watch?v=g-RJq2KzsAo
+Agentic AI,28,Trip planner with hard constraints,Python,Requested amount,https://github.com/entbappy/Complete-Agentic-AI-Course,https://www.youtube.com/watch?v=rygTO5F_KWE
+Agentic AI,29,Model Context Protocol,Python,Requested amount,https://github.com/entbappy/Complete-Agentic-AI-Course,https://www.youtube.com/watch?v=Vuixmnhc1v4
+Agentic AI,30,Multi-agent MCP boundaries,Python,Requested amount,https://github.com/entbappy/Complete-Agentic-AI-Course,https://www.youtube.com/watch?v=LZAGlCqmhZQ
+Agentic AI,31,Subgraphs and state adapters,Python,Completed turns,https://github.com/entbappy/Complete-Agentic-AI-Course,https://www.youtube.com/watch?v=gVrtQKuS4MM
+Agentic AI,32,AgentWriter editorial pipeline,Python,Top k,https://github.com/entbappy/Complete-Agentic-AI-Course,https://www.youtube.com/watch?v=izqlwiGMys4
+Agentic AI,33,Guardrails across boundaries,Python,Acceptance threshold %,https://github.com/entbappy/Complete-Agentic-AI-Course,https://www.youtube.com/watch?v=28fPGpyTKYE
+Agentic AI,34,Supervisor and handoffs,Python,Step limit,https://github.com/entbappy/Complete-Agentic-AI-Course,https://www.youtube.com/watch?v=BM39OouLNsM
+Agentic AI,35,Agent harness engineering,Python,Crash after step,https://github.com/entbappy/Complete-Agentic-AI-Course,https://www.youtube.com/watch?v=sEWfOGgfZBQ
+Agentic AI,36,Loop engineering and control,Python,Step limit,https://github.com/entbappy/Complete-Agentic-AI-Course,https://www.youtube.com/watch?v=e9xOW7mH_vY
+Agentic AI,37,Evaluate final answers and trajectories,Python,Acceptance threshold %,https://github.com/entbappy/Complete-Agentic-AI-Course,https://www.youtube.com/watch?v=rwxcoEglXA4
+Agentic AI,38,Model and tool gateways,Python,Daily requests,https://github.com/entbappy/Complete-Agentic-AI-Course,https://www.youtube.com/watch?v=LEtUH-2Sydg
+Agentic AI,39,Corrective RAG,Python,Top k,https://github.com/entbappy/Complete-Agentic-AI-Course,https://www.youtube.com/watch?v=vzGrpQkvmNY
+Agentic AI,40,Self-reflective RAG,Python,Acceptance threshold %,https://github.com/entbappy/Complete-Agentic-AI-Course,https://www.youtube.com/watch?v=9D_PD40ndac
+Agentic AI,41,Self-correcting agents,Python,Step limit,https://github.com/entbappy/Complete-Agentic-AI-Course,https://www.youtube.com/watch?v=mBdDInpkuvY
+Agentic AI,42,Agentic retrieval and query planning,Python,Expansion depth,https://github.com/entbappy/Complete-Agentic-AI-Course,https://www.youtube.com/watch?v=bASVM1LVSOI
+Agentic AI,43,Forward-deployed engineering roadmap,Python,Daily requests,https://github.com/entbappy/Complete-Agentic-AI-Course,https://www.youtube.com/watch?v=sE9WzOoyn7I
+Agentic AI,44,From requirements to acceptance tests,Python,Acceptance threshold %,https://github.com/entbappy/Complete-Agentic-AI-Course,https://www.youtube.com/watch?v=Ycl5aiYRcmU
+Agentic AI,45,CloudOps incident assistant,Python,Incoming jobs per second,https://github.com/entbappy/Complete-Agentic-AI-Course,https://www.youtube.com/watch?v=zJu6_0j9X3Y
+Agentic AI,46,GraphRAG and Neo4j,Python,Expansion depth,https://github.com/entbappy/Complete-Agentic-AI-Course,https://www.youtube.com/watch?v=rn42Hw_ukJw
+Agentic AI,47,Multimodal RAG,Python,Query angle °,https://github.com/entbappy/Complete-Agentic-AI-Course,https://www.youtube.com/watch?v=ZVSBCUDr01U
+Agentic AI,48,Enterprise retrieval boundaries,Python,Top k,https://github.com/entbappy/Complete-Agentic-AI-Course,https://www.youtube.com/watch?v=h9rNmHeLgZE
+Agentic AI,49,Sensitive-domain chatbot case study,Python,Acceptance threshold %,https://github.com/entbappy/Complete-Agentic-AI-Course,https://www.youtube.com/watch?v=9AlsksEQuWM
+Agentic AI,50,Production RAG with review and memory,Python,Crash after step,https://github.com/entbappy/Complete-Agentic-AI-Course,https://www.youtube.com/watch?v=q08xK7Jd1nM
+Agentic AI,51,NeMo Guardrails and multi-agent policy,Python,Requested amount,https://github.com/entbappy/Complete-Agentic-AI-Course,https://www.youtube.com/watch?v=5lpDjd347FQ
+Model internals,1,Transformer attention and causal masking,Python,Sequence length,https://huggingface.co/learn/llm-course/chapter1/1,
+Model internals,2,"Pretraining, instruction tuning and evaluation",Python,Probability of preferred answer %,https://huggingface.co/learn/llm-course/chapter1/1,
+Model internals,3,"LoRA, PEFT and quantized bases",Python,Adapter rank,https://huggingface.co/learn/llm-course/chapter1/1,
+Model internals,4,Preference optimization and DPO,Python,Probability of preferred answer %,https://huggingface.co/learn/llm-course/chapter1/1,
+Low-level design,1,From requirements to objects,C++17,C++ output replay,https://github.com/adityatandon15/Low-Level-Design-Course,https://www.youtube.com/watch?v=AK0hu0Zxua4
+Low-level design,2,Abstraction and encapsulation,C++17,C++ output replay,https://github.com/adityatandon15/Low-Level-Design-Course,https://www.youtube.com/watch?v=QbGoqAgP_zg
+Low-level design,3,Inheritance and polymorphism,C++17,C++ output replay,https://github.com/adityatandon15/Low-Level-Design-Course,https://www.youtube.com/watch?v=KGOEK0-XBIg
+Low-level design,4,UML class and sequence diagrams,C++17,C++ output replay,https://github.com/adityatandon15/Low-Level-Design-Course,https://www.youtube.com/watch?v=nPJyyO9pb5s
+Low-level design,5,"SOLID I • SRP, OCP and LSP",C++17,C++ output replay,https://github.com/adityatandon15/Low-Level-Design-Course,https://www.youtube.com/watch?v=UsNl8kcU4UA
+Low-level design,6,"SOLID II • contracts, ISP and DIP",C++17,C++ output replay,https://github.com/adityatandon15/Low-Level-Design-Course,https://www.youtube.com/watch?v=hU9koy6A2I0
+Low-level design,7,Document editor,C++17,C++ output replay,https://github.com/adityatandon15/Low-Level-Design-Course,https://www.youtube.com/watch?v=MT9qZFGQXOU
+Low-level design,8,Strategy,C++17,C++ output replay,https://github.com/adityatandon15/Low-Level-Design-Course,https://www.youtube.com/watch?v=PpKvPrl_gRg
+Low-level design,9,"Simple factory, Factory Method and Abstract Factory",C++17,C++ output replay,https://github.com/adityatandon15/Low-Level-Design-Course,https://www.youtube.com/watch?v=dMK4TbG29fk
+Low-level design,10,Singleton and thread safety,C++17,C++ output replay,https://github.com/adityatandon15/Low-Level-Design-Course,https://www.youtube.com/watch?v=CD3meit-WDc
+Low-level design,11,Food delivery orders,C++17,C++ output replay,https://github.com/adityatandon15/Low-Level-Design-Course,https://www.youtube.com/watch?v=2SAUqTn3TrU
+Low-level design,12,Observer,C++17,C++ output replay,https://github.com/adityatandon15/Low-Level-Design-Course,https://www.youtube.com/watch?v=Jpmp4GY8r3Q
+Low-level design,13,Decorator,C++17,C++ output replay,https://github.com/adityatandon15/Low-Level-Design-Course,https://www.youtube.com/watch?v=Z9rFlZClYNI
+Low-level design,14,Notification engine,C++17,C++ output replay,https://github.com/adityatandon15/Low-Level-Design-Course,https://www.youtube.com/watch?v=t-4r2AsJz_Q
+Low-level design,15,Command,C++17,C++ output replay,https://github.com/adityatandon15/Low-Level-Design-Course,https://www.youtube.com/watch?v=cnQZsN0jxEY
+Low-level design,16,Adapter,C++17,C++ output replay,https://github.com/adityatandon15/Low-Level-Design-Course,https://www.youtube.com/watch?v=FV3x69rpwm0
+Low-level design,17,Facade,C++17,C++ output replay,https://github.com/adityatandon15/Low-Level-Design-Course,https://www.youtube.com/watch?v=0KlnSdvsojc
+Low-level design,18,Music player,C++17,C++ output replay,https://github.com/adityatandon15/Low-Level-Design-Course,https://www.youtube.com/watch?v=DkLwFqbCsu8
+Low-level design,19,Composite,C++17,C++ output replay,https://github.com/adityatandon15/Low-Level-Design-Course,https://www.youtube.com/watch?v=xaaiMGmyDJk
+Low-level design,20,Template Method,C++17,C++ output replay,https://github.com/adityatandon15/Low-Level-Design-Course,https://www.youtube.com/watch?v=8-vE_bmEt18
+Low-level design,21,"Virtual, protection and remote proxies",C++17,C++ output replay,https://github.com/adityatandon15/Low-Level-Design-Course,https://www.youtube.com/watch?v=xuT6OOYVJTQ
+Low-level design,22,Chain of Responsibility,C++17,C++ output replay,https://github.com/adityatandon15/Low-Level-Design-Course,https://www.youtube.com/watch?v=LXVKB6deQMo
+Low-level design,23,Payment gateway,C++17,C++ output replay,https://github.com/adityatandon15/Low-Level-Design-Course,https://www.youtube.com/watch?v=36FDqIRBGRg
+Low-level design,24,Discount and coupon engine,C++17,C++ output replay,https://github.com/adityatandon15/Low-Level-Design-Course,https://www.youtube.com/watch?v=jbVevoGN_pM
+Low-level design,25,Bridge,C++17,C++ output replay,https://github.com/adityatandon15/Low-Level-Design-Course,https://www.youtube.com/watch?v=KVf8dwgTbiM
+Low-level design,26,Quick commerce inventory,C++17,C++ output replay,https://github.com/adityatandon15/Low-Level-Design-Course,https://www.youtube.com/watch?v=FcbsppIX0bg
+Low-level design,27,Matching and chat,C++17,C++ output replay,https://github.com/adityatandon15/Low-Level-Design-Course,https://www.youtube.com/watch?v=IcgLSo6--ok
+Low-level design,28,"Builder, director and step builder",C++17,C++ output replay,https://github.com/adityatandon15/Low-Level-Design-Course,https://www.youtube.com/watch?v=G4Ntl9KzIxY
+Low-level design,29,Iterator,C++17,C++ output replay,https://github.com/adityatandon15/Low-Level-Design-Course,https://www.youtube.com/watch?v=30fveBRLqMw
+Low-level design,30,Flyweight,C++17,C++ output replay,https://github.com/adityatandon15/Low-Level-Design-Course,https://www.youtube.com/watch?v=vNSRcegCO8E
+Low-level design,31,Shared expenses and settlement,C++17,C++ output replay,https://github.com/adityatandon15/Low-Level-Design-Course,https://www.youtube.com/watch?v=cWtBZUAQpcc
+Low-level design,32,State and vending machines,C++17,C++ output replay,https://github.com/adityatandon15/Low-Level-Design-Course,https://www.youtube.com/watch?v=bJPmvie_p4w
+Low-level design,33,Tic-tac-toe board invariants,C++17,C++ output replay,https://github.com/adityatandon15/Low-Level-Design-Course,https://www.youtube.com/watch?v=BGFzYjGtRP4
+Low-level design,34,Snakes and ladders,C++17,C++ output replay,https://github.com/adityatandon15/Low-Level-Design-Course,https://www.youtube.com/watch?v=1NJB54UB8nE
+Low-level design,35,Mediator,C++17,C++ output replay,https://github.com/adityatandon15/Low-Level-Design-Course,https://www.youtube.com/watch?v=3lGIICzgyQQ
+Low-level design,36,Prototype,C++17,C++ output replay,https://github.com/adityatandon15/Low-Level-Design-Course,https://www.youtube.com/watch?v=KMQFNV8LFec
+Low-level design,37,Chess • pieces and move validation,C++17,C++ output replay,https://github.com/adityatandon15/Low-Level-Design-Course,https://www.youtube.com/watch?v=eULHvaMZUks
+Low-level design,38,Visitor,C++17,C++ output replay,https://github.com/adityatandon15/Low-Level-Design-Course,https://www.youtube.com/watch?v=DnmsxnlCyl0
+Low-level design,39,Memento,C++17,C++ output replay,https://github.com/adityatandon15/Low-Level-Design-Course,https://www.youtube.com/watch?v=p8-ile_nWnY
+Low-level design,40,Null Object and anti-patterns,C++17,C++ output replay,https://github.com/adityatandon15/Low-Level-Design-Course,https://www.youtube.com/watch?v=iXHlc_S3Ae4
+Low-level design,41,Practicum • image editor,C++17,C++ output replay,https://github.com/adityatandon15/Low-Level-Design-Course,
+Low-level design,42,Practicum • sorting context,C++17,C++ output replay,https://github.com/adityatandon15/Low-Level-Design-Course,
+Low-level design,43,Hackathon • ride dispatch,C++17,C++ output replay,https://github.com/adityatandon15/Low-Level-Design-Course,
+Low-level design,44,Interpreter • expression trees,C++17,C++ output replay,https://github.com/adityatandon15/Low-Level-Design-Course,

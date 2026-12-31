@@ -1,0 +1,310 @@
+[
+  [
+    "From requirements to objects",
+    "Start with a sentence the business must always be able to defend. Turn it into an invariant, then assign one object the authority to enforce it. The application service coordinates the request and handles failure. A repository loads and saves the aggregate, the group of objects that must change together.",
+    "A screening has 30 seats and 28 reservations. A request for three seats must leave the total at 28. Try a second request for two. Only the second should produce a confirmation.",
+    "Two servers can both read 28. Check and reserve in one conditional database operation or reject a stale version and retry. A private field alone protects only one instance.",
+    "https://www.geeksforgeeks.org/system-design/what-is-low-level-design-or-lld-learn-system-design/"
+  ],
+  [
+    "Abstraction and encapsulation",
+    "Write the public operations before deciding how to represent a value. A wallet can expose debit, credit and balance while hiding its transaction history. Each method checks its preconditions and either preserves the balance invariant or reports a failure with no partial change.",
+    "Store ₹10.50 as 1,050 paise. A debit of 150 leaves 900. Reject a subsequent debit of 901 and a negative debit that would silently increase funds. Test all three operations through the public methods.",
+    "Returning a mutable reference to the internal ledger reopens the boundary. Return a snapshot or a read-only view with an explicit lifetime. A getter for every field rarely gives that guarantee.",
+    "https://www.geeksforgeeks.org/java/difference-between-inheritance-and-composition-in-java/"
+  ],
+  [
+    "Inheritance and polymorphism",
+    "In C++, the compiler uses the declared types of a call to select an overload. If the chosen method is virtual, the receiver’s runtime type selects its final implementation. A base reference preserves this distinction. A base value can lose the derived portion during copying, a problem called slicing.",
+    "Pass a WeekendFare through a Fare reference. If fare(100) is virtual and the override adds 20, the call returns 120. Copy the same object into a concrete Fare value and the base calculation returns 100.",
+    "Use override to catch a signature mismatch at compile time. Deleting a derived instance through its base pointer normally requires a virtual base destructor. For a single interchangeable calculation, consider storing a callable instead.",
+    "https://www.geeksforgeeks.org/java/difference-between-inheritance-and-composition-in-java/"
+  ],
+  [
+    "UML class and sequence diagrams",
+    "A class diagram records which objects can refer to each other. A sequence diagram shows which participant actually sends the next message in one use case. Draw the success path first and add an alternative fragment at each decision that can stop the transaction.",
+    "An Order owns one or more OrderLines after submission. Two lines can refer to one Product that also appears in other orders. Draw the filled diamond at Order for its lines. In the sequence, check stock before creating the receipt.",
+    "A line must keep the price agreed at checkout even when Product changes later. Drawing the same ownership symbol on both links would imply that deleting an order could also delete a shared product.",
+    "https://www.geeksforgeeks.org/system-design/what-is-low-level-design-or-lld-learn-system-design/"
+  ],
+  [
+    "SOLID I • SRP, OCP and LSP",
+    "Use a concrete change request to test the first three SOLID principles. Identify which rule changes, decide whether a new implementation can plug into an existing boundary and check whether clients can rely on the same guarantees after the substitution.",
+    "A ₹500 basket with a 10% student discount costs ₹450. Adding a fixed ₹60 coupon yields ₹440 when it replaces that strategy. Receipt formatting should change neither result. Run each policy against an empty basket and a ₹20 basket as well.",
+    "A coupon returning −₹40 breaks a nonnegative total contract even if its type matches. Clamp to the permitted limit or reject the coupon according to a documented rule. Separate tax and formatting changes from this decision.",
+    "https://www.geeksforgeeks.org/system-design/solid-principle-in-programming-understand-with-real-life-examples/"
+  ],
+  [
+    "SOLID II • contracts, ISP and DIP",
+    "Design the interface from a particular caller’s needs. A transfer service may need to reserve funds, release a reservation and commit it. It should not require every ledger implementation to export reports. Put the required operations in a port that the use case owns and supply a real or test implementation at construction.",
+    "A test ledger accepts the first ₹75 transfer but rejects a second reservation. Expect one committed record and no fee on the rejected attempt. The same contract test should pass against the database adapter.",
+    "A fake that always succeeds conceals rollback mistakes. Include failures, duplicate transaction identifiers and unavailable dependencies. Prefer one meaningful atomic operation to three methods that allow callers to leave a half-finished transfer.",
+    "https://www.geeksforgeeks.org/system-design/dependency-injectiondi-design-pattern/"
+  ],
+  [
+    "Document editor",
+    "Separate editable data from presentation. A document owns ordered elements such as paragraphs, images and groups. An editor applies commands to that structure. A renderer traverses it to produce a particular output format. Positions refer to document elements so changing a font does not change the underlying text.",
+    "Store a heading, a paragraph and an image with an alternative description. A plain-text export emits the first two strings and the description. An HTML export emits distinct tags and escapes text supplied by the author.",
+    "Flattening everything into a formatted string makes selection, undo and export expensive. Test a nested group and deleting an element between two edits. Use stable identifiers when a command may run after positions have shifted.",
+    "https://www.geeksforgeeks.org/system-design/composite-method-software-design-pattern/"
+  ],
+  [
+    "Strategy",
+    "A strategy encapsulates one decision behind a stable operation. The context prepares the input and consumes the result. A caller or configuration selects the algorithm. The output contract must define ordering, mutation and what happens when two keys compare equal.",
+    "Sort three submissions A=5, B=2 and C=5 by score. An ascending stable sort yields B,A,C. Switching to descending yields A,C,B. Keeping A before C matters if the original order represents submission time.",
+    "A faster replacement that reorders ties breaks a stability promise. Include tied keys in contract tests. A function parameter is enough for stateless logic. Use an object when the algorithm carries configuration or needs collaborators.",
+    "https://www.geeksforgeeks.org/system-design/strategy-pattern-set-1/"
+  ],
+  [
+    "Simple factory, Factory Method and Abstract Factory",
+    "Ask who chooses the concrete type and how many products must agree. A simple factory branches on an input. A factory method lets a subclass decide what to create inside a broader operation. An abstract factory supplies several compatible products through one interface.",
+    "An editor uses a Window factory method to choose the document view. Its dark theme factory supplies a dark toolbar and dark menu. A test factory can supply both as in-memory objects and record which one receives a click.",
+    "Adding a theme is straightforward if the product list is fixed. Adding a tooltip product forces every family to change. Test that no component bypasses the selected factory by constructing a default theme directly.",
+    "https://www.geeksforgeeks.org/system-design/factory-method-for-designing-pattern/"
+  ],
+  [
+    "Singleton and thread safety",
+    "A singleton needs a defined lifetime, a single construction path and a policy for concurrent access. In C++11 and later, a function-local static is initialized once even when several threads enter concurrently. Returning a reference and disabling copying prevents accidental duplicates through that interface.",
+    "Two workers call settings() during startup. The first creates the object and the second waits for initialization. Both read the same immutable timeout. If each later increments a shared request counter, each increment still needs synchronization.",
+    "Construction safety covers initialization only. Mutable global state makes tests order-dependent and complicates shutdown. Inject a shared dependency when tests need different settings or when the process can host multiple independent tenants.",
+    "https://www.geeksforgeeks.org/system-design/singleton-design-pattern/"
+  ],
+  [
+    "Food delivery orders",
+    "Model an order as a lifecycle with explicit transitions. Keep the buyer’s draft separate from the accepted order. At submission capture the menu version, prices, quantity and delivery destination. A dispatch service can then act on an accepted order without reading a changing cart.",
+    "Two meals at ₹140 with a ₹25 delivery charge produce a ₹305 order. The customer removes a meal from the cart afterward. The restaurant must still see two meals on that order. A cancellation arriving after pickup follows a different policy from one before acceptance.",
+    "Network retries can submit the same cart twice. Carry a stable checkout identifier, store the first result and refuse to reuse that identifier for changed contents. Test a delayed restaurant acknowledgment after cancellation.",
+    "https://www.geeksforgeeks.org/system-design/state-design-pattern/"
+  ],
+  [
+    "Observer",
+    "A publisher records subscriptions and announces a change to interested observers. In a push model the event contains the changed data. In a pull model an observer queries the publisher. Publish after committing the new state so a callback can inspect a consistent object.",
+    "Three listeners subscribe to a score change. The first unsubscribes itself during the first event. If delivery uses a snapshot, all three see event one and only two see event two. That gives five total callbacks.",
+    "Document when subscription changes take effect. Iterating a live container while a callback erases itself can invalidate an iterator. Calling user code while holding a lock can also deadlock when a callback re-enters the publisher.",
+    "https://www.geeksforgeeks.org/system-design/observer-pattern-set-1-introduction/"
+  ],
+  [
+    "Decorator",
+    "A decorator implements the same interface as the object it wraps. Each wrapper can transform the input, invoke the wrapped operation and inspect the result. Composition order determines which data each layer sees and whether an operation repeats.",
+    "Wrap a sender with a trace logger and a retry policy. If the first attempt fails and the second succeeds, a logger outside retry records one logical send. Move the logger inside and it records two attempts for the same message.",
+    "Name the metric you want before choosing the order. Retrying around a wrapper that charges per message can charge twice. Test the exact call sequence with a sender that deliberately fails once.",
+    "https://www.geeksforgeeks.org/system-design/decorator-pattern/"
+  ],
+  [
+    "Notification engine",
+    "Split notification delivery into event intake, preference evaluation, message rendering and channel adapters. The router builds a delivery plan. Store delivery state per recipient and channel so one temporary failure does not trigger a repeat of every successful send.",
+    "A reminder targets two users. One accepts email and push, the other allows only email. That produces three deliveries. If push times out after the two emails succeed, retry only that recipient’s push record with the same delivery ID.",
+    "A provider accepting a request does not prove the person read the message. Track queued, accepted, delivered and failed separately where supported. Recheck opt-outs before a delayed retry and expire reminders that are no longer useful.",
+    "https://www.geeksforgeeks.org/system-design/event-driven-architecture-system-design/"
+  ],
+  [
+    "Command",
+    "A command captures an operation and its parameters as a value that can be queued or stored. For undo, retain the smallest piece of prior state needed to reverse a successful change. Move commands between undo and redo stacks only after their effects succeed.",
+    "Insert X at index 1 of CAT to get CXAT. Deleting the A produces CXT. Undo the delete by restoring A at index 2, then undo insertion to recover CAT. A fresh edit after undo starts a new history branch.",
+    "Remember the deleted contents as well as their location. Index-based commands assume no untracked edits between operations. For collaborative editing, use versions or stable anchors to detect when the original position is no longer valid.",
+    "https://www.geeksforgeeks.org/system-design/command-pattern/"
+  ],
+  [
+    "Adapter",
+    "An adapter translates the interface a caller expects into the interface an existing component offers. Check units, ownership, error conventions and whether calls block. A successful type conversion can still change behavior if the underlying assumptions differ.",
+    "A scheduler accepts milliseconds and a legacy timer accepts whole seconds. For a 1,501 ms minimum delay, rounding down would fire early. Rounding up schedules two seconds. For a strict upper limit, that same rounding rule could exceed the deadline.",
+    "Document what precision is lost and reject values outside the legacy range. Test zero, the smallest positive input and an exact second. Keep conversion in one place so callers cannot apply it twice.",
+    "https://www.geeksforgeeks.org/system-design/adapter-pattern/"
+  ],
+  [
+    "Facade",
+    "A facade gives clients a short operation for a common sequence across multiple subsystems. It knows the ordering constraints and which completed steps can be safely reversed. Individual components remain independently testable and may still expose more detailed operations.",
+    "Boot starts power, checks storage and then starts a display. If storage fails, stop before starting the display and release power acquired by this request. A second boot should start from a well-defined state.",
+    "A facade that catches every error and reports success conceals partial failures. Return the failed stage and cleanup status. Keep business rules in the relevant subsystem so the facade remains an orchestrator.",
+    "https://www.geeksforgeeks.org/system-design/facade-design-pattern-introduction/"
+  ],
+  [
+    "Music player",
+    "Separate track selection from playback. The playlist owns track order, a playback policy chooses a next track and a device adapter handles decoding and output. A session records current position and whether the device is paused, playing or stopped.",
+    "With tracks A,B,C and B playing at 45 seconds, pause and resume should preserve 45. Sequential next selects C. Repeat-one selects B and resets its position to zero. Neither policy should need to know the file format.",
+    "A completion callback from the previous track can race with a manual skip. Attach a playback generation number to each callback and ignore stale generations. Test next on an empty queue and removal of the current track.",
+    "https://www.geeksforgeeks.org/system-design/strategy-pattern-set-1/"
+  ],
+  [
+    "Composite",
+    "Represent both a single item and a group through a shared operation such as size(). A leaf returns its own contribution. A composite delegates to children and combines their results. For a tree with n nodes and height h, a recursive total visits O(n) nodes and uses O(h) call space.",
+    "A folder contains a 7 MB file and another folder holding 2 MB and 4 MB files. Evaluate the inner folder first to obtain 6 MB. The outer total is 13 MB.",
+    "A link back to a parent creates a cycle. Either restrict ownership to a tree or track visited identities. Decide whether two references to one file count as two visible entries or a single physical allocation.",
+    "https://www.geeksforgeeks.org/system-design/composite-method-software-design-pattern/"
+  ],
+  [
+    "Template Method",
+    "A template method fixes the order of an algorithm and exposes selected steps as extension points. Required steps are abstract operations. Optional hooks have safe defaults. The common method owns validation and cleanup so every implementation follows the same lifecycle.",
+    "A file importer opens a source, reads three rows, validates and commits. CSV and JSON differ in parsing. If row two fails validation and the import is all-or-nothing, neither format should commit row one.",
+    "A hook that writes to storage before validation undermines the template. Pass only the resources a hook needs and test with an invalid middle row. Choose a strategy when several steps need to be changed independently at runtime.",
+    "https://www.geeksforgeeks.org/system-design/template-method-design-pattern/"
+  ],
+  [
+    "Virtual, protection and remote proxies",
+    "A proxy presents a familiar operation while controlling access to another object. A virtual proxy creates a heavy target on demand, a protection proxy checks permissions and a remote proxy marshals a call across a network. The same interface can hide very different costs.",
+    "Opening a list of 100 reports need not load 100 PDFs. Delay loading until a report is opened and verify the viewer’s permission before serving even a cached copy. Three views of a single cached report may require one download.",
+    "A remote call can time out after the server completes it. Expose cancellation and failure in the contract, and avoid silently retrying non-repeatable writes. Include permission scope when defining cache keys.",
+    "https://www.geeksforgeeks.org/system-design/proxy-design-pattern/"
+  ],
+  [
+    "Chain of Responsibility",
+    "Arrange handlers in a deliberate order. Each handler can consume a request, transform the remainder or pass it unchanged. Decide which outcome ends the chain. A cash dispenser needs an exact plan before it makes any irreversible change.",
+    "For ₹350 with enough ₹100 and ₹50 notes, the first handler proposes three hundreds and passes ₹50. The next supplies one fifty. For ₹370 a remainder of ₹20 survives. Reject the plan before dispensing anything.",
+    "Greedy selection can miss a valid plan with unusual denominations. With units 4 and 3, a target of 6 needs two threes. A greedy four leaves an impossible remainder. Use a search when the available denominations require it.",
+    "https://www.geeksforgeeks.org/system-design/chain-responsibility-design-pattern/"
+  ],
+  [
+    "Payment gateway",
+    "Define a payment port with explicit results for approved, declined and pending. Each provider adapter translates its response into those states. Keep transaction identity, currency and amount in the domain object and record transitions before publishing a paid event.",
+    "A bank accepts ₹800 but the connection closes before the reply. Preserve the attempt ID and leave the payment pending. A later provider confirmation can move it to paid. A repeated confirmation should leave the balance unchanged.",
+    "Treating every timeout as a decline invites a second charge. Reconcile unknown outcomes using the provider’s reference and idempotency support. Test duplicate callbacks, late declines and successful authorization followed by failed capture.",
+    "https://www.geeksforgeeks.org/system-design/adapter-pattern/"
+  ],
+  [
+    "Discount and coupon engine",
+    "Separate eligibility from calculation and define an explicit order for applying discounts. A rule should read an immutable quote and produce a named adjustment. Return the adjustment list with the final price so customer support can reconstruct the result.",
+    "Start with ₹1,000. Applying 10% first and then subtracting ₹100 leaves ₹800. Subtracting ₹100 first and then applying 10% leaves ₹810. The ₹10 difference comes entirely from the base used for the percentage.",
+    "Define when to round, which discounts can stack, and whether a minimum-spend rule sees the original or discounted amount. Reserve limited-use coupons atomically at checkout so two concurrent orders cannot redeem the last use.",
+    "https://www.geeksforgeeks.org/system-design/strategy-pattern-set-1/"
+  ],
+  [
+    "Bridge",
+    "Use a bridge when two dimensions of a design evolve independently. The high-level object implements user-facing operations and delegates primitives to an implementation interface supplied at construction. New variants on either side can reuse existing variants on the other.",
+    "Three vehicle types and four engine implementations create twelve combinations. A bridge can represent these with three vehicle implementations and four engine implementations. Adding a fifth compatible engine then needs one new implementation and compatibility tests.",
+    "The arithmetic assumes the dimensions really are independent. If a vehicle needs a capability some engines cannot supply, enforce compatibility at construction. An expanding set of type checks inside drive() suggests the interface needs redesign.",
+    "https://www.geeksforgeeks.org/system-design/bridge-design-pattern/"
+  ],
+  [
+    "Quick commerce inventory",
+    "Distinguish stock physically on hand from stock reserved for open orders. Available quantity is on hand minus active reservations, adjusted for any safety buffer. A reservation holds a specific store and item until payment, cancellation or expiry.",
+    "A store has five cartons and two reserved. Two customers request two each. The first atomic claim raises reserved to four, leaving one available. The second must fail or be routed to another store. Dispatch reduces both reserved and physical stock by two.",
+    "An expiry worker can race with checkout. Allow exactly one transition from held to either confirmed or expired using a version check. Repeating a release should never increase available stock twice.",
+    "https://www.geeksforgeeks.org/system-design/what-is-low-level-design-or-lld-learn-system-design/"
+  ],
+  [
+    "Matching and chat",
+    "A match is a relationship between two distinct people. Store directed expressions of interest separately. When both directions are present, create one canonical pair using the smaller user ID first. Conversation creation can subscribe to that committed match.",
+    "Users 8 and 3 simultaneously like each other. Both handlers might try to create a match. A unique constraint on the ordered pair (3,8) allows a single match and a stable conversation ID, even if the event is delivered twice.",
+    "A match made yesterday does not grant permanent permission to send. Check blocks and membership at send time. Test out-of-order likes, duplicate events and a block arriving before a queued message reaches the recipient.",
+    "https://www.geeksforgeeks.org/system-design/event-driven-architecture-system-design/"
+  ],
+  [
+    "Builder, director and step builder",
+    "A builder separates the steps of constructing a complex value from the finished value. A director supplies a named recipe for a common configuration. A step builder returns a different interface after each required step so incomplete objects are difficult to construct.",
+    "A request must have a method and a destination. Start with a builder exposing method(), then expose destination(), then optional headers and build(). A standard download recipe can fill in GET and a timeout. The final request owns a copy of its headers.",
+    "Ordering alone cannot establish that a URL is valid or that two fields are compatible. Validate cross-field constraints when building. For two required values and no configuration, a simple constructor may communicate the contract better.",
+    "https://www.geeksforgeeks.org/system-design/builder-design-pattern/"
+  ],
+  [
+    "Iterator",
+    "An iterator keeps traversal position separate from the underlying container. Two iterators can walk the same collection at different speeds. The contract specifies how to detect the end, how to advance, and which mutations make a stored position invalid.",
+    "Two playlist cursors start at A in A,B,C. Advance the first twice and the second once. They now point to C and B independently. Remove A while both are active. A snapshot iterator would preserve both original positions.",
+    "A C++ vector reallocation invalidates its iterators. A safe custom design can reject access after a version change or iterate a snapshot. Snapshots cost extra memory while a live view needs an explicit mutation policy.",
+    "https://www.geeksforgeeks.org/system-design/iterator-pattern/"
+  ],
+  [
+    "Flyweight",
+    "Split the state of many similar objects into immutable shared data and per-instance data. A flyweight factory looks up shared objects by a complete identity key. Each caller supplies changing context such as position, tint or scale when drawing.",
+    "A scene has 1,000 trees and four distinct textures of 2 MB each. Copying a texture per tree would cost 2,000 MB. Sharing four costs 8 MB plus references and placement records. Drawing still visits every tree.",
+    "Accidentally storing coordinates on the shared texture moves all its users together. Include rendering options that change texture identity in the key. Limit the pool or use weak ownership when unused resources must be released.",
+    "https://www.geeksforgeeks.org/system-design/flyweight-design-pattern/"
+  ],
+  [
+    "Shared expenses and settlement",
+    "Keep expenses as original records and derive one net balance per person. Add the amount each person paid and subtract what they owe. The balances must sum to zero. Settlement transfers reduce positive and negative balances by the same amount.",
+    "A pays ₹900 for A, B and C equally. Their balances become +600, −300, −300. B then pays ₹300 for B and C equally. The balances become +600, −150, −450. B pays A ₹150 and C pays A ₹450.",
+    "For an uneven split, assign leftover paise deterministically and keep the original shares for audit. Matching creditors to debtors gives a valid settlement, but a greedy order need not minimize the number of transfers.",
+    "https://www.geeksforgeeks.org/system-design/what-is-low-level-design-or-lld-learn-system-design/"
+  ],
+  [
+    "State and vending machines",
+    "Represent each state by the events it accepts and the state that follows each event. State objects can own the transition rules while the machine owns credit and inventory. Write down what must still be true after an invalid event or a hardware failure.",
+    "A snack costs ₹30. After ₹20 the machine is accepting funds. Another ₹10 enables dispensing. A successful delivery consumes one unit and resets credit. A jam should preserve an outstanding refund or retry claim instead of reporting a sale.",
+    "An unexpected second dispense event must not reduce stock again. Test every event in each state, including cancel during delivery and a repeated sensor signal. Small machines can use an explicit transition table instead of separate classes.",
+    "https://www.geeksforgeeks.org/system-design/state-design-pattern/"
+  ],
+  [
+    "Tic-tac-toe board invariants",
+    "Keep the match responsible for turns and the board responsible for legal cell updates. A legal move changes exactly one empty cell, alternates the player unless the game ends, and checks victory before declaring a draw. Only lines crossing the new cell can become winning lines.",
+    "X takes the upper left, O the middle left, X the upper middle, O the centre and X the upper right. X wins along the top row. A sixth move is invalid even though four cells remain empty.",
+    "For an n by n board requiring a full line, add +1 for X and −1 for O to row, column and relevant diagonal counters. An absolute total of n wins. Keep the occupancy grid to reject duplicates.",
+    "https://www.geeksforgeeks.org/system-design/what-is-low-level-design-or-lld-learn-system-design/"
+  ],
+  [
+    "Snakes and ladders",
+    "Separate random input from board rules. A turn obtains a die roll, computes a candidate square, applies the finishing rule and follows any configured jump. Inject a deterministic die for tests. The game controller decides whose turn follows.",
+    "A piece starts on 15. Rolling 3 lands on 18, where a ladder takes it to 41. A subsequent roll of 5 reaches a snake at 46 and returns it to 12. With an exact-finish rule, 98 plus 4 stays at 98.",
+    "Specify whether jumps can chain. If they can, reject cycles when loading the board or detect revisits during a move. Otherwise a ladder from 18 to 41 and a snake back to 18 can freeze a turn.",
+    "https://www.geeksforgeeks.org/system-design/what-is-low-level-design-or-lld-learn-system-design/"
+  ],
+  [
+    "Mediator",
+    "A mediator owns the rules of interaction so peers can communicate without holding references to every other participant. In a chat room, participants submit messages to the room, which checks membership and selects recipients. The individual client still decides how to display a message.",
+    "Four people share a room. A broadcast from A should reach B, C and D once each under a no-echo policy. If D leaves, the next broadcast has two recipients. A direct message to B should trigger only one delivery.",
+    "Snapshot recipients when defining a broadcast and recheck permissions before delayed delivery. Avoid growing one coordinator that also stores messages, filters content and formats notifications. Those policies can be separate collaborators.",
+    "https://www.geeksforgeeks.org/system-design/mediator-design-pattern/"
+  ],
+  [
+    "Prototype",
+    "A prototype starts a new object by copying a configured instance. A polymorphic clone operation preserves the concrete type even when the caller has only a base reference. Define which fields need independent copies and which can be shared safely.",
+    "Clone a player template twice. Both clones can share an immutable sprite asset. Each must have its own inventory and unique ID. Remove a potion from the first clone and check that the second clone and original still own theirs.",
+    "Deep copying an entire graph can duplicate shared resources or recurse through cycles. Keep a table of previously copied identities for graph cloning. Leave external handles out of the copy contract unless the resource has a defined duplication operation.",
+    "https://www.geeksforgeeks.org/system-design/prototype-design-pattern/"
+  ],
+  [
+    "Chess • pieces and move validation",
+    "Separate geometric movement from full legality. A rook understands straight lines, the board knows blockers and ownership, and the match checks whether the move exposes the moving side’s king. Validate on temporary state before committing to history.",
+    "A white king is on e1, a white rook on e2 and an opposing rook on e8 with an otherwise clear e-file. The move e2 to d2 is geometrically valid but exposes the king. Reject it and leave the original position and turn untouched.",
+    "Undo must restore more than piece locations. Include castling rights, en passant state and the move counters. Derive attacks carefully so checking king safety does not recursively invoke the same full move validator.",
+    "https://www.geeksforgeeks.org/system-design/what-is-low-level-design-or-lld-learn-system-design/"
+  ],
+  [
+    "Visitor",
+    "A visitor adds an operation to a family of element types. Each element implements accept and passes its own concrete type to a visit overload. The runtime choice of element followed by the choice of visitor implementation produces double dispatch.",
+    "A drawing contains two circles of radius 1 and a rectangle measuring 2 by 3. An area visitor accumulates 2π + 6. A separate export visitor emits three shape records. Both traverse the same drawing without changing storage.",
+    "Introducing a triangle forces existing visitors to handle it. This works best for stable element types and frequently added operations. Keep traversal ownership explicit to prevent both a visitor and a composite from walking the same children twice.",
+    "https://www.geeksforgeeks.org/system-design/visitor-design-pattern/"
+  ],
+  [
+    "Memento",
+    "The originator creates and restores a snapshot of its private state. The caretaker decides when to store or discard snapshots without interpreting their contents. A snapshot represents one consistent instant, including any cursor or selection needed to reproduce the visible result.",
+    "An editor holds ABC with the cursor after B. Save a snapshot, insert X to obtain ABXC and move to the end. Restoring should return ABC with the cursor after B. Undoing just the text would leave the next insertion in the wrong place.",
+    "One hundred independent copies of a 10 MB document need roughly 1 GB. A persistent tree can share unchanged branches. For mutable data, verify that editing today cannot modify yesterday’s snapshot.",
+    "https://www.geeksforgeeks.org/system-design/memento-design-pattern/"
+  ],
+  [
+    "Null Object and anti-patterns",
+    "A null object is a deliberate implementation whose neutral behavior satisfies a contract. It lets a caller use an optional capability without repeated presence checks. Distinguish the valid absence of a capability from a required dependency failing to start.",
+    "A development build can inject a silent trace sink. Calling record three times leaves program output unchanged. Replace it with a counting sink in a test and assert that three events were offered. Both implement the same diagnostics interface.",
+    "A silent payment gateway or mandatory audit writer would violate the caller’s expectation of a durable effect. Fail explicitly for missing required dependencies. Watch for classes that implement most methods as no-ops because the interface is too broad.",
+    "https://www.geeksforgeeks.org/system-design/solid-principle-in-programming-understand-with-real-life-examples/"
+  ],
+  [
+    "Practicum • image editor",
+    "Keep the original image, a sequence of edit operations and a derived preview. A filter describes a transformation and its settings. The editor owns ordering, undo and invalidation. A renderer can use a smaller image for interactive previews and replay operations at full resolution for export.",
+    "Take a grayscale value of 100. Adding 20 and then doubling gives 240. Doubling first and adding 20 gives 220. Both previews use the same operations. Their order must be part of the history and the cache identity.",
+    "Reversing a clipped brightness change loses data. Adding 20 to 250 clips to 255 and subtracting 20 gives 235. Rebuild from an original or checkpoint for accurate undo. Discard late previews from previous edit versions.",
+    "https://www.geeksforgeeks.org/system-design/command-pattern/"
+  ],
+  [
+    "Practicum • sorting context",
+    "A sorting context separates algorithm choice from the comparison rule. A valid C++ comparator defines a strict weak ordering. In particular, an item cannot compare less than itself. Decide whether equivalent values should keep their input order or use an explicit second key.",
+    "Sort three records A(70), B(90), C(70) by descending marks. A stable sort gives B,A,C. Adding descending ID as a second key gives B,C,A. These answer different requirements despite producing the same sequence of marks.",
+    "Using greater-than-or-equal for descending order makes equal records precede each other. Check compare(x,x), transitivity on triples and repeated keys. Benchmark the strategy on representative input only after the ordering contract holds.",
+    "https://www.geeksforgeeks.org/system-design/strategy-pattern-set-1/"
+  ],
+  [
+    "Hackathon • ride dispatch",
+    "Split dispatch into candidate discovery, ranking, temporary offers and acceptance. A distance estimate helps choose whom to contact. A claim on both the ride and driver establishes the assignment. Keep a version or token for each offer so old replies cannot win a newer round.",
+    "Driver D receives offers for rides A and B. Both see D as idle. If A commits the first conditional claim, B must detect the failure and try another driver. Expiring B’s offer should leave A’s assignment intact.",
+    "Use one transaction for related claims when possible. Otherwise define how to release a partial reservation and retry safely. Test simultaneous acceptance, expiry during acceptance and a duplicate reply after the driver has started the trip.",
+    "https://www.geeksforgeeks.org/system-design/state-design-pattern/"
+  ],
+  [
+    "Interpreter • expression trees",
+    "An interpreter represents each grammar rule with a node whose evaluation returns a value. Leaves supply literals or look up variables in a context. Internal nodes evaluate children and combine results. The parser is responsible for encoding precedence and associativity into the tree.",
+    "For x + 3 × 4 with x equal to 2, build addition at the root with multiplication as the right child. That child yields 12 and the root yields 14. Parentheses in (x + 3) × 4 instead place multiplication at the root and yield 20.",
+    "An unknown variable should produce an explicit diagnostic. Limit nesting and total nodes for large inputs. For an ordinary tree with n nodes and height h, a direct evaluator takes O(n) time and O(h) call stack space.",
+    "https://www.geeksforgeeks.org/system-design/visitor-design-pattern/"
+  ]
+]

@@ -1,0 +1,308 @@
+Track,Lesson,Topic,New words,Related reading on GeeksforGeeks
+Operating systems,1,Kernel and system calls,108,https://www.geeksforgeeks.org/operating-systems/introduction-of-system-call/
+Operating systems,2,"Processes, threads and PCB",105,https://www.geeksforgeeks.org/operating-systems/process-control-block-in-os/
+Operating systems,3,States and context switches,100,https://www.geeksforgeeks.org/operating-systems/states-of-a-process-in-operating-systems/
+Operating systems,4,"Fork, exec and copy-on-write",101,https://www.geeksforgeeks.org/operating-systems/copy-on-write/
+Operating systems,5,FCFS and shortest job first,100,https://www.geeksforgeeks.org/operating-systems/cpu-scheduling-in-operating-systems/
+Operating systems,6,Round robin and preemption,105,https://www.geeksforgeeks.org/operating-systems/round-robin-scheduling-in-operating-system/
+Operating systems,7,"Priority, aging and multilevel feedback",100,https://www.geeksforgeeks.org/operating-systems/starvation-and-aging-in-operating-systems/
+Operating systems,8,IPC and bounded pipes,108,https://www.geeksforgeeks.org/operating-systems/inter-process-communication-ipc/
+Operating systems,9,Race conditions and atomic increments,99,https://www.geeksforgeeks.org/operating-systems/race-condition-in-operating-systems/
+Operating systems,10,"Mutexes, spinlocks and semaphores",102,https://www.geeksforgeeks.org/operating-systems/mutex-vs-semaphore/
+Operating systems,11,Condition variables and producer–consumer,102,https://www.geeksforgeeks.org/c/producer-consumer-problem-in-c/
+Operating systems,12,"Readers, writers and fairness",98,https://www.geeksforgeeks.org/operating-systems/readers-writers-problem-set-1-introduction-and-readers-preference-solution/
+Operating systems,13,Deadlock and safe allocation,108,https://www.geeksforgeeks.org/operating-systems/bankers-algorithm-in-operating-system-2/
+Operating systems,14,Paging and translation,105,https://www.geeksforgeeks.org/operating-systems/paging-in-operating-system/
+Operating systems,15,TLB and multi-level tables,104,https://www.geeksforgeeks.org/operating-systems/translation-lookaside-buffer-tlb-in-paging/
+Operating systems,16,Page replacement • FIFO vs LRU,108,https://www.geeksforgeeks.org/operating-systems/page-replacement-algorithms-in-operating-systems/
+Operating systems,17,Demand paging and thrashing,102,https://www.geeksforgeeks.org/operating-systems/virtual-memory-in-operating-system/
+Operating systems,18,Segmentation and fragmentation,105,https://www.geeksforgeeks.org/operating-systems/segmentation-in-operating-system/
+Operating systems,19,"Files, directories, inodes and links",106,https://www.geeksforgeeks.org/operating-systems/unix-file-system/
+Operating systems,20,Disk scheduling and seek time,103,https://www.geeksforgeeks.org/operating-systems/disk-scheduling-algorithms/
+Operating systems,21,"Interrupts, DMA and buffering",104,https://www.geeksforgeeks.org/computer-organization-architecture/direct-memory-access-dma-controller-in-computer-architecture/
+Operating systems,22,Crash recovery and journaling,105,https://www.geeksforgeeks.org/operating-systems/journaling-or-write-ahead-logging/
+Operating systems,23,Virtual machines and containers,103,https://www.geeksforgeeks.org/computer-networks/operating-system-based-virtualization/
+Operating systems,24,Amdahl’s law and parallelism,101,https://www.geeksforgeeks.org/computer-organization-architecture/computer-organization-amdahls-law-and-its-proof/
+DBMS,1,ER modeling and cardinality,104,https://www.geeksforgeeks.org/dbms/introduction-of-er-model/
+DBMS,2,"Keys, uniqueness and foreign keys",106,https://www.geeksforgeeks.org/dbms/types-of-keys-in-relational-model-candidate-super-primary-alternate-and-foreign/
+DBMS,3,Functional dependencies and closure,107,https://www.geeksforgeeks.org/dbms/functional-dependency-and-attribute-closure/
+DBMS,4,"1NF, 2NF, 3NF and BCNF",103,https://www.geeksforgeeks.org/dbms/normal-forms-in-dbms/
+DBMS,5,4NF and lossless decomposition,99,https://www.geeksforgeeks.org/dbms/lossless-decomposition-in-dbms/
+DBMS,6,Relational algebra and SQL filtering,101,https://www.geeksforgeeks.org/dbms/basic-operators-in-relational-algebra-2/
+DBMS,7,NULL and three-valued logic,103,https://www.geeksforgeeks.org/sql/sql-is-null-operator/
+DBMS,8,"Inner, outer and cross joins",110,https://www.geeksforgeeks.org/sql/sql-join-set-1-inner-left-right-and-full-joins/
+DBMS,9,"Grouping, HAVING and aggregates",102,https://www.geeksforgeeks.org/sql/sql-having-clause-with-examples/
+DBMS,10,"CTEs, subqueries and EXISTS",106,https://www.geeksforgeeks.org/sql/cte-in-sql/
+DBMS,11,Window functions and ties,102,https://www.geeksforgeeks.org/sql/window-functions-in-sql/
+DBMS,12,B+ trees and clustered indexes,112,https://www.geeksforgeeks.org/dbms/introduction-of-b-tree/
+DBMS,13,Composite indexes and EXPLAIN,104,https://www.geeksforgeeks.org/mysql/mysql-create-index-statement/
+DBMS,14,Join algorithms and cost,105,https://www.geeksforgeeks.org/dbms/difference-between-hash-join-and-sort-merge-join/
+DBMS,15,ACID and rollback,97,https://www.geeksforgeeks.org/dbms/acid-properties-in-dbms/
+DBMS,16,Isolation and lost updates,102,https://www.geeksforgeeks.org/dbms/concurrency-control-in-dbms/
+DBMS,17,"Schedules, serializability and two-phase locking",104,https://www.geeksforgeeks.org/dbms/lock-based-concurrency-control-protocol-in-dbms/
+DBMS,18,"MVCC, snapshots and vacuum",105,https://www.geeksforgeeks.org/dbms/what-is-multi-version-concurrency-control-mvcc-in-dbms/
+DBMS,19,"WAL, checkpoints and recovery",103,https://www.geeksforgeeks.org/dbms/log-based-recovery-in-dbms/
+DBMS,20,"Replication, partitioning and NoSQL",104,https://www.geeksforgeeks.org/dbms/data-replication-in-dbms/
+Networks,1,"OSI, TCP/IP and encapsulation",105,https://www.geeksforgeeks.org/computer-networks/open-systems-interconnection-model-osi/
+Networks,2,"Throughput, latency and jitter",100,https://www.geeksforgeeks.org/computer-networks/computer-network-quality-of-service-and-multimedia/
+Networks,3,"Ethernet switches, ARP and VLANs",109,https://www.geeksforgeeks.org/computer-networks/virtual-lan-vlan/
+Networks,4,"IPv4, subnetting and CIDR",102,https://www.geeksforgeeks.org/computer-networks/introduction-to-subnetting/
+Networks,5,IPv6 and longest-prefix match,108,https://www.geeksforgeeks.org/computer-networks/longest-prefix-matching-in-routers/
+Networks,6,"DHCP, NAT and ports",102,https://www.geeksforgeeks.org/computer-networks/network-address-translation-nat/
+Networks,7,DNS recursion and caching,109,https://www.geeksforgeeks.org/computer-networks/domain-name-system-dns-in-application-layer/
+Networks,8,"Static routes, OSPF and BGP",101,https://www.geeksforgeeks.org/computer-networks/open-shortest-path-first-ospf-protocol-states/
+Networks,9,"ICMP, TTL and traceroute",107,https://www.geeksforgeeks.org/computer-networks/internet-control-message-protocol-icmp/
+Networks,10,MTU and fragmentation,105,https://www.geeksforgeeks.org/computer-networks/fragmentation-network-layer/
+Networks,11,"UDP, checksums and real-time traffic",106,https://www.geeksforgeeks.org/computer-networks/user-datagram-protocol-udp/
+Networks,12,"TCP handshake, sequence and close",102,https://www.geeksforgeeks.org/computer-networks/tcp-3-way-handshake-process/
+Networks,13,Sliding windows and flow control,104,https://www.geeksforgeeks.org/computer-networks/tcp-connection-establishment/
+Networks,14,Congestion control and retransmission,103,https://www.geeksforgeeks.org/computer-networks/congestion-control-in-computer-networks/
+Networks,15,"HTTP methods, status and caching",103,https://www.geeksforgeeks.org/html/what-is-http/
+Networks,16,HTTPS and TLS handshakes,106,https://www.geeksforgeeks.org/html/explain-working-of-https/
+Networks,17,"HTTP/2, HTTP/3 and QUIC",103,https://www.geeksforgeeks.org/javascript/quic-protocol/
+Networks,18,"WebSockets, polling and SSE",107,https://www.geeksforgeeks.org/computer-networks/what-are-long-polling-websockets-server-sent-events-sse-and-comet/
+Networks,19,Wi-Fi contention and VPN routing,111,https://www.geeksforgeeks.org/computer-networks/what-is-vpn-how-it-works-types-of-vpn/
+OOP,1,"Classes, objects and identity",106,https://www.geeksforgeeks.org/cpp/c-classes-and-objects/
+OOP,2,Encapsulation and invariants,103,https://www.geeksforgeeks.org/cpp/encapsulation-in-cpp/
+OOP,3,Abstraction and interfaces,106,https://www.geeksforgeeks.org/cpp/abstraction-in-cpp/
+OOP,4,Inheritance and substitution,110,https://www.geeksforgeeks.org/cpp/inheritance-in-c/
+OOP,5,"Association, aggregation and composition",105,https://www.geeksforgeeks.org/cpp/object-composition-delegation-in-c-with-examples/
+OOP,6,"Overloading, overriding and binding",109,https://www.geeksforgeeks.org/cpp/function-overriding-in-cpp/
+OOP,7,Virtual destructors and object slicing,110,https://www.geeksforgeeks.org/cpp/pure-virtual-destructor-c/
+OOP,8,"Constructors, lifetime and RAII",109,https://www.geeksforgeeks.org/cpp/constructors-c/
+OOP,9,"Copy, move and value semantics",109,https://www.geeksforgeeks.org/cpp/move-constructors-in-c-with-examples/
+OOP,10,"Static, final, const and immutability",110,https://www.geeksforgeeks.org/cpp/const-keyword-in-cpp/
+OOP,11,"Generics, templates and polymorphism",107,https://www.geeksforgeeks.org/cpp/templates-cpp/
+OOP,12,Exceptions and strong guarantees,109,https://www.geeksforgeeks.org/cpp/exception-handling-c/
+OOP,13,Multiple inheritance and the diamond,106,https://www.geeksforgeeks.org/cpp/multiple-inheritance-in-c/
+Computer architecture,1,"Binary, hex and two’s complement",102,https://www.geeksforgeeks.org/digital-logic/difference-between-1s-complement-representation-and-2s-complement-representation-technique/
+Computer architecture,2,Boolean logic and adders,111,https://www.geeksforgeeks.org/digital-logic/combinational-and-sequential-circuits/
+Computer architecture,3,Floating point and precision,106,https://www.geeksforgeeks.org/digital-logic/introduction-of-floating-point-representation/
+Computer architecture,4,"ISA, registers and addressing",109,https://www.geeksforgeeks.org/computer-organization-architecture/addressing-modes-1/
+Computer architecture,5,Instruction cycles and CPI,108,https://www.geeksforgeeks.org/computer-organization-architecture/different-instruction-cycles/
+Computer architecture,6,Pipelining and hazards,107,https://www.geeksforgeeks.org/computer-organization-architecture/computer-organization-and-architecture-pipelining-set-2-dependencies-and-data-hazard/
+Computer architecture,7,Branch prediction,107,https://www.geeksforgeeks.org/computer-organization-architecture/branch-prediction-in-pentium/
+Computer architecture,8,"Caches, locality and associativity",109,https://www.geeksforgeeks.org/computer-organization-architecture/cache-organization-set-1-introduction/
+Computer architecture,9,Memory hierarchy and AMAT,110,https://www.geeksforgeeks.org/computer-organization-architecture/memory-hierarchy-design-and-its-characteristics/
+Computer architecture,10,"Coherence, atomics and false sharing",112,https://www.geeksforgeeks.org/operating-systems/cache-coherence/
+Computer architecture,11,Endianness and byte order,113,https://www.geeksforgeeks.org/dsa/little-and-big-endian-mystery/
+Generative AI,1,Plan a GenAI project,104,https://www.geeksforgeeks.org/artificial-intelligence/generative-ai-tutorial/
+Generative AI,2,From tokens to generation,99,https://www.geeksforgeeks.org/artificial-intelligence/large-language-model-llm/
+Generative AI,3,Where LangChain fits,104,https://www.geeksforgeeks.org/artificial-intelligence/introduction-to-langchain/
+Generative AI,4,"Messages, models and composition",101,https://www.geeksforgeeks.org/artificial-intelligence/chatprompttemplate-in-langchain/
+Generative AI,5,Select a model and embed text,98,https://www.geeksforgeeks.org/machine-learning/embeddings-in-machine-learning/
+Generative AI,6,Prompt templates and few-shot examples,102,https://www.geeksforgeeks.org/artificial-intelligence/few-shot-prompting/
+Generative AI,7,Structured output and schemas,106,https://www.geeksforgeeks.org/python/introduction-to-python-pydantic-library/
+Generative AI,8,Output parsers and repair,104,https://www.geeksforgeeks.org/artificial-intelligence/output-parsers-in-langchain/
+Generative AI,9,Chains and data contracts,107,https://www.geeksforgeeks.org/artificial-intelligence/sequential-chains-in-langchain/
+Generative AI,10,Runnable sequences and batches,105,https://www.geeksforgeeks.org/artificial-intelligence/langchain/
+Generative AI,11,"Parallelism, passthrough and branching",101,https://www.geeksforgeeks.org/artificial-intelligence/langchain/
+Generative AI,12,Document loading and provenance,106,https://www.geeksforgeeks.org/blogs/how-to-build-rag-pipelines-for-llm-projects/
+Generative AI,13,Chunking and overlap,99,https://www.geeksforgeeks.org/artificial-intelligence/chunking-strategies/
+Generative AI,14,Vector stores and indexing,104,https://www.geeksforgeeks.org/artificial-intelligence/vector-stores-in-langchain/
+Generative AI,15,Retrievers and reranking,99,https://www.geeksforgeeks.org/data-science/boosting-llm-accuracy-using-reranking/
+Generative AI,16,Retrieval-augmented generation,103,https://www.geeksforgeeks.org/nlp/rag-architecture/
+Generative AI,17,Build a transcript assistant,106,https://www.geeksforgeeks.org/artificial-intelligence/rag-with-langchain/
+Generative AI,18,Design a tool interface,106,https://www.geeksforgeeks.org/artificial-intelligence/agents-and-tools-in-langchain/
+Generative AI,19,Tool calling protocol,107,https://www.geeksforgeeks.org/artificial-intelligence/agents-and-tools-in-langchain/
+Generative AI,20,An end-to-end assistant,109,https://www.geeksforgeeks.org/artificial-intelligence/building-ai-agents-using-langchain-and-langgraph/
+Generative AI,21,Local inference with Ollama,109,https://www.geeksforgeeks.org/artificial-intelligence/what-is-ollama/
+Agentic AI,1,Define an agent’s job,110,https://www.geeksforgeeks.org/artificial-intelligence/agentic-ai/
+Agentic AI,2,Build an engineering roadmap,105,https://www.geeksforgeeks.org/artificial-intelligence/who-is-an-agentic-ai-developer/
+Agentic AI,3,"LLM, workflow or agent",107,https://www.geeksforgeeks.org/artificial-intelligence/agentic-ai-architecture/
+Agentic AI,4,"State, tools and policy",104,https://www.geeksforgeeks.org/artificial-intelligence/ai-agent-architectures/
+Agentic AI,5,Async Python for tool I/O,106,https://www.geeksforgeeks.org/python/asyncio-in-python/
+Agentic AI,6,Typed state with Pydantic,104,https://www.geeksforgeeks.org/python/introduction-to-python-pydantic-library/
+Agentic AI,7,Single-agent execution,111,https://www.geeksforgeeks.org/artificial-intelligence/react-reasoning-acting-prompting/
+Agentic AI,8,Multi-agent collaboration,110,https://www.geeksforgeeks.org/artificial-intelligence/multi-agent-system-in-ai/
+Agentic AI,9,Why use LangGraph?,109,https://www.geeksforgeeks.org/machine-learning/what-is-langgraph/
+Agentic AI,10,"Nodes, reducers and edges",109,https://www.geeksforgeeks.org/machine-learning/what-is-langgraph/
+Agentic AI,11,Sequential graphs,110,https://www.geeksforgeeks.org/machine-learning/what-is-langgraph/
+Agentic AI,12,Parallel graphs and barriers,112,https://www.geeksforgeeks.org/machine-learning/what-is-langgraph/
+Agentic AI,13,Conditional routing,110,https://www.geeksforgeeks.org/machine-learning/what-is-langgraph/
+Agentic AI,14,Iterative graphs,108,https://www.geeksforgeeks.org/machine-learning/what-is-langgraph/
+Agentic AI,15,Build a chat node,108,https://www.geeksforgeeks.org/artificial-intelligence/ai-agent-memory/
+Agentic AI,16,Checkpoints and resumption,108,https://www.geeksforgeeks.org/machine-learning/what-is-langgraph/
+Agentic AI,17,Streaming state and tokens,105,https://www.geeksforgeeks.org/machine-learning/what-is-langgraph/
+Agentic AI,18,Thread identity and isolation,108,https://www.geeksforgeeks.org/artificial-intelligence/ai-agent-memory/
+Agentic AI,19,Durable stores and long-term memory,109,https://www.geeksforgeeks.org/artificial-intelligence/ai-agent-memory/
+Agentic AI,20,Tracing with LangSmith,107,https://www.geeksforgeeks.org/nlp/introduction-to-langsmith/
+Agentic AI,21,Chatbot with approved tools,111,https://www.geeksforgeeks.org/artificial-intelligence/agents-and-tools-in-langchain/
+Agentic AI,22,Conversational RAG,106,https://www.geeksforgeeks.org/artificial-intelligence/rag-system-with-langchain-and-langgraph/
+Agentic AI,23,Human-in-the-loop approval,106,https://www.geeksforgeeks.org/artificial-intelligence/human-in-the-loop-hitl-decision-making/
+Agentic AI,24,"Deploy with Docker, CI and AWS",113,https://www.geeksforgeeks.org/devops/introduction-to-amazon-elastic-container-service-ecs/
+Agentic AI,25,Container services on Render,109,https://www.geeksforgeeks.org/system-design/how-to-design-a-microservices-architecture-with-docker-containers/
+Agentic AI,26,End-to-end chat architecture,105,https://www.geeksforgeeks.org/artificial-intelligence/agentic-ai-architecture/
+Agentic AI,27,"FastAPI model, chat and agent endpoints",106,https://www.geeksforgeeks.org/python/fastapi-architecture/
+Agentic AI,28,Trip planner with hard constraints,103,https://www.geeksforgeeks.org/artificial-intelligence/building-ai-agents/
+Agentic AI,29,Model Context Protocol,108,https://www.geeksforgeeks.org/artificial-intelligence/model-context-protocol-mcp/
+Agentic AI,30,Multi-agent MCP boundaries,113,https://www.geeksforgeeks.org/artificial-intelligence/use-of-mcp-for-agent-workflow/
+Agentic AI,31,Subgraphs and state adapters,109,https://www.geeksforgeeks.org/machine-learning/what-is-langgraph/
+Agentic AI,32,AgentWriter editorial pipeline,108,https://www.geeksforgeeks.org/artificial-intelligence/building-a-multi-agent-ai-with-langgraph/
+Agentic AI,33,Guardrails across boundaries,107,https://www.geeksforgeeks.org/artificial-intelligence/what-are-ai-guardrails/
+Agentic AI,34,Supervisor and handoffs,106,https://www.geeksforgeeks.org/artificial-intelligence/multi-agent-system-in-ai/
+Agentic AI,35,Agent harness engineering,109,https://www.geeksforgeeks.org/software-engineering/introduction-to-modern-ai-native-developer-workflows/
+Agentic AI,36,Loop engineering and control,112,https://www.geeksforgeeks.org/artificial-intelligence/react-reasoning-acting-prompting/
+Agentic AI,37,Evaluate final answers and trajectories,100,https://www.geeksforgeeks.org/nlp/introduction-to-langsmith/
+Agentic AI,38,Model and tool gateways,115,https://www.geeksforgeeks.org/artificial-intelligence/agentic-ai-architecture/
+Agentic AI,39,Corrective RAG,107,https://www.geeksforgeeks.org/artificial-intelligence/corrective-retrieval-augmented-generation-crag/
+Agentic AI,40,Self-reflective RAG,113,https://www.geeksforgeeks.org/artificial-intelligence/self-rag-retrieval-augmented-generation/
+Agentic AI,41,Self-correcting agents,106,https://www.geeksforgeeks.org/artificial-intelligence/building-ai-agents/
+Agentic AI,42,Agentic retrieval and query planning,113,https://www.geeksforgeeks.org/artificial-intelligence/what-is-agentic-rag/
+Agentic AI,43,Forward-deployed engineering roadmap,114,https://www.geeksforgeeks.org/artificial-intelligence/who-is-an-agentic-ai-developer/
+Agentic AI,44,From requirements to acceptance tests,107,https://www.geeksforgeeks.org/machine-learning/precision-and-recall-in-machine-learning/
+Agentic AI,45,CloudOps incident assistant,109,https://www.geeksforgeeks.org/nlp/introduction-to-langsmith/
+Agentic AI,46,GraphRAG and Neo4j,111,https://www.geeksforgeeks.org/artificial-intelligence/knowledge-graphs-using-langchain/
+Agentic AI,47,Multimodal RAG,107,https://www.geeksforgeeks.org/artificial-intelligence/multimodal-retrieval-augmented-generation-multimodal-rag/
+Agentic AI,48,Enterprise retrieval boundaries,111,https://www.geeksforgeeks.org/nlp/rag-architecture/
+Agentic AI,49,Sensitive-domain chatbot case study,113,https://www.geeksforgeeks.org/blogs/what-is-responsible-ai/
+Agentic AI,50,Production RAG with review and memory,113,https://www.geeksforgeeks.org/nlp/rag-architecture/
+Agentic AI,51,NeMo Guardrails and multi-agent policy,110,https://www.geeksforgeeks.org/artificial-intelligence/what-are-ai-guardrails/
+Model internals,1,Transformer attention and causal masking,112,https://www.geeksforgeeks.org/nlp/self-attention-in-nlp/
+Model internals,2,"Pretraining, instruction tuning and evaluation",110,https://www.geeksforgeeks.org/nlp/transfer-learning-and-fine-tuning-in-nlp/
+Model internals,3,"LoRA, PEFT and quantized bases",106,https://www.geeksforgeeks.org/deep-learning/fine-tuning-using-lora-and-qlora/
+Model internals,4,Preference optimization and DPO,110,https://www.geeksforgeeks.org/artificial-intelligence/large-language-model-llm/
+Low-level design,1,From requirements to objects,111,https://www.geeksforgeeks.org/system-design/what-is-low-level-design-or-lld-learn-system-design/
+Low-level design,2,Abstraction and encapsulation,108,https://www.geeksforgeeks.org/java/difference-between-inheritance-and-composition-in-java/
+Low-level design,3,Inheritance and polymorphism,118,https://www.geeksforgeeks.org/java/difference-between-inheritance-and-composition-in-java/
+Low-level design,4,UML class and sequence diagrams,118,https://www.geeksforgeeks.org/system-design/what-is-low-level-design-or-lld-learn-system-design/
+Low-level design,5,"SOLID I • SRP, OCP and LSP",117,https://www.geeksforgeeks.org/system-design/solid-principle-in-programming-understand-with-real-life-examples/
+Low-level design,6,"SOLID II • contracts, ISP and DIP",119,https://www.geeksforgeeks.org/system-design/dependency-injectiondi-design-pattern/
+Low-level design,7,Document editor,119,https://www.geeksforgeeks.org/system-design/composite-method-software-design-pattern/
+Low-level design,8,Strategy,107,https://www.geeksforgeeks.org/system-design/strategy-pattern-set-1/
+Low-level design,9,"Simple factory, Factory Method and Abstract Factory",116,https://www.geeksforgeeks.org/system-design/factory-method-for-designing-pattern/
+Low-level design,10,Singleton and thread safety,112,https://www.geeksforgeeks.org/system-design/singleton-design-pattern/
+Low-level design,11,Food delivery orders,122,https://www.geeksforgeeks.org/system-design/state-design-pattern/
+Low-level design,12,Observer,115,https://www.geeksforgeeks.org/system-design/observer-pattern-set-1-introduction/
+Low-level design,13,Decorator,111,https://www.geeksforgeeks.org/system-design/decorator-pattern/
+Low-level design,14,Notification engine,114,https://www.geeksforgeeks.org/system-design/event-driven-architecture-system-design/
+Low-level design,15,Command,119,https://www.geeksforgeeks.org/system-design/command-pattern/
+Low-level design,16,Adapter,110,https://www.geeksforgeeks.org/system-design/adapter-pattern/
+Low-level design,17,Facade,105,https://www.geeksforgeeks.org/system-design/facade-design-pattern-introduction/
+Low-level design,18,Music player,113,https://www.geeksforgeeks.org/system-design/strategy-pattern-set-1/
+Low-level design,19,Composite,118,https://www.geeksforgeeks.org/system-design/composite-method-software-design-pattern/
+Low-level design,20,Template Method,112,https://www.geeksforgeeks.org/system-design/template-method-design-pattern/
+Low-level design,21,"Virtual, protection and remote proxies",115,https://www.geeksforgeeks.org/system-design/proxy-design-pattern/
+Low-level design,22,Chain of Responsibility,111,https://www.geeksforgeeks.org/system-design/chain-responsibility-design-pattern/
+Low-level design,23,Payment gateway,108,https://www.geeksforgeeks.org/system-design/adapter-pattern/
+Low-level design,24,Discount and coupon engine,106,https://www.geeksforgeeks.org/system-design/strategy-pattern-set-1/
+Low-level design,25,Bridge,110,https://www.geeksforgeeks.org/system-design/bridge-design-pattern/
+Low-level design,26,Quick commerce inventory,111,https://www.geeksforgeeks.org/system-design/what-is-low-level-design-or-lld-learn-system-design/
+Low-level design,27,Matching and chat,112,https://www.geeksforgeeks.org/system-design/event-driven-architecture-system-design/
+Low-level design,28,"Builder, director and step builder",120,https://www.geeksforgeeks.org/system-design/builder-design-pattern/
+Low-level design,29,Iterator,112,https://www.geeksforgeeks.org/system-design/iterator-pattern/
+Low-level design,30,Flyweight,111,https://www.geeksforgeeks.org/system-design/flyweight-design-pattern/
+Low-level design,31,Shared expenses and settlement,113,https://www.geeksforgeeks.org/system-design/what-is-low-level-design-or-lld-learn-system-design/
+Low-level design,32,State and vending machines,120,https://www.geeksforgeeks.org/system-design/state-design-pattern/
+Low-level design,33,Tic-tac-toe board invariants,122,https://www.geeksforgeeks.org/system-design/what-is-low-level-design-or-lld-learn-system-design/
+Low-level design,34,Snakes and ladders,117,https://www.geeksforgeeks.org/system-design/what-is-low-level-design-or-lld-learn-system-design/
+Low-level design,35,Mediator,115,https://www.geeksforgeeks.org/system-design/mediator-design-pattern/
+Low-level design,36,Prototype,119,https://www.geeksforgeeks.org/system-design/prototype-design-pattern/
+Low-level design,37,Chess • pieces and move validation,114,https://www.geeksforgeeks.org/system-design/what-is-low-level-design-or-lld-learn-system-design/
+Low-level design,38,Visitor,116,https://www.geeksforgeeks.org/system-design/visitor-design-pattern/
+Low-level design,39,Memento,116,https://www.geeksforgeeks.org/system-design/memento-design-pattern/
+Low-level design,40,Null Object and anti-patterns,116,https://www.geeksforgeeks.org/system-design/solid-principle-in-programming-understand-with-real-life-examples/
+Low-level design,41,Practicum • image editor,119,https://www.geeksforgeeks.org/system-design/command-pattern/
+Low-level design,42,Practicum • sorting context,108,https://www.geeksforgeeks.org/system-design/strategy-pattern-set-1/
+Low-level design,43,Hackathon • ride dispatch,119,https://www.geeksforgeeks.org/system-design/state-design-pattern/
+Low-level design,44,Interpreter • expression trees,127,https://www.geeksforgeeks.org/system-design/visitor-design-pattern/
+High-level design,1,Rate Limiter,83,https://www.geeksforgeeks.org/system-design/rate-limiting-algorithms-system-design/
+High-level design,2,LRU Cache,80,https://www.geeksforgeeks.org/system-design/cache-eviction-policies-system-design/
+High-level design,3,Consistent Hashing,75,https://www.geeksforgeeks.org/system-design/consistent-hashing/
+High-level design,4,Load Balancer,83,https://www.geeksforgeeks.org/system-design/load-balancing-algorithms/
+High-level design,5,URL Shortener,82,https://www.geeksforgeeks.org/system-design/how-to-design-a-tiny-url-or-url-shortener/
+High-level design,6,Message Queue,80,https://www.geeksforgeeks.org/system-design/message-queues-system-design/
+High-level design,7,Circuit Breaker,77,https://www.geeksforgeeks.org/system-design/what-is-circuit-breaker-pattern-in-microservices/
+High-level design,8,Bloom Filter,80,https://www.geeksforgeeks.org/python/bloom-filters-introduction-and-python-implementation/
+High-level design,9,Distributed Lock,82,https://www.geeksforgeeks.org/distributed-systems/synchronization-in-distributed-systems/
+High-level design,10,Leader Election,82,https://www.geeksforgeeks.org/system-design/leader-election-in-system-design/
+High-level design,11,Write-Ahead Log,77,https://www.geeksforgeeks.org/dbms/log-based-recovery-in-dbms/
+High-level design,12,Database Sharding,79,https://www.geeksforgeeks.org/system-design/database-sharding-a-system-design-concept/
+High-level design,13,Idempotency Keys & Retries,84,https://www.geeksforgeeks.org/javascript/what-is-an-idempotent-rest-api/
+High-level design,14,Event Sourcing,86,https://www.geeksforgeeks.org/system-design/event-sourcing-pattern/
+High-level design,15,Gossip Protocol,86,https://www.geeksforgeeks.org/distributed-systems/gossip-protocol-in-disrtibuted-systems/
+High-level design,16,Geohashing,82,https://www.geeksforgeeks.org/system-design/geohashing-and-quadtrees-for-location-based-services/
+High-level design,17,Merkle Trees,82,https://www.geeksforgeeks.org/dsa/merkle-tree-and-hash-chain-data-structures-with-difference/
+High-level design,18,Raft Consensus,83,https://www.geeksforgeeks.org/system-design/raft-consensus-algorithm/
+High-level design,19,Database Replication,84,https://www.geeksforgeeks.org/system-design/database-replication-and-their-types-in-system-design/
+High-level design,20,Caching Strategies,79,https://www.geeksforgeeks.org/system-design/caching-system-design-concept-for-beginners/
+High-level design,21,CDN & Edge Caching,77,https://www.geeksforgeeks.org/system-design/edge-caching-system-design/
+High-level design,22,Inverted Index & Search,82,https://www.geeksforgeeks.org/dbms/inverted-index/
+High-level design,23,Stream Processing & Windowing,81,https://www.geeksforgeeks.org/data-engineering/what-is-stream-processing/
+High-level design,24,Distributed Tracing,84,https://www.geeksforgeeks.org/system-design/distributed-tracing-system-design/
+High-level design,25,Authorization,89,https://www.geeksforgeeks.org/system-design/difference-between-authentication-and-authorization-in-lld-system-design/
+High-level design,26,Capacity estimation,83,https://www.geeksforgeeks.org/system-design/capacity-estimation-in-systems-design/
+High-level design,27,Database indexes,86,https://www.geeksforgeeks.org/dbms/indexing-in-databases-set-1/
+High-level design,28,Transactions and isolation,88,https://www.geeksforgeeks.org/dbms/concurrency-control-in-dbms/
+High-level design,29,CAP and quorums,88,https://www.geeksforgeeks.org/system-design/cap-theorem-in-system-design/
+High-level design,30,Availability and failover,75,https://www.geeksforgeeks.org/system-design/what-is-high-availability-in-system-design/
+High-level design,31,SQL vs NoSQL data modelling,87,https://www.geeksforgeeks.org/system-design/which-database-to-choose-while-designing-a-system-sql-or-nosql/
+High-level design,32,DNS & Service Discovery,85,https://www.geeksforgeeks.org/computer-networks/domain-name-system-dns-in-application-layer/
+High-level design,33,Overload & Load Shedding,80,https://www.geeksforgeeks.org/system-design/what-is-prioritized-load-shedding/
+High-level design,34,Sagas & the Outbox,83,https://www.geeksforgeeks.org/system-design/saga-design-pattern/
+High-level design,35,REST vs gRPC,79,https://www.geeksforgeeks.org/blogs/grpc-vs-rest/
+High-level design,36,Big O,94,https://www.geeksforgeeks.org/dsa/analysis-algorithms-big-o-analysis/
+High-level design,37,Reservoir sampling,90,https://www.geeksforgeeks.org/dsa/reservoir-sampling/
+High-level design,38,Turing machines,96,https://www.geeksforgeeks.org/theory-of-computation/turing-machine-in-toc/
+High-level design,39,Hash tables,91,https://www.geeksforgeeks.org/dsa/hash-table-data-structure/
+High-level design,40,Memory allocation,92,https://www.geeksforgeeks.org/cpp/what-is-dynamic-memory-allocation/
+High-level design,41,Prompt caching,89,https://www.geeksforgeeks.org/system-design/caching-system-design-concept-for-beginners/
+High-level design,42,Quantization,90,https://www.geeksforgeeks.org/deep-learning/quantization-in-deep-learning/
+High-level design,43,Kubernetes probes,92,https://www.geeksforgeeks.org/devops/kubernetes-tutorial/
+High-level design,44,API gateway & quotas,91,https://www.geeksforgeeks.org/system-design/what-is-api-gateway-system-design/
+High-level design,45,"WebSockets, SSE & polling",88,https://www.geeksforgeeks.org/web-tech/what-is-web-socket-and-how-it-is-different-from-the-http/
+High-level design,46,Kafka partitions & consumer groups,91,https://www.geeksforgeeks.org/java/topics-partitions-and-offsets-in-apache-kafka/
+High-level design,47,Pub/sub & fan-out,89,https://www.geeksforgeeks.org/system-design/what-is-pub-sub/
+High-level design,48,Batch vs stream,88,https://www.geeksforgeeks.org/operating-systems/difference-between-batch-processing-and-stream-processing/
+High-level design,49,Connection pools & backpressure,91,https://www.geeksforgeeks.org/mysql/best-practices-for-mysql-database-connection-management/
+High-level design,50,Retry storms & jitter,94,https://www.geeksforgeeks.org/system-design/retries-strategies-in-distributed-systems/
+High-level design,51,Timeouts & bulkheads,89,https://www.geeksforgeeks.org/system-design/bulkhead-pattern/
+High-level design,52,Cache invalidation,94,https://www.geeksforgeeks.org/system-design/cache-invalidation-and-the-methods-to-invalidate-cache/
+High-level design,53,Write-through vs write-back,90,https://www.geeksforgeeks.org/computer-organization-architecture/write-through-and-write-back-in-cache/
+High-level design,54,B+ trees vs LSM trees,90,https://www.geeksforgeeks.org/dsa/introduction-to-log-structured-merge-lsm-tree/
+High-level design,55,MVCC & snapshots,93,https://www.geeksforgeeks.org/dbms/what-is-multi-version-concurrency-control-mvcc-in-dbms/
+High-level design,56,Two-phase commit,87,https://www.geeksforgeeks.org/dbms/two-phase-commit-protocol-distributed-transaction-management/
+High-level design,57,CQRS & materialized views,93,https://www.geeksforgeeks.org/system-design/cqrs-command-query-responsibility-segregation/
+High-level design,58,Change data capture,97,https://www.geeksforgeeks.org/system-design/change-data-capture-cdc/
+High-level design,59,Object storage & multipart upload,90,https://www.geeksforgeeks.org/system-design/block-object-and-file-storage-in-cloud-with-difference/
+High-level design,60,Video streaming & adaptive bitrate,90,https://www.geeksforgeeks.org/computer-networks/adaptive-streaming-and-dash/
+High-level design,61,Spatial search & ride matching,89,https://www.geeksforgeeks.org/system-design/system-design-of-uber-app-uber-system-architecture/
+High-level design,62,Vector search & RAG,90,https://www.geeksforgeeks.org/nlp/rag-architecture/
+High-level design,63,Graph databases,92,https://www.geeksforgeeks.org/dbms/what-is-graph-database/
+High-level design,64,OAuth & session expiry,95,https://www.geeksforgeeks.org/javascript/access-token-vs-refresh-token-a-breakdown/
+High-level design,65,Observability & tail latency,90,https://www.geeksforgeeks.org/system-design/latency-in-system-design/
+High-level design,66,Canary & blue-green releases,91,https://www.geeksforgeeks.org/system-design/cicd-pipeline-system-design/
+High-level design,67,Autoscaling & cold starts,89,https://www.geeksforgeeks.org/system-design/system-design-horizontal-and-vertical-scaling/
+High-level design,68,Disaster recovery • RPO / RTO,92,https://www.geeksforgeeks.org/cloud-computing/what-is-data-backup-and-disaster-recovery/
+High-level design,69,Serverless economics,95,https://www.geeksforgeeks.org/system-design/serverless-architectures/
+High-level design,70,OLTP vs OLAP,96,https://www.geeksforgeeks.org/dbms/difference-between-olap-and-oltp-in-dbms/
+High-level design,71,Microservices vs monolith,91,https://www.geeksforgeeks.org/software-engineering/monolithic-vs-microservices-architecture/
+High-level design,72,Watermarks & late data,91,https://www.geeksforgeeks.org/cloud-computing/what-is-apache-flink/
+High-level design,73,Pagination • cursor vs offset,93,https://www.geeksforgeeks.org/blogs/pagination-design-pattern/
+High-level design,74,Leaderboards & sorted sets,97,https://www.geeksforgeeks.org/system-design/how-does-redis-store-data/
+High-level design,75,Dead-letter queues,90,https://www.geeksforgeeks.org/system-design/dead-letter-queue-system-design/
+High-level design,76,Distributed IDs • Snowflake,93,https://www.geeksforgeeks.org/system-design/system-design-design-a-sequencer/
+High-level design,77,Logical clocks,93,https://www.geeksforgeeks.org/dsa/lamports-logical-clock/
+High-level design,78,CRDT counters,92,https://www.geeksforgeeks.org/r-language/what-is-crdt-in-distributed-systems/
+High-level design,79,Synchronous vs async replication,91,https://www.geeksforgeeks.org/system-design/types-of-database-replication-system-design/
+High-level design,80,Read repair & anti-entropy,98,https://www.geeksforgeeks.org/system-design/anti-entropy-in-distributed-systems/
+High-level design,81,Distributed cache • Redis,93,https://www.geeksforgeeks.org/system-design/what-is-a-distributed-cache/
+High-level design,82,Hot keys & request coalescing,99,https://www.geeksforgeeks.org/system-design/cache-locks-to-overcome-cache-stampede-problem/
+High-level design,83,Write amplification,99,https://www.geeksforgeeks.org/dsa/introduction-to-log-structured-merge-lsm-tree/
+High-level design,84,Connection reuse & TLS,91,https://www.geeksforgeeks.org/computer-networks/http-non-persistent-persistent-connection/
+High-level design,85,HTTP/2 multiplexing,91,https://www.geeksforgeeks.org/computer-networks/what-is-http-2/
+High-level design,86,REST vs GraphQL,95,https://www.geeksforgeeks.org/graphql/querying-data-with-graphql/
+High-level design,87,N+1 query problem,98,https://www.geeksforgeeks.org/sql/best-practices-for-sql-query-optimizations/
+High-level design,88,Webhooks & duplicate delivery,96,https://www.geeksforgeeks.org/blogs/what-is-a-webhook-and-how-to-use-it/
+High-level design,89,Exactly-once effects & offsets,95,https://www.geeksforgeeks.org/devops/structured-streaming-with-apache-spark-and-kafka/
+High-level design,90,Queue visibility timeout,95,https://www.geeksforgeeks.org/devops/aws-sqs/
+High-level design,91,DNS routing & multi-region latency,95,https://www.geeksforgeeks.org/computer-networks/domain-name-system-dns-in-application-layer/
+High-level design,92,Chat delivery & offline sync,96,https://www.geeksforgeeks.org/system-design/desiging-facebook-messenger-system-design-interview/
+High-level design,93,News feed • fan-out on write vs read,92,https://www.geeksforgeeks.org/interview-experiences/design-twitter-a-system-design-interview-question/
+High-level design,94,Autocomplete & prefix tries,87,https://www.geeksforgeeks.org/dsa/introduction-to-trie-data-structure-and-algorithm-tutorials/
+High-level design,95,Web crawler scheduling,93,https://www.geeksforgeeks.org/system-design/design-web-crawler-system-design/
+High-level design,96,Notification service,91,https://www.geeksforgeeks.org/system-design/design-notification-services-system-design/
+High-level design,97,Ticket booking • expiring holds,92,https://www.geeksforgeeks.org/system-design/design-bookmyshow-a-system-design-interview-question/
+High-level design,98,Payment ledger & settlement,93,https://www.geeksforgeeks.org/system-design/designing-upi-system-design/
+High-level design,99,File sync & block deduplication,94,https://www.geeksforgeeks.org/system-design/design-dropbox-a-system-design-interview-question/
+High-level design,100,Inference batching & GPU capacity,95,https://www.geeksforgeeks.org/deep-learning/recommended-hardware-for-running-llms-locally/

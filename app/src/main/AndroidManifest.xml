@@ -2,12 +2,13 @@
  <uses-permission android:name="android.permission.INTERNET"/>
  <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
  <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
- <application android:theme="@style/App" android:icon="@mipmap/icon" android:label="Cadence" android:allowBackup="false" android:usesCleartextTraffic="false" android:resizeableActivity="true">
-  <activity android:name=".Main" android:exported="true" android:windowSoftInputMode="adjustResize" android:configChanges="orientation|keyboardHidden|screenSize|smallestScreenSize">
+ <application android:theme="@style/App" android:icon="@mipmap/icon" android:label="Cadence Plus" android:allowBackup="false" android:usesCleartextTraffic="false" android:resizeableActivity="true">
+  <activity android:name="app.cadence.Main" android:exported="true" android:windowSoftInputMode="adjustResize" android:configChanges="orientation|keyboardHidden|screenSize|smallestScreenSize">
    <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
   </activity>
-  <activity android:name=".Reader" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize"/>
-  <service android:name=".Pages" android:exported="false" android:isolatedProcess="true" android:process=":pdf"/>
-  <service android:name=".Daily" android:permission="android.permission.BIND_JOB_SERVICE" android:exported="true"/>
+  <activity android:name="app.cadence.Reader" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize"/>
+  <service android:name="app.cadence.Pages" android:exported="false" android:isolatedProcess="true" android:process=":pdf"/>
+  <service android:name="app.cadence.Cloud" android:permission="android.permission.BIND_JOB_SERVICE" android:exported="true"/>
+  <service android:name="app.cadence.Daily" android:permission="android.permission.BIND_JOB_SERVICE" android:exported="true"/>
  </application>
 </manifest>

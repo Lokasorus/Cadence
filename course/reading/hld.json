@@ -1,0 +1,702 @@
+[
+  [
+    "Rate Limiter",
+    "A token bucket accounts for two limits independently. The refill rate sets the long-run request budget. The bucket depth allows saved credits to cover bursts. Refill lazily from elapsed time and clamp to capacity before spending.",
+    "With 18 callers and ten credits, eight callers wait or fail. Five new credits arrive before the next six calls. Across both waves, 15 pass and nine fail.",
+    "Independent buckets on four gateways can accidentally grant four times the intended allowance. Partition by client or coordinate updates.",
+    "https://www.geeksforgeeks.org/system-design/rate-limiting-algorithms-system-design/"
+  ],
+  [
+    "LRU Cache",
+    "Keep a hash map of keys to list nodes. A doubly linked list orders those nodes from oldest to newest. On a hit, unlink and append the same node. Both operations take constant time once you know its address.",
+    "With two slots, A then B leaves A oldest. Reading A promotes it. Inserting C now evicts B, even though A arrived first.",
+    "A one-off scan can evict an entire hot set. Compare hit rate with and without admitting single-use entries.",
+    "https://www.geeksforgeeks.org/system-design/cache-eviction-policies-system-design/"
+  ],
+  [
+    "Consistent Hashing",
+    "A ring places keys and machines in the same ordered space. Give each key to the first machine clockwise. Adding one machine splits its predecessor interval without changing ownership elsewhere.",
+    "With 1,200 evenly spread keys and four equal intervals, each machine owns 300 keys. A fifth machine at the midpoint of one interval takes only 150.",
+    "Small migration volume can leave uneven capacity usage. Assign each machine many virtual positions and weight them by capacity.",
+    "https://www.geeksforgeeks.org/system-design/consistent-hashing/"
+  ],
+  [
+    "Load Balancer",
+    "Round robin balances assignment counts. Service time determines when assigned work completes. A scheduler that knows worker speeds can route more jobs to faster machines by tracking their next free times.",
+    "Ten jobs on each worker take 10, 10 and 50 ticks at durations 1, 1 and 5. Even though 20 jobs finish quickly, everyone waiting for the whole batch waits 50 ticks.",
+    "The lab has perfect duration estimates. In production, combine measured service time with current queue depth and exclude unhealthy workers.",
+    "https://www.geeksforgeeks.org/system-design/load-balancing-algorithms/"
+  ],
+  [
+    "URL Shortener",
+    "A redirect service stores an immutable code-to-destination mapping and indexes the code for point reads. Base 62 encodes an allocated integer compactly. Each new digit multiplies the address space by 62.",
+    "Using digits starting at zero, 61 fits in one digit, 62 becomes 10, and 3,844 becomes 100. The strings represent place values of 62 rather than ten.",
+    "Random aliases need uniqueness checks. Sequential aliases avoid random collisions with one allocator, but revealing an alias must never grant access to private content.",
+    "https://www.geeksforgeeks.org/system-design/how-to-design-a-tiny-url-or-url-shortener/"
+  ],
+  [
+    "Message Queue",
+    "A queue lets producers finish once the broker accepts a job. Consumers claim work, apply its effect and acknowledge completion. Backlog grows by arrivals minus completions while all consumers are busy.",
+    "At 40 arrivals per second, three workers processing ten each leave 100 jobs after ten seconds. If arrivals then drop to 20 per second, draining takes another ten seconds.",
+    "Measure the age of the oldest job too. Fast recent jobs can hide a stuck older message in average throughput.",
+    "https://www.geeksforgeeks.org/system-design/message-queues-system-design/"
+  ],
+  [
+    "Circuit Breaker",
+    "A closed breaker forwards calls and records failures. Once failures cross a threshold it opens, rejecting work immediately. After a cooling period, a half-open state admits a small number of trial requests.",
+    "Three serial two-second timeouts consume six seconds before opening. The next seven calls can return a fallback immediately, saving 14 seconds of waiting compared with ten timeouts.",
+    "Count failures that indicate dependency health. A wave of invalid customer inputs should not disconnect a healthy service.",
+    "https://www.geeksforgeeks.org/system-design/what-is-circuit-breaker-pattern-in-microservices/"
+  ],
+  [
+    "Bloom Filter",
+    "A Bloom filter sets several bit positions per inserted key. A missing bit proves absence under ordinary insert-only operation. If all bits are set, other keys could have supplied them, so verify positives against the full index.",
+    "With three independent hash functions and six bits per key, the approximation (1 − exp(−3/6))³ gives about 6.1%. Expect roughly 61 unnecessary lookups per 1,000 absent keys.",
+    "Clearing a shared bit during deletion can hide another key. Use counters or rebuild the filter.",
+    "https://www.geeksforgeeks.org/python/bloom-filters-introduction-and-python-implementation/"
+  ],
+  [
+    "Distributed Lock",
+    "A lease gives a worker time-limited ownership. A stalled process can wake up unaware that a new owner has taken over. Issue increasing fencing tokens and require storage to compare them atomically with the last accepted token.",
+    "Worker A pauses for seven seconds. At second five, B acquires token 2 and writes. A returns with token 1. Storage sees the older number and rejects the late write.",
+    "A lock service that issues tokens provides protection only when the destination enforces their order.",
+    "https://www.geeksforgeeks.org/distributed-systems/synchronization-in-distributed-systems/"
+  ],
+  [
+    "Leader Election",
+    "An election term separates competing leadership attempts. Persisting one vote per term prevents a member from supporting both candidates after a restart. Because majority sets intersect, two candidates cannot both secure valid majorities in one term.",
+    "In a seven-member cluster, three votes leave four members free to elect someone else. Four votes guarantee overlap with every other possible winning group.",
+    "A stale leader may still think it holds office. Require current-term authority for writes and use randomized election delays to break ties.",
+    "https://www.geeksforgeeks.org/system-design/leader-election-in-system-design/"
+  ],
+  [
+    "Write-Ahead Log",
+    "Write the change record to stable storage before allowing its modified data page to reach disk. A checkpoint records recovery progress so restart can focus on relevant changes rather than replaying the entire history.",
+    "The lab has 12 records. If nine survived and the first four are checkpointed, replay records five through nine. Three records existed only in volatile memory.",
+    "Real recovery also distinguishes committed work from incomplete transactions. Replay must tolerate another crash midway through recovery.",
+    "https://www.geeksforgeeks.org/dbms/log-based-recovery-in-dbms/"
+  ],
+  [
+    "Database Sharding",
+    "A partition key chooses the machine responsible for each row. Keeping related rows together makes one customer's queries local. Partitioning by order instead can scatter a very large customer's traffic over multiple machines.",
+    "With four shards, each receives 150 of the ordinary writes. The biggest customer adds 400 to one shard, raising its load to 550. Perfectly balanced order routing averages 250.",
+    "Plan how to locate an order and how to list customer history before choosing the partition key.",
+    "https://www.geeksforgeeks.org/system-design/database-sharding-a-system-design-concept/"
+  ],
+  [
+    "Idempotency Keys & Retries",
+    "A timeout leaves the outcome uncertain. Give each logical purchase a stable key. Record its request fingerprint and final outcome alongside the business change, then reuse the stored result when that key returns.",
+    "Twenty purchases plus six lost replies produce 26 attempts. If the first 20 committed, all six retries should read existing outcomes and create zero extra orders.",
+    "Scope keys to the caller and operation. Treat the same key with a changed amount as a conflict and retain records through the retry window.",
+    "https://www.geeksforgeeks.org/javascript/what-is-an-idempotent-rest-api/"
+  ],
+  [
+    "Event Sourcing",
+    "An event stream records the changes an entity accepted in order. A reducer reconstructs current state by folding each event into the previous result. A snapshot stores the reducer output and the last applied sequence.",
+    "Starting at zero, receive 12, sell four, receive three and sell one. The fourth event leaves ten units. Applying the final two changes of −2 and +8 gives 16.",
+    "Keep event schemas readable across versions. A corrected calculation must produce consistent results from both a full replay and a compatible snapshot.",
+    "https://www.geeksforgeeks.org/system-design/event-sourcing-pattern/"
+  ],
+  [
+    "Gossip Protocol",
+    "In a push gossip protocol, informed machines periodically share versioned updates with selected peers. A receiving peer merges unseen updates, then helps redistribute them. This avoids requiring the original sender to contact every member.",
+    "Starting with one informed host, four rounds of perfect doubling reach 16 hosts. If two hosts pick the same fresh peer in the second round, that round ends with only three informed hosts.",
+    "Treat membership as an estimate. A network split or random contact gap can make a live peer look unavailable.",
+    "https://www.geeksforgeeks.org/distributed-systems/gossip-protocol-in-disrtibuted-systems/"
+  ],
+  [
+    "Geohashing",
+    "Repeatedly bisect the longitude and latitude ranges. Record which half contains the point at each split. Shared prefixes represent nested rectangular areas, so a prefix search quickly selects a region's candidate points.",
+    "Nine bits give longitude five splits and latitude four. Cell width is 360/32 degrees and height is 180/16 degrees. Both equal 11.25 degrees, though physical width depends on latitude.",
+    "Include neighboring cells, then filter by actual distance. Friends on opposite sides of a boundary might share very few prefix bits.",
+    "https://www.geeksforgeeks.org/system-design/geohashing-and-quadtrees-for-location-based-services/"
+  ],
+  [
+    "Merkle Trees",
+    "A binary Merkle tree associates each data block with a leaf digest. An internal node summarizes its ordered pair of children. To check membership, walk from one leaf to the trusted root using sibling digests and direction information.",
+    "A complete tree of height six covers 64 blocks. One proof needs six sibling digests. At 32 bytes per digest, those siblings occupy 192 bytes.",
+    "The root must come from a trusted source. Also agree on leaf encoding and child order before comparing trees.",
+    "https://www.geeksforgeeks.org/dsa/merkle-tree-and-hash-chain-data-structures-with-difference/"
+  ],
+  [
+    "Raft Consensus",
+    "Raft separates appending from committing. The leader proposes an entry at an ordered log position. Followers check the preceding position and term, then persist the update. A majority allows the leader to commit a current-term entry.",
+    "In a five-member group, the leader and one follower hold only two copies. A second follower acknowledgement reaches three. The leader can commit even if two members are unavailable.",
+    "Earlier-term entries have additional rules. They become committed through the current-term entry that follows them in the log.",
+    "https://www.geeksforgeeks.org/system-design/raft-consensus-algorithm/"
+  ],
+  [
+    "Database Replication",
+    "Replicas replay a primary's changes so reads can spread across machines. In asynchronous replication, the primary may acknowledge a change before a replica applies it. A read routed elsewhere can temporarily move a user's view backwards.",
+    "A user changes their name, then opens their profile 200 milliseconds later. With a 300 millisecond apply lag, the replica still needs another 100 milliseconds.",
+    "Return a write position with the update. A later read can wait for that position on a replica or return to the primary.",
+    "https://www.geeksforgeeks.org/system-design/database-replication-and-their-types-in-system-design/"
+  ],
+  [
+    "Caching Strategies",
+    "Cache-aside loads data on demand. When many callers miss the same key, the first can register an in-flight result. Other callers join that result while unrelated keys continue loading independently.",
+    "Sixteen visitors request a newly expired product. Coordinating loaders turns 16 database queries into one, with 15 waiters. A second application instance could still start another query if coordination stays local.",
+    "Remove failed promises and bound wait times. Otherwise one slow or rejected load can disable a popular item.",
+    "https://www.geeksforgeeks.org/system-design/caching-system-design-concept-for-beginners/"
+  ],
+  [
+    "CDN & Edge Caching",
+    "An edge cache serves a previously stored response close to the reader. A cache key decides which requests can share it. Expiration, validation and explicit purge determine when a copy can be reused.",
+    "At 85% hits, 1,000 requests send 150 to origin. A fall to 70% doubles origin load to 300 even though total visitor traffic stays unchanged.",
+    "Use versioned names for static assets. Keep personalized responses private and include relevant representation choices in the cache key.",
+    "https://www.geeksforgeeks.org/system-design/edge-caching-system-design/"
+  ],
+  [
+    "Inverted Index & Search",
+    "An inverted index maps each normalized term to a sorted list of document identifiers. An AND query advances the smaller of two current identifiers until they match. Start with the shortest list when intersecting many terms.",
+    "Among the first four documents, red occurs in 1, 3 and 4. Bike occurs in 1, 2 and 4. Both terms appear in documents 1 and 4, regardless of word order.",
+    "A phrase query also needs token positions. Apply the same normalization during indexing and querying.",
+    "https://www.geeksforgeeks.org/dbms/inverted-index/"
+  ],
+  [
+    "Stream Processing & Windowing",
+    "A tumbling window assigns each event to one nonoverlapping interval. Divide the event timestamp by window width, round down and multiply back to obtain its start. Aggregation state can be keyed by that start time.",
+    "At width five, times 0, 1, 3 and 4 enter the first window. Times 5, 7 and 9 enter the second. The remaining two events enter the third.",
+    "A boundary rule resolves membership. You still need a separate decision about how long to accept delayed arrivals.",
+    "https://www.geeksforgeeks.org/data-engineering/what-is-stream-processing/"
+  ],
+  [
+    "Distributed Tracing",
+    "A trace groups spans from a single request under one identifier. Parent links and timestamps reveal when work overlaps and which dependency holds up a response. Add sequential durations but follow the slowest required branch at a parallel join.",
+    "A gateway spends 15 milliseconds before launching search and inventory. If search takes 120 and inventory takes 80, total latency is 135 milliseconds. Cutting inventory to 40 saves nothing on that path.",
+    "Trace sampling can miss rare failures. Retain representative slow requests alongside ordinary traffic.",
+    "https://www.geeksforgeeks.org/system-design/distributed-tracing-system-design/"
+  ],
+  [
+    "Authorization",
+    "Authorization evaluates a subject's permission to perform a particular action on a resource. A role groups permissions, while ownership or tenant membership can restrict that role to selected objects. Apply the decision at every server entry point.",
+    "An editor on project A can rename its document but cannot delete it. Changing the document identifier to one belonging to project B should trigger an independent access decision.",
+    "A numeric hierarchy works only when higher roles inherit every lower permission. Separate duties such as author and approver often require independent grants.",
+    "https://www.geeksforgeeks.org/system-design/difference-between-authentication-and-authorization-in-lld-system-design/"
+  ],
+  [
+    "Capacity estimation",
+    "Convert user actions into service demand before sizing a fleet. Estimate requests per day, derive average throughput and then apply an observed peak factor. Divide peak traffic by measured sustainable throughput per worker and round up.",
+    "100,000 daily users making 40 requests produce four million requests. Dividing by 86,400 gives about 46.3 per second. A sixfold peak needs 278 per second, or four workers at 80 each.",
+    "Reserve failover capacity separately. Losing one of those four workers would drop sustainable throughput below peak.",
+    "https://www.geeksforgeeks.org/system-design/capacity-estimation-in-systems-design/"
+  ],
+  [
+    "Database indexes",
+    "A tree index arranges keys in pages. Separator keys route a lookup toward a leaf, where a row reference locates the underlying record. High fanout means each extra level covers many more keys.",
+    "60,000 rows at 100 rows per page occupy 600 data pages. An equality lookup can follow a short index path and fetch a single row page instead of inspecting all 600.",
+    "When a predicate matches most rows, scattered page fetches can cost more than a sequential scan. Check estimates against actual rows read.",
+    "https://www.geeksforgeeks.org/dbms/indexing-in-databases-set-1/"
+  ],
+  [
+    "Transactions and isolation",
+    "Isolation defines which effects of concurrent transactions are visible. A read followed by a separate unconditional update leaves a gap for another buyer. Put the availability condition in the same atomic operation that consumes the item.",
+    "Four buyers see one seat. An update conditioned on remaining stock being positive succeeds for one buyer. The other three receive zero affected rows or an isolation conflict and must recheck.",
+    "Commit the booking record with the decrement. Otherwise a crash between those actions can leave a seat missing without an owner.",
+    "https://www.geeksforgeeks.org/dbms/concurrency-control-in-dbms/"
+  ],
+  [
+    "CAP and quorums",
+    "During a partition, requiring overlapping replica sets can force one side to refuse operations. To guarantee that every read contacts at least one member of the completed write set, their sizes must sum to more than the replica count.",
+    "With five replicas, writing A, B and C misses D and E. Reading just D and E can return stale data. Every three-member read reaches at least one written replica.",
+    "Resolve versions correctly and account for concurrent writes. Set overlap answers only the question of which machines were contacted.",
+    "https://www.geeksforgeeks.org/system-design/cap-theorem-in-system-design/"
+  ],
+  [
+    "Availability and failover",
+    "A time-based availability objective assigns a failure budget to a measurement period. Failover consumes this budget during detection, promotion, traffic switching and client recovery. Measure the end from a customer's point of view.",
+    "Thirty days contain 43,200 minutes. At 99.9%, outages can consume 43.2 minutes. After a 30-minute interruption, only 13.2 minutes remain in that period.",
+    "Repeated short incidents accumulate. Test automatic recovery under load because the standby must absorb live traffic while caches warm.",
+    "https://www.geeksforgeeks.org/system-design/what-is-high-availability-in-system-design/"
+  ],
+  [
+    "SQL vs NoSQL data modelling",
+    "Model data around the facts that must change together and the queries that must be cheap. A reference centralizes a mutable fact. Embedding duplicates information but can make a complete record readable in one lookup.",
+    "For a customer with 15 orders, updating a single current-address record takes one write. Embedding the current address in every order requires 15 coordinated changes. An invoice may need its historical address forever.",
+    "Document stores also support references, and relational systems can deliberately duplicate data. Decide what the stored value means first.",
+    "https://www.geeksforgeeks.org/system-design/which-database-to-choose-while-designing-a-system-sql-or-nosql/"
+  ],
+  [
+    "DNS & Service Discovery",
+    "Service discovery turns a stable name into one or more current endpoints. A resolver can reuse an answer for its time to live. Replacing a record at the authoritative server leaves earlier cached answers valid until expiry.",
+    "A resolver caches an address for 90 seconds. The service moves after 30 seconds. Under the lab's refresh schedule, requests may use the previous destination for another minute.",
+    "Keep the old endpoint available during migration. Existing connection pools may continue using it even after the DNS answer refreshes.",
+    "https://www.geeksforgeeks.org/computer-networks/domain-name-system-dns-in-application-layer/"
+  ],
+  [
+    "Overload & Load Shedding",
+    "Load shedding limits admitted work when arrivals exceed useful service capacity. A bounded queue accepts short spikes. Rejecting additional requests early keeps waiting time and memory from growing indefinitely.",
+    "Of 210 simultaneous arrivals, workers can handle 150 and the queue can retain 40. Reject 20 immediately. Another identical burst is harder to handle if those 40 are still waiting.",
+    "Prefer work that can finish before its deadline. Tell rejected clients when to retry and avoid making every client retry together.",
+    "https://www.geeksforgeeks.org/system-design/what-is-prioritized-load-shedding/"
+  ],
+  [
+    "Sagas & the Outbox",
+    "A saga coordinates local transactions through messages. Each successful step records the next event in an outbox within the same database transaction. A relay publishes it later. If the workflow fails, completed steps may need compensating actions.",
+    "An order is created, inventory reserved and payment captured. Confirmation fails. Issue a refund, release the reservation and close the order, recording progress after each action.",
+    "Compensation can itself fail. Persist retry state and give every refund a stable operation identifier so recovery cannot duplicate it.",
+    "https://www.geeksforgeeks.org/system-design/saga-design-pattern/"
+  ],
+  [
+    "REST vs gRPC",
+    "REST commonly exposes resources through HTTP methods and JSON representations. gRPC defines typed service methods and commonly serializes messages with Protocol Buffers. Compare payload size, client compatibility and schema evolution for the same operation.",
+    "For 50 messages the example sends 6,000 JSON bytes. The binary representation uses 50 × (64 + 5) = 3,450 bytes including message framing. This saves 2,550 payload bytes.",
+    "The calculation omits headers, compression, connection setup and CPU cost. Benchmark complete requests before predicting latency.",
+    "https://www.geeksforgeeks.org/blogs/grpc-vs-rest/"
+  ],
+  [
+    "Big O",
+    "Big O describes how a cost grows as input increases. Identify the input size and the operation you count. Binary search halves the remaining sorted range, a full scan checks each element and comparing every ordered pair nests two scans.",
+    "Double 16 items to 32. The lab's binary search bound rises from five checks to six. A scan rises from 16 to 32, while all ordered pairs rise from 256 to 1,024.",
+    "Sorting unsorted input for a single lookup can cost more than scanning. Include setup work and expected reuse when choosing an algorithm.",
+    "https://www.geeksforgeeks.org/dsa/analysis-algorithms-big-o-analysis/"
+  ],
+  [
+    "Reservoir sampling",
+    "Reservoir sampling keeps a fixed number of uniformly selected records from a stream of unknown length. Fill the first five slots. At arrival i, draw an integer uniformly from 1 through i and replace that slot only if the draw is at most five.",
+    "At item 25, the newcomer has probability 5/25 of entering. An existing item survives with probability 24/25, so its prior inclusion chance of 5/24 becomes 5/25 too.",
+    "A fixed seed repeats one sample. Assess fairness by repeating across seeds and counting how frequently each record survives.",
+    "https://www.geeksforgeeks.org/dsa/reservoir-sampling/"
+  ],
+  [
+    "Turing machines",
+    "A Turing machine has a state, a tape, a head and a transition rule for each relevant state and symbol. A transition writes a symbol, changes state and moves the head or leaves it in place. The tape holds the evolving data.",
+    "To increment five unary marks, move right once for each 1. After three steps the head sits at index three and the tape still has five marks. Step six replaces the first blank with 1 and halts.",
+    "Stopping the simulation after a chosen step budget does not establish that the algorithm itself halts there.",
+    "https://www.geeksforgeeks.org/theory-of-computation/turing-machine-in-toc/"
+  ],
+  [
+    "Hash tables",
+    "Hash tables convert a key into a bucket number. With chaining, unequal keys in the same bucket are distinguished by checking the stored keys. Expected fast lookup assumes the hash spreads the actual workload reasonably evenly.",
+    "Insert 32 even identifiers using remainder modulo eight. Only bins 0, 2, 4 and 6 are reachable, with eight entries each. Modulo five visits every bin because two and five have no common factor above one.",
+    "Average load hides collisions. Monitor the longest chains as well and mix predictable key patterns before selecting a bucket.",
+    "https://www.geeksforgeeks.org/dsa/hash-table-data-structure/"
+  ],
+  [
+    "Memory allocation",
+    "A contiguous allocator tracks free regions by address and size. First fit scans in order and splits the first region large enough for the request. Free regions separated by live allocations cannot be combined just by adding their sizes.",
+    "Holes of 8, 16 and 24 bytes provide 48 free bytes. A 25-byte allocation fails because the largest region is 24. A 15-byte request instead takes the second hole and leaves one byte.",
+    "Adjacent free holes can coalesce. Moving live allocations to compact separated holes requires a way to update their references safely.",
+    "https://www.geeksforgeeks.org/cpp/what-is-dynamic-memory-allocation/"
+  ],
+  [
+    "Prompt caching",
+    "Processing an input prompt builds attention data for its tokens. A serving engine can reuse stored key and value blocks for a matching prefix. The first changed token affects the later context, so common instructions belong before variable user data.",
+    "Two requests share 70% of a 2,000-token prompt. With 100-token blocks, 14 full blocks can be reused after the first request. The remaining 600 input tokens need fresh processing.",
+    "Generated tokens still require decoding. A cold cache, a model change or a different initial timestamp can eliminate expected savings.",
+    "https://www.geeksforgeeks.org/system-design/caching-system-design-concept-for-beginners/"
+  ],
+  [
+    "Quantization",
+    "Quantization maps many possible weight values to a smaller set of integer codes. Scales and sometimes zero points map these codes back into approximate numerical values during inference. Fewer stored bits reduce memory traffic when kernels support the chosen format.",
+    "One million 16-bit weights occupy 2,000 decimal kilobytes. At eight bits, they occupy 1,000 before metadata. At four bits the payload falls to 500, with only 16 possible codes per group.",
+    "Measure quality on representative prompts. Weights are only part of memory demand, alongside activations, attention caches and temporary buffers.",
+    "https://www.geeksforgeeks.org/deep-learning/quantization-in-deep-learning/"
+  ],
+  [
+    "Kubernetes probes",
+    "Kubernetes uses startup checks to protect slow initialization, readiness checks to decide whether a container should receive normal service traffic and liveness checks to detect a container that needs restarting. Startup success allows the other checks to begin.",
+    "With probes at seconds 5, 10, 15, 20, 25 and 30, six failures trigger a restart before a 42-second initialization can finish. Allowing ten attempts gives this service time to start.",
+    "If a shared database outage causes every liveness probe to fail, repeated restarts can delay recovery. Keep those checks focused on local progress.",
+    "https://www.geeksforgeeks.org/devops/kubernetes-tutorial/"
+  ],
+  [
+    "API gateway & quotas",
+    "A gateway resolves the caller's identity, selects a quota policy and checks available capacity before starting expensive backend work. An atomic counter or token reservation prevents two gateway instances from granting the final unit independently.",
+    "A client sends 240 requests against a shared allowance of 200 per second. Admit 200 and throttle 40. If two gateways each allowed 200 independently, the same client could split traffic and pass all 240.",
+    "Define the window and burst policy. A fixed counter can admit two full windows of traffic close together at their boundary.",
+    "https://www.geeksforgeeks.org/system-design/what-is-api-gateway-system-design/"
+  ],
+  [
+    "WebSockets, SSE & polling",
+    "Polling asks the server for updates periodically. Server-sent events keep an HTTP response open for one-way delivery, while WebSockets carry messages in both directions on a persistent connection. Choose based on update frequency and whether clients also send frequent messages.",
+    "A thousand clients polling every five seconds issue 12,000 requests per minute. One pushed update per minute per client needs 1,000 event deliveries plus connection upkeep.",
+    "Packets and request counts differ. Include keepalives, idle socket memory and the cost of catching up after a reconnect in any comparison.",
+    "https://www.geeksforgeeks.org/web-tech/what-is-web-socket-and-how-it-is-different-from-the-http/"
+  ],
+  [
+    "Kafka partitions & consumer groups",
+    "A Kafka topic partitions its log into ordered sequences. Within a consumer group, each partition is assigned to a single active consumer at a time. The group stores a separate position for each partition. Another group can read the same records independently.",
+    "With six partitions and four consumers, a balanced assignment gives two members two partitions each and two members one each. Eight consumers would leave two idle.",
+    "A hot partition can dominate lag even when others finish early. Choose a key that preserves required ordering without concentrating the entire workload.",
+    "https://www.geeksforgeeks.org/java/topics-partitions-and-offsets-in-apache-kafka/"
+  ],
+  [
+    "Pub/sub & fan-out",
+    "Publishers write events to a topic. Independent subscriptions receive their own copies so several services can react to the same change. Workers consuming a single subscription divide its pending deliveries among themselves. That division scales one responsibility.",
+    "A hundred purchases reach four independent services, producing 400 intended deliveries. Four workers sharing only the receipt subscription handle 100 intended deliveries between them, or 25 each under ideal balance.",
+    "A slow subscription needs its own backlog and retry policy. Keep handlers safe to repeat because actual deliveries can exceed intended deliveries.",
+    "https://www.geeksforgeeks.org/system-design/what-is-pub-sub/"
+  ],
+  [
+    "Batch vs stream",
+    "Batch processing gathers records until a trigger starts a job. Streaming updates results incrementally as records arrive. A batch can amortize initialization and group operations efficiently, while a stream often needs durable state to aggregate across messages.",
+    "With jobs every 20 seconds, a record just after a trigger waits nearly 20 seconds and one just before waits almost zero. Uniform arrivals average ten seconds before processing even starts.",
+    "Account for execution time and queueing separately. Jobs taking 25 seconds on one worker cannot sustain a 20-second schedule indefinitely.",
+    "https://www.geeksforgeeks.org/operating-systems/difference-between-batch-processing-and-stream-processing/"
+  ],
+  [
+    "Connection pools & backpressure",
+    "Connection pooling reuses established database sessions. A borrower checks out a session, completes its query or transaction, resets relevant state and returns the session. Bounding the waiting list passes pressure back to callers instead of accumulating unlimited requests.",
+    "Seventy queries racing for 20 idle connections leave 50 without a session. Let 30 wait and reject the other 20. Five such application instances could still open 100 backend sessions.",
+    "Set an acquisition deadline shorter than the caller's remaining budget. Release connections even on cancellation and avoid holding them across unrelated network calls.",
+    "https://www.geeksforgeeks.org/mysql/best-practices-for-mysql-database-connection-management/"
+  ],
+  [
+    "Retry storms & jitter",
+    "Retries multiply when every service independently repeats the complete downstream operation. Appoint one layer to retry transient failures, limit total attempts and spread retry times by drawing a random wait from a growing interval. This reduces synchronized demand during recovery.",
+    "Three layers permitting three attempts each can turn one request into 3 × 3 × 3 = 27 calls to the failing dependency. One retry layer with the same allowance makes at most three.",
+    "A random delay spreads arrivals without limiting total work. Also enforce a deadline, a retry budget and safe repeat behavior.",
+    "https://www.geeksforgeeks.org/system-design/retries-strategies-in-distributed-systems/"
+  ],
+  [
+    "Timeouts & bulkheads",
+    "A timeout limits how long a caller waits for a dependency. A bulkhead limits how many shared resources a class of work may occupy at once. Together they prevent stalled operations from consuming all capacity before individual timeouts fire.",
+    "Thirty-two blocked exports in a shared pool of 50 leave only 18 slots for checkout. Restrict exports to 20 and checkout retains 30. Twelve exports now need to wait or fail.",
+    "Strict separation can leave spare capacity unused. Ensure timed-out operations actually release their resources or the apparent protection disappears.",
+    "https://www.geeksforgeeks.org/system-design/bulkhead-pattern/"
+  ],
+  [
+    "Cache invalidation",
+    "An expiration time bounds how long an unchanged cache entry can remain eligible. Explicit invalidation sends a separate signal when the underlying value changes. Combining the two allows quick removal during normal operation and eventual expiry if a message is lost.",
+    "A price cached at second zero expires at second 30. A database change at second four creates a 26-second stale interval. Invalidation at second five reduces that interval to one second.",
+    "An older in-flight read can repopulate the cache after deletion. Compare version numbers or coordinate updates with readers to close that race.",
+    "https://www.geeksforgeeks.org/system-design/cache-invalidation-and-the-methods-to-invalidate-cache/"
+  ],
+  [
+    "Write-through vs write-back",
+    "Write-through waits for the backing store to accept each change. Write-back keeps dirty data in a buffer and flushes it later. Repeated assignments to one key can collapse into a single stored value when only the final state matters.",
+    "Sixty updates with a flush every 20 produce three backing writes. At update 59, two groups are safely flushed and 19 changes depend on the buffer until another flush occurs.",
+    "Durably protect acknowledged changes before returning success. Coalescing is inappropriate if every intermediate event must be retained for an audit trail.",
+    "https://www.geeksforgeeks.org/computer-organization-architecture/write-through-and-write-back-in-cache/"
+  ],
+  [
+    "B+ trees vs LSM trees",
+    "A B+ tree directs lookups through separator keys to ordered leaf pages. A log-structured merge tree buffers writes, flushes sorted runs and periodically merges them. Newer runs can shadow older values, so reads must account for the order of versions.",
+    "For an absent key, five overlapping runs without filters can require five run probes. Compaction into one run reduces that to one. A three-level tree instead follows a root-to-leaf path.",
+    "One run probe can require multiple page reads. Include cached pages, filters and background compaction work before comparing storage costs.",
+    "https://www.geeksforgeeks.org/dsa/introduction-to-log-structured-merge-lsm-tree/"
+  ],
+  [
+    "MVCC & snapshots",
+    "Multi-version concurrency control retains old versions so readers can observe a consistent snapshot while writers publish new values. In the lab's simplified commit ordering, select the newest committed version whose timestamp is no later than the reader's snapshot.",
+    "A reader starting at time seven sees the version committed at five. Versions at eight and 13 stay invisible to that snapshot. A fresh snapshot at time 12 selects the version at eight.",
+    "Long-lived readers can keep obsolete versions alive. Consistent snapshots alone may still allow concurrent decisions that violate a constraint across multiple rows.",
+    "https://www.geeksforgeeks.org/dbms/what-is-multi-version-concurrency-control-mvcc-in-dbms/"
+  ],
+  [
+    "Two-phase commit",
+    "Two-phase commit coordinates one outcome across several transaction participants. During prepare, each participant records enough state to honor a future commit and votes. Only unanimous agreement permits the coordinator to record commit durably and distribute that decision.",
+    "Four yes votes and one no across five databases force an abort. Even participants that prepared successfully must release their reservations once they receive the abort decision.",
+    "A prepared participant cannot simply assume abort after a timeout. The coordinator may have recorded commit before failing, leaving resources blocked during recovery.",
+    "https://www.geeksforgeeks.org/dbms/two-phase-commit-protocol-distributed-transaction-management/"
+  ],
+  [
+    "CQRS & materialized views",
+    "Command Query Responsibility Segregation separates operations that change state from operations that read it. A materialized view stores a precomputed result tailored to queries. An asynchronous projector consumes events and applies them in the order required by each entity.",
+    "At 75 commands per second for ten seconds, the writer emits 750 events. A projector applying 60 per second handles 600. If new commands stop, the remaining 150 take 2.5 seconds to drain.",
+    "Expose freshness or return the accepted update directly. A read immediately after a successful command might still show the previous value.",
+    "https://www.geeksforgeeks.org/system-design/cqrs-command-query-responsibility-segregation/"
+  ],
+  [
+    "Change data capture",
+    "Change data capture reads committed changes from a database log and forwards them to downstream consumers. Store a source position after applying each batch. Restarting at that position works only while the source still retains all the changes that follow it.",
+    "A connector stops for 25 minutes while the source retains only 18 minutes. Seven minutes of history have fallen out of the log. Reading from its new beginning would silently skip changes.",
+    "Take a consistent snapshot with a corresponding log position, then replay later changes. Monitor remaining retention headroom before a lagging consumer crosses the limit.",
+    "https://www.geeksforgeeks.org/system-design/change-data-capture-cdc/"
+  ],
+  [
+    "Object storage & multipart upload",
+    "A multipart upload creates a temporary upload session, transfers numbered parts independently and assembles the final object from a verified list of successful parts. Keeping the session identifier and part receipts lets the client resume interrupted transfers.",
+    "Split a 500 MB video into 20 parts of 25 MB. Losing one complete part adds 25 MB of transfer instead of another 500 MB. With one retry the total is 525 MB.",
+    "Smaller parts increase request overhead and bookkeeping. Bound concurrency to control memory, verify final completion and clean up abandoned sessions.",
+    "https://www.geeksforgeeks.org/system-design/block-object-and-file-storage-in-cloud-with-difference/"
+  ],
+  [
+    "Video streaming & adaptive bitrate",
+    "Adaptive streaming encodes the same timeline at several bitrates with aligned segment boundaries. The player estimates sustainable throughput, considers its playback buffer and requests a rendition for the next segment. Leaving headroom helps absorb short network slowdowns.",
+    "A 5 Mbps connection gives a 4 Mbps budget at 80% utilization. A four-second segment at 4 Mbps carries about 16 megabits and downloads in 3.2 seconds, adding 0.8 seconds of buffer.",
+    "Throughput can change during a segment. Downshift quickly when the buffer runs low and require sustained improvement before raising quality again.",
+    "https://www.geeksforgeeks.org/computer-networks/adaptive-streaming-and-dash/"
+  ],
+  [
+    "Spatial search & ride matching",
+    "A spatial index cuts the search area into cells. Fetch cells covering a bounding box, then compute actual distances for those candidates. Rank eligible drivers by estimated pickup time, taking road direction and current traffic into account.",
+    "At four drivers per square kilometer, a three-kilometer radius contains roughly 4 × π × 9 = 113 drivers. The surrounding six-by-six square yields 144 candidates, leaving about 31 to exclude.",
+    "Doubling radius quadruples expected candidates under uniform density. Expand in stages during shortages and refresh driver availability before committing a match.",
+    "https://www.geeksforgeeks.org/system-design/system-design-of-uber-app-uber-system-architecture/"
+  ],
+  [
+    "Vector search & RAG",
+    "Retrieval-augmented generation compares an embedded query against indexed passages. Retrieve plausible matches, enforce access rules, remove duplicates and rerank for relevance. Only then assemble a bounded evidence set with document identifiers that the generated answer can cite.",
+    "A 4,096-token context with 1,024 reserved leaves 3,072 tokens. Six 320-token passages consume 1,920. Nine whole passages fit before extra formatting, while ten exceed the budget by 128.",
+    "More context can bury useful evidence. Measure retrieval recall separately from answer accuracy so you can distinguish missing documents from poor use of retrieved text.",
+    "https://www.geeksforgeeks.org/nlp/rag-architecture/"
+  ],
+  [
+    "Graph databases",
+    "A graph database models entities as nodes and relationships as edges. A traversal starts at selected nodes and follows allowed edge types and directions. The frontier is the set reached at a given step. Mark visited nodes to avoid repeated expansion.",
+    "Ten contacts per person give ten direct contacts and at most 100 second-hop candidates under the lab's branching assumption. A third hop could add another 1,000 before accounting for shared contacts.",
+    "Highly connected hubs dominate query cost. Bound depth, filter relationships early and distinguish counting unique people from counting different paths.",
+    "https://www.geeksforgeeks.org/dbms/what-is-graph-database/"
+  ],
+  [
+    "OAuth & session expiry",
+    "OAuth grants a client limited authority to access resources. A resource server validates a token for the intended service and requested permission, including its expiry. A separate login session may end while an issued access token still has time remaining.",
+    "A token issued at minute zero expires at minute ten. If the user signs out at minute five, expiry alone leaves a five-minute window in which the token can still be accepted.",
+    "Revoke refresh capability on logout. Where immediate cutoff matters, use a current revocation or session check and account for its availability and latency.",
+    "https://www.geeksforgeeks.org/javascript/access-token-vs-refresh-token-a-breakdown/"
+  ],
+  [
+    "Observability & tail latency",
+    "Tail latency describes the slow end of a response-time distribution. If a page needs every parallel dependency, its completion time follows the slowest one. Under independence, multiply the probabilities that each dependency finishes fast, then subtract from one.",
+    "Ten calls each have a 99% chance of being fast. All ten are fast about 0.99¹⁰ = 90.44% of the time. Roughly 9.56% of pages experience at least one slow call.",
+    "Shared resource contention can correlate calls. Measure page-level percentiles and trace slow branches before making optional content block the full response.",
+    "https://www.geeksforgeeks.org/system-design/latency-in-system-design/"
+  ],
+  [
+    "Canary & blue-green releases",
+    "A canary sends a controlled fraction of requests to a candidate version while a stable version serves the rest. Blue-green deployment keeps two environments ready so routing can switch between them. Both approaches depend on explicit promotion and rollback criteria.",
+    "Out of 10,000 requests, a 5% canary gets 500. At 8% failures it generates 40 errors. The old version gets 9,500 and produces 95 errors at 1%. The smaller absolute count masks an eightfold rate increase.",
+    "Compare equivalent traffic and sufficient samples. A routing rollback cannot reverse an incompatible database migration.",
+    "https://www.geeksforgeeks.org/system-design/cicd-pipeline-system-design/"
+  ],
+  [
+    "Autoscaling & cold starts",
+    "Autoscaling closes a feedback loop between observed load and available workers. New instances take time to become useful. While capacity trails arrivals, backlog accumulates. After scaling, only the spare capacity above current traffic can drain that backlog.",
+    "Traffic rises to 600 jobs per second while workers still handle 300. Thirty seconds of startup create 9,000 pending jobs. Once capacity reaches 700 per second, only 100 per second remain for catch-up, requiring another 90 seconds.",
+    "Use queue age and startup duration when choosing thresholds. Predictable bursts may justify prewarming capacity.",
+    "https://www.geeksforgeeks.org/system-design/system-design-horizontal-and-vertical-scaling/"
+  ],
+  [
+    "Disaster recovery • RPO / RTO",
+    "The recovery point objective sets the maximum tolerable age of restored data. The recovery time objective sets how quickly useful service must resume. Replication lag affects potential data loss, while detection, promotion, restoration and validation all contribute to recovery time.",
+    "At 50 writes per second, 60 seconds of missing replication expose 3,000 updates. A 30-second recovery point target permits only 1,500 at the same rate. A fast failover alone cannot close that gap.",
+    "Practice restoration from independent backups. Replication may quickly propagate accidental deletion, leaving every replica equally current and equally incomplete.",
+    "https://www.geeksforgeeks.org/cloud-computing/what-is-data-backup-and-disaster-recovery/"
+  ],
+  [
+    "Serverless economics",
+    "A fixed worker incurs cost while idle. Function billing commonly follows invocation count and allocated resources over execution time. Estimate both options for the same throughput and latency target. Break-even occurs where their total cost curves meet.",
+    "In the lab, four hours of activity cost four function units per day versus 12 units for the fixed worker. At 12 active hours the two match. At 18 hours the function estimate is six units higher.",
+    "Real traffic has peaks and minimum billing increments. Include startup delay, external calls, memory allocation, concurrency limits and any always-warm capacity.",
+    "https://www.geeksforgeeks.org/system-design/serverless-architectures/"
+  ],
+  [
+    "OLTP vs OLAP",
+    "Online transaction processing handles short, selective operations such as placing an order. Analytical processing scans and groups many records to answer aggregate questions. Copying changes into a separate warehouse allows reporting and transaction workloads to use different storage layouts and resources.",
+    "A hundred transactions consume 100 units. Ten reports at 20 units each add 200. Moving reports to a warehouse cuts primary load from 300 to 100 units while preserving the reporting work elsewhere.",
+    "The warehouse may lag behind committed orders. Show the latest incorporated source position or time when users need to interpret recent totals.",
+    "https://www.geeksforgeeks.org/dbms/difference-between-olap-and-oltp-in-dbms/"
+  ],
+  [
+    "Microservices vs monolith",
+    "A modular monolith can isolate business capabilities behind internal interfaces in one deployable unit. Microservices move selected boundaries across a network, allowing separate scaling and releases. That move introduces serialization, remote failures and additional operational ownership.",
+    "A checkout path spends 20 milliseconds on business logic. Five serial network crossings of three milliseconds add another 15, taking total latency to 35 milliseconds. Parallel calls help only when their inputs are independent.",
+    "Extract services where independent scaling or ownership matters. Closely coupled operations with frequent synchronous calls may belong in one transactional boundary.",
+    "https://www.geeksforgeeks.org/software-engineering/monolithic-vs-microservices-architecture/"
+  ],
+  [
+    "Watermarks & late data",
+    "Event time describes when something occurred. Processing time describes when a worker received it. A watermark estimates how far event time has advanced, allowing a stream processor to close older windows while tolerating a chosen delay for out-of-order arrivals.",
+    "The latest timestamp is 25 seconds. Allowing four seconds of disorder yields a watermark of 21, enough to finalize the window ending at 20. Allowing six yields 19, keeping that window open.",
+    "A watermark expresses a policy. A later arrival still needs a rule for corrections, a side stream or deliberate exclusion.",
+    "https://www.geeksforgeeks.org/cloud-computing/what-is-apache-flink/"
+  ],
+  [
+    "Pagination • cursor vs offset",
+    "Offset pagination locates a page by skipping earlier records. Cursor pagination resumes after a known ordered key, usually a pair such as timestamp and unique ID. A matching index lets the database seek directly to that boundary and read the next records.",
+    "Page 25 at 20 rows per page requires skipping 480 and returning 20. A cursor holding the final key of page 24 lets the query read the next 20 after its seek.",
+    "A cursor needs a stable total order. Changing sort keys during browsing can still move records across the boundary.",
+    "https://www.geeksforgeeks.org/blogs/pagination-design-pattern/"
+  ],
+  [
+    "Leaderboards & sorted sets",
+    "A leaderboard needs both direct access by player and ordered access by score. A sorted set can pair a member lookup with an ordered index. Updating a score relocates that member while preserving the order needed for ranks and range queries.",
+    "With 5,000 players a full search may inspect 5,000 entries. A logarithmic path has an illustrative scale of about 13 binary decisions because 2¹³ exceeds 5,000. An actual implementation may use a skip list.",
+    "Specify whether equal scores share a rank or use a tie-breaker. A deterministic display order and a competition rank answer different questions.",
+    "https://www.geeksforgeeks.org/system-design/how-does-redis-store-data/"
+  ],
+  [
+    "Dead-letter queues",
+    "A dead-letter queue isolates messages that repeatedly fail so ordinary work can continue. Distinguish temporary failures from malformed data. Record the original message identifier, schema version, attempt count and failure reason to support diagnosis and controlled replay.",
+    "Of 100 jobs, five always fail. Three attempts per failed job mean five initial failures plus ten retries. The other 95 finish and five problematic messages move to the holding queue.",
+    "Fix the underlying issue before redriving a small sample. Immediate automatic replay can recreate the same failure loop and overwhelm healthy work.",
+    "https://www.geeksforgeeks.org/system-design/dead-letter-queue-system-design/"
+  ],
+  [
+    "Distributed IDs • Snowflake",
+    "A Snowflake-style identifier combines a timestamp relative to an epoch, a worker identifier and a sequence number. The sequence distinguishes IDs assigned by one worker during the same time tick. Reset it only after advancing to a new tick.",
+    "Twelve sequence bits encode values zero through 4,095. That permits 4,096 IDs per worker per millisecond, or 32,768 across eight distinct workers under ideal load. Thirteen bits would double per-worker capacity.",
+    "A fixed bit budget trades sequence capacity against worker count and time range. Detect clock rollback and sequence exhaustion before issuing another identifier.",
+    "https://www.geeksforgeeks.org/system-design/system-design-design-a-sequencer/"
+  ],
+  [
+    "Logical clocks",
+    "A Lamport clock labels events with increasing integers. Increment the local counter for an event and include its value in outgoing messages. On receipt, advance one beyond the larger of the local and received values. A send therefore precedes its matching receive.",
+    "A node at ten receives a message stamped 12 and assigns 13 to receipt. If the message instead carried five, the node would advance from ten to 11.",
+    "Two independent events can have different timestamps. A smaller timestamp alone cannot prove a causal relationship. Use richer dependency information when concurrency matters.",
+    "https://www.geeksforgeeks.org/dsa/lamports-logical-clock/"
+  ],
+  [
+    "CRDT counters",
+    "A grow-only replicated counter gives each replica a component that only its owner increases. To combine two snapshots, take the larger value for each corresponding component. Repeating this merge or changing its order leaves the same final state.",
+    "A snapshot contains 15 local increments and five remote increments. The remote component advances to seven. Adding seven to the old total gives 27 and double-counts five. Merging components gives 15 + 7 = 22.",
+    "Keep replica identities stable across restarts. For decrements, track a separate grow-only counter of removals and subtract its total.",
+    "https://www.geeksforgeeks.org/r-language/what-is-crdt-in-distributed-systems/"
+  ],
+  [
+    "Synchronous vs async replication",
+    "Replication policy defines which durability milestones must occur before reporting success. With local acknowledgement, a replica can apply the write later. Requiring remote durable confirmation makes the write path depend on network latency and the remote storage device.",
+    "A local flush takes five milliseconds. A 40-millisecond round trip followed in the model by five milliseconds of remote storage work brings synchronous acknowledgement to 50 milliseconds. Local acknowledgement takes only five.",
+    "Specify whether remote acknowledgement means received, durably stored or applied. These milestones give different guarantees for failover and immediate replica reads.",
+    "https://www.geeksforgeeks.org/system-design/types-of-database-replication-system-design/"
+  ],
+  [
+    "Read repair & anti-entropy",
+    "Read repair compares versions returned by replicas during an ordinary lookup and repairs stale participants. Anti-entropy periodically compares stored ranges in the background. The two mechanisms complement each other because some records are read frequently while others remain untouched for long periods.",
+    "Four of ten copies are stale. If a read includes one current source and two stale copies, it can repair those two. The remaining two can stay stale until another read or background reconciliation.",
+    "Reserve bandwidth for repair and define conflict resolution explicitly. Concurrent changes may require merging rather than picking a winner by wall-clock time.",
+    "https://www.geeksforgeeks.org/system-design/anti-entropy-in-distributed-systems/"
+  ],
+  [
+    "Distributed cache • Redis",
+    "A distributed cache routes keys to in-memory nodes and may maintain replicas for failover. Capacity planning starts with the expected working set, then adds key storage, bookkeeping, allocator overhead and extra copies. Measure representative records because overhead varies by data type.",
+    "100,000 entries at 600 bytes consume 60 decimal MB. Adding 80 bytes of metadata per entry raises the primary to 68 MB. A second full copy brings the estimate to 136 MB.",
+    "Reserve additional space for fragmentation and replication buffers. Test whether the database survives a cold-cache restart or sudden eviction wave.",
+    "https://www.geeksforgeeks.org/system-design/what-is-a-distributed-cache/"
+  ],
+  [
+    "Hot keys & request coalescing",
+    "A popular key can overload one shard even when the rest of the cluster is nearly idle. Request coalescing lets the first miss start a refresh and attaches later requests for that same key to its result. Remove the in-flight marker on completion.",
+    "At 800 readers per second, roughly 80 requests arrive during a 100-millisecond reload. Independent loaders may all hit the database. Sharing the refresh reduces those 80 calls to one within the coordination scope.",
+    "Limit the number of waiters and their deadlines. Consider serving a recent stale copy if the refresh fails and the data permits it.",
+    "https://www.geeksforgeeks.org/system-design/cache-locks-to-overcome-cache-stampede-problem/"
+  ],
+  [
+    "Write amplification",
+    "Write amplification measures bytes physically written divided by bytes logically changed. A storage engine can record an update for recovery, flush a sorted file and rewrite the same data repeatedly as it merges files. Each phase uses bandwidth and contributes to storage wear.",
+    "Ten MB of logical changes produce ten MB of log writes and ten MB of sorted output. Three full rewrites add 30 MB. The resulting 50 MB gives a write amplification factor of five.",
+    "Compacting less often can reduce writes while increasing read probes. Measure both costs over sustained traffic rather than during an empty-store benchmark.",
+    "https://www.geeksforgeeks.org/dsa/introduction-to-log-structured-merge-lsm-tree/"
+  ],
+  [
+    "Connection reuse & TLS",
+    "A new connection requires transport setup and potentially a secure handshake before application traffic. Reusing an established connection allows later requests to skip that setup. A connection pool keeps track of idle sessions and which origins they can serve.",
+    "With two setup round trips at 30 milliseconds each, eight separate connections consume 480 milliseconds of cumulative setup work. One reusable connection spends 60 milliseconds, saving 420 across those requests.",
+    "Parallel handshakes may overlap, so cumulative time differs from page latency. Handle stale sockets and cap idle connections to avoid exhausting resources.",
+    "https://www.geeksforgeeks.org/computer-networks/http-non-persistent-persistent-connection/"
+  ],
+  [
+    "HTTP/2 multiplexing",
+    "HTTP/2 divides messages into frames tagged with stream identifiers. Frames for independent requests can interleave on one connection. The receiver reconstructs each response separately instead of waiting for every earlier response to complete before receiving the next.",
+    "Eighteen equal resources on six non-pipelined HTTP/1.1 connections require three waves. At 60 milliseconds per wave that takes 180 milliseconds. With sufficient bandwidth and 18 allowed HTTP/2 streams, the idealized case takes one 60-millisecond wave.",
+    "All streams still share TCP delivery. Lost packets can temporarily delay multiple streams and limited bandwidth constrains parallel gains.",
+    "https://www.geeksforgeeks.org/computer-networks/what-is-http-2/"
+  ],
+  [
+    "REST vs GraphQL",
+    "A REST endpoint commonly returns a predefined representation. A GraphQL client selects fields in a typed query, and resolvers obtain the requested values. Selecting fewer fields can save transfer bytes even when the underlying data fetch still reads a complete row.",
+    "A profile endpoint supplies 20 fields at 100 bytes each. A small card needs six fields. Returning just those six cuts the example payload from 2,000 to 600 bytes, saving 70%.",
+    "A small response may still require expensive joins. Bound query depth and cost, batch related lookups and check permissions at each relevant field.",
+    "https://www.geeksforgeeks.org/graphql/querying-data-with-graphql/"
+  ],
+  [
+    "N+1 query problem",
+    "An ORM can defer loading a relationship until application code accesses it. Iterating over a page of parent records then causes one extra database query per parent. Fetch child rows for the collected parent IDs in a single batch and group results in memory.",
+    "Loading 25 users takes one query. Reading each user's posts separately adds 25 more. A parameterized child query for the 25 IDs reduces the total from 26 to two.",
+    "A join can repeat large parent rows many times. Inspect returned row counts, page boundaries and actual query logs before choosing between joins and batching.",
+    "https://www.geeksforgeeks.org/sql/best-practices-for-sql-query-optimizations/"
+  ],
+  [
+    "Webhooks & duplicate delivery",
+    "A webhook provider sends an HTTP request when an event occurs. When acknowledgement is lost, the provider may send that event again. Verify the sender, store the provider's event ID and apply the business change in a transaction before acknowledging success.",
+    "A purchase event arrives once and is retried five times. Six deliveries carry one event identifier. A uniqueness constraint allows exactly one stored credit, and later attempts return success for the completed event.",
+    "A different event ID may describe the same logical payment. Check business identifiers too and handle status updates arriving out of order.",
+    "https://www.geeksforgeeks.org/blogs/what-is-a-webhook-and-how-to-use-it/"
+  ],
+  [
+    "Exactly-once effects & offsets",
+    "An offset records how far a consumer has progressed. If output and progress are committed separately, a crash between them can either repeat work or skip it. Where possible, commit a processed-record marker together with the destination change.",
+    "A worker writes 30 rows and crashes before advancing its offset. Reading the same batch again creates 60 effects with blind inserts. Checking a unique source partition and offset for each record leaves only 30 effects.",
+    "A broker transaction may cover broker records alone. External emails or payments need their own durable handoff and repeat-safe operation keys.",
+    "https://www.geeksforgeeks.org/devops/structured-streaming-with-apache-spark-and-kafka/"
+  ],
+  [
+    "Queue visibility timeout",
+    "A visibility timeout temporarily hides a claimed message from other workers. A successful worker acknowledges it before expiry. If the worker disappears, the queue makes the job available again. A heartbeat can renew the lease while work is making progress.",
+    "A 42-second export exceeds a 30-second lease. Another worker could claim it at second 30 while the original is still running. Extending the lease at second 20 by 30 seconds covers the expected finish.",
+    "Unlimited renewals can hide stuck work. Set an overall deadline and make completion safe when two workers do manage to overlap.",
+    "https://www.geeksforgeeks.org/devops/aws-sqs/"
+  ],
+  [
+    "DNS routing & multi-region latency",
+    "Regional DNS routing selects an endpoint using an estimate of client location or network performance and current service health. Compare candidate deployments by weighting each user group's round-trip time by its traffic share. This isolates the access path from backend work.",
+    "With 65% Mumbai traffic, remote-only latency averages 0.65 × 170 + 0.35 × 35 = 122.75 milliseconds. Sending Mumbai users locally changes that to 0.65 × 25 + 0.35 × 35 = 28.5 milliseconds.",
+    "DNS may see a resolver's location. Cached decisions, cross-region database calls and routing changes can all weaken the predicted improvement.",
+    "https://www.geeksforgeeks.org/computer-networks/domain-name-system-dns-in-application-layer/"
+  ],
+  [
+    "Chat delivery & offline sync",
+    "Assign each committed message an ordered conversation sequence. A device stores the highest contiguous sequence it has applied. On reconnect it asks for subsequent messages, using the durable archive for gaps outside the recent cache and deduplicating overlapping live deliveries.",
+    "At five messages per minute, 12 offline minutes create 60 pending messages. At 70 minutes, 350 are missing. A 300-message cache covers the newest 300 and the archive supplies the first 50.",
+    "Advance the cursor only after durable local storage. Keep device acknowledgements separate so reading on a phone does not skip messages on a tablet.",
+    "https://www.geeksforgeeks.org/system-design/desiging-facebook-messenger-system-design-interview/"
+  ],
+  [
+    "News feed • fan-out on write vs read",
+    "Fan-out on write inserts a reference into each follower's feed when a post is published. Fan-out on read fetches recent posts from followed accounts when the user opens the feed. A hybrid can push ordinary accounts and merge high-follower accounts during reading.",
+    "One post from an account with 25,000 followers requires 25,000 pushed references. If only 10% open their feed once, pulling that author's post produces about 2,500 reader lookups.",
+    "Read and write operations have different costs. Include repeat visits, merging, ranking, deleted content and visibility checks before comparing the two workloads.",
+    "https://www.geeksforgeeks.org/interview-experiences/design-twitter-a-system-design-interview-question/"
+  ],
+  [
+    "Autocomplete & prefix tries",
+    "A trie shares path segments between strings with common prefixes. Walk one edge per input symbol to reach a prefix node. Storing its highest-ranked completions avoids traversing all descendants whenever the user types another character.",
+    "For the three-character prefix car, a worst-case scan of 1,000 candidates checks 3,000 characters. The lab counts three trie transitions followed by ten cached suggestions, or 13 steps.",
+    "Caching results at every prefix costs memory and adds update work when rankings change. Normalize case and spelling consistently during both indexing and lookup.",
+    "https://www.geeksforgeeks.org/dsa/introduction-to-trie-data-structure-and-algorithm-tutorials/"
+  ],
+  [
+    "Web crawler scheduling",
+    "A crawler frontier stores URLs awaiting retrieval. Maintain a queue per host and schedule a host only when its next permitted request time arrives. Deduplicate normalized URLs before scheduling and apply each site's access rules and crawl limits.",
+    "Twelve hosts allowing one request every two seconds contribute six pages per second in total. Twenty workers taking one second each could process 20. With these host limits, adding more workers cannot exceed six.",
+    "Slow hosts and failures lower actual throughput. Respect retry instructions and use per-host backoff so one problematic domain cannot monopolize workers.",
+    "https://www.geeksforgeeks.org/system-design/design-web-crawler-system-design/"
+  ],
+  [
+    "Notification service",
+    "A notification service turns one business event into channel-specific delivery jobs. Resolve user preferences, render the correct template and attach a durable delivery key for each event, recipient and channel. Queue channels independently so a slow email provider cannot block push delivery.",
+    "For 5,000 eligible recipients, a provider accepting 500 push targets per call needs ten calls. Sending email individually still creates 5,000 jobs. One push batch can contain both successes and failures.",
+    "Retry only eligible failed recipients. Recheck consent before delayed sends and distinguish provider acceptance from confirmed device delivery.",
+    "https://www.geeksforgeeks.org/system-design/design-notification-services-system-design/"
+  ],
+  [
+    "Ticket booking • expiring holds",
+    "A temporary hold reserves inventory while a customer completes payment. Create it through an atomic transition from available to held, recording its owner and expiry. Confirmation must check the active hold identifier and time at the moment of the state transition.",
+    "With 100 seats, 30 confirmed and 35 held, 35 remain available. If ten holds expire without confirmation, availability rises to 45. Releasing those ten twice must have no additional effect.",
+    "A late successful payment may arrive after another person acquires the seat. Reconcile or refund it without displacing the new holder.",
+    "https://www.geeksforgeeks.org/system-design/design-bookmyshow-a-system-design-interview-question/"
+  ],
+  [
+    "Payment ledger & settlement",
+    "A transfer ledger records equal and opposite entries under one transaction identifier. Commit both entries together and derive balances from posted entries or a consistent projection. Settlement reconciles those internal records against the external institution's confirmed movement of funds.",
+    "A sender holding 1,000 transfers 300 to a receiver holding 200. The resulting balances are 700 and 500. Their total remains 1,200, which catches a missing side of the transfer.",
+    "A duplicated balanced transfer also preserves the total. Enforce unique operation identifiers and compare individual postings with settlement records, including any separate fee entries.",
+    "https://www.geeksforgeeks.org/system-design/designing-upi-system-design/"
+  ],
+  [
+    "File sync & block deduplication",
+    "A file manifest lists block identifiers in order. Compare the edited file's blocks with those already stored, transfer only missing blocks and publish the new manifest after all referenced data is available. Readers can keep using the previous complete version during upload.",
+    "A hundred four-MB blocks form a 400 MB file. Replacing six blocks transfers 24 MB plus metadata, avoiding 376 MB of payload. Unchanged blocks can belong to both versions.",
+    "An insertion near the beginning can shift many fixed boundaries. Content-defined chunking can preserve more matches but adds processing and variable block sizes.",
+    "https://www.geeksforgeeks.org/system-design/design-dropbox-a-system-design-interview-question/"
+  ],
+  [
+    "Inference batching & GPU capacity",
+    "Batching allows multiple inference requests to share accelerator setup work. For a full batch, divide its item count by elapsed seconds to estimate steady throughput. A scheduler also needs a maximum waiting time so sparse requests can run before a batch fills.",
+    "One input needs 12 milliseconds of setup and two of compute, about 71.4 requests per second. Eight inputs need 12 + 16 = 28 milliseconds together, or about 285.7 requests per second.",
+    "Throughput improved fourfold but each full batch takes longer. Measure waiting time, memory limits and slow-response percentiles under realistic arrival patterns.",
+    "https://www.geeksforgeeks.org/deep-learning/recommended-hardware-for-running-llms-locally/"
+  ]
+]
