@@ -749,6 +749,123 @@
 - [Cache Coherence - GeeksforGeeks](https://www.geeksforgeeks.org/operating-systems/cache-coherence/)
 - [threading — Thread-based parallelism — Python 3.15.3 documentation](https://docs.python.org/3/library/threading.html)
 
+## Classes and objects
+
+- [Coder Army · LLD lecture 2](https://www.youtube.com/watch?v=QbGoqAgP_zg)
+- [LLD lecture 2 · repository notes](https://github.com/adityatandon15/Low-Level-Design-Course/blob/e9128270e1669ca45f4fe1c3b73fe46db92110fb/Lecture%2002/Notes.pdf)
+- [C++ Classes and Objects - GeeksforGeeks](https://www.geeksforgeeks.org/cpp/c-classes-and-objects/)
+- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
+
+## Access modifiers
+
+- [Coder Army · LLD lecture 2](https://www.youtube.com/watch?v=QbGoqAgP_zg)
+- [LLD lecture 2 · repository notes](https://github.com/adityatandon15/Low-Level-Design-Course/blob/e9128270e1669ca45f4fe1c3b73fe46db92110fb/Lecture%2002/Notes.pdf)
+- [C++ Classes and Objects - GeeksforGeeks](https://www.geeksforgeeks.org/cpp/c-classes-and-objects/)
+- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
+
+## Encapsulation
+
+- [Coder Army · LLD lecture 2](https://www.youtube.com/watch?v=QbGoqAgP_zg)
+- [LLD lecture 2 · repository notes](https://github.com/adityatandon15/Low-Level-Design-Course/blob/e9128270e1669ca45f4fe1c3b73fe46db92110fb/Lecture%2002/Notes.pdf)
+- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
+
+## Abstraction
+
+- [Coder Army · LLD lecture 2](https://www.youtube.com/watch?v=QbGoqAgP_zg)
+- [LLD lecture 2 · repository notes](https://github.com/adityatandon15/Low-Level-Design-Course/blob/e9128270e1669ca45f4fe1c3b73fe46db92110fb/Lecture%2002/Notes.pdf)
+- [Abstraction in C++ - GeeksforGeeks](https://www.geeksforgeeks.org/cpp/abstraction-in-cpp/)
+- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
+
+## Inheritance
+
+- [Coder Army · LLD lecture 3](https://www.youtube.com/watch?v=KGOEK0-XBIg)
+- [LLD lecture 3 · repository notes](https://github.com/adityatandon15/Low-Level-Design-Course/blob/e9128270e1669ca45f4fe1c3b73fe46db92110fb/Lecture%2003/notes.pdf)
+- [Inheritance in C++ - GeeksforGeeks](https://www.geeksforgeeks.org/cpp/inheritance-in-c/)
+- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
+
+## Static and dynamic polymorphism
+
+- [Coder Army · LLD lecture 3](https://www.youtube.com/watch?v=KGOEK0-XBIg)
+- [LLD lecture 3 · repository notes](https://github.com/adityatandon15/Low-Level-Design-Course/blob/e9128270e1669ca45f4fe1c3b73fe46db92110fb/Lecture%2003/notes.pdf)
+- [Templates in C++ - GeeksforGeeks](https://www.geeksforgeeks.org/cpp/templates-cpp/)
+- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
+
+## Constructors and destructors
+
+- [Constructors in C++ - GeeksforGeeks](https://www.geeksforgeeks.org/cpp/constructors-c/)
+- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
+
+## Interfaces and abstract classes
+
+- [Coder Army · LLD lecture 2](https://www.youtube.com/watch?v=QbGoqAgP_zg)
+- [LLD lecture 2 · repository notes](https://github.com/adityatandon15/Low-Level-Design-Course/blob/e9128270e1669ca45f4fe1c3b73fe46db92110fb/Lecture%2002/Notes.pdf)
+- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
+
+## Static members
+
+- [Const keyword in C++ - GeeksforGeeks](https://www.geeksforgeeks.org/cpp/const-keyword-in-cpp/)
+- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
+
+## Virtual functions
+
+- [Coder Army · LLD lecture 3](https://www.youtube.com/watch?v=KGOEK0-XBIg)
+- [LLD lecture 3 · repository notes](https://github.com/adityatandon15/Low-Level-Design-Course/blob/e9128270e1669ca45f4fe1c3b73fe46db92110fb/Lecture%2003/notes.pdf)
+- [Virtual Function in C++ - GeeksforGeeks](https://www.geeksforgeeks.org/cpp/virtual-function-cpp/)
+- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
+
+## Overload and override
+
+- [Coder Army · LLD lecture 3](https://www.youtube.com/watch?v=KGOEK0-XBIg)
+- [LLD lecture 3 · repository notes](https://github.com/adityatandon15/Low-Level-Design-Course/blob/e9128270e1669ca45f4fe1c3b73fe46db92110fb/Lecture%2003/notes.pdf)
+- [Function Overriding in C++ - GeeksforGeeks](https://www.geeksforgeeks.org/cpp/function-overriding-in-cpp/)
+- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
+
+## Association
+
+- [Coder Army · LLD lecture 4](https://www.youtube.com/watch?v=nPJyyO9pb5s)
+- [LLD lecture 4 · repository notes](https://github.com/adityatandon15/Low-Level-Design-Course/blob/e9128270e1669ca45f4fe1c3b73fe46db92110fb/Lecture%2004/notes.pdf)
+- [Object Composition-Delegation in C++ with Examples - GeeksforGeeks](https://www.geeksforgeeks.org/cpp/object-composition-delegation-in-c-with-examples/)
+- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
+
+## Aggregation
+
+- [Coder Army · LLD lecture 4](https://www.youtube.com/watch?v=nPJyyO9pb5s)
+- [LLD lecture 4 · repository notes](https://github.com/adityatandon15/Low-Level-Design-Course/blob/e9128270e1669ca45f4fe1c3b73fe46db92110fb/Lecture%2004/notes.pdf)
+- [Object Composition-Delegation in C++ with Examples - GeeksforGeeks](https://www.geeksforgeeks.org/cpp/object-composition-delegation-in-c-with-examples/)
+- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
+
+## Composition
+
+- [Coder Army · LLD lecture 4](https://www.youtube.com/watch?v=nPJyyO9pb5s)
+- [LLD lecture 4 · repository notes](https://github.com/adityatandon15/Low-Level-Design-Course/blob/e9128270e1669ca45f4fe1c3b73fe46db92110fb/Lecture%2004/notes.pdf)
+- [Object Composition-Delegation in C++ with Examples - GeeksforGeeks](https://www.geeksforgeeks.org/cpp/object-composition-delegation-in-c-with-examples/)
+- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
+
+## Dependency
+
+- [Coder Army · LLD lecture 4](https://www.youtube.com/watch?v=nPJyyO9pb5s)
+- [LLD lecture 4 · repository notes](https://github.com/adityatandon15/Low-Level-Design-Course/blob/e9128270e1669ca45f4fe1c3b73fe46db92110fb/Lecture%2004/notes.pdf)
+- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
+
+## Object relationships
+
+- [Coder Army · LLD lecture 4](https://www.youtube.com/watch?v=nPJyyO9pb5s)
+- [LLD lecture 4 · repository notes](https://github.com/adityatandon15/Low-Level-Design-Course/blob/e9128270e1669ca45f4fe1c3b73fe46db92110fb/Lecture%2004/notes.pdf)
+- [Object Composition-Delegation in C++ with Examples - GeeksforGeeks](https://www.geeksforgeeks.org/cpp/object-composition-delegation-in-c-with-examples/)
+- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
+
+## Memory management
+
+- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
+- [Constructors in C++ - GeeksforGeeks](https://www.geeksforgeeks.org/cpp/constructors-c/)
+- [Move Constructors in C++ - GeeksforGeeks](https://www.geeksforgeeks.org/cpp/move-constructors-in-c-with-examples/)
+
+## Shallow and deep copy
+
+- [Copy Constructor in C++ - GeeksforGeeks](https://www.geeksforgeeks.org/cpp/copy-constructor-in-cpp/)
+- [Move Constructors in C++ - GeeksforGeeks](https://www.geeksforgeeks.org/cpp/move-constructors-in-c-with-examples/)
+- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
+
 ## Strategy · choosing the next revision task
 
 - [Coder Army · Strategy](https://www.youtube.com/watch?v=PpKvPrl_gRg)

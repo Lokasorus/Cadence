@@ -50,6 +50,20 @@ async function build() {
     assert.equal((md.match(/^```/gm) || []).length % 2, 0, file);
     assert(/^[\p{L}0-9 ,·'/?+-]+$/u.test(c.title), file);
     assert(md.trim().startsWith("## "), file);
+    assert(/^```dot\n/m.test(md), file + " needs a diagram");
+    const interview = md.split(/^## Interview questions\n/m)[1]?.split(/^## /m)[0];
+    const answers = interview?.split(/^### /m).slice(1) || [];
+    assert(
+      answers.length >= 3 && answers.every((part) => {
+        const [question, ...answer] = part.split("\n");
+        return question.trim().endsWith("?") && answer.join("").trim();
+      }),
+      file + " needs three answered interview questions",
+    );
+    assert(
+      /^```(python|cpp|sql|java)\n(?!\/\/ Fragment)/m.test(md) && /^```text\n/m.test(md),
+      file + " needs a runnable example and expected output",
+    );
     c.sections = [];
     const parser = new Marked({
       renderer: {

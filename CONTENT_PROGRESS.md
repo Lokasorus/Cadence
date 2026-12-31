@@ -1,6 +1,6 @@
 # Chapter progress
 
-139 implemented out of 679. 540 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
+157 implemented out of 679. 522 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
 
 |Subject|Module|Topic|Status|Article ID|
 |---|---|---|---|---|
@@ -135,24 +135,24 @@
 |CS core|Computer architecture|Testing|Implemented|tests-core|
 |CS core|Computer architecture|Design principles|Implemented|design-principles|
 |CS core|Computer architecture|Concurrency and parallelism|Implemented|parallelism|
-|Low-level design|Object model|Classes and objects|Pending||
-|Low-level design|Object model|Access modifiers|Pending||
-|Low-level design|Object model|Encapsulation|Pending||
-|Low-level design|Object model|Abstraction|Pending||
-|Low-level design|Object model|Inheritance|Pending||
-|Low-level design|Object model|Static and dynamic polymorphism|Pending||
-|Low-level design|Object model|Constructors and destructors|Pending||
-|Low-level design|Object model|Interfaces and abstract classes|Pending||
-|Low-level design|Object model|Static members|Pending||
-|Low-level design|Object model|Virtual functions|Pending||
-|Low-level design|Object model|Overload and override|Pending||
-|Low-level design|Object model|Association|Pending||
-|Low-level design|Object model|Aggregation|Pending||
-|Low-level design|Object model|Composition|Pending||
-|Low-level design|Object model|Dependency|Pending||
-|Low-level design|Object model|Object relationships|Pending||
-|Low-level design|Object model|Memory management|Pending||
-|Low-level design|Object model|Shallow and deep copy|Pending||
+|Low-level design|Object model|Classes and objects|Implemented|lld-objects|
+|Low-level design|Object model|Access modifiers|Implemented|lld-access|
+|Low-level design|Object model|Encapsulation|Implemented|lld-state|
+|Low-level design|Object model|Abstraction|Implemented|lld-abstraction|
+|Low-level design|Object model|Inheritance|Implemented|lld-inheritance|
+|Low-level design|Object model|Static and dynamic polymorphism|Implemented|lld-poly|
+|Low-level design|Object model|Constructors and destructors|Implemented|lld-raii|
+|Low-level design|Object model|Interfaces and abstract classes|Implemented|lld-contracts|
+|Low-level design|Object model|Static members|Implemented|lld-static|
+|Low-level design|Object model|Virtual functions|Implemented|lld-dispatch|
+|Low-level design|Object model|Overload and override|Implemented|lld-overrides|
+|Low-level design|Object model|Association|Implemented|lld-association|
+|Low-level design|Object model|Aggregation|Implemented|lld-aggregation|
+|Low-level design|Object model|Composition|Implemented|lld-composition|
+|Low-level design|Object model|Dependency|Implemented|lld-dependency|
+|Low-level design|Object model|Object relationships|Implemented|lld-relationships|
+|Low-level design|Object model|Memory management|Implemented|lld-memory|
+|Low-level design|Object model|Shallow and deep copy|Implemented|lld-copy|
 |Low-level design|Principles|Single responsibility|Pending||
 |Low-level design|Principles|Open-closed|Pending||
 |Low-level design|Principles|Liskov substitution|Pending||

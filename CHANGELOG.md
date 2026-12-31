@@ -1,5 +1,9 @@
 # Changelog
 
+## Low-level design object model
+- Added 18 original C++17 chapters, with design cases, ownership and relationship diagrams, tests and answered interview questions.
+- The build now rejects missing diagrams, missing executable examples, absent output and incomplete interview sections.
+
 ## CS core and handoff
 - Added 128 chapters to complete the five CS core modules. Kept the previous 11 articles and 354 archive readings.
 - Added deterministic PostgreSQL example checks, curriculum ordering and generated continuation instructions for each content build.
