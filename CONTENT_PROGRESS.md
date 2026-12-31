@@ -1,6 +1,6 @@
 # Chapter progress
 
-318 implemented out of 679. 361 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
+337 implemented out of 679. 342 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
 
 |Subject|Module|Topic|Status|Article ID|
 |---|---|---|---|---|
@@ -316,26 +316,26 @@
 |High-level design|Messaging|Stream processing|Implemented|hld-stream|
 |High-level design|Messaging|Batch processing|Implemented|hld-batch|
 |High-level design|Messaging|Transactional outbox|Implemented|hld-outbox|
-|High-level design|Distributed systems|Consensus|Pending||
-|High-level design|Distributed systems|Leader election|Pending||
-|High-level design|Distributed systems|Raft|Pending||
-|High-level design|Distributed systems|Paxos|Pending||
-|High-level design|Distributed systems|Distributed locks|Pending||
-|High-level design|Distributed systems|Coordination|Pending||
-|High-level design|Distributed systems|Logical clocks|Pending||
-|High-level design|Distributed systems|Vector clocks|Pending||
-|High-level design|Distributed systems|Gossip|Pending||
-|High-level design|Distributed systems|Quorum|Pending||
-|High-level design|Distributed systems|Heartbeats|Pending||
-|High-level design|Distributed systems|Failure detection|Pending||
-|High-level design|Distributed systems|Service discovery|Pending||
-|High-level design|Distributed systems|Circuit breaker|Pending||
+|High-level design|Distributed systems|Consensus|Implemented|hld-consensus|
+|High-level design|Distributed systems|Leader election|Implemented|hld-leader|
+|High-level design|Distributed systems|Raft|Implemented|hld-raft|
+|High-level design|Distributed systems|Paxos|Implemented|hld-paxos|
+|High-level design|Distributed systems|Distributed locks|Implemented|hld-locks|
+|High-level design|Distributed systems|Coordination|Implemented|hld-coordination|
+|High-level design|Distributed systems|Logical clocks|Implemented|hld-lamport|
+|High-level design|Distributed systems|Vector clocks|Implemented|hld-vector|
+|High-level design|Distributed systems|Gossip|Implemented|hld-gossip|
+|High-level design|Distributed systems|Quorum|Implemented|hld-quorum|
+|High-level design|Distributed systems|Heartbeats|Implemented|hld-heartbeats|
+|High-level design|Distributed systems|Failure detection|Implemented|hld-detector|
+|High-level design|Distributed systems|Service discovery|Implemented|hld-discovery|
+|High-level design|Distributed systems|Circuit breaker|Implemented|hld-breaker|
 |High-level design|Distributed systems|Idempotent APIs and ambiguous retries|Implemented|idempotency|
-|High-level design|Distributed systems|Exponential backoff|Pending||
-|High-level design|Distributed systems|Bulkheads|Pending||
-|High-level design|Distributed systems|Replication|Pending||
-|High-level design|Distributed systems|Conflict resolution|Pending||
-|High-level design|Distributed systems|Multi-region systems|Pending||
+|High-level design|Distributed systems|Exponential backoff|Implemented|hld-backoff|
+|High-level design|Distributed systems|Bulkheads|Implemented|hld-bulkhead|
+|High-level design|Distributed systems|Replication|Implemented|hld-replication|
+|High-level design|Distributed systems|Conflict resolution|Implemented|hld-conflicts|
+|High-level design|Distributed systems|Multi-region systems|Implemented|hld-multiregion|
 |High-level design|Production|Authentication and authorization|Pending||
 |High-level design|Production|OAuth 2|Pending||
 |High-level design|Production|OpenID Connect|Pending||

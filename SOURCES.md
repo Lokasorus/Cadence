@@ -1811,10 +1811,114 @@
 - [Transactional outbox pattern - AWS Prescriptive Guidance](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)
 - [sqlite3 — DB-API 2.0 interface for SQLite databases — Python 3.15.3 documentation](https://docs.python.org/3/library/sqlite3.html)
 
+## Consensus
+
+- [Google SRE · Managing Critical State](https://sre.google/sre-book/managing-critical-state/)
+- [Ongaro and Ousterhout · In Search of an Understandable Consensus Algorithm](https://raft.github.io/raft.pdf)
+- [Lamport · Paxos Made Simple](https://lamport.azurewebsites.net/pubs/paxos-simple.pdf)
+
+## Leader election
+
+- [AWS Builders’ Library · Leader election](https://aws.amazon.com/builders-library/leader-election-in-distributed-systems/)
+- [Ongaro and Ousterhout · In Search of an Understandable Consensus Algorithm](https://raft.github.io/raft.pdf)
+- [Kubernetes · Leases](https://kubernetes.io/docs/concepts/architecture/leases/)
+
+## Raft
+
+- [Ongaro and Ousterhout · In Search of an Understandable Consensus Algorithm](https://raft.github.io/raft.pdf)
+- [Google SRE · Managing Critical State](https://sre.google/sre-book/managing-critical-state/)
+
+## Paxos
+
+- [Lamport · Paxos Made Simple](https://lamport.azurewebsites.net/pubs/paxos-simple.pdf)
+- [Google SRE · Managing Critical State](https://sre.google/sre-book/managing-critical-state/)
+
+## Distributed locks
+
+- [Martin Kleppmann · How to do distributed locking](https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html)
+- [AWS Builders’ Library · Leader election](https://aws.amazon.com/builders-library/leader-election-in-distributed-systems/)
+- [etcd · API concepts](https://etcd.io/docs/v3.6/learning/api/)
+
+## Coordination
+
+- [Apache ZooKeeper · Recipes and solutions](https://zookeeper.apache.org/doc/r3.9.3/recipes.html)
+- [etcd · API concepts](https://etcd.io/docs/v3.6/learning/api/)
+
+## Logical clocks
+
+- [Lamport · Time, Clocks, and the Ordering of Events](https://lamport.azurewebsites.net/pubs/time-clocks.pdf)
+- [Amazon · Dynamo](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf)
+
+## Vector clocks
+
+- [Amazon · Dynamo](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf)
+- [Preguiça · Conflict-free Replicated Data Types](https://arxiv.org/abs/1805.06358)
+- [Lamport · Time, Clocks, and the Ordering of Events](https://lamport.azurewebsites.net/pubs/time-clocks.pdf)
+
+## Gossip
+
+- [Das, Gupta and Motivala · SWIM](https://www.cs.cornell.edu/projects/Quicksilver/public_pdfs/SWIM.pdf)
+- [Amazon · Dynamo](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf)
+
+## Quorum
+
+- [Amazon · Dynamo](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf)
+- [Google SRE · Managing Critical State](https://sre.google/sre-book/managing-critical-state/)
+
+## Heartbeats
+
+- [Kubernetes · Leases](https://kubernetes.io/docs/concepts/architecture/leases/)
+- [AWS Builders’ Library · Leader election](https://aws.amazon.com/builders-library/leader-election-in-distributed-systems/)
+- [Akka · Phi accrual failure detector](https://doc.akka.io/libraries/akka-core/current/typed/failure-detector.html)
+
+## Failure detection
+
+- [Akka · Phi accrual failure detector](https://doc.akka.io/libraries/akka-core/current/typed/failure-detector.html)
+- [Das, Gupta and Motivala · SWIM](https://www.cs.cornell.edu/projects/Quicksilver/public_pdfs/SWIM.pdf)
+
+## Service discovery
+
+- [Kubernetes · Services](https://kubernetes.io/docs/concepts/services-networking/service/)
+- [etcd · API concepts](https://etcd.io/docs/v3.6/learning/api/)
+- [IETF · RFC1035](https://www.rfc-editor.org/rfc/rfc1035.html)
+
+## Circuit breaker
+
+- [Azure Architecture Center · Circuit breaker](https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker)
+- [Google SRE · Addressing cascading failures](https://sre.google/sre-book/addressing-cascading-failures/)
+- [AWS Builders’ Library · Timeouts, retries and backoff with jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)
+
 ## Idempotent APIs and ambiguous retries
 
 - [AWS · Client tokens](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ECS_Idempotency.html)
 - [SQLite · Transactions](https://www.sqlite.org/lang_transaction.html)
+
+## Exponential backoff
+
+- [AWS Builders’ Library · Timeouts, retries and backoff with jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)
+- [Google SRE · Addressing cascading failures](https://sre.google/sre-book/addressing-cascading-failures/)
+
+## Bulkheads
+
+- [Azure Architecture Center · Bulkhead](https://learn.microsoft.com/en-us/azure/architecture/patterns/bulkhead)
+- [Google SRE · Addressing cascading failures](https://sre.google/sre-book/addressing-cascading-failures/)
+
+## Replication
+
+- [PostgreSQL · Log shipping standby servers](https://www.postgresql.org/docs/current/warm-standby.html)
+- [Ongaro and Ousterhout · In Search of an Understandable Consensus Algorithm](https://raft.github.io/raft.pdf)
+- [AWS Builders’ Library · Leader election](https://aws.amazon.com/builders-library/leader-election-in-distributed-systems/)
+
+## Conflict resolution
+
+- [Preguiça · Conflict-free Replicated Data Types](https://arxiv.org/abs/1805.06358)
+- [Amazon · Dynamo](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf)
+
+## Multi-region systems
+
+- [Google Cloud · Multi-regional deployment archetype](https://cloud.google.com/architecture/deployment-archetypes/multiregional)
+- [Google SRE · Managing Critical State](https://sre.google/sre-book/managing-critical-state/)
+- [PostgreSQL · Log shipping standby servers](https://www.postgresql.org/docs/current/warm-standby.html)
 
 ## URL shortener
 
