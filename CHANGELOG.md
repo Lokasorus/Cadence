@@ -1,5 +1,8 @@
 # Changelog
 
+## High-level design production
+- Added 23 chapters, 46 diagrams and 69 answered questions with executable Python examples. Included offline identity checks, a Prometheus registry, OpenTelemetry propagation, backup restoration, rollout policy and cost analysis. Added course/requirements-production.txt.
+
 ## High-level design distributed systems
 - Finished all 20 topics by adding 19 chapters, 38 diagrams, 57 answered questions and 19 Python programs. Preserved the existing Idempotent APIs progress key. Added separate replication coverage for snapshot recovery, continuity and cutover.
 

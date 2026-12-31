@@ -1920,6 +1920,140 @@
 - [Google SRE · Managing Critical State](https://sre.google/sre-book/managing-critical-state/)
 - [PostgreSQL · Log shipping standby servers](https://www.postgresql.org/docs/current/warm-standby.html)
 
+## Authentication and authorization
+
+- [OWASP · Authentication](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html)
+- [OWASP · Authorization](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html)
+- [OWASP · REST Security](https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html)
+
+## OAuth 2
+
+- [IETF · RFC6749](https://www.rfc-editor.org/rfc/rfc6749.html)
+- [IETF · RFC9700](https://www.rfc-editor.org/rfc/rfc9700.html)
+- [IETF · RFC7636](https://www.rfc-editor.org/rfc/rfc7636.html)
+- [OAuthLib · WebApplicationClient](https://oauthlib.readthedocs.io/en/latest/oauth2/clients/webapplicationclient.html)
+
+## OpenID Connect
+
+- [OpenID Connect Core 1.0 incorporating errata set 2](https://openid.net/specs/openid-connect-core-1_0.html)
+- [IETF · RFC9700](https://www.rfc-editor.org/rfc/rfc9700.html)
+- [PyJWT · Usage examples](https://pyjwt.readthedocs.io/en/stable/usage.html)
+- [IETF · RFC8725](https://www.rfc-editor.org/rfc/rfc8725.html)
+
+## JWT
+
+- [IETF · RFC8725](https://www.rfc-editor.org/rfc/rfc8725.html)
+- [IETF · RFC7519](https://www.rfc-editor.org/rfc/rfc7519.html)
+- [PyJWT · Usage examples](https://pyjwt.readthedocs.io/en/stable/usage.html)
+- [OWASP · REST Security](https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html)
+
+## Sessions
+
+- [OWASP · Session Management](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html)
+- [OWASP · Authentication](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html)
+
+## Rate limits
+
+- [Redis · Rate limiting algorithms](https://redis.io/learn/howtos/ratelimiting)
+- [IETF · RFC6585](https://www.rfc-editor.org/rfc/rfc6585.html)
+- [Google SRE · Addressing cascading failures](https://sre.google/sre-book/addressing-cascading-failures/)
+
+## Secure APIs
+
+- [OWASP · REST Security](https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html)
+- [OWASP · Authorization](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html)
+- [IETF · RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html)
+
+## Encryption fundamentals
+
+- [OWASP · Cryptographic Storage](https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html)
+- [Cryptography · Authenticated encryption](https://cryptography.io/en/latest/hazmat/primitives/aead/)
+- [OWASP · Secrets Management](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html)
+
+## Secrets
+
+- [OWASP · Secrets Management](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html)
+- [HashiCorp Vault · Lease, renew and revoke](https://developer.hashicorp.com/vault/docs/concepts/lease)
+
+## Logging
+
+- [OWASP · Logging](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html)
+- [OpenTelemetry · Observability primer](https://opentelemetry.io/docs/concepts/observability-primer/)
+
+## Monitoring
+
+- [Google SRE · Monitoring distributed systems](https://sre.google/sre-book/monitoring-distributed-systems/)
+- [Prometheus · Python instrumentation](https://prometheus.github.io/client_python/instrumenting/)
+
+## Tracing
+
+- [OpenTelemetry · Traces](https://opentelemetry.io/docs/concepts/signals/traces/)
+- [OpenTelemetry · Python instrumentation](https://opentelemetry.io/docs/languages/python/instrumentation/)
+- [W3C · Trace Context](https://www.w3.org/TR/trace-context/)
+
+## Observability
+
+- [OpenTelemetry · Observability primer](https://opentelemetry.io/docs/concepts/observability-primer/)
+- [Google SRE · Monitoring distributed systems](https://sre.google/sre-book/monitoring-distributed-systems/)
+- [OpenTelemetry · Traces](https://opentelemetry.io/docs/concepts/signals/traces/)
+
+## Docker
+
+- [Docker · Build best practices](https://docs.docker.com/build/building/best-practices/)
+- [Dockerfile reference](https://docs.docker.com/reference/dockerfile/)
+
+## Kubernetes
+
+- [Kubernetes · Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)
+- [Kubernetes · Liveness, readiness and startup probes](https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/)
+- [Kubernetes · Services](https://kubernetes.io/docs/concepts/services-networking/service/)
+
+## CI/CD
+
+- [GitHub Actions · Workflows](https://docs.github.com/en/actions/concepts/workflows-and-actions/workflows)
+- [Google SRE Workbook · Canarying releases](https://sre.google/workbook/canarying-releases/)
+- [Docker · Build best practices](https://docs.docker.com/build/building/best-practices/)
+
+## Cloud
+
+- [NIST · The Definition of Cloud Computing](https://csrc.nist.gov/pubs/sp/800/145/final)
+- [Google Cloud · Multi-regional deployment archetype](https://cloud.google.com/architecture/deployment-archetypes/multiregional)
+- [AWS Well-Architected · Cost optimization](https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/welcome.html)
+
+## Serverless
+
+- [AWS Lambda · Best practices](https://docs.aws.amazon.com/lambda/latest/dg/best-practices.html)
+- [AWS · At-least-once delivery](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues-at-least-once-delivery.html)
+- [Azure Architecture Center · Bulkhead](https://learn.microsoft.com/en-us/azure/architecture/patterns/bulkhead)
+
+## Disaster recovery
+
+- [AWS · Disaster recovery options in the cloud](https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html)
+- [Google Cloud · Multi-regional deployment archetype](https://cloud.google.com/architecture/deployment-archetypes/multiregional)
+- [PostgreSQL · Log shipping standby servers](https://www.postgresql.org/docs/current/warm-standby.html)
+
+## Backups
+
+- [SQLite · Online Backup API](https://www.sqlite.org/backup.html)
+- [sqlite3 — DB-API 2.0 interface for SQLite databases — Python 3.15.3 documentation](https://docs.python.org/3/library/sqlite3.html)
+- [AWS · Disaster recovery options in the cloud](https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html)
+
+## Blue-green
+
+- [AWS · Blue/green deployments](https://docs.aws.amazon.com/whitepapers/latest/blue-green-deployments/welcome.html)
+- [Google SRE Workbook · Canarying releases](https://sre.google/workbook/canarying-releases/)
+- [Kubernetes · Services](https://kubernetes.io/docs/concepts/services-networking/service/)
+
+## Canary
+
+- [Google SRE Workbook · Canarying releases](https://sre.google/workbook/canarying-releases/)
+- [Google SRE · Monitoring distributed systems](https://sre.google/sre-book/monitoring-distributed-systems/)
+
+## Cost
+
+- [AWS Well-Architected · Cost optimization](https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/welcome.html)
+- [NIST · The Definition of Cloud Computing](https://csrc.nist.gov/pubs/sp/800/145/final)
+
 ## URL shortener
 
 - [HTTP semantics · RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html)

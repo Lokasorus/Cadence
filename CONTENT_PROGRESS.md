@@ -1,6 +1,6 @@
 # Chapter progress
 
-337 implemented out of 679. 342 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
+360 implemented out of 679. 319 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
 
 |Subject|Module|Topic|Status|Article ID|
 |---|---|---|---|---|
@@ -336,29 +336,29 @@
 |High-level design|Distributed systems|Replication|Implemented|hld-replication|
 |High-level design|Distributed systems|Conflict resolution|Implemented|hld-conflicts|
 |High-level design|Distributed systems|Multi-region systems|Implemented|hld-multiregion|
-|High-level design|Production|Authentication and authorization|Pending||
-|High-level design|Production|OAuth 2|Pending||
-|High-level design|Production|OpenID Connect|Pending||
-|High-level design|Production|JWT|Pending||
-|High-level design|Production|Sessions|Pending||
-|High-level design|Production|Rate limits|Pending||
-|High-level design|Production|Secure APIs|Pending||
-|High-level design|Production|Encryption fundamentals|Pending||
-|High-level design|Production|Secrets|Pending||
-|High-level design|Production|Logging|Pending||
-|High-level design|Production|Monitoring|Pending||
-|High-level design|Production|Tracing|Pending||
-|High-level design|Production|Observability|Pending||
-|High-level design|Production|Docker|Pending||
-|High-level design|Production|Kubernetes|Pending||
-|High-level design|Production|CI/CD|Pending||
-|High-level design|Production|Cloud|Pending||
-|High-level design|Production|Serverless|Pending||
-|High-level design|Production|Disaster recovery|Pending||
-|High-level design|Production|Backups|Pending||
-|High-level design|Production|Blue-green|Pending||
-|High-level design|Production|Canary|Pending||
-|High-level design|Production|Cost|Pending||
+|High-level design|Production|Authentication and authorization|Implemented|hld-auth|
+|High-level design|Production|OAuth 2|Implemented|hld-oauth|
+|High-level design|Production|OpenID Connect|Implemented|hld-oidc|
+|High-level design|Production|JWT|Implemented|hld-jwt|
+|High-level design|Production|Sessions|Implemented|hld-sessions|
+|High-level design|Production|Rate limits|Implemented|hld-rate|
+|High-level design|Production|Secure APIs|Implemented|hld-secure-api|
+|High-level design|Production|Encryption fundamentals|Implemented|hld-encryption|
+|High-level design|Production|Secrets|Implemented|hld-secrets|
+|High-level design|Production|Logging|Implemented|hld-logging|
+|High-level design|Production|Monitoring|Implemented|hld-monitoring|
+|High-level design|Production|Tracing|Implemented|hld-tracing|
+|High-level design|Production|Observability|Implemented|hld-observability|
+|High-level design|Production|Docker|Implemented|hld-docker|
+|High-level design|Production|Kubernetes|Implemented|hld-kubernetes|
+|High-level design|Production|CI/CD|Implemented|hld-cicd|
+|High-level design|Production|Cloud|Implemented|hld-cloud|
+|High-level design|Production|Serverless|Implemented|hld-serverless|
+|High-level design|Production|Disaster recovery|Implemented|hld-dr|
+|High-level design|Production|Backups|Implemented|hld-backups|
+|High-level design|Production|Blue-green|Implemented|hld-bluegreen|
+|High-level design|Production|Canary|Implemented|hld-canary|
+|High-level design|Production|Cost|Implemented|hld-cost|
 |High-level design|Case studies|URL shortener|Implemented|shortener|
 |High-level design|Case studies|WhatsApp|Pending||
 |High-level design|Case studies|Instagram|Pending||
