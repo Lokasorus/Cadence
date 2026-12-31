@@ -1,6 +1,6 @@
 # Chapter progress
 
-123 implemented out of 679. 556 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
+139 implemented out of 679. 540 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
 
 |Subject|Module|Topic|Status|Article ID|
 |---|---|---|---|---|
@@ -119,22 +119,22 @@
 |CS core|OOP|Memory and garbage collection|Implemented|object-memory|
 |CS core|OOP|Exceptions|Implemented|exceptions|
 |CS core|OOP|Interview scenarios|Implemented|oop-interview|
-|CS core|Computer architecture|Organization and CPU|Pending||
-|CS core|Computer architecture|Memory hierarchy|Pending||
-|CS core|Computer architecture|Caches|Pending||
-|CS core|Computer architecture|Instruction cycle|Pending||
-|CS core|Computer architecture|Pipelining|Pending||
-|CS core|Computer architecture|Compiler fundamentals|Pending||
-|CS core|Computer architecture|Programming languages|Pending||
-|CS core|Computer architecture|Data structures and algorithms|Pending||
-|CS core|Computer architecture|Time and space complexity|Pending||
-|CS core|Computer architecture|Software engineering|Pending||
-|CS core|Computer architecture|SDLC|Pending||
-|CS core|Computer architecture|Git and GitHub|Pending||
-|CS core|Computer architecture|Linux shell|Pending||
-|CS core|Computer architecture|Testing|Pending||
-|CS core|Computer architecture|Design principles|Pending||
-|CS core|Computer architecture|Concurrency and parallelism|Pending||
+|CS core|Computer architecture|Organization and CPU|Implemented|cpu|
+|CS core|Computer architecture|Memory hierarchy|Implemented|hierarchy|
+|CS core|Computer architecture|Caches|Implemented|cpu-cache|
+|CS core|Computer architecture|Instruction cycle|Implemented|cycle|
+|CS core|Computer architecture|Pipelining|Implemented|pipeline|
+|CS core|Computer architecture|Compiler fundamentals|Implemented|compiler|
+|CS core|Computer architecture|Programming languages|Implemented|languages|
+|CS core|Computer architecture|Data structures and algorithms|Implemented|structures|
+|CS core|Computer architecture|Time and space complexity|Implemented|complexity|
+|CS core|Computer architecture|Software engineering|Implemented|engineering|
+|CS core|Computer architecture|SDLC|Implemented|lifecycle|
+|CS core|Computer architecture|Git and GitHub|Implemented|git-core|
+|CS core|Computer architecture|Linux shell|Implemented|shell-core|
+|CS core|Computer architecture|Testing|Implemented|tests-core|
+|CS core|Computer architecture|Design principles|Implemented|design-principles|
+|CS core|Computer architecture|Concurrency and parallelism|Implemented|parallelism|
 |Low-level design|Object model|Classes and objects|Pending||
 |Low-level design|Object model|Access modifiers|Pending||
 |Low-level design|Object model|Encapsulation|Pending||

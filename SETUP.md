@@ -51,4 +51,4 @@ python tests/interaction.py
 python tests/chat.py
 ```
 
-The example test runs trusted repository code. Use Python 3.11+ with NumPy and PyTorch, g++ supporting C++17 and JDK 17 on PATH. Browser checks require Python Playwright and CHROME_BIN pointing to Chrome. Set PYTHONUTF8=1 on Windows. The build regenerates chapters.js, CURRICULUM.md, CONTENT_PROGRESS.md and SOURCES.md. Historical notes use the separate course/notes.py pipeline above.
+The example test runs trusted repository code. Use Python 3.11+ with NumPy and PyTorch, g++ supporting C++17 and JDK 17 on PATH. Install Git 2.28+ and Bash with sort and uniq. On Windows put the Git for Windows bin folder before the WSL launcher on PATH. For PostgreSQL procedure tests the course dependencies include PGlite. Browser checks require Python Playwright and CHROME_BIN pointing to Chrome. Set PYTHONUTF8=1 on Windows. The build regenerates chapters.js, CURRICULUM.md, CONTENT_PROGRESS.md, SOURCES.md and the checkpoint in MODEL_HANDOFF.md. Historical notes use the separate course/notes.py pipeline above.

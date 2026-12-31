@@ -666,6 +666,89 @@
 - [Inheritance in C++ - GeeksforGeeks](https://www.geeksforgeeks.org/cpp/inheritance-in-c/)
 - [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
 
+## Organization and CPU
+
+- [Computer Organization and Architecture Tutorial - GeeksforGeeks](https://www.geeksforgeeks.org/computer-organization-architecture/computer-organization-and-architecture-tutorials/)
+- [1's Complement Representation vs 2's Complement Representation - GeeksforGeeks](https://www.geeksforgeeks.org/digital-logic/difference-between-1s-complement-representation-and-2s-complement-representation-technique/)
+- [Combinational and Sequential Circuits - GeeksforGeeks](https://www.geeksforgeeks.org/digital-logic/combinational-and-sequential-circuits/)
+- [Addressing Modes - GeeksforGeeks](https://www.geeksforgeeks.org/computer-organization-architecture/addressing-modes-1/)
+
+## Memory hierarchy
+
+- [Memory Hierarchy Design and its Characteristics - GeeksforGeeks](https://www.geeksforgeeks.org/computer-organization-architecture/memory-hierarchy-design-and-its-characteristics/)
+- [Computer Organization and Architecture Tutorial - GeeksforGeeks](https://www.geeksforgeeks.org/computer-organization-architecture/computer-organization-and-architecture-tutorials/)
+
+## Caches
+
+- [Cache Organization | Set 1 (Introduction) - GeeksforGeeks](https://www.geeksforgeeks.org/computer-organization-architecture/cache-organization-set-1-introduction/)
+- [Memory Hierarchy Design and its Characteristics - GeeksforGeeks](https://www.geeksforgeeks.org/computer-organization-architecture/memory-hierarchy-design-and-its-characteristics/)
+
+## Instruction cycle
+
+- [Primary Instruction Cycles - GeeksforGeeks](https://www.geeksforgeeks.org/computer-organization-architecture/different-instruction-cycles/)
+- [Addressing Modes - GeeksforGeeks](https://www.geeksforgeeks.org/computer-organization-architecture/addressing-modes-1/)
+
+## Pipelining
+
+- [Pipelining | Set 2 (Dependencies and Data Hazard) - GeeksforGeeks](https://www.geeksforgeeks.org/computer-organization-architecture/computer-organization-and-architecture-pipelining-set-2-dependencies-and-data-hazard/)
+- [Branch Prediction in Pentium - GeeksforGeeks](https://www.geeksforgeeks.org/computer-organization-architecture/branch-prediction-in-pentium/)
+
+## Compiler fundamentals
+
+- [Introduction of Compiler Design - GeeksforGeeks](https://www.geeksforgeeks.org/compiler-design/introduction-of-compiler-design/)
+- [ast — Abstract syntax trees — Python 3.15.3 documentation](https://docs.python.org/3/library/ast.html)
+
+## Programming languages
+
+- [3. Data model — Python 3.15.3 documentation](https://docs.python.org/3/reference/datamodel.html)
+- [Move Constructors in C++ - GeeksforGeeks](https://www.geeksforgeeks.org/cpp/move-constructors-in-c-with-examples/)
+
+## Data structures and algorithms
+
+- [DSA Tutorial - GeeksforGeeks](https://www.geeksforgeeks.org/dsa/dsa-tutorial-learn-data-structures-and-algorithms/)
+- [collections — Container datatypes — Python 3.15.3 documentation](https://docs.python.org/3/library/collections.html)
+
+## Time and space complexity
+
+- [Time Complexity with Simple Examples - GeeksforGeeks](https://www.geeksforgeeks.org/dsa/understanding-time-complexity-simple-examples/)
+- [bisect — Array bisection algorithm — Python 3.15.3 documentation](https://docs.python.org/3/library/bisect.html)
+
+## Software engineering
+
+- [Introduction to Software Engineering - GeeksforGeeks](https://www.geeksforgeeks.org/software-engineering/software-engineering-introduction-to-software-engineering/)
+- [unittest — Unit testing framework — Python 3.15.3 documentation](https://docs.python.org/3/library/unittest.html)
+
+## SDLC
+
+- [Software Development Life Cycle (SDLC) - GeeksforGeeks](https://www.geeksforgeeks.org/software-engineering/software-development-life-cycle-sdlc/)
+- [Introduction to Software Engineering - GeeksforGeeks](https://www.geeksforgeeks.org/software-engineering/software-engineering-introduction-to-software-engineering/)
+
+## Git and GitHub
+
+- [Git - What is Git?](https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F)
+- [About Git - GitHub Docs](https://docs.github.com/en/get-started/using-git/about-git)
+
+## Linux shell
+
+- [bash(1) - Linux manual page](https://man7.org/linux/man-pages/man1/bash.1.html)
+- [subprocess — Subprocess management — Python 3.15.3 documentation](https://docs.python.org/3/library/subprocess.html)
+
+## Testing
+
+- [unittest — Unit testing framework — Python 3.15.3 documentation](https://docs.python.org/3/library/unittest.html)
+- [Introduction to Software Engineering - GeeksforGeeks](https://www.geeksforgeeks.org/software-engineering/software-engineering-introduction-to-software-engineering/)
+
+## Design principles
+
+- [SOLID Principles with Real Life Examples - GeeksforGeeks](https://www.geeksforgeeks.org/system-design/solid-principle-in-programming-understand-with-real-life-examples/)
+- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
+
+## Concurrency and parallelism
+
+- [concurrent.futures — Launching parallel tasks — Python 3.15.3 documentation](https://docs.python.org/3/library/concurrent.futures.html)
+- [Cache Coherence - GeeksforGeeks](https://www.geeksforgeeks.org/operating-systems/cache-coherence/)
+- [threading — Thread-based parallelism — Python 3.15.3 documentation](https://docs.python.org/3/library/threading.html)
+
 ## Strategy · choosing the next revision task
 
 - [Coder Army · Strategy](https://www.youtube.com/watch?v=PpKvPrl_gRg)

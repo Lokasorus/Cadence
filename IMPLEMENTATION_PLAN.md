@@ -1,6 +1,6 @@
 # Cadence study library
 
-Base 52c1161. Read HANDOFF.md and SETUP.md before development.
+Base 52c1161. Read MODEL_HANDOFF.md, HANDOFF.md and SETUP.md before development. The CS core phase is implemented. Continue from the first pending curriculum row.
 
 1. Retain the Java host, native Device storage, navigation and sync. Replace Workshop and System lab routes, including Study map links. Keep 1.5 readings and licensed material accessible as an archive. Never overwrite a historical completion to infer a new one.
 2. Compile original Markdown to a local asset. Validate references, section structure, code languages, duplicate IDs and cross-links. Render a searchable index, responsive outline, reading position, bookmarks, notes, revision, interview and print views.

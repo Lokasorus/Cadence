@@ -1,6 +1,10 @@
 # Changelog
 
-## Study library preview
+## CS core and handoff
+- Added 128 chapters to complete the five CS core modules. Kept the previous 11 articles and 354 archive readings.
+- Added deterministic PostgreSQL example checks, curriculum ordering and generated continuation instructions for each content build.
+
+## Initial study library preview
 - Replaced interactive lesson routes with searchable offline articles and an archive.
 - Added 11 original chapters, static diagrams, rendered mathematics, tested examples, notes, progress, revision and interview views.
 - Added Android printing, a separate preview package option and a curriculum inventory.

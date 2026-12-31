@@ -1,18 +1,18 @@
 # Study preview validation
 
-The OOP checkpoint compiled 123 chapters. All 125 examples matched their published output and the browser test opened all 477 readings. The networking checkpoint compiled 109 chapters. All 111 examples matched the published output and the browser test opened all 463 readings across both collections. The following details describe the earlier preview. Of 679 planned topics, 11 have original long-form articles. There are 354 archived readings including 307 historical lesson notes, 31 quick notes, five design cases and eleven interview readings. Older materials keep their previous limitations.
+## CS core checkpoint
 
-## Initial preview checks
+The build contains 139 of 679 planned chapters, with all 131 CS core topics and two each in low-level design, high-level design, generative AI and agentic AI. The reader also retains 354 archive readings. They comprise 307 historical lessons, 31 quick notes, five design cases and eleven interview readings. No archive item counts toward the rewrite.
 
-- Node compiled all 11 Markdown files and checked identity, inventory membership, HTTPS reference format, required sections, cross-links, fenced examples, equations and DOT graphs.
-- Python executed 13 examples from the source articles and compared output, including both C++17 and Java implementations for Strategy and LRU, SQL with SQLite, NumPy with CPU PyTorch, and Python standard-library programs. Tests use deterministic examples and temporary databases. Production services were not involved.
-- Playwright with Chrome and a simulated Device bridge opened all 365 readings. New chapters were checked at 360, 800, 1160 and 1500 px. The reader test covers search, notes, completion, bookmarks, reading position and resume, focus mode, the course tracker, archive data, MathML and decoding all 12 new diagrams. Checked screenshots of the Iris phone and desktop reader and Midnight architecture page.
-- HLD archive checks passed for 300 numerical examples, five historical capacity calculations, 40 diagrams, search, completion and code. The legacy Node checks passed for 307 lesson identities, 921 prediction cycles and code intuition.
-- Planner, focus, appearance, Study map, layout and simulated chat tests passed. Java JournalMerge tests passed for offline merge cases.
-- Gradle 8.9 with JDK 17, Android SDK 35 and build tools 34.0.0 assembled the standard debug and side-by-side preview packages. Android tooling verified the preview package ID and v2 debug signature.
+- Node compiled 139 Markdown articles. It validated IDs, inventory membership, HTTPS reference format, required sections, cross-links, fenced examples, equations and Graphviz diagrams. The sources contain 140 diagrams and 417 answered interview questions.
+- The sample harness executed 141 examples and matched their published outputs. These include 103 Python, 21 SQL, 15 C++17 and two Java programs or queries. The tests use fresh SQLite databases and PGlite for the PostgreSQL procedure. The Git program creates a temporary repository. The shell pipeline ran with Git Bash. Network traces use local fixtures.
+- Chrome with Playwright and a simulated Device bridge opened all 493 readings. The reader test checked new articles at 360, 800, 1160 and 1500 px, including image decoding, horizontal fit, search, notes, completion, saved items, position and resume, focus, course tracker, archive data and MathML.
+- The historical checks covered 84,684 numerical inputs, 300 HLD examples, five archived capacity models, 40 HLD diagrams, search, completion and code. Legacy Node tests passed for 307 lesson identities, 921 comparison and prediction cycles, 76 AI calculation guides and code intuition.
+- Planner, focus, appearance, Study map, layout and simulated chat checks passed. Java JournalMerge tests passed for local merge cases.
+- Gradle 8.9 with JDK 17, Android SDK 35 and build tools 34.0.0 assembled the standard debug and side-by-side preview packages. Android tooling verified preview package `app.cadence.plus.study` and the v2 debug signature. The preview archive passed its integrity check. Its bundled chapters.js matched the compiled file byte for byte.
 
-## Remaining verification
+## Limits
 
-Device installation, printing and PDF pagination, release signing, real Nextcloud accounts, physical-device restore and production web deployment remain untested. Example runtimes are development tools. The Android reader shows code and recorded expected outputs. It does not embed interpreters.
+Device installation, printing and PDF pagination, release signing, real Nextcloud accounts, physical-device restore and production web deployment remain untested. Example runtimes are development tools. The Android reader shows code and expected output. It does not embed interpreters.
 
-Source links are listed in SOURCES.md. The Coder Army Strategy video identity was checked through YouTube metadata. No full transcript audit or independent technical review of every chapter was performed. Historical URLs have not all been rechecked. The chapter inventory records implementation separately from verification.
+See SOURCES.md for individual references. Video metadata was checked for Coder Army Strategy. No full transcript audit or independent technical review of every chapter was performed. Historical URLs have not all been rechecked. Execution checks compare reproducible examples with recorded results and are separate from editorial review. The generated handoff reports coverage independently of the checks above.

@@ -18,7 +18,7 @@ The original 1.4 signing key was unavailable. The 1.5 installer uses a different
 
 Open CS core, Low-level design, System design or AI studio to read the new chapters. Use the module selector to narrow a subject or change the scope to search all subjects. The chapter list, outline and reading controls collapse on small screens. Revision and Interview questions show selected sections without a quiz. Code runs in the development environment described in each chapter. The reader works offline.
 
-The first 11 chapters include 13 runnable examples and 12 diagrams. See [chapter progress](CONTENT_PROGRESS.md) for the full backlog. Use **Collection → Archive** for earlier readings and **Everything** to search both collections. Use **Saved** for bookmarks and **Recent** for reading history. Course tracker keeps the previous AI video checklist. Journal keys and archived completions are separate from new chapter IDs.
+All 131 planned CS core topics have articles. The other tracks are in progress. The [model handoff](MODEL_HANDOFF.md) lists the current counts and next ten topics. See [chapter progress](CONTENT_PROGRESS.md) for the full backlog. Use **Collection → Archive** for earlier readings and **Everything** to search both collections. Use **Saved** for bookmarks and **Recent** for reading history. Course tracker keeps the previous AI video checklist. Journal keys and archived completions are separate from new chapter IDs.
 
 [Setup](SETUP.md) covers the optional side-by-side Android preview and how to rebuild the content. The hosted web edition is separate and has not been updated by this branch.
 

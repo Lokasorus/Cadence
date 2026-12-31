@@ -1,6 +1,8 @@
-# Developer handoff — Cadence Plus 1.5
+# Developer handoff for Cadence Plus
 
-## Current source
+Start with [MODEL_HANDOFF.md](MODEL_HANDOFF.md) for the current study branch and its automatically updated work queue. The baseline below describes the older Android release.
+
+## Version 1.5 baseline
 Native Java Android host plus bundled HTML, CSS and JS. The release includes the planner, coding review, web notes, bookshelf, 307 lesson notes with interactive examples and Nextcloud journal sync. The browser edition is separately hosted; this repository snapshot covers the Android source and shared lesson assets, not a verified web deployment pipeline.
 
 ## Code map
@@ -27,4 +29,4 @@ The four learning routes now use the documentation reader in workshop.js and wor
 
 The journal stores new completion keys under learn["Chapter "+id]. The workshop map holds pin, note, seen and position by article ID. Archived workshop titles use group.index IDs, HLD completions retain System lab N and quick notes retain their original labels. Preserve these keys when editing content. There is no bulk journal migration.
 
-See CONTENT_PROGRESS.md for implementation status and NEXT_TASKS.md for remaining work. The preview build uses a distinct package when -PstudyPreview is set. Hosted web, production signing and device sync remain separate.
+The 131 CS core articles include 35 OS, 31 DBMS, 35 networking, 14 OOP and 16 architecture and general fundamentals topics. Read VALIDATION_REPORT.md for evidence and limitations. See CONTENT_PROGRESS.md for implementation status and NEXT_TASKS.md for remaining work. The preview build uses a distinct package when -PstudyPreview is set. Hosted web, production signing and device sync remain separate.
