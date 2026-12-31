@@ -1,5 +1,9 @@
 # Changelog
 
+## High-level design fundamentals
+- Added all 18 fundamentals chapters with 36 diagrams, 18 Python programs and 54 answered interview questions. Examples include versioned edits, a transactional outbox, stale reads, schema migration, capacity planning and error budgets.
+- Added curriculum matching tests and explicit track and module checks to prevent duplicate titles from registering in the wrong subject.
+
 ## Machine coding
 - Finished the 30-case module with 29 new cases and the existing LRU chapter. Added 29 C++17 examples, 28 Java 17 equivalents, 29 diagrams and 87 answered questions. Coverage includes chess move generation, booking conflicts, callback races and payment reconciliation.
 

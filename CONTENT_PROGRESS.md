@@ -1,6 +1,6 @@
 # Chapter progress
 
-231 implemented out of 679. 448 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
+249 implemented out of 679. 430 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
 
 |Subject|Module|Topic|Status|Article ID|
 |---|---|---|---|---|
@@ -229,24 +229,24 @@
 |Low-level design|Machine coding|Music streaming|Implemented|mc-player|
 |Low-level design|Machine coding|Car rental|Implemented|mc-rental|
 |Low-level design|Machine coding|Pub/sub|Implemented|mc-pubsub|
-|High-level design|Fundamentals|Design process|Pending||
-|High-level design|Fundamentals|Client-server|Pending||
-|High-level design|Fundamentals|Monoliths|Pending||
-|High-level design|Fundamentals|Microservices|Pending||
-|High-level design|Fundamentals|Distributed systems|Pending||
-|High-level design|Fundamentals|Scaling horizontally and vertically|Pending||
-|High-level design|Fundamentals|Scalability|Pending||
-|High-level design|Fundamentals|Availability|Pending||
-|High-level design|Fundamentals|Reliability|Pending||
-|High-level design|Fundamentals|Maintainability|Pending||
-|High-level design|Fundamentals|Fault tolerance|Pending||
-|High-level design|Fundamentals|Latency|Pending||
-|High-level design|Fundamentals|Throughput|Pending||
-|High-level design|Fundamentals|Bandwidth|Pending||
-|High-level design|Fundamentals|Performance metrics|Pending||
-|High-level design|Fundamentals|Capacity estimates|Pending||
-|High-level design|Fundamentals|Back-of-envelope calculations|Pending||
-|High-level design|Fundamentals|SLA SLO SLI|Pending||
+|High-level design|Fundamentals|Design process|Implemented|hld-design|
+|High-level design|Fundamentals|Client-server|Implemented|hld-client|
+|High-level design|Fundamentals|Monoliths|Implemented|hld-mono|
+|High-level design|Fundamentals|Microservices|Implemented|hld-micro|
+|High-level design|Fundamentals|Distributed systems|Implemented|hld-distributed|
+|High-level design|Fundamentals|Scaling horizontally and vertically|Implemented|hld-scale|
+|High-level design|Fundamentals|Scalability|Implemented|hld-scalability|
+|High-level design|Fundamentals|Availability|Implemented|hld-availability|
+|High-level design|Fundamentals|Reliability|Implemented|hld-reliability|
+|High-level design|Fundamentals|Maintainability|Implemented|hld-maintain|
+|High-level design|Fundamentals|Fault tolerance|Implemented|hld-faults|
+|High-level design|Fundamentals|Latency|Implemented|hld-latency|
+|High-level design|Fundamentals|Throughput|Implemented|hld-throughput|
+|High-level design|Fundamentals|Bandwidth|Implemented|hld-bandwidth|
+|High-level design|Fundamentals|Performance metrics|Implemented|hld-metrics|
+|High-level design|Fundamentals|Capacity estimates|Implemented|hld-capacity|
+|High-level design|Fundamentals|Back-of-envelope calculations|Implemented|hld-envelope|
+|High-level design|Fundamentals|SLA SLO SLI|Implemented|hld-slo|
 |High-level design|Communication|HTTP and HTTPS|Pending||
 |High-level design|Communication|HTTP versions|Pending||
 |High-level design|Communication|TCP and UDP|Pending||

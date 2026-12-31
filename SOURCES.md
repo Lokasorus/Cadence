@@ -1309,6 +1309,113 @@
 - [Coder Army · 12 · Observer](https://www.youtube.com/watch?v=Jpmp4GY8r3Q)
 - [LLD repository · lecture 12](https://github.com/adityatandon15/Low-Level-Design-Course/tree/e9128270e1669ca45f4fe1c3b73fe46db92110fb/Lecture%2012)
 
+## Design process
+
+- [Donne Martin · System Design Primer](https://github.com/donnemartin/system-design-primer)
+- [Google SRE · Monitoring distributed systems](https://sre.google/sre-book/monitoring-distributed-systems/)
+- [sqlite3 — DB-API 2.0 interface for SQLite databases — Python 3.15.3 documentation](https://docs.python.org/3/library/sqlite3.html)
+
+## Client-server
+
+- [Client-server overview - Learn web development | MDN](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Client-Server_overview)
+- [IETF · RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html)
+
+## Monoliths
+
+- [Martin Fowler · Monolith First](https://martinfowler.com/bliki/MonolithFirst.html)
+- [Lewis and Fowler · Microservices](https://martinfowler.com/articles/microservices.html)
+- [sqlite3 — DB-API 2.0 interface for SQLite databases — Python 3.15.3 documentation](https://docs.python.org/3/library/sqlite3.html)
+
+## Microservices
+
+- [Lewis and Fowler · Microservices](https://martinfowler.com/articles/microservices.html)
+- [Transactional outbox pattern - AWS Prescriptive Guidance](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)
+- [Timeouts, retries, and backoff with jitter | AWS Builder Center](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)
+
+## Distributed systems
+
+- [Challenges with distributed systems | AWS Builder Center](https://aws.amazon.com/builders-library/challenges-with-distributed-systems/)
+- [Timeouts, retries, and backoff with jitter | AWS Builder Center](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)
+- [Reliability - AWS Well-Architected Framework](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/welcome.html)
+
+## Scaling horizontally and vertically
+
+- [Autoscaling Guidance - Azure Architecture Center | Microsoft Learn](https://learn.microsoft.com/en-us/azure/architecture/best-practices/auto-scaling)
+- [Google SRE · Handling overload](https://sre.google/sre-book/handling-overload/)
+- [Donne Martin · System Design Primer](https://github.com/donnemartin/system-design-primer)
+
+## Scalability
+
+- [Autoscaling Guidance - Azure Architecture Center | Microsoft Learn](https://learn.microsoft.com/en-us/azure/architecture/best-practices/auto-scaling)
+- [Google SRE · Handling overload](https://sre.google/sre-book/handling-overload/)
+- [The USE Method](https://www.brendangregg.com/usemethod.html)
+
+## Availability
+
+- [Google SRE · Embracing risk](https://sre.google/sre-book/embracing-risk/)
+- [Google SRE · Service level objectives](https://sre.google/sre-book/service-level-objectives/)
+- [Reliability - AWS Well-Architected Framework](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/welcome.html)
+
+## Reliability
+
+- [Reliability - AWS Well-Architected Framework](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/welcome.html)
+- [Google SRE Workbook · Implementing SLOs](https://sre.google/workbook/implementing-slos/)
+- [Transactional outbox pattern - AWS Prescriptive Guidance](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)
+
+## Maintainability
+
+- [Google SRE · Simplicity](https://sre.google/sre-book/simplicity/)
+- [Google SRE · Software engineering](https://sre.google/sre-book/software-engineering-in-sre/)
+- [sqlite3 — DB-API 2.0 interface for SQLite databases — Python 3.15.3 documentation](https://docs.python.org/3/library/sqlite3.html)
+
+## Fault tolerance
+
+- [Timeouts, retries, and backoff with jitter | AWS Builder Center](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)
+- [Google SRE · Addressing cascading failures](https://sre.google/sre-book/addressing-cascading-failures/)
+- [Reliability - AWS Well-Architected Framework](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/welcome.html)
+
+## Latency
+
+- [Google SRE · Monitoring distributed systems](https://sre.google/sre-book/monitoring-distributed-systems/)
+- [Google SRE · Service level objectives](https://sre.google/sre-book/service-level-objectives/)
+- [Timeouts, retries, and backoff with jitter | AWS Builder Center](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)
+
+## Throughput
+
+- [Google SRE · Handling overload](https://sre.google/sre-book/handling-overload/)
+- [Google SRE · Addressing cascading failures](https://sre.google/sre-book/addressing-cascading-failures/)
+- [Google SRE · Monitoring distributed systems](https://sre.google/sre-book/monitoring-distributed-systems/)
+
+## Bandwidth
+
+- [Definitions of the SI units: The binary prefixes](https://physics.nist.gov/cuu/Units/binary.html)
+- [Donne Martin · System Design Primer](https://github.com/donnemartin/system-design-primer)
+- [IETF · RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html)
+
+## Performance metrics
+
+- [Google SRE · Monitoring distributed systems](https://sre.google/sre-book/monitoring-distributed-systems/)
+- [The USE Method](https://www.brendangregg.com/usemethod.html)
+- [Google SRE Workbook · Implementing SLOs](https://sre.google/workbook/implementing-slos/)
+
+## Capacity estimates
+
+- [Autoscaling Guidance - Azure Architecture Center | Microsoft Learn](https://learn.microsoft.com/en-us/azure/architecture/best-practices/auto-scaling)
+- [Google SRE · Handling overload](https://sre.google/sre-book/handling-overload/)
+- [Reliability - AWS Well-Architected Framework](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/welcome.html)
+
+## Back-of-envelope calculations
+
+- [Donne Martin · System Design Primer](https://github.com/donnemartin/system-design-primer)
+- [Definitions of the SI units: The binary prefixes](https://physics.nist.gov/cuu/Units/binary.html)
+- [Google SRE · Monitoring distributed systems](https://sre.google/sre-book/monitoring-distributed-systems/)
+
+## SLA SLO SLI
+
+- [Google SRE · Service level objectives](https://sre.google/sre-book/service-level-objectives/)
+- [Google SRE Workbook · Implementing SLOs](https://sre.google/workbook/implementing-slos/)
+- [Google SRE · Embracing risk](https://sre.google/sre-book/embracing-risk/)
+
 ## Idempotent APIs and ambiguous retries
 
 - [AWS · Client tokens](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ECS_Idempotency.html)

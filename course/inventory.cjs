@@ -6,6 +6,7 @@ module.exports = (chapters) => {
     .readFileSync(path.join(__dirname, "plan.txt"), "utf8")
     .trim()
     .split(/\r?\n/);
+  const locate = require("./locate.cjs")(plan, chapters);
   const rows = [],
     seen = new Set();
   let last = "",
@@ -17,9 +18,7 @@ module.exports = (chapters) => {
       ((curriculum += "\n## " + track + "\n"), (last = track));
     curriculum += "\n### " + module + "\n\n";
     for (const title of topics.split(";")) {
-      const c = chapters.find(
-        (x) => x.title === title && (x.g === track || x.g === module),
-      );
+      const c = locate(track, module, title);
       const key = JSON.stringify([track, module, title]);
       assert(!seen.has(key), key);
       seen.add(key);
