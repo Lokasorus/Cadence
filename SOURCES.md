@@ -385,11 +385,205 @@
 - [DBMS Tutorial - GeeksforGeeks](https://www.geeksforgeeks.org/dbms/dbms/)
 - [InterviewBit · DBMS](https://www.interviewbit.com/blog/web-stories/dbms-interview-questions-for-beginners-to-experts/)
 
+## Network fundamentals
+
+- [Quality of Service and Multimedia - GeeksforGeeks](https://www.geeksforgeeks.org/computer-networks/computer-network-quality-of-service-and-multimedia/)
+- [Computer Network Tutorial - GeeksforGeeks](https://www.geeksforgeeks.org/computer-networks/computer-network-tutorials/)
+
+## Topologies
+
+- [Network Topology - GeeksforGeeks](https://www.geeksforgeeks.org/computer-networks/types-of-network-topology/)
+- [Computer Network Tutorial - GeeksforGeeks](https://www.geeksforgeeks.org/computer-networks/computer-network-tutorials/)
+
+## OSI
+
+- [Layers of OSI Model - GeeksforGeeks](https://www.geeksforgeeks.org/computer-networks/open-systems-interconnection-model-osi/)
+- [Computer Network Tutorial - GeeksforGeeks](https://www.geeksforgeeks.org/computer-networks/computer-network-tutorials/)
+
+## TCP/IP
+
+- [Layers of OSI Model - GeeksforGeeks](https://www.geeksforgeeks.org/computer-networks/open-systems-interconnection-model-osi/)
+- [IETF · RFC 1122](https://www.rfc-editor.org/rfc/rfc1122.html)
+- [IETF · RFC 9293](https://www.rfc-editor.org/rfc/rfc9293.html)
+
+## Physical layer
+
+- [Computer Network Tutorial - GeeksforGeeks](https://www.geeksforgeeks.org/computer-networks/computer-network-tutorials/)
+- [Quality of Service and Multimedia - GeeksforGeeks](https://www.geeksforgeeks.org/computer-networks/computer-network-quality-of-service-and-multimedia/)
+
+## Data link layer
+
+- [Layers of OSI Model - GeeksforGeeks](https://www.geeksforgeeks.org/computer-networks/open-systems-interconnection-model-osi/)
+- [Virtual LAN (VLAN) - GeeksforGeeks](https://www.geeksforgeeks.org/computer-networks/virtual-lan-vlan/)
+- [Computer Network Tutorial - GeeksforGeeks](https://www.geeksforgeeks.org/computer-networks/computer-network-tutorials/)
+
+## Network layer
+
+- [IETF · RFC 1812](https://www.rfc-editor.org/rfc/rfc1812.html)
+- [Longest Prefix Matching in Routers - GeeksforGeeks](https://www.geeksforgeeks.org/computer-networks/longest-prefix-matching-in-routers/)
+- [Fragmentation in Network Layer - GeeksforGeeks](https://www.geeksforgeeks.org/computer-networks/fragmentation-network-layer/)
+
+## Transport layer
+
+- [IETF · RFC 1122](https://www.rfc-editor.org/rfc/rfc1122.html)
+- [IETF · RFC 9293](https://www.rfc-editor.org/rfc/rfc9293.html)
+- [IETF · RFC 768](https://www.rfc-editor.org/rfc/rfc768.html)
+- [socket — Low-level networking interface — Python 3.15.3 documentation](https://docs.python.org/3/library/socket.html)
+
+## Application layer
+
+- [IETF · RFC 1122](https://www.rfc-editor.org/rfc/rfc1122.html)
+- [IETF · RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html)
+- [How the web works - Learn web development | MDN](https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works)
+
+## Ethernet and MAC
+
+- [Virtual LAN (VLAN) - GeeksforGeeks](https://www.geeksforgeeks.org/computer-networks/virtual-lan-vlan/)
+- [Computer Network Tutorial - GeeksforGeeks](https://www.geeksforgeeks.org/computer-networks/computer-network-tutorials/)
+- [IETF · RFC 826](https://www.rfc-editor.org/rfc/rfc826.html)
+
+## IP addressing
+
+- [Introduction To Subnetting - GeeksforGeeks](https://www.geeksforgeeks.org/computer-networks/introduction-to-subnetting/)
+- [ipaddress — IPv4/IPv6 manipulation library — Python 3.15.3 documentation](https://docs.python.org/3/library/ipaddress.html)
+- [IETF · RFC 1918](https://www.rfc-editor.org/rfc/rfc1918.html)
+
+## IPv4 and IPv6
+
+- [IETF · RFC 8200](https://www.rfc-editor.org/rfc/rfc8200.html)
+- [ipaddress — IPv4/IPv6 manipulation library — Python 3.15.3 documentation](https://docs.python.org/3/library/ipaddress.html)
+- [Longest Prefix Matching in Routers - GeeksforGeeks](https://www.geeksforgeeks.org/computer-networks/longest-prefix-matching-in-routers/)
+
 ## Subnetting and CIDR
 
 - [GeeksforGeeks · CIDR](https://www.geeksforgeeks.org/computer-networks/classless-inter-domain-routing-cidr/)
 - [Python · ipaddress](https://docs.python.org/3/library/ipaddress.html)
 - [RFC 3021 · Point-to-point links](https://www.rfc-editor.org/rfc/rfc3021.html)
+
+## ARP
+
+- [IETF · RFC 826](https://www.rfc-editor.org/rfc/rfc826.html)
+- [Virtual LAN (VLAN) - GeeksforGeeks](https://www.geeksforgeeks.org/computer-networks/virtual-lan-vlan/)
+- [IETF · RFC 1122](https://www.rfc-editor.org/rfc/rfc1122.html)
+
+## DHCP
+
+- [IETF · RFC 2131](https://www.rfc-editor.org/rfc/rfc2131.html)
+- [User Datagram Protocol - GeeksforGeeks](https://www.geeksforgeeks.org/computer-networks/user-datagram-protocol-udp/)
+- [Computer Network Tutorial - GeeksforGeeks](https://www.geeksforgeeks.org/computer-networks/computer-network-tutorials/)
+
+## DNS
+
+- [Domain Name System (DNS) - GeeksforGeeks](https://www.geeksforgeeks.org/computer-networks/domain-name-system-dns-in-application-layer/)
+- [What is DNS? | Learning Center](https://www.cloudflare.com/learning/dns/what-is-dns/)
+- [IETF · RFC 1034](https://www.rfc-editor.org/rfc/rfc1034.html)
+
+## NAT
+
+- [Network Address Translation (NAT) - GeeksforGeeks](https://www.geeksforgeeks.org/computer-networks/network-address-translation-nat/)
+- [IETF · RFC 3022](https://www.rfc-editor.org/rfc/rfc3022.html)
+- [IETF · RFC 1918](https://www.rfc-editor.org/rfc/rfc1918.html)
+
+## Routing
+
+- [Longest Prefix Matching in Routers - GeeksforGeeks](https://www.geeksforgeeks.org/computer-networks/longest-prefix-matching-in-routers/)
+- [Open Shortest Path First (OSPF) Protocol States - GeeksforGeeks](https://www.geeksforgeeks.org/computer-networks/open-shortest-path-first-ospf-protocol-states/)
+- [IETF · RFC 1812](https://www.rfc-editor.org/rfc/rfc1812.html)
+- [ipaddress — IPv4/IPv6 manipulation library — Python 3.15.3 documentation](https://docs.python.org/3/library/ipaddress.html)
+
+## Switching
+
+- [Virtual LAN (VLAN) - GeeksforGeeks](https://www.geeksforgeeks.org/computer-networks/virtual-lan-vlan/)
+- [Computer Network Tutorial - GeeksforGeeks](https://www.geeksforgeeks.org/computer-networks/computer-network-tutorials/)
+
+## TCP
+
+- [IETF · RFC 9293](https://www.rfc-editor.org/rfc/rfc9293.html)
+- [TCP 3-Way Handshake Process - GeeksforGeeks](https://www.geeksforgeeks.org/computer-networks/tcp-3-way-handshake-process/)
+- [socket — Low-level networking interface — Python 3.15.3 documentation](https://docs.python.org/3/library/socket.html)
+
+## UDP
+
+- [User Datagram Protocol - GeeksforGeeks](https://www.geeksforgeeks.org/computer-networks/user-datagram-protocol-udp/)
+- [IETF · RFC 768](https://www.rfc-editor.org/rfc/rfc768.html)
+- [IETF · RFC 8085](https://www.rfc-editor.org/rfc/rfc8085.html)
+
+## Three-way handshake
+
+- [TCP 3-Way Handshake Process - GeeksforGeeks](https://www.geeksforgeeks.org/computer-networks/tcp-3-way-handshake-process/)
+- [IETF · RFC 9293](https://www.rfc-editor.org/rfc/rfc9293.html)
+
+## Connection termination
+
+- [TCP 3-Way Handshake Process - GeeksforGeeks](https://www.geeksforgeeks.org/computer-networks/tcp-3-way-handshake-process/)
+- [IETF · RFC 9293](https://www.rfc-editor.org/rfc/rfc9293.html)
+
+## Flow control
+
+- [TCP Connection Establishment - GeeksforGeeks](https://www.geeksforgeeks.org/computer-networks/tcp-connection-establishment/)
+- [IETF · RFC 9293](https://www.rfc-editor.org/rfc/rfc9293.html)
+
+## Congestion control
+
+- [Congestion Control in Computer Networks - GeeksforGeeks](https://www.geeksforgeeks.org/computer-networks/congestion-control-in-computer-networks/)
+- [IETF · RFC 5681](https://www.rfc-editor.org/rfc/rfc5681.html)
+- [IETF · RFC 8085](https://www.rfc-editor.org/rfc/rfc8085.html)
+
+## HTTP and HTTPS
+
+- [Hypertext Transfer Protocol - HTTP - GeeksforGeeks](https://www.geeksforgeeks.org/html/what-is-http/)
+- [HyperText Transfer Protocol Secure - HTTPS - GeeksforGeeks](https://www.geeksforgeeks.org/html/explain-working-of-https/)
+- [IETF · RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html)
+
+## TLS
+
+- [IETF · RFC 8446](https://www.rfc-editor.org/rfc/rfc8446.html)
+- [ssl — TLS/SSL wrapper for socket objects — Python 3.15.3 documentation](https://docs.python.org/3/library/ssl.html)
+- [HyperText Transfer Protocol Secure - HTTPS - GeeksforGeeks](https://www.geeksforgeeks.org/html/explain-working-of-https/)
+
+## FTP
+
+- [IETF · RFC 959](https://www.rfc-editor.org/rfc/rfc959.html)
+- [IETF · RFC2428](https://www.rfc-editor.org/rfc/rfc2428.html)
+
+## SMTP
+
+- [IETF · RFC 5321](https://www.rfc-editor.org/rfc/rfc5321.html)
+- [IETF · RFC8314](https://www.rfc-editor.org/rfc/rfc8314.html)
+
+## POP3 and IMAP
+
+- [IETF · RFC 1939](https://www.rfc-editor.org/rfc/rfc1939.html)
+- [IETF · RFC 9051](https://www.rfc-editor.org/rfc/rfc9051.html)
+- [IETF · RFC8314](https://www.rfc-editor.org/rfc/rfc8314.html)
+
+## WebSockets
+
+- [What are Long-Polling, Websockets, Server-Sent Events (SSE) and Comet? - Geeks](https://www.geeksforgeeks.org/computer-networks/what-are-long-polling-websockets-server-sent-events-sse-and-comet/)
+- [IETF · RFC 6455](https://www.rfc-editor.org/rfc/rfc6455.html)
+
+## Firewalls
+
+- [What is a Firewall?](https://www.cloudflare.com/learning/security/what-is-a-firewall/)
+- [Computer Network Tutorial - GeeksforGeeks](https://www.geeksforgeeks.org/computer-networks/computer-network-tutorials/)
+
+## Proxies
+
+- [Proxy servers and tunneling - HTTP | MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Proxy_servers_and_tunneling)
+- [IETF · RFC 1928](https://www.rfc-editor.org/rfc/rfc1928.html)
+- [IETF · RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html)
+
+## VPN
+
+- [Virtual Private Network - VPN - GeeksforGeeks](https://www.geeksforgeeks.org/computer-networks/what-is-vpn-how-it-works-types-of-vpn/)
+- [ipaddress — IPv4/IPv6 manipulation library — Python 3.15.3 documentation](https://docs.python.org/3/library/ipaddress.html)
+
+## Browser URL lifecycle
+
+- [How the web works - Learn web development | MDN](https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works)
+- [IETF · RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html)
+- [IETF · RFC9114](https://www.rfc-editor.org/rfc/rfc9114.html)
+- [QUIC Protocol - GeeksforGeeks](https://www.geeksforgeeks.org/javascript/quic-protocol/)
 
 ## Strategy · choosing the next revision task
 

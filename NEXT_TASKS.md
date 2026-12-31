@@ -1,6 +1,6 @@
 # Next batch
 
-1. Read HANDOFF.md, SETUP.md, IMPLEMENTATION_PLAN.md and CONTENT_PROGRESS.md. Continue from the first pending OS topic. Work through kernel and system calls, process lifecycle, scheduling and memory, followed by DBMS, networks, OOP and architecture. Preserve the other pending modules and the 11 published chapter IDs.
+1. Read MODEL_HANDOFF.md, HANDOFF.md, SETUP.md, IMPLEMENTATION_PLAN.md and CONTENT_PROGRESS.md. Start with the first pending row in the generated queue. Preserve all published IDs.
 2. Research individual topics from GeeksforGeeks, InterviewBit and primary references. Align LLD with the Coder Army repository and playlist linked in README. Check current official docs for AI frameworks. Write original explanations and examples. Record exact source links and limitations.
 3. Each complete chapter needs the problem, intuition, prerequisites, internals, a rendered figure, a worked dry run, tested implementation when meaningful, cost, trade-offs, gotchas, interview answers and revision. For machine coding include requirements, design decisions, object relationships, tests and extension points. For HLD include capacity, contracts, schemas, scaling, failure recovery and diagrams. For AI projects include dependencies, reproducible fixtures, evaluation and deployment considerations.
 4. Expand tests/chapters.py as needed for multi-file projects and new languages. Add files to course/chapters and run the build and tests in SETUP.md. Do not create empty articles or count archived summaries as completed chapters.

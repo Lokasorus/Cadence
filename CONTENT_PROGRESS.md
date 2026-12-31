@@ -1,6 +1,6 @@
 # Chapter progress
 
-75 implemented out of 679. 604 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
+109 implemented out of 679. 570 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
 
 |Subject|Module|Topic|Status|Article ID|
 |---|---|---|---|---|
@@ -70,41 +70,41 @@
 |CS core|DBMS|Recovery|Implemented|recovery|
 |CS core|DBMS|Query optimization|Implemented|query-plan|
 |CS core|DBMS|NoSQL|Implemented|nosql|
-|CS core|Networks|Network fundamentals|Pending||
-|CS core|Networks|Topologies|Pending||
-|CS core|Networks|OSI|Pending||
-|CS core|Networks|TCP/IP|Pending||
-|CS core|Networks|Physical layer|Pending||
-|CS core|Networks|Data link layer|Pending||
-|CS core|Networks|Network layer|Pending||
-|CS core|Networks|Transport layer|Pending||
-|CS core|Networks|Application layer|Pending||
-|CS core|Networks|Ethernet and MAC|Pending||
-|CS core|Networks|IP addressing|Pending||
-|CS core|Networks|IPv4 and IPv6|Pending||
+|CS core|Networks|Network fundamentals|Implemented|net-basics|
+|CS core|Networks|Topologies|Implemented|topology|
+|CS core|Networks|OSI|Implemented|osi|
+|CS core|Networks|TCP/IP|Implemented|tcp-ip|
+|CS core|Networks|Physical layer|Implemented|physical|
+|CS core|Networks|Data link layer|Implemented|link-layer|
+|CS core|Networks|Network layer|Implemented|network-layer|
+|CS core|Networks|Transport layer|Implemented|transport|
+|CS core|Networks|Application layer|Implemented|application|
+|CS core|Networks|Ethernet and MAC|Implemented|ethernet|
+|CS core|Networks|IP addressing|Implemented|ip-address|
+|CS core|Networks|IPv4 and IPv6|Implemented|ip-versions|
 |CS core|Networks|Subnetting and CIDR|Implemented|subnets|
-|CS core|Networks|ARP|Pending||
-|CS core|Networks|DHCP|Pending||
-|CS core|Networks|DNS|Pending||
-|CS core|Networks|NAT|Pending||
-|CS core|Networks|Routing|Pending||
-|CS core|Networks|Switching|Pending||
-|CS core|Networks|TCP|Pending||
-|CS core|Networks|UDP|Pending||
-|CS core|Networks|Three-way handshake|Pending||
-|CS core|Networks|Connection termination|Pending||
-|CS core|Networks|Flow control|Pending||
-|CS core|Networks|Congestion control|Pending||
-|CS core|Networks|HTTP and HTTPS|Pending||
-|CS core|Networks|TLS|Pending||
-|CS core|Networks|FTP|Pending||
-|CS core|Networks|SMTP|Pending||
-|CS core|Networks|POP3 and IMAP|Pending||
-|CS core|Networks|WebSockets|Pending||
-|CS core|Networks|Firewalls|Pending||
-|CS core|Networks|Proxies|Pending||
-|CS core|Networks|VPN|Pending||
-|CS core|Networks|Browser URL lifecycle|Pending||
+|CS core|Networks|ARP|Implemented|arp|
+|CS core|Networks|DHCP|Implemented|dhcp|
+|CS core|Networks|DNS|Implemented|dns|
+|CS core|Networks|NAT|Implemented|nat|
+|CS core|Networks|Routing|Implemented|routing|
+|CS core|Networks|Switching|Implemented|lan-switching|
+|CS core|Networks|TCP|Implemented|tcp|
+|CS core|Networks|UDP|Implemented|udp|
+|CS core|Networks|Three-way handshake|Implemented|handshake|
+|CS core|Networks|Connection termination|Implemented|termination|
+|CS core|Networks|Flow control|Implemented|flow|
+|CS core|Networks|Congestion control|Implemented|congestion|
+|CS core|Networks|HTTP and HTTPS|Implemented|http|
+|CS core|Networks|TLS|Implemented|tls|
+|CS core|Networks|FTP|Implemented|ftp|
+|CS core|Networks|SMTP|Implemented|smtp|
+|CS core|Networks|POP3 and IMAP|Implemented|mailboxes|
+|CS core|Networks|WebSockets|Implemented|websockets|
+|CS core|Networks|Firewalls|Implemented|firewalls|
+|CS core|Networks|Proxies|Implemented|proxies|
+|CS core|Networks|VPN|Implemented|vpn|
+|CS core|Networks|Browser URL lifecycle|Implemented|browser|
 |CS core|OOP|Four pillars|Pending||
 |CS core|OOP|Constructors and destructors|Pending||
 |CS core|OOP|Inheritance types|Pending||

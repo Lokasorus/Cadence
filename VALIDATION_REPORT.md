@@ -1,8 +1,8 @@
 # Study preview validation
 
-This branch is a partial curriculum rewrite. Of 679 planned topics, 11 have original long-form articles. There are 354 archived readings including 307 historical lesson notes, 31 quick notes, five design cases and eleven interview readings. Older materials keep their previous limitations.
+The networking checkpoint compiled 109 chapters. All 111 examples matched the published output and the browser test opened all 463 readings across both collections. The following details describe the earlier preview. Of 679 planned topics, 11 have original long-form articles. There are 354 archived readings including 307 historical lesson notes, 31 quick notes, five design cases and eleven interview readings. Older materials keep their previous limitations.
 
-## Checks run
+## Initial preview checks
 
 - Node compiled all 11 Markdown files and checked identity, inventory membership, HTTPS reference format, required sections, cross-links, fenced examples, equations and DOT graphs.
 - Python executed 13 examples from the source articles and compared output, including both C++17 and Java implementations for Strategy and LRU, SQL with SQLite, NumPy with CPU PyTorch, and Python standard-library programs. Tests use deterministic examples and temporary databases. Production services were not involved.
