@@ -1,6 +1,6 @@
 # Chapter progress
 
-390 implemented out of 679. 289 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
+413 implemented out of 679. 266 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
 
 |Subject|Module|Topic|Status|Article ID|
 |---|---|---|---|---|
@@ -390,30 +390,30 @@
 |High-level design|Case studies|AI assistant|Implemented|case-assistant|
 |High-level design|Case studies|Large-scale RAG|Implemented|case-rag|
 |High-level design|Case studies|Vector search|Implemented|case-vectors|
-|Generative AI|Mathematics|Linear algebra|Pending||
-|Generative AI|Mathematics|Vectors and matrices|Pending||
-|Generative AI|Mathematics|Dot product|Pending||
+|Generative AI|Mathematics|Linear algebra|Implemented|gen-linear|
+|Generative AI|Mathematics|Vectors and matrices|Implemented|gen-matrices|
+|Generative AI|Mathematics|Dot product|Implemented|gen-dot|
 |Generative AI|Mathematics|Cosine similarity|Implemented|cosine|
-|Generative AI|Mathematics|Probability|Pending||
-|Generative AI|Mathematics|Statistics|Pending||
-|Generative AI|Mathematics|Calculus|Pending||
-|Generative AI|Mathematics|Gradients|Pending||
-|Generative AI|Mathematics|Gradient descent|Pending||
-|Generative AI|Mathematics|Loss functions|Pending||
-|Generative AI|Mathematics|Softmax|Pending||
-|Generative AI|Mathematics|Cross entropy|Pending||
-|Generative AI|ML|AI and machine learning|Pending||
-|Generative AI|ML|Deep learning|Pending||
-|Generative AI|ML|Supervised learning|Pending||
-|Generative AI|ML|Unsupervised learning|Pending||
-|Generative AI|ML|Reinforcement learning|Pending||
-|Generative AI|ML|Training and inference|Pending||
-|Generative AI|ML|Overfitting and underfitting|Pending||
-|Generative AI|ML|Bias and variance|Pending||
-|Generative AI|ML|Neural networks|Pending||
-|Generative AI|ML|Activation functions|Pending||
-|Generative AI|ML|Backpropagation|Pending||
-|Generative AI|ML|Optimizers|Pending||
+|Generative AI|Mathematics|Probability|Implemented|gen-probability|
+|Generative AI|Mathematics|Statistics|Implemented|gen-statistics|
+|Generative AI|Mathematics|Calculus|Implemented|gen-calculus|
+|Generative AI|Mathematics|Gradients|Implemented|gen-gradients|
+|Generative AI|Mathematics|Gradient descent|Implemented|gen-descent|
+|Generative AI|Mathematics|Loss functions|Implemented|gen-loss|
+|Generative AI|Mathematics|Softmax|Implemented|gen-softmax|
+|Generative AI|Mathematics|Cross entropy|Implemented|gen-crossentropy|
+|Generative AI|ML|AI and machine learning|Implemented|gen-ml|
+|Generative AI|ML|Deep learning|Implemented|gen-deep|
+|Generative AI|ML|Supervised learning|Implemented|gen-supervised|
+|Generative AI|ML|Unsupervised learning|Implemented|gen-unsupervised|
+|Generative AI|ML|Reinforcement learning|Implemented|gen-rl|
+|Generative AI|ML|Training and inference|Implemented|gen-train-infer|
+|Generative AI|ML|Overfitting and underfitting|Implemented|gen-fit|
+|Generative AI|ML|Bias and variance|Implemented|gen-bias-variance|
+|Generative AI|ML|Neural networks|Implemented|gen-network|
+|Generative AI|ML|Activation functions|Implemented|gen-activations|
+|Generative AI|ML|Backpropagation|Implemented|gen-backprop|
+|Generative AI|ML|Optimizers|Implemented|gen-optimizers|
 |Generative AI|NLP|NLP basics|Pending||
 |Generative AI|NLP|Cleaning|Pending||
 |Generative AI|NLP|Tokenization|Pending||

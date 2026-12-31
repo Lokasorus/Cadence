@@ -1,5 +1,11 @@
 # Changelog
 
+## Generative AI machine learning
+- Completed 12 ML chapters with 12 tested Python examples, 18 displayed equations, 12 diagrams and 36 answered interview questions. Examples cover evaluation splits, sequential rewards, model modes, sample variation, nonlinear units, gradient paths and optimizer state.
+
+## Generative AI mathematics
+- Completed all 12 topics with 11 new chapters alongside Cosine similarity. Included numerical derivations, executable NumPy and PyTorch checks, 11 diagrams and 33 answered questions.
+
 ## High-level design case studies
 - Completed High-level design with 30 new case studies, 60 diagrams, 90 answered interview questions and 30 Python programs. Preserved the original URL shortener. Each proposed architecture states its assumptions and separates the local exercise from live service behavior.
 

@@ -2225,10 +2225,144 @@
 - [scikit-learn · Cosine similarity](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.pairwise.cosine_similarity.html)
 - [pgvector · Similarity search for PostgreSQL](https://github.com/pgvector/pgvector)
 
+## Linear algebra
+
+- [Dive into Deep Learning · Linear algebra](https://d2l.ai/chapter_preliminaries/linear-algebra.html)
+- [NumPy · Matrix product](https://numpy.org/doc/stable/reference/generated/numpy.matmul.html)
+
+## Vectors and matrices
+
+- [Dive into Deep Learning · Linear algebra](https://d2l.ai/chapter_preliminaries/linear-algebra.html)
+- [NumPy · Matrix product](https://numpy.org/doc/stable/reference/generated/numpy.matmul.html)
+- [NumPy · Dot product](https://numpy.org/doc/stable/reference/generated/numpy.dot.html)
+
+## Dot product
+
+- [NumPy · Dot product](https://numpy.org/doc/stable/reference/generated/numpy.dot.html)
+- [Dive into Deep Learning · Linear algebra](https://d2l.ai/chapter_preliminaries/linear-algebra.html)
+- [scikit-learn · Cosine similarity](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.pairwise.cosine_similarity.html)
+
 ## Cosine similarity
 
 - [scikit-learn · Cosine similarity](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.pairwise.cosine_similarity.html)
 - [LangChain · Retrieval](https://docs.langchain.com/oss/python/langchain/retrieval)
+
+## Probability
+
+- [Dive into Deep Learning · Probability and statistics](https://d2l.ai/chapter_preliminaries/probability.html)
+- [NumPy · Random generator](https://numpy.org/doc/stable/reference/random/generator.html)
+- [Dive into Deep Learning · Softmax regression](https://d2l.ai/chapter_linear-classification/softmax-regression.html)
+
+## Statistics
+
+- [Dive into Deep Learning · Probability and statistics](https://d2l.ai/chapter_preliminaries/probability.html)
+- [NumPy · Standard deviation](https://numpy.org/doc/stable/reference/generated/numpy.std.html)
+- [NumPy · Random generator](https://numpy.org/doc/stable/reference/random/generator.html)
+
+## Calculus
+
+- [Dive into Deep Learning · Calculus](https://d2l.ai/chapter_preliminaries/calculus.html)
+- [Dive into Deep Learning · Gradient descent](https://d2l.ai/chapter_optimization/gd.html)
+
+## Gradients
+
+- [PyTorch · Automatic differentiation](https://docs.pytorch.org/tutorials/beginner/basics/autogradqs_tutorial.html)
+- [Dive into Deep Learning · Calculus](https://d2l.ai/chapter_preliminaries/calculus.html)
+- [Dive into Deep Learning · Backpropagation](https://d2l.ai/chapter_multilayer-perceptrons/backprop.html)
+
+## Gradient descent
+
+- [Dive into Deep Learning · Gradient descent](https://d2l.ai/chapter_optimization/gd.html)
+- [PyTorch · Optimizing model parameters](https://docs.pytorch.org/tutorials/beginner/basics/optimization_tutorial.html)
+- [PyTorch · Optimizers](https://docs.pytorch.org/docs/2.16/optim.html)
+
+## Loss functions
+
+- [PyTorch · Mean squared error](https://docs.pytorch.org/docs/2.16/generated/torch.nn.MSELoss.html)
+- [Dive into Deep Learning · Linear regression](https://d2l.ai/chapter_linear-regression/linear-regression.html)
+- [PyTorch · Optimizing model parameters](https://docs.pytorch.org/tutorials/beginner/basics/optimization_tutorial.html)
+
+## Softmax
+
+- [PyTorch · Softmax](https://docs.pytorch.org/docs/2.16/generated/torch.nn.Softmax.html)
+- [Dive into Deep Learning · Softmax regression](https://d2l.ai/chapter_linear-classification/softmax-regression.html)
+- [Dive into Deep Learning · Probability and statistics](https://d2l.ai/chapter_preliminaries/probability.html)
+
+## Cross entropy
+
+- [PyTorch · Cross entropy](https://docs.pytorch.org/docs/2.16/generated/torch.nn.CrossEntropyLoss.html)
+- [Dive into Deep Learning · Softmax regression](https://d2l.ai/chapter_linear-classification/softmax-regression.html)
+- [PyTorch · Mean squared error](https://docs.pytorch.org/docs/2.16/generated/torch.nn.MSELoss.html)
+
+## AI and machine learning
+
+- [Google · What is machine learning?](https://developers.google.com/machine-learning/intro-to-ml/what-is-ml)
+- [scikit-learn · Supervised learning](https://scikit-learn.org/stable/supervised_learning.html)
+- [scikit-learn · Common pitfalls](https://scikit-learn.org/stable/common_pitfalls.html)
+
+## Deep learning
+
+- [Dive into Deep Learning · Multilayer perceptrons](https://d2l.ai/chapter_multilayer-perceptrons/mlp.html)
+- [Dive into Deep Learning · Backpropagation](https://d2l.ai/chapter_multilayer-perceptrons/backprop.html)
+- [PyTorch · Optimizing model parameters](https://docs.pytorch.org/tutorials/beginner/basics/optimization_tutorial.html)
+
+## Supervised learning
+
+- [scikit-learn · Supervised learning](https://scikit-learn.org/stable/supervised_learning.html)
+- [scikit-learn · Common pitfalls](https://scikit-learn.org/stable/common_pitfalls.html)
+- [scikit-learn · Cross-validation](https://scikit-learn.org/stable/modules/cross_validation.html)
+- [Dive into Deep Learning · Linear regression](https://d2l.ai/chapter_linear-regression/linear-regression.html)
+
+## Unsupervised learning
+
+- [scikit-learn · Clustering](https://scikit-learn.org/stable/modules/clustering.html)
+- [scikit-learn · Common pitfalls](https://scikit-learn.org/stable/common_pitfalls.html)
+- [Dive into Deep Learning · Linear algebra](https://d2l.ai/chapter_preliminaries/linear-algebra.html)
+
+## Reinforcement learning
+
+- [PyTorch · Reinforcement learning tutorial](https://docs.pytorch.org/tutorials/intermediate/reinforcement_q_learning.html)
+- [Google · What is machine learning?](https://developers.google.com/machine-learning/intro-to-ml/what-is-ml)
+
+## Training and inference
+
+- [PyTorch · Autograd mechanics](https://docs.pytorch.org/docs/2.16/notes/autograd.html)
+- [PyTorch · Optimizing model parameters](https://docs.pytorch.org/tutorials/beginner/basics/optimization_tutorial.html)
+
+## Overfitting and underfitting
+
+- [scikit-learn · Cross-validation](https://scikit-learn.org/stable/modules/cross_validation.html)
+- [scikit-learn · Common pitfalls](https://scikit-learn.org/stable/common_pitfalls.html)
+- [Dive into Deep Learning · Linear regression](https://d2l.ai/chapter_linear-regression/linear-regression.html)
+
+## Bias and variance
+
+- [scikit-learn · Bias-variance decomposition](https://scikit-learn.org/stable/auto_examples/ensemble/plot_bias_variance.html)
+- [scikit-learn · Cross-validation](https://scikit-learn.org/stable/modules/cross_validation.html)
+- [NumPy · Standard deviation](https://numpy.org/doc/stable/reference/generated/numpy.std.html)
+
+## Neural networks
+
+- [Dive into Deep Learning · Multilayer perceptrons](https://d2l.ai/chapter_multilayer-perceptrons/mlp.html)
+- [PyTorch · Optimizing model parameters](https://docs.pytorch.org/tutorials/beginner/basics/optimization_tutorial.html)
+- [Dive into Deep Learning · Backpropagation](https://d2l.ai/chapter_multilayer-perceptrons/backprop.html)
+
+## Activation functions
+
+- [Dive into Deep Learning · Multilayer perceptrons](https://d2l.ai/chapter_multilayer-perceptrons/mlp.html)
+- [PyTorch · Automatic differentiation](https://docs.pytorch.org/tutorials/beginner/basics/autogradqs_tutorial.html)
+
+## Backpropagation
+
+- [Dive into Deep Learning · Backpropagation](https://d2l.ai/chapter_multilayer-perceptrons/backprop.html)
+- [PyTorch · Automatic differentiation](https://docs.pytorch.org/tutorials/beginner/basics/autogradqs_tutorial.html)
+- [PyTorch · Autograd mechanics](https://docs.pytorch.org/docs/2.16/notes/autograd.html)
+
+## Optimizers
+
+- [PyTorch · Optimizers](https://docs.pytorch.org/docs/2.16/optim.html)
+- [PyTorch · Optimizing model parameters](https://docs.pytorch.org/tutorials/beginner/basics/optimization_tutorial.html)
+- [Dive into Deep Learning · Gradient descent](https://d2l.ai/chapter_optimization/gd.html)
 
 ## Causal self-attention from first principles
 
