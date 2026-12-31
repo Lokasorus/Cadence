@@ -585,6 +585,87 @@
 - [IETF · RFC9114](https://www.rfc-editor.org/rfc/rfc9114.html)
 - [QUIC Protocol - GeeksforGeeks](https://www.geeksforgeeks.org/javascript/quic-protocol/)
 
+## Four pillars
+
+- [C++ Classes and Objects - GeeksforGeeks](https://www.geeksforgeeks.org/cpp/c-classes-and-objects/)
+- [Abstraction in C++ - GeeksforGeeks](https://www.geeksforgeeks.org/cpp/abstraction-in-cpp/)
+- [Inheritance in C++ - GeeksforGeeks](https://www.geeksforgeeks.org/cpp/inheritance-in-c/)
+- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
+
+## Constructors and destructors
+
+- [Constructors in C++ - GeeksforGeeks](https://www.geeksforgeeks.org/cpp/constructors-c/)
+- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
+
+## Inheritance types
+
+- [Inheritance in C++ - GeeksforGeeks](https://www.geeksforgeeks.org/cpp/inheritance-in-c/)
+- [Object Composition-Delegation in C++ with Examples - GeeksforGeeks](https://www.geeksforgeeks.org/cpp/object-composition-delegation-in-c-with-examples/)
+- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
+
+## Polymorphism
+
+- [Function Overriding in C++ - GeeksforGeeks](https://www.geeksforgeeks.org/cpp/function-overriding-in-cpp/)
+- [Templates in C++ - GeeksforGeeks](https://www.geeksforgeeks.org/cpp/templates-cpp/)
+- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
+
+## Abstraction and interfaces
+
+- [Abstraction in C++ - GeeksforGeeks](https://www.geeksforgeeks.org/cpp/abstraction-in-cpp/)
+- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
+
+## Virtual functions
+
+- [Virtual Function in C++ - GeeksforGeeks](https://www.geeksforgeeks.org/cpp/virtual-function-cpp/)
+- [Pure Virtual Destructor in C++ - GeeksforGeeks](https://www.geeksforgeeks.org/cpp/pure-virtual-destructor-c/)
+- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
+
+## Abstract classes
+
+- [Abstraction in C++ - GeeksforGeeks](https://www.geeksforgeeks.org/cpp/abstraction-in-cpp/)
+- [Pure Virtual Destructor in C++ - GeeksforGeeks](https://www.geeksforgeeks.org/cpp/pure-virtual-destructor-c/)
+- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
+
+## Friends and statics
+
+- [Friend Class and Function in C++ - GeeksforGeeks](https://www.geeksforgeeks.org/cpp/friend-class-function-cpp/)
+- [Const keyword in C++ - GeeksforGeeks](https://www.geeksforgeeks.org/cpp/const-keyword-in-cpp/)
+- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
+
+## Operators and overrides
+
+- [Operator Overloading in C++ - GeeksforGeeks](https://www.geeksforgeeks.org/cpp/operator-overloading-cpp/)
+- [Function Overriding in C++ - GeeksforGeeks](https://www.geeksforgeeks.org/cpp/function-overriding-in-cpp/)
+- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
+
+## Diamond problem
+
+- [Multiple Inheritance in C++ - GeeksforGeeks](https://www.geeksforgeeks.org/cpp/multiple-inheritance-in-c/)
+- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
+
+## Copy constructors
+
+- [Copy Constructor in C++ - GeeksforGeeks](https://www.geeksforgeeks.org/cpp/copy-constructor-in-cpp/)
+- [Move Constructors in C++ - GeeksforGeeks](https://www.geeksforgeeks.org/cpp/move-constructors-in-c-with-examples/)
+- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
+
+## Memory and garbage collection
+
+- [gc — Garbage Collector interface — Python 3.15.3 documentation](https://docs.python.org/3/library/gc.html)
+- [3. Data model — Python 3.15.3 documentation](https://docs.python.org/3/reference/datamodel.html)
+- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
+
+## Exceptions
+
+- [Exception Handling in C++ - GeeksforGeeks](https://www.geeksforgeeks.org/cpp/exception-handling-c/)
+- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
+
+## Interview scenarios
+
+- [Object Composition-Delegation in C++ with Examples - GeeksforGeeks](https://www.geeksforgeeks.org/cpp/object-composition-delegation-in-c-with-examples/)
+- [Inheritance in C++ - GeeksforGeeks](https://www.geeksforgeeks.org/cpp/inheritance-in-c/)
+- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
+
 ## Strategy · choosing the next revision task
 
 - [Coder Army · Strategy](https://www.youtube.com/watch?v=PpKvPrl_gRg)

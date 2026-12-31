@@ -1,6 +1,6 @@
 # Chapter progress
 
-109 implemented out of 679. 570 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
+123 implemented out of 679. 556 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
 
 |Subject|Module|Topic|Status|Article ID|
 |---|---|---|---|---|
@@ -105,20 +105,20 @@
 |CS core|Networks|Proxies|Implemented|proxies|
 |CS core|Networks|VPN|Implemented|vpn|
 |CS core|Networks|Browser URL lifecycle|Implemented|browser|
-|CS core|OOP|Four pillars|Pending||
-|CS core|OOP|Constructors and destructors|Pending||
-|CS core|OOP|Inheritance types|Pending||
-|CS core|OOP|Polymorphism|Pending||
-|CS core|OOP|Abstraction and interfaces|Pending||
-|CS core|OOP|Virtual functions|Pending||
-|CS core|OOP|Abstract classes|Pending||
-|CS core|OOP|Friends and statics|Pending||
-|CS core|OOP|Operators and overrides|Pending||
-|CS core|OOP|Diamond problem|Pending||
-|CS core|OOP|Copy constructors|Pending||
-|CS core|OOP|Memory and garbage collection|Pending||
-|CS core|OOP|Exceptions|Pending||
-|CS core|OOP|Interview scenarios|Pending||
+|CS core|OOP|Four pillars|Implemented|pillars|
+|CS core|OOP|Constructors and destructors|Implemented|lifetime|
+|CS core|OOP|Inheritance types|Implemented|inheritance-types|
+|CS core|OOP|Polymorphism|Implemented|polymorphism|
+|CS core|OOP|Abstraction and interfaces|Implemented|interfaces|
+|CS core|OOP|Virtual functions|Implemented|virtual-functions|
+|CS core|OOP|Abstract classes|Implemented|abstract-classes|
+|CS core|OOP|Friends and statics|Implemented|friends-statics|
+|CS core|OOP|Operators and overrides|Implemented|operators|
+|CS core|OOP|Diamond problem|Implemented|diamond|
+|CS core|OOP|Copy constructors|Implemented|copy-construction|
+|CS core|OOP|Memory and garbage collection|Implemented|object-memory|
+|CS core|OOP|Exceptions|Implemented|exceptions|
+|CS core|OOP|Interview scenarios|Implemented|oop-interview|
 |CS core|Computer architecture|Organization and CPU|Pending||
 |CS core|Computer architecture|Memory hierarchy|Pending||
 |CS core|Computer architecture|Caches|Pending||

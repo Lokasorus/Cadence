@@ -1,6 +1,6 @@
 # Study preview validation
 
-The networking checkpoint compiled 109 chapters. All 111 examples matched the published output and the browser test opened all 463 readings across both collections. The following details describe the earlier preview. Of 679 planned topics, 11 have original long-form articles. There are 354 archived readings including 307 historical lesson notes, 31 quick notes, five design cases and eleven interview readings. Older materials keep their previous limitations.
+The OOP checkpoint compiled 123 chapters. All 125 examples matched their published output and the browser test opened all 477 readings. The networking checkpoint compiled 109 chapters. All 111 examples matched the published output and the browser test opened all 463 readings across both collections. The following details describe the earlier preview. Of 679 planned topics, 11 have original long-form articles. There are 354 archived readings including 307 historical lesson notes, 31 quick notes, five design cases and eleven interview readings. Older materials keep their previous limitations.
 
 ## Initial preview checks
 
