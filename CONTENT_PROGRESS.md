@@ -1,6 +1,6 @@
 # Chapter progress
 
-265 implemented out of 679. 414 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
+292 implemented out of 679. 387 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
 
 |Subject|Module|Topic|Status|Article ID|
 |---|---|---|---|---|
@@ -263,33 +263,33 @@
 |High-level design|Communication|Load balancers|Implemented|hld-balancer|
 |High-level design|Communication|Balancing algorithms|Implemented|hld-balancing|
 |High-level design|Communication|CDNs|Implemented|hld-cdn|
-|High-level design|Databases|SQL versus NoSQL|Pending||
-|High-level design|Databases|Relational|Pending||
-|High-level design|Databases|Document|Pending||
-|High-level design|Databases|Key-value|Pending||
-|High-level design|Databases|Wide column|Pending||
-|High-level design|Databases|Graph|Pending||
-|High-level design|Databases|Time series|Pending||
-|High-level design|Databases|Indexes|Pending||
-|High-level design|Databases|B-trees and B+ trees|Pending||
-|High-level design|Databases|Replication|Pending||
-|High-level design|Databases|Partitioning|Pending||
-|High-level design|Databases|Sharding|Pending||
-|High-level design|Databases|Consistent hashing|Pending||
-|High-level design|Databases|Federation|Pending||
-|High-level design|Databases|ACID|Pending||
-|High-level design|Databases|BASE|Pending||
-|High-level design|Databases|Transactions|Pending||
-|High-level design|Databases|Isolation|Pending||
-|High-level design|Databases|CAP|Pending||
-|High-level design|Databases|PACELC|Pending||
-|High-level design|Databases|Consistency models|Pending||
-|High-level design|Databases|Distributed transactions|Pending||
-|High-level design|Databases|Two-phase commit|Pending||
-|High-level design|Databases|Saga|Pending||
-|High-level design|Databases|Write-ahead logging|Pending||
-|High-level design|Databases|LSM|Pending||
-|High-level design|Databases|Connection pooling|Pending||
+|High-level design|Databases|SQL versus NoSQL|Implemented|hld-data-choice|
+|High-level design|Databases|Relational|Implemented|hld-relational|
+|High-level design|Databases|Document|Implemented|hld-document|
+|High-level design|Databases|Key-value|Implemented|hld-keyvalue|
+|High-level design|Databases|Wide column|Implemented|hld-wide|
+|High-level design|Databases|Graph|Implemented|hld-graph|
+|High-level design|Databases|Time series|Implemented|hld-timeseries|
+|High-level design|Databases|Indexes|Implemented|hld-db-index|
+|High-level design|Databases|B-trees and B+ trees|Implemented|hld-btrees|
+|High-level design|Databases|Replication|Implemented|hld-db-replication|
+|High-level design|Databases|Partitioning|Implemented|hld-partition|
+|High-level design|Databases|Sharding|Implemented|hld-shard|
+|High-level design|Databases|Consistent hashing|Implemented|hld-ring|
+|High-level design|Databases|Federation|Implemented|hld-federation|
+|High-level design|Databases|ACID|Implemented|hld-acid|
+|High-level design|Databases|BASE|Implemented|hld-base|
+|High-level design|Databases|Transactions|Implemented|hld-transactions|
+|High-level design|Databases|Isolation|Implemented|hld-isolation|
+|High-level design|Databases|CAP|Implemented|hld-cap|
+|High-level design|Databases|PACELC|Implemented|hld-pacelc|
+|High-level design|Databases|Consistency models|Implemented|hld-consistency|
+|High-level design|Databases|Distributed transactions|Implemented|hld-distributed-tx|
+|High-level design|Databases|Two-phase commit|Implemented|hld-2pc|
+|High-level design|Databases|Saga|Implemented|hld-saga|
+|High-level design|Databases|Write-ahead logging|Implemented|hld-wal|
+|High-level design|Databases|LSM|Implemented|hld-lsm|
+|High-level design|Databases|Connection pooling|Implemented|hld-pool|
 |High-level design|Caching|Local caching|Pending||
 |High-level design|Caching|Redis|Pending||
 |High-level design|Caching|Memcached|Pending||

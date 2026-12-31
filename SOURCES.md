@@ -1508,6 +1508,157 @@
 - [IETF · RFC9111](https://www.rfc-editor.org/rfc/rfc9111.html)
 - [IETF · RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html)
 
+## SQL versus NoSQL
+
+- [Understand Data Models - Azure Architecture Center | Microsoft Learn](https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/data-store-overview)
+- [PostgreSQL: Documentation: 19: 5.5. Constraints](https://www.postgresql.org/docs/current/ddl-constraints.html)
+- [Embedded Data in Your MongoDB Schema - Database Manual - MongoDB Docs](https://www.mongodb.com/docs/manual/data-modeling/embedding/)
+- [JSON Functions And Operators](https://www.sqlite.org/json1.html)
+
+## Relational
+
+- [PostgreSQL: Documentation: 19: 5.5. Constraints](https://www.postgresql.org/docs/current/ddl-constraints.html)
+- [PostgreSQL: Documentation: 19: 3.4. Transactions](https://www.postgresql.org/docs/current/tutorial-transactions.html)
+- [sqlite3 — DB-API 2.0 interface for SQLite databases — Python 3.15.3 documentation](https://docs.python.org/3/library/sqlite3.html)
+
+## Document
+
+- [Embedded Data in Your MongoDB Schema - Database Manual - MongoDB Docs](https://www.mongodb.com/docs/manual/data-modeling/embedding/)
+- [JSON Functions And Operators](https://www.sqlite.org/json1.html)
+- [Understand Data Models - Azure Architecture Center | Microsoft Learn](https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/data-store-overview)
+
+## Key-value
+
+- [Redis Strings | Docs](https://redis.io/docs/latest/develop/data-types/strings/)
+- [Core components of Amazon DynamoDB - Amazon DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.CoreComponents.html)
+- [DeCandia et al. · Dynamo](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf)
+
+## Wide column
+
+- [Introduction | Apache Cassandra Documentation](https://cassandra.apache.org/doc/latest/cassandra/developing/data-modeling/intro.html)
+- [Understand Data Models - Azure Architecture Center | Microsoft Learn](https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/data-store-overview)
+
+## Graph
+
+- [Graph database concepts - Getting Started](https://neo4j.com/docs/getting-started/appendix/graphdb-concepts/)
+- [Understand Data Models - Azure Architecture Center | Microsoft Learn](https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/data-store-overview)
+
+## Time series
+
+- [Tiger Data · Understand hypertables](https://www.tigerdata.com/docs/learn/hypertables/understand-hypertables)
+- [Understand Data Models - Azure Architecture Center | Microsoft Learn](https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/data-store-overview)
+- [sqlite3 — DB-API 2.0 interface for SQLite databases — Python 3.15.3 documentation](https://docs.python.org/3/library/sqlite3.html)
+
+## Indexes
+
+- [SQLite · Query planning](https://www.sqlite.org/queryplanner.html)
+- [PostgreSQL: Documentation: 19: 65.1. B-Tree Indexes](https://www.postgresql.org/docs/current/btree.html)
+
+## B-trees and B+ trees
+
+- [PostgreSQL: Documentation: 19: 65.1. B-Tree Indexes](https://www.postgresql.org/docs/current/btree.html)
+- [Database File Format](https://www.sqlite.org/fileformat2.html)
+- [Query Planning](https://www.sqlite.org/queryplanner.html)
+
+## Replication
+
+- [PostgreSQL · Standby servers](https://www.postgresql.org/docs/current/warm-standby.html)
+- [PostgreSQL: Documentation: 19: 28.3. Write-Ahead Logging (WAL)](https://www.postgresql.org/docs/current/wal-intro.html)
+- [Reliability - AWS Well-Architected Framework](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/welcome.html)
+
+## Partitioning
+
+- [PostgreSQL: Documentation: 19: 5.13. Table Partitioning](https://www.postgresql.org/docs/current/ddl-partitioning.html)
+- [Query Planning](https://www.sqlite.org/queryplanner.html)
+
+## Sharding
+
+- [Sharding Introduction and Architecture - Database Manual - MongoDB Docs](https://www.mongodb.com/docs/manual/sharding/)
+- [Understand Data Models - Azure Architecture Center | Microsoft Learn](https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/data-store-overview)
+
+## Consistent hashing
+
+- [DeCandia et al. · Dynamo](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf)
+- [Building a Consistent Hashing Ring — Swift 2.39.0.dev171 documentation](https://docs.openstack.org/swift/latest/ring_background.html)
+
+## Federation
+
+- [PostgreSQL · postgres_fdw](https://www.postgresql.org/docs/current/postgres-fdw.html)
+- [Understand Data Models - Azure Architecture Center | Microsoft Learn](https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/data-store-overview)
+
+## ACID
+
+- [PostgreSQL: Documentation: 19: 3.4. Transactions](https://www.postgresql.org/docs/current/tutorial-transactions.html)
+- [PostgreSQL: Documentation: 19: 13.2. Transaction Isolation](https://www.postgresql.org/docs/current/transaction-iso.html)
+- [PostgreSQL: Documentation: 19: 28.3. Write-Ahead Logging (WAL)](https://www.postgresql.org/docs/current/wal-intro.html)
+
+## BASE
+
+- [Consistency level choices - Azure Cosmos DB | Microsoft Learn](https://learn.microsoft.com/en-us/azure/cosmos-db/consistency-levels)
+- [DeCandia et al. · Dynamo](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf)
+- [CAP Twelve Years Later: How the "Rules" Have Changed - InfoQ](https://www.infoq.com/articles/cap-twelve-years-later-how-the-rules-have-changed/)
+
+## Transactions
+
+- [PostgreSQL: Documentation: 19: 3.4. Transactions](https://www.postgresql.org/docs/current/tutorial-transactions.html)
+- [sqlite3 — DB-API 2.0 interface for SQLite databases — Python 3.15.3 documentation](https://docs.python.org/3/library/sqlite3.html)
+- [Transactional outbox pattern - AWS Prescriptive Guidance](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)
+
+## Isolation
+
+- [PostgreSQL: Documentation: 19: 13.2. Transaction Isolation](https://www.postgresql.org/docs/current/transaction-iso.html)
+- [Isolation In SQLite](https://sqlite.org/isolation.html)
+
+## CAP
+
+- [CAP Twelve Years Later: How the "Rules" Have Changed - InfoQ](https://www.infoq.com/articles/cap-twelve-years-later-how-the-rules-have-changed/)
+- [Daniel Abadi · Consistency tradeoffs and PACELC](https://www.cs.umd.edu/~abadi/papers/abadi-pacelc.pdf)
+- [Consistency level choices - Azure Cosmos DB | Microsoft Learn](https://learn.microsoft.com/en-us/azure/cosmos-db/consistency-levels)
+
+## PACELC
+
+- [Daniel Abadi · Consistency tradeoffs and PACELC](https://www.cs.umd.edu/~abadi/papers/abadi-pacelc.pdf)
+- [Consistency level choices - Azure Cosmos DB | Microsoft Learn](https://learn.microsoft.com/en-us/azure/cosmos-db/consistency-levels)
+- [PostgreSQL · Standby servers](https://www.postgresql.org/docs/current/warm-standby.html)
+
+## Consistency models
+
+- [Consistency level choices - Azure Cosmos DB | Microsoft Learn](https://learn.microsoft.com/en-us/azure/cosmos-db/consistency-levels)
+- [PostgreSQL · Standby servers](https://www.postgresql.org/docs/current/warm-standby.html)
+- [Challenges with distributed systems | AWS Builder Center](https://aws.amazon.com/builders-library/challenges-with-distributed-systems/)
+
+## Distributed transactions
+
+- [Transactions overview  |  Spanner  |  Google Cloud Documentation](https://cloud.google.com/spanner/docs/transactions)
+- [PostgreSQL: Documentation: 19: 67.4. Two-Phase Transactions](https://www.postgresql.org/docs/current/two-phase.html)
+- [PostgreSQL: Documentation: 19: 3.4. Transactions](https://www.postgresql.org/docs/current/tutorial-transactions.html)
+
+## Two-phase commit
+
+- [PostgreSQL: Documentation: 19: 67.4. Two-Phase Transactions](https://www.postgresql.org/docs/current/two-phase.html)
+- [PostgreSQL: Documentation: 19: PREPARE TRANSACTION](https://www.postgresql.org/docs/current/sql-prepare-transaction.html)
+
+## Saga
+
+- [Saga Design Pattern - Azure Architecture Center | Microsoft Learn](https://learn.microsoft.com/en-us/azure/architecture/patterns/saga)
+- [Transactional outbox pattern - AWS Prescriptive Guidance](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)
+
+## Write-ahead logging
+
+- [PostgreSQL: Documentation: 19: 28.3. Write-Ahead Logging (WAL)](https://www.postgresql.org/docs/current/wal-intro.html)
+- [PostgreSQL · Standby servers](https://www.postgresql.org/docs/current/warm-standby.html)
+
+## LSM
+
+- [Storage Engine | Apache Cassandra Documentation](https://cassandra.apache.org/doc/latest/cassandra/architecture/storage-engine.html)
+- [PostgreSQL: Documentation: 19: 65.1. B-Tree Indexes](https://www.postgresql.org/docs/current/btree.html)
+
+## Connection pooling
+
+- [Connection pools - psycopg 3.4.0.dev2 documentation](https://www.psycopg.org/psycopg3/docs/advanced/pool.html)
+- [Google SRE · Handling overload](https://sre.google/sre-book/handling-overload/)
+- [sqlite3 — DB-API 2.0 interface for SQLite databases — Python 3.15.3 documentation](https://docs.python.org/3/library/sqlite3.html)
+
 ## Idempotent APIs and ambiguous retries
 
 - [AWS · Client tokens](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ECS_Idempotency.html)

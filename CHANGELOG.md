@@ -1,5 +1,8 @@
 # Changelog
 
+## High-level design databases
+- Completed 27 chapters with 54 diagrams, 27 tested Python examples and 81 answered questions. Exercises include indexed SQLite queries, document version conflicts, shard migration, replica visibility, transaction recovery, compaction and connection budgets.
+
 ## High-level design communication
 - Completed 16 articles from HTTP and HTTPS through CDNs. Added 32 diagrams, 48 answered questions, 16 tested Python examples and a pinned dependency file. HTTP, gRPC and WebSockets use real local connections, and GraphQL runs an in-process query.
 
