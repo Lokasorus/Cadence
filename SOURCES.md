@@ -1659,6 +1659,85 @@
 - [Google SRE · Handling overload](https://sre.google/sre-book/handling-overload/)
 - [sqlite3 — DB-API 2.0 interface for SQLite databases — Python 3.15.3 documentation](https://docs.python.org/3/library/sqlite3.html)
 
+## Local caching
+
+- [AWS Builders’ Library · Caching challenges and strategies](https://aws.amazon.com/builders-library/caching-challenges-and-strategies/)
+- [Microsoft Azure · Cache-aside](https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside)
+- [Python · functools](https://docs.python.org/3/library/functools.html)
+
+## Redis
+
+- [Redis · SET](https://redis.io/docs/latest/commands/set/)
+- [Redis · Key eviction](https://redis.io/docs/latest/develop/reference/eviction/)
+- [fakeredis · Documentation](https://fakeredis.readthedocs.io/en/latest/)
+- [AWS Builders’ Library · Caching challenges and strategies](https://aws.amazon.com/builders-library/caching-challenges-and-strategies/)
+
+## Memcached
+
+- [Memcached · Basic text protocol](https://docs.memcached.org/protocols/basic/)
+- [Memcached · User guide](https://docs.memcached.org/userguide/)
+- [Memcached · Performance](https://docs.memcached.org/serverguide/performance/)
+
+## Cache-aside
+
+- [Microsoft Azure · Cache-aside](https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside)
+- [Redis · Cache-aside](https://redis.io/docs/latest/develop/use-cases/cache-aside/)
+- [AWS Builders’ Library · Caching challenges and strategies](https://aws.amazon.com/builders-library/caching-challenges-and-strategies/)
+
+## Read-through
+
+- [Ehcache · Cache loaders and writers](https://www.ehcache.org/documentation/3.10/writers.html)
+- [Oracle Coherence · Caching data sources](https://docs.oracle.com/en/middleware/standalone/coherence/14.1.1.0/develop-applications/caching-data-sources.html)
+- [AWS Builders’ Library · Caching challenges and strategies](https://aws.amazon.com/builders-library/caching-challenges-and-strategies/)
+
+## Write-through
+
+- [Ehcache · Cache loaders and writers](https://www.ehcache.org/documentation/3.10/writers.html)
+- [AWS · Caching strategies](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html)
+- [Oracle Coherence · Caching data sources](https://docs.oracle.com/en/middleware/standalone/coherence/14.1.1.0/develop-applications/caching-data-sources.html)
+
+## Write-behind
+
+- [Ehcache · Cache loaders and writers](https://www.ehcache.org/documentation/3.10/writers.html)
+- [Oracle Coherence · Caching data sources](https://docs.oracle.com/en/middleware/standalone/coherence/14.1.1.0/develop-applications/caching-data-sources.html)
+- [SQLite · Write-ahead logging](https://www.sqlite.org/wal.html)
+
+## Invalidation
+
+- [Redis · Client-side caching](https://redis.io/docs/latest/develop/reference/client-side-caching/)
+- [Microsoft Azure · Cache-aside](https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside)
+- [Transactional outbox pattern - AWS Prescriptive Guidance](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)
+
+## Eviction
+
+- [Redis · Key eviction](https://redis.io/docs/latest/develop/reference/eviction/)
+- [Memcached · Performance](https://docs.memcached.org/serverguide/performance/)
+- [AWS Builders’ Library · Caching challenges and strategies](https://aws.amazon.com/builders-library/caching-challenges-and-strategies/)
+
+## Stampede
+
+- [Cloudflare · Probabilistic cache revalidation](https://blog.cloudflare.com/sometimes-i-cache/)
+- [AWS Builders’ Library · Caching challenges and strategies](https://aws.amazon.com/builders-library/caching-challenges-and-strategies/)
+- [Python · Coroutines and tasks](https://docs.python.org/3/library/asyncio-task.html)
+
+## Penetration
+
+- [AWS Builders’ Library · Caching challenges and strategies](https://aws.amazon.com/builders-library/caching-challenges-and-strategies/)
+- [Redis · Bloom filters](https://redis.io/docs/latest/develop/data-types/probabilistic/bloom-filter/)
+- [Microsoft Azure · Cache-aside](https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside)
+
+## Avalanche
+
+- [AWS Builders’ Library · Caching challenges and strategies](https://aws.amazon.com/builders-library/caching-challenges-and-strategies/)
+- [Cloudflare · Probabilistic cache revalidation](https://blog.cloudflare.com/sometimes-i-cache/)
+- [Google SRE · Handling overload](https://sre.google/sre-book/handling-overload/)
+
+## Distributed caching
+
+- [Azure · Caching guidance](https://learn.microsoft.com/en-us/azure/architecture/best-practices/caching)
+- [AWS Builders’ Library · Caching challenges and strategies](https://aws.amazon.com/builders-library/caching-challenges-and-strategies/)
+- [Redis · Client-side caching](https://redis.io/docs/latest/develop/reference/client-side-caching/)
+
 ## Idempotent APIs and ambiguous retries
 
 - [AWS · Client tokens](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ECS_Idempotency.html)

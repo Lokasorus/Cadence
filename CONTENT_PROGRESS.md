@@ -1,6 +1,6 @@
 # Chapter progress
 
-292 implemented out of 679. 387 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
+305 implemented out of 679. 374 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
 
 |Subject|Module|Topic|Status|Article ID|
 |---|---|---|---|---|
@@ -290,19 +290,19 @@
 |High-level design|Databases|Write-ahead logging|Implemented|hld-wal|
 |High-level design|Databases|LSM|Implemented|hld-lsm|
 |High-level design|Databases|Connection pooling|Implemented|hld-pool|
-|High-level design|Caching|Local caching|Pending||
-|High-level design|Caching|Redis|Pending||
-|High-level design|Caching|Memcached|Pending||
-|High-level design|Caching|Cache-aside|Pending||
-|High-level design|Caching|Read-through|Pending||
-|High-level design|Caching|Write-through|Pending||
-|High-level design|Caching|Write-behind|Pending||
-|High-level design|Caching|Invalidation|Pending||
-|High-level design|Caching|Eviction|Pending||
-|High-level design|Caching|Stampede|Pending||
-|High-level design|Caching|Penetration|Pending||
-|High-level design|Caching|Avalanche|Pending||
-|High-level design|Caching|Distributed caching|Pending||
+|High-level design|Caching|Local caching|Implemented|hld-local-cache|
+|High-level design|Caching|Redis|Implemented|hld-redis|
+|High-level design|Caching|Memcached|Implemented|hld-memcached|
+|High-level design|Caching|Cache-aside|Implemented|hld-cache-aside|
+|High-level design|Caching|Read-through|Implemented|hld-read-through|
+|High-level design|Caching|Write-through|Implemented|hld-write-through|
+|High-level design|Caching|Write-behind|Implemented|hld-write-behind|
+|High-level design|Caching|Invalidation|Implemented|hld-invalidation|
+|High-level design|Caching|Eviction|Implemented|hld-eviction|
+|High-level design|Caching|Stampede|Implemented|hld-stampede|
+|High-level design|Caching|Penetration|Implemented|hld-penetration|
+|High-level design|Caching|Avalanche|Implemented|hld-avalanche|
+|High-level design|Caching|Distributed caching|Implemented|hld-dist-cache|
 |High-level design|Messaging|Queues|Pending||
 |High-level design|Messaging|Kafka|Pending||
 |High-level design|Messaging|RabbitMQ|Pending||

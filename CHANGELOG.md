@@ -1,5 +1,8 @@
 # Changelog
 
+## High-level design caching
+- Added all 13 Caching chapters with 26 diagrams, 39 answered questions and 13 Python examples. Exercises cover per-process freshness, atomic fills, interrupted journal cleanup and expiry bursts. Added a pinned offline Redis test dependency.
+
 ## High-level design databases
 - Completed 27 chapters with 54 diagrams, 27 tested Python examples and 81 answered questions. Exercises include indexed SQLite queries, document version conflicts, shard migration, replica visibility, transaction recovery, compaction and connection budgets.
 
