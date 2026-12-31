@@ -1000,11 +1000,144 @@
 - [About the Unified Modeling Language Specification Version 2.5.1](https://www.omg.org/spec/UML/2.5.1/)
 - [Unified Modeling Language (UML) Diagrams - GeeksforGeeks](https://www.geeksforgeeks.org/system-design/unified-modeling-language-uml-introduction/)
 
+## Singleton
+
+- [Coder Army · 10 · Singleton](https://www.youtube.com/watch?v=CD3meit-WDc)
+- [LLD repository · lecture 10](https://github.com/adityatandon15/Low-Level-Design-Course/tree/e9128270e1669ca45f4fe1c3b73fe46db92110fb/Lecture%2010)
+- [Singleton](https://refactoring.guru/design-patterns/singleton)
+- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
+
+## Factory Method
+
+- [Coder Army · 9 · Factory patterns](https://www.youtube.com/watch?v=dMK4TbG29fk)
+- [LLD repository · lecture 9](https://github.com/adityatandon15/Low-Level-Design-Course/tree/e9128270e1669ca45f4fe1c3b73fe46db92110fb/Lecture%2009)
+- [Factory Method](https://refactoring.guru/design-patterns/factory-method)
+- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
+
+## Abstract Factory
+
+- [Coder Army · 9 · Factory patterns](https://www.youtube.com/watch?v=dMK4TbG29fk)
+- [LLD repository · lecture 9](https://github.com/adityatandon15/Low-Level-Design-Course/tree/e9128270e1669ca45f4fe1c3b73fe46db92110fb/Lecture%2009)
+- [Abstract Factory](https://refactoring.guru/design-patterns/abstract-factory)
+
+## Builder
+
+- [Coder Army · 28 · Builder](https://www.youtube.com/watch?v=G4Ntl9KzIxY)
+- [LLD repository · lecture 28](https://github.com/adityatandon15/Low-Level-Design-Course/tree/e9128270e1669ca45f4fe1c3b73fe46db92110fb/Lecture%2028)
+- [Builder](https://refactoring.guru/design-patterns/builder)
+
+## Prototype
+
+- [Coder Army · 36 · Prototype](https://www.youtube.com/watch?v=KMQFNV8LFec)
+- [LLD repository · lecture 36](https://github.com/adityatandon15/Low-Level-Design-Course/tree/e9128270e1669ca45f4fe1c3b73fe46db92110fb/Lecture%2036)
+- [Prototype](https://refactoring.guru/design-patterns/prototype)
+
+## Adapter
+
+- [Coder Army · 16 · Adapter](https://www.youtube.com/watch?v=FV3x69rpwm0)
+- [LLD repository · lecture 16](https://github.com/adityatandon15/Low-Level-Design-Course/tree/e9128270e1669ca45f4fe1c3b73fe46db92110fb/Lecture%2016)
+- [Adapter](https://refactoring.guru/design-patterns/adapter)
+
+## Bridge
+
+- [Coder Army · 25 · Bridge](https://www.youtube.com/watch?v=KVf8dwgTbiM)
+- [LLD repository · lecture 25](https://github.com/adityatandon15/Low-Level-Design-Course/tree/e9128270e1669ca45f4fe1c3b73fe46db92110fb/Lecture%2025)
+- [Bridge](https://refactoring.guru/design-patterns/bridge)
+
+## Composite
+
+- [Coder Army · 19 · Composite](https://www.youtube.com/watch?v=xaaiMGmyDJk)
+- [LLD repository · lecture 19](https://github.com/adityatandon15/Low-Level-Design-Course/tree/e9128270e1669ca45f4fe1c3b73fe46db92110fb/Lecture%2019)
+- [Composite](https://refactoring.guru/design-patterns/composite)
+
+## Decorator
+
+- [Coder Army · 13 · Decorator](https://www.youtube.com/watch?v=Z9rFlZClYNI)
+- [LLD repository · lecture 13](https://github.com/adityatandon15/Low-Level-Design-Course/tree/e9128270e1669ca45f4fe1c3b73fe46db92110fb/Lecture%2013)
+- [Decorator](https://refactoring.guru/design-patterns/decorator)
+
+## Facade
+
+- [Coder Army · 17 · Facade](https://www.youtube.com/watch?v=0KlnSdvsojc)
+- [LLD repository · lecture 17](https://github.com/adityatandon15/Low-Level-Design-Course/tree/e9128270e1669ca45f4fe1c3b73fe46db92110fb/Lecture%2017)
+- [Facade](https://refactoring.guru/design-patterns/facade)
+
+## Flyweight
+
+- [Coder Army · 30 · Flyweight](https://www.youtube.com/watch?v=vNSRcegCO8E)
+- [LLD repository · lecture 30](https://github.com/adityatandon15/Low-Level-Design-Course/tree/e9128270e1669ca45f4fe1c3b73fe46db92110fb/Lecture%2030)
+- [Flyweight](https://refactoring.guru/design-patterns/flyweight)
+
+## Proxy
+
+- [Coder Army · 21 · Proxy](https://www.youtube.com/watch?v=xuT6OOYVJTQ)
+- [LLD repository · lecture 21](https://github.com/adityatandon15/Low-Level-Design-Course/tree/e9128270e1669ca45f4fe1c3b73fe46db92110fb/Lecture%2021)
+- [Proxy](https://refactoring.guru/design-patterns/proxy)
+
 ## Strategy · choosing the next revision task
 
 - [Coder Army · Strategy](https://www.youtube.com/watch?v=PpKvPrl_gRg)
 - [LLD code and notes](https://github.com/adityatandon15/Low-Level-Design-Course)
 - [Refactoring Guru · Strategy](https://refactoring.guru/design-patterns/strategy)
+
+## Observer
+
+- [Coder Army · 12 · Observer](https://www.youtube.com/watch?v=Jpmp4GY8r3Q)
+- [LLD repository · lecture 12](https://github.com/adityatandon15/Low-Level-Design-Course/tree/e9128270e1669ca45f4fe1c3b73fe46db92110fb/Lecture%2012)
+- [Observer](https://refactoring.guru/design-patterns/observer)
+
+## Command
+
+- [Coder Army · 15 · Command](https://www.youtube.com/watch?v=cnQZsN0jxEY)
+- [LLD repository · lecture 15](https://github.com/adityatandon15/Low-Level-Design-Course/tree/e9128270e1669ca45f4fe1c3b73fe46db92110fb/Lecture%2015)
+- [Command](https://refactoring.guru/design-patterns/command)
+
+## State
+
+- [Coder Army · 32 · State](https://www.youtube.com/watch?v=bJPmvie_p4w)
+- [LLD repository · lecture 32](https://github.com/adityatandon15/Low-Level-Design-Course/tree/e9128270e1669ca45f4fe1c3b73fe46db92110fb/Lecture%2032)
+- [State](https://refactoring.guru/design-patterns/state)
+
+## Template Method
+
+- [Coder Army · 20 · Template Method](https://www.youtube.com/watch?v=8-vE_bmEt18)
+- [LLD repository · lecture 20](https://github.com/adityatandon15/Low-Level-Design-Course/tree/e9128270e1669ca45f4fe1c3b73fe46db92110fb/Lecture%2020)
+- [Template Method](https://refactoring.guru/design-patterns/template-method)
+
+## Chain of Responsibility
+
+- [Coder Army · 22 · Chain of Responsibility](https://www.youtube.com/watch?v=LXVKB6deQMo)
+- [LLD repository · lecture 22](https://github.com/adityatandon15/Low-Level-Design-Course/tree/e9128270e1669ca45f4fe1c3b73fe46db92110fb/Lecture%2022)
+- [Chain of Responsibility](https://refactoring.guru/design-patterns/chain-of-responsibility)
+
+## Iterator
+
+- [Coder Army · 29 · Iterator](https://www.youtube.com/watch?v=30fveBRLqMw)
+- [LLD repository · lecture 29](https://github.com/adityatandon15/Low-Level-Design-Course/tree/e9128270e1669ca45f4fe1c3b73fe46db92110fb/Lecture%2029)
+- [Iterator](https://refactoring.guru/design-patterns/iterator)
+
+## Mediator
+
+- [Coder Army · 35 · Mediator](https://www.youtube.com/watch?v=3lGIICzgyQQ)
+- [LLD repository · lecture 35](https://github.com/adityatandon15/Low-Level-Design-Course/tree/e9128270e1669ca45f4fe1c3b73fe46db92110fb/Lecture%2035)
+- [Mediator](https://refactoring.guru/design-patterns/mediator)
+
+## Memento
+
+- [Coder Army · 39 · Memento](https://www.youtube.com/watch?v=p8-ile_nWnY)
+- [LLD repository · lecture 39](https://github.com/adityatandon15/Low-Level-Design-Course/tree/e9128270e1669ca45f4fe1c3b73fe46db92110fb/Lecture%2039)
+- [Memento](https://refactoring.guru/design-patterns/memento)
+
+## Visitor
+
+- [Coder Army · 38 · Visitor](https://www.youtube.com/watch?v=DnmsxnlCyl0)
+- [LLD repository · lecture 38](https://github.com/adityatandon15/Low-Level-Design-Course/tree/e9128270e1669ca45f4fe1c3b73fe46db92110fb/Lecture%2038)
+- [Visitor](https://refactoring.guru/design-patterns/visitor)
+
+## Interpreter
+
+- [Interpreter Design Pattern - GeeksforGeeks](https://www.geeksforgeeks.org/system-design/interpreter-design-pattern/)
+- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
 
 ## LRU cache
 

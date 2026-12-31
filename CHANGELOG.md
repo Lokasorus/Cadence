@@ -1,5 +1,8 @@
 # Changelog
 
+## Design patterns
+- Added 22 design pattern chapters with complete C++17 and Java 17 examples. Kept Strategy and its original progress key. Checked all new diagrams at phone width and corrected the operand ordering in the Interpreter tree.
+
 ## UML
 - Added eight library lending chapters with C++17 examples and diagrams. They cover type and instance relationships, checkout and retry order, renewal goals, parallel returns, state transitions, components and time-based multiplicity checks.
 

@@ -1,6 +1,6 @@
 # Chapter progress
 
-180 implemented out of 679. 499 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
+202 implemented out of 679. 477 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
 
 |Subject|Module|Topic|Status|Article ID|
 |---|---|---|---|---|
@@ -176,29 +176,29 @@
 |Low-level design|UML|State|Implemented|uml-state|
 |Low-level design|UML|Component|Implemented|uml-component|
 |Low-level design|UML|Relations and multiplicity|Implemented|uml-multiplicity|
-|Low-level design|Design patterns|Singleton|Pending||
-|Low-level design|Design patterns|Factory Method|Pending||
-|Low-level design|Design patterns|Abstract Factory|Pending||
-|Low-level design|Design patterns|Builder|Pending||
-|Low-level design|Design patterns|Prototype|Pending||
-|Low-level design|Design patterns|Adapter|Pending||
-|Low-level design|Design patterns|Bridge|Pending||
-|Low-level design|Design patterns|Composite|Pending||
-|Low-level design|Design patterns|Decorator|Pending||
-|Low-level design|Design patterns|Facade|Pending||
-|Low-level design|Design patterns|Flyweight|Pending||
-|Low-level design|Design patterns|Proxy|Pending||
+|Low-level design|Design patterns|Singleton|Implemented|pattern-singleton|
+|Low-level design|Design patterns|Factory Method|Implemented|pattern-factory-method|
+|Low-level design|Design patterns|Abstract Factory|Implemented|pattern-abstract-factory|
+|Low-level design|Design patterns|Builder|Implemented|pattern-builder|
+|Low-level design|Design patterns|Prototype|Implemented|pattern-prototype|
+|Low-level design|Design patterns|Adapter|Implemented|pattern-adapter|
+|Low-level design|Design patterns|Bridge|Implemented|pattern-bridge|
+|Low-level design|Design patterns|Composite|Implemented|pattern-composite|
+|Low-level design|Design patterns|Decorator|Implemented|pattern-decorator|
+|Low-level design|Design patterns|Facade|Implemented|pattern-facade|
+|Low-level design|Design patterns|Flyweight|Implemented|pattern-flyweight|
+|Low-level design|Design patterns|Proxy|Implemented|pattern-proxy|
 |Low-level design|Design patterns|Strategy · choosing the next revision task|Implemented|strategy|
-|Low-level design|Design patterns|Observer|Pending||
-|Low-level design|Design patterns|Command|Pending||
-|Low-level design|Design patterns|State|Pending||
-|Low-level design|Design patterns|Template Method|Pending||
-|Low-level design|Design patterns|Chain of Responsibility|Pending||
-|Low-level design|Design patterns|Iterator|Pending||
-|Low-level design|Design patterns|Mediator|Pending||
-|Low-level design|Design patterns|Memento|Pending||
-|Low-level design|Design patterns|Visitor|Pending||
-|Low-level design|Design patterns|Interpreter|Pending||
+|Low-level design|Design patterns|Observer|Implemented|pattern-observer|
+|Low-level design|Design patterns|Command|Implemented|pattern-command|
+|Low-level design|Design patterns|State|Implemented|pattern-state|
+|Low-level design|Design patterns|Template Method|Implemented|pattern-template|
+|Low-level design|Design patterns|Chain of Responsibility|Implemented|pattern-chain|
+|Low-level design|Design patterns|Iterator|Implemented|pattern-iterator|
+|Low-level design|Design patterns|Mediator|Implemented|pattern-mediator|
+|Low-level design|Design patterns|Memento|Implemented|pattern-memento|
+|Low-level design|Design patterns|Visitor|Implemented|pattern-visitor|
+|Low-level design|Design patterns|Interpreter|Implemented|pattern-interpreter|
 |Low-level design|Machine coding|Parking lot|Pending||
 |Low-level design|Machine coding|Elevator|Pending||
 |Low-level design|Machine coding|Library|Pending||
