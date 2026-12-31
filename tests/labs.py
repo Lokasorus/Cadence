@@ -37,51 +37,23 @@ with sync_playwright() as p:
                 let img=new Image();img.src=u.pic;await img.decode();
                 if(!img.naturalWidth)return false
             }
-            for(let i=0;i<topics.length;i++){
-                labs.open("topic",i)
-                if(!document.querySelector("#lxout .lxbar")) return false
-                labs.back()
-            }
             return true
         }""")
-        print("40 offline diagrams and 100 working lab views passed")
-        shot('home');width()
-        t.fill("#lxfind","kafka")
-        assert t.locator(".lxitem:visible").count()==1
-        t.locator(".lxitem:visible").click()
-        click("Maximum");assert ev("$('#lxinput').value==12")
-        click("Mark complete");click("Code");click("Copy code");assert ev("copied.includes('Math.min')")
-        click("Back");t.fill("#lxfind","")
-        t.locator(".lxitem").first.click()
-        shot('model')
-        click("Read");t.wait_for_selector(".lxread img");assert ev("$('.lxread img').naturalWidth>0")
-        click("Quiz");ev("document.querySelector('.card.stack .btn').click()")
-        assert ev("Object.keys(db.designStats).some(k=>k.startsWith('q'))")
-        click("Flashcards");t.locator(".lxflip summary").first.click()
-        click("Code");click("demo.py");assert ev("$('.lxcode').textContent.includes('import')")
-        click("Back");click("Incidents");t.locator(".lxitem").first.click()
-        click("Measure peak requests and sustainable worker throughput.")
-        assert ev("db.designStats.d0===0")
-        t.locator(".lxright").wait_for()
-        click("Back");click("Interviews");t.locator(".lxitem").first.click();t.locator(".lxread").wait_for()
-        click("Back");click("Designs");t.locator(".lxitem").first.click();click("Code");click("Back")
-        click("Simulator");click("Run traffic")
-        t.get_by_role("button",name="Add Worker",exact=True).click()
-        t.get_by_role("button",name="Add Read cache",exact=True).click()
-        click("Run traffic");assert ev("db.designStats.w0")
-        for w,h in [(360,780),(800,1200),(1280,815)]:
-            t.set_viewport_size(dict(width=w,height=h))
-            for dest in ["Review","Simulator","Incidents","Designs","Topics"]:
-                click(dest);width()
-            t.locator(".lxitem").first.click()
-            for dest in ["Read","Code","Quiz","Flashcards","Run"]:
-                click(dest);width()
-            click("Back")
-        assert ev("JSON.parse(Device.data).learn['System lab 46']")
+        t.locator("#rdFilter").select_option("Archive")
+        t.locator("#rdQ").fill("kafka partitions")
+        t.locator('.rdRow[data-read="hld.45"]').click()
+        click("Mark complete")
+        assert ev('db.learn["System lab 46"]')
+        click("All readings")
+        t.locator("#rdQ").fill("Rate Limiter")
+        t.locator('.rdRow[data-read="hld.0"]').click()
+        t.wait_for_selector(".lxread img")
+        assert ev("$('.lxread img').naturalWidth>0")
+        assert "demo.py" in t.locator(".rdPaper").inner_text()
+        width()
         assert not errors,errors
-        print("All lab UI and persistence checks passed")
+        print("40 diagrams, HLD search, completion and code passed")
     except Exception:
-        print(errors,ev('document.body.innerText.slice(0,300)'))
         shot("fail")
+        print(errors[:5])
         raise
-    b.close()

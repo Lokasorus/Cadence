@@ -214,7 +214,6 @@ function backApp() {
     return true;
   }
   if (workshop.has(page) && workshop.back()) return true;
-  if (page === "system" && labs.back()) return true;
   if (page !== "today") {
     go("today");
     return true;
@@ -256,14 +255,13 @@ function render() {
     repo: repository,
     book: workshop.view,
     lld: workshop.view,
-    system: labs.view,
+    system: workshop.view,
     ai: workshop.view,
     account: connections,
   }[page]();
   if (page === "shelf") shelfRows();
   if (page === "notes") noteRows();
   if (page === "code") problemRows();
-  if (page === "system") labs.mount();
   if (workshop.has(page)) workshop.mount();
   if (page === "account") paintStatus();
   animatePage();

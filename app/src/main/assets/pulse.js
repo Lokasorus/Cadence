@@ -560,23 +560,6 @@ function topicHits(idx) {
     links = [];
   const add = (ico, title, detail, fn) =>
     links.push({ ico, title, detail, fn });
-  if (lessons[k])
-    for (let [title] of lessons[k])
-      add(
-        "book",
-        title,
-        db.learn[k + title] ? "Completed lesson" : "Lesson",
-        () => {
-          if (idx < 4) coreTab = k;
-          else if (idx >= 5) aiTab = k;
-          if (idx !== 4) workshop.classic(idx < 4 ? "book" : "ai");
-          go(idx < 4 ? "book" : idx === 4 ? "system" : "ai");
-          const hit = Array.from(
-            document.querySelectorAll("button.lesson"),
-          ).find((b) => b.querySelector("h2")?.textContent === title);
-          if (hit) hit.click();
-        },
-      );
   for (let n of Object.values(db.webNotes || {}))
     if (rule.test(n.title + " " + n.body))
       add("notes", n.title, "Web note", () => readNote(n));

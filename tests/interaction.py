@@ -50,9 +50,9 @@ with sync_playwright() as p:
   rect=t.locator('#otto').bounding_box();x,y=rect['x']+rect['width']*.4,rect['y']+rect['height']*.5
   t.mouse.move(x,y);t.mouse.down();t.mouse.move(x+70,y,steps=6);t.mouse.up();assert ev('angle')!=0
   btn("Your progress");shot("awards");close()
-  nav("Study map");shot("atlas");btn("DBMS");click("Database isolation");assert "Transactions" in t.locator(".sheet").inner_text();close()
-  btn("Operating systems");click("Processes and threads");assert 'RECALL FIRST' in t.locator(".sheet").inner_text()
-  close();nav("Study map");el=t.locator('[data-node="2"] button').bounding_box()
+  nav("Study map");shot("atlas");btn("DBMS");click("Window functions and tied scores");assert "leaderboard" in t.locator(".rdPaper").inner_text();nav("Study map")
+  btn("Operating systems");click("Round robin and preemption");assert 'timer matters' in t.locator(".rdPaper").inner_text()
+  nav("Study map");el=t.locator('[data-node="2"] button').bounding_box()
   x,y=el["x"]+12,el["y"]+12;t.mouse.move(x,y);t.mouse.down();t.mouse.move(x+45,y+23,steps=7);t.mouse.up()
   assert ev("!!positions[2]");click("Reset view")
   print("Level, streak, timer, activity, planner, palette, motion, 3D spin, study map and lesson navigation passed.")

@@ -326,6 +326,18 @@ public final class Main extends Activity {
     }
 
     @JavascriptInterface
+    public void printArticle() {
+      runOnUiThread(() -> {
+        if (isFinishing() || isDestroyed()) return;
+        android.print.PrintManager manager = getSystemService(android.print.PrintManager.class);
+        String title = "Cadence reading";
+        if (manager != null) {
+          manager.print(title, web.createPrintDocumentAdapter(title), null);
+        } else notifyJS("Printing unavailable");
+      });
+    }
+
+    @JavascriptInterface
     public void browse(String link) {
       Uri u = Uri.parse(link);
       if (!"https".equals(u.getScheme()) || u.getHost() == null) return;

@@ -29,64 +29,84 @@ with sync_playwright() as p:
           if(objectLessons.some(x=>x.results.some(a=>!a.length)))throw Error('No trace');
           return checks+' numerical inputs passed';
         }"""))
-        ev("go('ai')");shot("ai14")
-        click("Open lesson")
-        click("Practice");t.locator("#wkQuery").fill("TCP window");click("Retrieve")
-        assert "TCP" in t.locator(".wkExample").first.inner_text()
-        click("All lessons");click("Agentic AI")
-        t.locator("#wkFind").fill("checkpoint")
-        t.locator('.wkCell:visible').first.click()
-        t.locator("#wkSlider").press("End");click("☆ Save")
-        click("Practice");click("Search notes");click("Draft a task");click("Approve private task");click("Commit once")
-        assert "steps left · Done" in t.locator("main").inner_text()
-        click("Read");width();click("Code");width()
-        click("Quiz")
-        ev("""()=>{const u=subjects['Agentic AI'].find(u=>u.title===document.querySelector('main h1').innerText);[...document.querySelectorAll('main button')].find(e=>e.textContent===u.right).click()}""")
-        click("Recall");click("Reveal answer");t.locator("#wkMemo").fill('test <script> & persistence'); click("Save notes");click("Mark complete")
-        assert ev("Object.values(JSON.parse(Device.data).workshop).some(x=>x.pin&&x.passed&&x.note.includes('persistence'))")
-        ev("backApp()");t.locator("#wkFilter").select_option("Saved")
-        assert t.locator(".wkCell:visible").count()==1
-        click("Course tracker");click("Back to workshops")
-        ev("go('lld')");t.locator('.wkCell').first.click();click("Oversell");click("Next line");shot("lld14");click("Practice");click("Race two clients")
-        assert "Oversold" in t.locator("main").inner_text()
-        click("Reset inventory");click("Serialize claims");click("Code");click("Copy");assert 'int main' in ev('window.copied')
-        ev("go('book')");click("DBMS");t.locator('.wkCell:visible').first.click()
-        click("Maximum");shot("db14");click("Practice")
-        assert t.locator("tbody tr").count()==5
-        click("Filter in ON");assert t.locator("tbody tr").count()==4
-        click("All lessons")
-        for w in [360,800,1200]:
-            t.set_viewport_size({"width":w,"height":840})
-            for dest in ("book","ai","lld"):
-                ev("go('"+dest+"')");width()
-                if not t.locator('#wkFind').count():click("All lessons")
-                if dest!="lld":click("All")
-                t.locator('#wkFind').fill("")
-                t.locator("#wkFilter").select_option("Everything")
+        ev("go('book')")
+        t.locator('[data-read="round-robin"]').first.click()
+        click("☆ Save")
+        click("Mark complete")
+        t.locator("#rdMemo").fill("preserve <b>my notes</b>")
+        click("Save notes")
+        click("Revision")
+        click("Interview questions")
+        click("Read")
+        click("Copy")
+        assert "0     2" in ev("copied")
+        click("All readings")
+        t.locator("#rdFilter").select_option("Saved")
+        assert t.locator(".rdRow").count()==1
+        t.locator(".rdRow").first.click()
+        assert t.locator("#rdMemo").input_value()=="preserve <b>my notes</b>"
+        ev("window.scrollTo(0, document.documentElement.scrollHeight*0.4)")
+        t.wait_for_timeout(600)
+        assert ev("JSON.parse(Device.data).workshop['round-robin'].position>0.3")
+        click("All readings")
+        t.locator(".rdResume").click()
+        t.wait_for_function("scrollY > 200")
+        click("Focus")
+        assert not t.locator("aside").is_visible()
+        click("Exit focus")
+        click("All readings")
+        t.locator("#rdScope").select_option("All subjects")
+        t.locator("#rdFilter").select_option("Chapters")
+        t.locator("#rdQ").fill("causal softmax")
+        t.locator(".rdRow").first.click()
+        assert ev("page==='ai' && !!document.querySelector('math')")
+        click("All readings")
+        click("Course tracker")
+        click("All readings")
+        ev("""()=>{db.workshop['DBMS.0']={note:'old note',pin:true,passed:true};
+                 db.learn['Lab DBMS.0']=true;go('book')}""")
+        t.locator("#rdQ").fill("old note")
+        t.locator("#rdFilter").select_option("Archive")
+        t.locator(".rdRow").first.click()
+        assert t.locator("#rdMemo").input_value()=="old note"
+        assert ev("db.workshop['DBMS.0'].passed && db.learn['Lab DBMS.0']")
+        click("All readings")
+        for w in [360,800,1160,1500]:
+            t.set_viewport_size(dict(width=w,height=840))
+            for dest in ("book","ai","system","lld"):
+                ev("go('"+dest+"')")
                 width()
-                if w==360:shot(dest+"360")
-                t.locator('.wkCell:visible').last.click()
-                for mode in ['Run','Read','Code','Practice','Quiz','Recall']:
-                    click(mode);width()
-                click("All lessons")
+                t.locator("#rdQ").fill("")
+                t.locator("#rdFilter").select_option("Chapters")
+                t.locator("#rdScope").select_option("This subject")
+                ids=t.locator(".rdRow").evaluate_all("rows=>rows.map(r=>r.dataset.read)")
+                assert ids
+                for uid in ids:
+                    t.locator('[data-read="'+uid+'"]').first.click()
+                    width()
+                    assert ev("""async ()=>{const figs=[...document.querySelectorAll('.rdPaper figure img')];await Promise.all(figs.map(i=>i.decode()));return figs.length && figs.every(i=>i.naturalWidth>0)}""")
+                    if w in (360,1500) and uid=="round-robin":shot("rr"+str(w))
+                    if w==1500 and uid=="shortener":
+                        ev("db.theme='Midnight';colorSet();document.querySelector('figure').scrollIntoView({block:'center'})")
+                        shot("architecture")
+                        ev("db.theme='Iris';colorSet()")
+                    assert not t.locator("#wkSlider,#lxinput").count()
+                    click("All readings")
         print(ev("""()=>{
-          let count=0;
-          for(let p of ['lld','book','ai']){
-            go(p);
-            let n=document.querySelectorAll('.wkCell').length;
-            for(let i=0;i<n;i++){
-               document.querySelectorAll('.wkCell button')[i].click()
-               if(!document.querySelector('.lxscreen'))throw Error('run');
-               for(let tab of ['Read','Code','Practice','Quiz','Recall']) {
-                 Array.from(document.querySelectorAll('.wk .pill')).find(x=>x.textContent===tab).click();
-                 if(!document.querySelector('main h1'))throw Error('missing lesson');
-               }
-               backApp();count++;
-            }
-          } return count;
-        }"""),'workshops tested')
-        assert not errors, errors[:4]
+          go('book')
+          for(let [id,value] of [['rdScope','All subjects'],['rdFilter','Everything']]){
+            const sel=document.getElementById(id);sel.value=value;sel.onchange({target:sel})
+          }
+          let ids=[...document.querySelectorAll('.rdRow')].map(el=>el.dataset.read)
+          for(let id of ids){
+            let b=document.createElement('button');b.dataset.read=id;document.body.append(b)
+            b.click();b.remove()
+            if(!document.querySelector('.rdPaper section'))throw Error(id);
+          }
+          return ids.length
+        }"""),'readings opened')
+        assert not errors,errors[:4]
     except Exception:
-        shot('wk-fail')
+        shot("fail")
         print(errors[:6])
         raise

@@ -1,469 +1,710 @@
 "use strict";
 const workshop = (() => {
-  const groups = {
-    book: [
-      "Operating systems",
-      "DBMS",
-      "Networks",
-      "OOP",
-      "Computer architecture",
-    ],
-    ai: ["Generative AI", "Agentic AI", "Model internals"],
-    lld: ["Low-level design"],
+  const names = {
+    book: "CS core",
+    lld: "Low-level design",
+    system: "High-level design",
+    ai: "Generative & agentic AI",
   };
-  const all = { ...subjects, "Low-level design": objectLessons };
-  const lessonsByPage = {},
-    screens = {};
-  for (const [p, gs] of Object.entries(groups)) {
-    lessonsByPage[p] = gs.flatMap((g) =>
-      all[g].map((x, i) => ({ ...x, id: g + "." + i, g, i, p })),
+  const library = chapters.map((c) => ({ ...c, key: "Chapter " + c.id }));
+  const archive = (u) =>
+    library.push({ ...u, legacy: true, key: u.key || "Lab " + u.id });
+  const high = "High-level design";
+  for (const [g, rows] of Object.entries({
+    ...subjects,
+    "Low-level design": objectLessons,
+  })) {
+    const p =
+      g === "Low-level design" ? "lld" : /AI|internals/.test(g) ? "ai" : "book";
+    rows.forEach((u, i) =>
+      archive({ ...u, g, i, p, id: g + "." + i, notes: lessonNotes[g][i] }),
     );
-    screens[p] = {
-      group: "All",
-      u: null,
-      mode: "Run",
-      old: false,
-      q: "",
-      filter: "Everything",
-      step: 0,
-    };
   }
-  const has = (p) => Object.prototype.hasOwnProperty.call(groups, p),
+  topics.forEach(([title, param, max, init, lab, run], i) =>
+    archive({
+      title,
+      param,
+      max,
+      init,
+      lab,
+      run,
+      p: "system",
+      g: high,
+      id: "hld." + i,
+      key: "System lab " + (i + 1),
+      notes: lessonNotes[high][i],
+      chapter: i < 35 ? mastery.units[i] : null,
+    }),
+  );
+  for (const [g, rows] of [
+    ["Case studies", mastery.units.slice(35)],
+    ["Design interviews", mastery.interviews],
+  ])
+    rows.forEach((chapter, i) =>
+      archive({
+        p: "system",
+        g,
+        title: chapter.title,
+        id: g + "." + i,
+        chapter,
+      }),
+    );
+  for (const [g, rows] of Object.entries(lessons))
+    for (const [title, question, right, example] of rows)
+      archive({
+        g: "Quick notes · " + g,
+        p: g === "System design" ? "system" : g.includes("AI") ? "ai" : "book",
+        id: "quick." + g + title,
+        key: g + title,
+        quick: true,
+        title,
+        question,
+        right,
+        example,
+      });
+  const byId = new Map(library.map((u) => [u.id, u]));
+  const plain = (s) =>
+    (s || "")
+      .replace(/<[^>]+>/g, " ")
+      .replace(/\s+/g, " ")
+      .replaceAll("&amp;", "&")
+      .replaceAll("&lt;", "<")
+      .replaceAll("&gt;", ">");
+  const index = new Map(
+    library.map((u) => [
+      u.id,
+      [
+        u.title,
+        u.g,
+        u.module,
+        u.note,
+        u.question,
+        u.right,
+        u.example,
+        u.lab,
+        u.code,
+        ...(u.notes || []),
+        ...(u.tags || []),
+        plain(u.chapter?.doc),
+        ...Object.values(u.chapter?.files || {}),
+        ...(u.sections || []).map((s) => s.name + " " + plain(s.html)),
+      ]
+        .join(" ")
+        .toLowerCase(),
+    ]),
+  );
+  const screens = Object.fromEntries(
+    Object.keys(names).map((p) => [
+      p,
+      {
+        q: "",
+        filter: "Chapters",
+        group: "All modules",
+        level: "All levels",
+        global: false,
+      },
+    ]),
+  );
+  const has = (p) => !!screens[p],
     state = () => screens[page],
-    list = () => lessonsByPage[page];
-  const record = (u) => db.workshop?.[u.id] || {},
-    done = (u) => !!db.learn["Lab " + u.id];
-  function update(u, obj) {
+    record = (u) => db.workshop?.[u.id] || {},
+    note = (u) => (u.quick ? db.notes[u.key] : record(u).note),
+    done = (u) => !!db.learn[u.key];
+  function update(u, patch) {
     db.workshop ??= {};
-    db.workshop[u.id] = { ...record(u), ...obj };
-    save();
+    db.workshop[u.id] = { ...record(u), ...patch };
+    return save();
   }
-  function open(u) {
+  function open(u, resume = false) {
     Object.assign(screens[u.p], {
-      old: false,
       u,
-      mode: "Run",
-      step: 0,
-      flip: false,
-      answer: null,
+      tracker: false,
+      mode: "Read",
+      focus: false,
     });
     update(u, { seen: Date.now() });
     go(u.p);
-  }
-  function classic(p) {
-    Object.assign(screens[p], { old: true, u: null });
+    if (resume) {
+      const fraction = record(u).position || 0;
+      Promise.allSettled(
+        [...document.querySelectorAll(".rdPaper img")].map((img) =>
+          img.decode(),
+        ),
+      ).then(() => {
+        if (has(page) && state().u === u) scrollTo(0, fraction * extent());
+      });
+    }
   }
   function back() {
-    let s = state();
-    if (!s.u && !s.old) return false;
-    Object.assign(s, { u: null, old: false });
-    render();
-    window.scrollTo(0, 0);
+    const s = state();
+    if (!s.u && !s.tracker) return false;
+    Object.assign(s, { u: null, tracker: false, focus: false });
+    go(page);
     return true;
   }
   function map(i, add) {
-    const g = [
+    const groups = [
       ["Operating systems", "Computer architecture"],
       ["DBMS"],
       ["OOP"],
       ["Networks"],
-      ["Low-level design"],
-      ["Generative AI", "Model internals"],
+      [],
+      ["Generative AI", "GenAI", "Model internals"],
       ["Agentic AI"],
     ][i];
-    if (g)
-      for (let u of Object.values(lessonsByPage).flat())
-        if (g.includes(u.g))
-          add(
-            u.p,
-            u.title,
-            (done(u) ? "Completed · " : "Workshop · ") + u.g,
-            () => open(u),
-          );
+    if (!groups) return;
+    for (const u of library)
+      if (
+        i === 4
+          ? ["system", "lld"].includes(u.p)
+          : groups.includes(u.g.replace("Quick notes · ", ""))
+      )
+        add(u.p, u.title, (done(u) ? "Completed · " : "") + u.g, () => open(u));
   }
-  function view() {
-    let s = state();
-    if (s.old)
-      return (
-        btn("Back to workshops", back, "soft", "left") +
-        (page === "ai" ? studio() : core())
-      );
-    return (
-      '<div class="wk lxroot stack">' +
-      (s.u ? detail(s.u) : catalog()) +
-      "</div>"
+  function category(u) {
+    return u.module && u.module !== u.g ? u.g + " · " + u.module : u.g;
+  }
+  function filter() {
+    const s = state(),
+      terms = s.q.toLowerCase().trim().split(/\s+/);
+    const found = library.filter(
+      (u) =>
+        (s.global || u.p === page) &&
+        (s.group === "All modules" || s.group === category(u)) &&
+        (s.level === "All levels" || u.level === s.level) &&
+        (s.filter === "Everything" ||
+          (s.filter === "Chapters" && !u.legacy) ||
+          (s.filter === "Archive" && u.legacy) ||
+          (s.filter === "Saved" && record(u).pin) ||
+          (s.filter === "Recent" && record(u).seen) ||
+          (s.filter === "Completed" && done(u))) &&
+        terms.every(
+          (t) =>
+            index.get(u.id).includes(t) ||
+            (note(u) || "").toLowerCase().includes(t),
+        ),
     );
+    if (s.filter === "Recent")
+      found.sort((a, b) => record(b).seen - record(a).seen);
+    return found;
   }
-  const buttonTo = (label, url) => btn(label, () => Device.browse(url), "soft");
-  function art() {
-    let links = "",
-      nodes = "";
-    let prev = [];
-    let layers =
-      page === "ai" ? [3, 5, 4, 2] : page === "lld" ? [1, 2, 3] : [2, 3, 2];
-    layers.forEach((n, i) => {
-      let now = [];
-      for (let j = 0; j < n; j++) {
-        let x = 26 + (i * 174) / (layers.length - 1),
-          y = 90 + (j - (n - 1) / 2) * 31;
-        for (let [a, b] of prev)
-          links += `<path d="M${a} ${b} C${a + 35} ${b} ${x - 35} ${y} ${x} ${y}"/>`;
-        now.push([x, y]);
-        nodes += `<rect x="${x - 8}" y="${y - 8}" width="16" height="16" rx="${page === "ai" ? 8 : 4}" fill="${["#a3f3d6", "#d4bdff", "#ffcc99", "#aff8f3"][i]}"/>`;
-      }
-      prev = now;
-    });
-    return `<svg aria-hidden="true" class="wkNet" viewBox="0 0 226 180"><g fill="none" stroke="#c3e7ff77" stroke-width="1.6">${links}</g>${nodes}</svg>`;
+  function results() {
+    const rows = filter();
+    if (!rows.length)
+      return empty("No matches. Try Everything or clear the filters.");
+    return (
+      '<p class="rdCount" role="status">' +
+      rows.length +
+      " readings</p>" +
+      rows
+        .map(
+          (u) =>
+            '<button class="rdRow" data-read="' +
+            E(u.id) +
+            '"><span><small>' +
+            E(u.g) +
+            (u.module && u.module !== u.g ? " · " + E(u.module) : "") +
+            (u.legacy
+              ? " · Archive"
+              : " · " + E(u.level) + " · " + u.minutes + " min") +
+            "</small><strong>" +
+            E(u.title) +
+            "</strong></span><span>" +
+            (record(u).pin ? "★ " : "") +
+            (done(u) ? "✓" : icon("right")) +
+            "</span></button>",
+        )
+        .join("")
+    );
   }
   function catalog() {
     const s = state(),
-      items = list(),
-      pool = items.filter((u) => s.group === "All" || u.g === s.group);
-    const total = pool.filter(done).length,
-      correct = pool.filter((u) => record(u).passed).length;
-    const latest = pool
+      pool = library.filter((u) => u.p === page),
+      fresh = pool.filter((u) => !u.legacy);
+    const recent = pool
       .filter((u) => record(u).seen)
       .sort((a, b) => record(b).seen - record(a).seen)[0];
-    const next =
-      (latest && !done(latest) ? latest : pool.find((u) => !done(u))) ||
-      latest ||
-      pool[0];
-    const desc = {
-      ai: "CampusX · DSwithBappy · Model internals",
-      book: "Operating systems, data, networks, objects and hardware",
-      lld: "Coder Army · 40 lessons and 4 design challenges",
-    };
-    const extra =
-      page === "lld"
-        ? btn("High-level design", () => go("system"), "soft")
-        : btn(
-            page === "ai" ? "Course tracker" : "Quick review",
-            () => {
-              classic(page);
-              render();
-            },
-            "soft",
-          );
+    const finished = fresh.filter(done).length;
     return (
-      head(nav[page], desc[page], extra) +
-      (page === "lld"
-        ? ""
-        : tabs(["All", ...groups[page]], s.group, (k) => {
-            s.group = k;
-            s.q = "";
-            s.filter = "Everything";
-          })) +
-      `<section class="lxhero wkHero ${page}"><div><div class="eyebrow">${latest && !done(latest) ? "Continue" : "Up next"} · ${E(next.g)}</div><h2>${E(next.title)}</h2>${btn(latest && !done(latest) ? "Resume lesson" : "Open lesson", () => open(next), "lxgo", "play")}</div>${art()}</section>
- <div class="lxmetrics"><b>${total} / ${pool.length} done</b><b>${correct} ${correct===1?"quiz":"quizzes"} passed</b><b>${pool.filter((u) => record(u).pin).length} saved</b></div>
- <div class="wkFilters"><input id="wkFind" type="search" value="${E(s.q)}" placeholder="Search topics, code and notes" aria-label="Search workshops"><select id="wkFilter" aria-label="Show lessons">${["Everything", "Unfinished", "Saved", "Quiz due", "My notes"].map((k) => `<option ${s.filter === k ? "selected" : ""}>${k}</option>`).join("")}</select></div>
- <div class="lxgrid">${items.map((u, i) => `<div class="wkCell" data-lesson="${i}">${button(`<span class="lxid">${done(u) ? "✓" : String(u.i + 1).padStart(2, "0")}</span><span><b>${E(u.title)}</b><small>${E(u.g)}${record(u).pin ? " · ★" : ""}${record(u).passed ? " · Quiz ✓" : ""}</small></span>` + icon("right"), () => open(u), "lxitem")}</div>`).join("")}</div><div id="wkNone" class="card" hidden>No matching lessons. Try a different subject or filter.</div>`
-    );
-  }
-  function filter() {
-    let s = state(),
-      count = 0;
-    s.q = $("#wkFind").value;
-    s.filter = $("#wkFilter").value;
-    for (let cell of document.querySelectorAll(".wkCell")) {
-      let u = list()[+cell.dataset.lesson],
-        r = record(u);
-      let matches = {
-        Everything: true,
-        Unfinished: !done(u),
-        Saved: r.pin,
-        "Quiz due": !r.passed,
-        "My notes": r.note,
-      }[s.filter];
-      let text = [u.title, u.g, u.note, u.code, r.note, u.param, u.lab, ...lessonNotes[u.g][u.i].slice(0,3)]
-        .join(" ")
-        .toLowerCase();
-      cell.hidden = !(
-        (s.group === "All" || u.g === s.group) &&
-        matches &&
-        s.q
-          .trim()
-          .toLowerCase()
-          .split(/\s+/)
-          .every((word) => text.includes(word))
-      );
-      if (!cell.hidden) count++;
-    }
-    $("#wkNone").hidden = count > 0;
-  }
-  function mount() {
-    if ($("#wkFind")) {
-      $("#wkFind").oninput = filter;
-      $("#wkFilter").onchange = filter;
-      filter();
-    }
-    if ($("#wkSlider")) {
-      let slider = $("#wkSlider"),
-        u = state().u;
-      slider.oninput = () => {
-        $("#wkNum").textContent = slider.value;
-        $("#wkPlot").innerHTML = plot(u, +slider.value);
-        guide.update(+slider.value);
-      };
-      slider.onchange = () => update(u, { n: +slider.value });
-    }
-  }
-  const fmtNum = (n) =>
-    n === 0
-      ? "0"
-      : Math.abs(n) < 0.01
-        ? n.toExponential(2)
-        : n.toLocaleString("en-IN", { maximumFractionDigits: 2 });
-  const chosen = (u) =>
-    Math.max(
-      1,
-      Math.min(
-        u.max || 3,
-        Number(record(u).n) || (u.results ? 1 : Math.ceil(u.max / 3)),
-      ),
-    );
-  function plot(u, n) {
-    const obj = u.run(n),
-      hi = Math.max(0.000001, ...Object.values(obj).map(Math.abs));
-    return Object.entries(obj)
-      .map(
-        ([k, v]) =>
-          `<div class="lxbar"><span>${E(k)}</span><i><b style="width:${(Math.abs(v) / hi) * 100}%"></b></i><strong>${fmtNum(v)}</strong></div>`,
-      )
-      .join("");
-  }
-  function trace(u) {
-    const s = state(),
-      n = chosen(u),
-      result = u.results[n - 1],
-      pos = Math.min(s.step, result.length - 1);
-    return `<div class="card stack"><div class="eyebrow">Scenario · n = ${n}</div><div class="actions">${u.choices
-      .map((k, i) =>
-        btn(
-          k,
-          () => {
-            update(u, { n: i + 1 });
-            s.step = 0;
-            render();
-          },
-          n === i + 1 ? "primary" : "soft",
-        ),
-      )
-      .join("")}</div><p>${E(u.note)}</p></div>
- <div class="lxscreen"><small>Responsibility flow</small><div class="wkFlow">${u.flow.map((x, i) => `<b>${E(x)}</b>`).join("<span>→</span>")}</div>
- <small>Recorded C++17 output · ${pos + 1} / ${result.length}</small>
- <div class="wkTrace">${result
-   .slice(0, pos + 1)
-   .map((x, i) => `<p><span>${i + 1}</span>${E(x)}</p>`)
-   .join("")}</div>
- <div class="actions">${btn(
-   "Reset",
-   () => {
-     s.step = 0;
-     render();
-   },
-   "soft",
- )}${
-   pos < result.length - 1
-     ? btn(
-         "Next line",
-         () => {
-           s.step++;
-           render();
-         },
-         "primary",
-         "right",
-       )
-     : btn(
-         "View code",
-         () => {
-           s.mode = "Code";
-           render();
-         },
-         "primary",
-         "code",
-       )
- }</div></div>`;
-  }
-  function simulation(u) {
-    if (u.results) return '<div class="lxsplit">' + trace(u) + "</div>";
-    let n = chosen(u);
-    return `<div class="lxsplit"><section class="card stack"><div class="eyebrow">Experiment</div><p>${E(u.lab || u.note)}</p><label for="wkSlider" class="between">${E(u.param)} <b id="wkNum">${n}</b></label>
- <input id="wkSlider" type="range" min="1" max="${u.max}" value="${n}"><div class="between"><small>1</small><small>${u.max}</small></div>
- <div class="actions">${[1, Math.ceil(u.max / 2), u.max]
-   .map((v, k) =>
-     btn(
-       ["Minimum", "Midpoint", "Maximum"][k],
-       () => {
-         update(u, { n: v });
-         render();
-       },
-       "soft",
-     ),
-   )
-   .join("")}</div></section>
- <section class="lxscreen"><small>Live model · relative scale</small><div id="wkPlot" aria-live="polite">${plot(u, n)}</div></section></div>`;
-  }
-  function source(u) {
-    return u.results
-      ? u.code
-      : "const model = " +
-          u.run.toString() +
-          ";\nconsole.table(model(" +
-          chosen(u) +
-          "));";
-  }
-  function codeBlock(lang, src) {
-    return `<div class="card"><div class="between"><h3>${lang}</h3>${btn(
-      "Copy",
-      () => {
-        Device.copy(src);
-        notice("Copied");
-      },
-      "soft",
-    )}</div><pre class="lxcode"><code>${E(src)}</code></pre></div>`;
-  }
-  function explain(u) {
-    if (u.results)
-      return u.choices
-        .map(
-          (label, i) =>
-            `<details class="card lxflip"><summary>${i + 1} · ${E(label)}</summary><pre>${E(u.results[i].join("\n"))}</pre></details>`,
-        )
-        .join("");
-    const facts = [1, Math.ceil(u.max / 2), u.max];
-    return (
-      '<section class="card stack"><h3>Worked examples</h3><p>' +
-      E(u.lab || u.param) +
-      "</p>" +
-      facts
-        .map(
-          (n) =>
-            `<div class="wkExample"><b>${E(u.param)} · ${n}</b><p>${Object.entries(
-              u.run(n),
+      head(
+        names[page],
+        finished + " of " + fresh.length + " new chapters complete",
+        (page === "ai"
+          ? btn(
+              "Course tracker",
+              () => {
+                s.tracker = true;
+                go(page);
+              },
+              "soft",
             )
-              .map(([k, v]) => E(k) + " " + fmtNum(v))
-              .join(" · ")}</p></div>`,
-        )
-        .join("") +
-      "</section>"
+          : "") +
+          (page === "system"
+            ? btn(
+                "Credits",
+                () =>
+                  modal(
+                    "MannieTech",
+                    () => "<pre>" + E(mastery.license) + "</pre>",
+                  ),
+                "soft",
+              )
+            : ""),
+      ) +
+      '<div class="rdIndex">' +
+      bar(finished, fresh.length) +
+      (recent
+        ? button(
+            "Continue reading · " + E(recent.title),
+            () => open(recent, true),
+            "rdResume",
+          )
+        : "") +
+      '<div class="rdSearch">' +
+      field("Search readings and personal notes", "rdQ", s.q, "search") +
+      select(
+        "Scope",
+        "rdScope",
+        ["This subject", "All subjects"],
+        s.global ? "All subjects" : "This subject",
+      ) +
+      select(
+        "Collection",
+        "rdFilter",
+        ["Chapters", "Everything", "Archive", "Saved", "Recent", "Completed"],
+        s.filter,
+      ) +
+      select(
+        "Module",
+        "rdGroup",
+        [
+          "All modules",
+          ...new Set(
+            library
+              .filter((u) => s.global || u.p === page)
+              .filter((u) =>
+                s.filter === "Chapters"
+                  ? !u.legacy
+                  : s.filter === "Archive"
+                    ? u.legacy
+                    : true,
+              )
+              .map(category),
+          ),
+        ],
+        s.group,
+      ) +
+      select(
+        "Difficulty",
+        "rdLevel",
+        s.filter === "Archive"
+          ? ["All levels"]
+          : ["All levels", "Beginner", "Intermediate", "Advanced"],
+        s.level,
+      ) +
+      "</div>" +
+      '<div id="rdResults">' +
+      results() +
+      "</div>" +
+      btn(
+        "Browse the 1.5 archive",
+        () => {
+          Object.assign(s, {
+            filter: "Archive",
+            group: "All modules",
+            level: "All levels",
+            q: "",
+          });
+          render();
+          scrollTo(0, 0);
+        },
+        "soft",
+      ) +
+      (page === "book" || page === "system"
+        ? linked(page === "book" ? "CS core" : "System design")
+        : "") +
+      "</div>"
     );
   }
-  function read(u) {
-    return (
-      `<section class="card stack"><div class="eyebrow">${E(u.g)} · ${u.i + 1}</div><h2>${E(u.title)}</h2><p>${E(u.note)}</p><div class="actions">${u.video ? buttonTo("Video " + (u.i + 1) + " ↗", "https://www.youtube.com/watch?v=" + u.video) : ""}${buttonTo("Track reference ↗", referencesByTrack[u.g])}${page === "ai" ? buttonTo("Topic docs ↗", docs(u)) : ""}</div></section>` +
-      guide.read(u) + explain(u)
-    );
-  }
-  function docs(u) {
-    let t = u.title;
-    if (/DPO/.test(t))
-      return "https://huggingface.co/docs/trl/main/en/dpo_trainer";
-    if (/LoRA/.test(t))
-      return "https://huggingface.co/docs/peft/main/en/conceptual_guides/lora";
-    if (u.g === "Model internals") return referencesByTrack[u.g];
-    if (/MCP|Context Protocol/.test(t))
-      return "https://modelcontextprotocol.io/specification/latest";
-    if (/NeMo/.test(t))
-      return "https://docs.nvidia.com/nemo/guardrails/latest/";
-    if (/retriev|RAG|vector|chunk|loading|transcript/i.test(t))
-      return "https://docs.langchain.com/oss/python/langchain/retrieval";
-    if (/checkpoint|persist|thread|memory|durable/i.test(t))
-      return "https://docs.langchain.com/oss/python/langgraph/persistence";
-    if (/graph|handoff|workflow|approval/i.test(t))
-      return "https://docs.langchain.com/oss/python/langgraph/overview";
-    return "https://docs.langchain.com/oss/python/langchain/overview";
-  }
-  function quiz(u) {
-    let s = state(),
-      opts = [u.right, u.wrong];
-    if ((u.i + u.title.length) % 2) opts.reverse();
-    return `<div class="card stack"><div class="eyebrow">${record(u).passed ? "Previously passed · retry" : "Knowledge check"}</div><h2>${E(u.question)}</h2>${opts
-      .map((v, i) =>
-        btn(
-          v,
-          () => {
-            s.answer = i;
-            update(u, {
-              attempts: (record(u).attempts || 0) + 1,
-              passed: v === u.right || !!record(u).passed,
-            });
-            render();
-          },
-          s.answer === i ? (v === u.right ? "wkRight" : "wkWrong") : "soft",
-        ),
-      )
-      .join("")}
- ${s.answer != null ? `<h3>${opts[s.answer] === u.right ? "Correct" : "Try again"}</h3><p>${E(u.note)}</p>` : ""}</div>`;
-  }
-  function recall(u) {
-    let s = state();
-    return `<section class="lxscreen"><small>Recall from memory</small><h3>${E(u.question)}</h3>${s.flip ? `<p>${E(u.right)}</p><p>${E(u.note)}</p>` : ""}<div>${btn(
-      s.flip ? "Hide answer" : "Reveal answer",
-      () => {
-        s.flip = !s.flip;
-        render();
-      },
-      "soft",
-    )}</div></section>
- <section class="card stack"><h3>My notes</h3><p>${u.results ? "Sketch the object contracts and predict the last line of output for " + E(u.choices[chosen(u) - 1]) + "." : "Explain what changes at the two extremes of the slider and why."}</p>
- ${area("Your explanation", "wkMemo", record(u).note || "")}<div>${btn(
-   "Save notes",
-   () => {
-     update(u, { note: val("wkMemo") });
-     notice("Notes saved");
-   },
-   "primary",
- )}</div></section>`;
+  function legacy(u) {
+    const sections = [],
+      sources = {},
+      p = (t) => "<p>" + E(t) + "</p>",
+      add = (name, html) => sections.push({ name, html }),
+      code = (lang, t) =>
+        '<pre data-lang="' + E(lang) + '"><code>' + E(t) + "</code></pre>";
+    if (u.quick) add("Quick notes", p(u.right) + p(u.example));
+    if (u.notes) {
+      const [idea, example, risk, url] = u.notes;
+      add("How it works", p(u.note || u.lab) + p(idea));
+      add("Worked example", p(example) + p(risk));
+      sources.GeeksforGeeks = url;
+      if (referencesByTrack[u.g])
+        sources["Track reference"] = referencesByTrack[u.g];
+      if (u.video) sources.Video = "https://www.youtube.com/watch?v=" + u.video;
+      if (u.code)
+        add(
+          u.results ? "C++17 program" : "Framework excerpt",
+          code(u.lang || "C++17", u.code),
+        );
+      if (u.results)
+        add(
+          "Recorded output",
+          u.results
+            .map((r, i) => p(u.choices[i]) + code("text", r.join("\n")))
+            .join(""),
+        );
+      else {
+        const n = u.init || Math.ceil(u.max / 2);
+        add(
+          "Numerical example",
+          p(u.param + " = " + n) +
+            code(
+              "JavaScript",
+              "const model = " + u.run + ";\nconsole.log(model(" + n + "));",
+            ) +
+            code("Output", JSON.stringify(u.run(n), null, 2)),
+        );
+      }
+    }
+    if (u.question)
+      add("Interview questions", "<h3>" + E(u.question) + "</h3>" + p(u.right));
+    const c = u.chapter;
+    if (c) {
+      add(
+        "MannieTech · " + c.title,
+        (c.pic
+          ? '<div class="lxwide"><img alt="' +
+            E(c.title) +
+            '" src="' +
+            c.pic +
+            '"></div>'
+          : "") + c.doc,
+      );
+      for (const [name, src] of Object.entries(c.files || {}))
+        add(name, code(name, src));
+      if (c.quiz?.length)
+        add(
+          "Interview questions",
+          c.quiz
+            .map(
+              ([q, options, i, why]) =>
+                "<h3>" + E(q) + "</h3>" + p(options[i]) + p(why),
+            )
+            .join(""),
+        );
+      if (c.cards?.length)
+        add(
+          "Revision",
+          c.cards.map(([q, a]) => "<h3>" + E(q) + "</h3>" + p(a)).join(""),
+        );
+      sources["MannieTech · MIT"] =
+        "https://github.com/mannietech15/system-design-mastery";
+    }
+    return { sections, sources };
   }
   function detail(u) {
     const s = state(),
       r = record(u),
-      pool = list(),
-      at = pool.indexOf(u);
-    let content = () =>
-      ({
-        Run: x => simulation(x) + guide.run(x, chosen(x)),
-        Practice: practice,
-        Read: read,
-        Quiz: quiz,
-        Recall: recall,
-        Code: (u) =>
-          (u.results
-            ? "<p>The program runs all three scenarios. Each selection in Run replays its recorded output.</p>"
-            : u.code
-              ? "<p>Copy the example into your development environment. Framework fragments need the indicated imports and any services you supply. The interactive model below runs locally in Cadence.</p>" +
-                codeBlock(u.lang + " example", u.code)
-              : "") +
-          codeBlock(u.results ? "C++17" : "JavaScript · live model", source(u)),
-      })[s.mode](u);
-    return `<div class="between"><div class="actions">${btn("All lessons", back, "soft", "left")}${tag(u.g + " · " + (u.i + 1), "iris")}</div>${btn(
-      r.pin ? "★ Saved" : "☆ Save",
-      () => {
-        update(u, { pin: !r.pin });
-        render();
-      },
-      "soft",
-    )}</div>
- <h1>${E(u.title)}</h1>${tabs(
-   ["Run", "Read", "Code", "Practice", "Quiz", "Recall"],
-   s.mode,
-   (v) => {
-     s.mode = v;
-   },
- )}
- ${content()}<div class="actions">${btn(
-   done(u) ? "✓ Completed" : "Mark complete",
-   () => {
-     let k = "Lab " + u.id;
-     if (done(u)) delete db.learn[k];
-     else db.learn[k] = true;
-     save();
-     render();
-   },
-   done(u) ? "soft" : "primary",
- )}
- ${btn("Ask tutor", () => startChat("Walk me through " + u.title + " with a concrete example. Then ask a follow-up question.", u.title, [u.note, ...lessonNotes[u.g][u.i].slice(0,3), u.lab, u.code, source(u)].filter(Boolean).join("\n")), "soft", "ai")}
- ${at > 0 ? btn("Previous", () => open(pool[at - 1]), "soft") : ""}${at + 1 < pool.length ? btn("Next lesson", () => open(pool[at + 1]), "soft", "right") : ""}</div>`;
+      { sections, sources } = u.legacy ? legacy(u) : u;
+    const visible = sections.filter(
+      (x) => s.mode === "Read" || x.name === s.mode,
+    );
+    const pool = library.filter(
+        (x) => x.p === page && !!x.legacy === !!u.legacy,
+      ),
+      i = pool.indexOf(u);
+    const jump = (t, n) =>
+      button(E(t), () => $("#rd" + n).scrollIntoView(), "rdJump");
+    const outline =
+      visible.map((v, n) => jump(v.name, n)).join("") +
+      jump("Reading notes", visible.length);
+    const groupOf = category;
+    const rail = Array.from(new Set(pool.map(groupOf)))
+      .map(
+        (group) =>
+          "<details " +
+          (group === groupOf(u) ? "open" : "") +
+          "><summary>" +
+          E(group) +
+          "</summary>" +
+          pool
+            .filter((x) => groupOf(x) === group)
+            .map(
+              (x) =>
+                '<button data-read="' +
+                E(x.id) +
+                '" ' +
+                (u === x ? 'aria-current="page"' : "") +
+                ">" +
+                E(x.title) +
+                (done(x) ? " ✓" : "") +
+                "</button>",
+            )
+            .join("") +
+          "</details>",
+      )
+      .join("");
+    const modes = ["Read", "Revision", "Interview questions"].filter(
+      (m) => m === "Read" || sections.some((v) => v.name === m),
+    );
+    const related = (u.related || []).filter((id) => !u.requires?.includes(id)).map((id) => byId.get(id));
+    const before = (u.requires || []).map((id) => byId.get(id));
+    return (
+      '<div class="reader' +
+      (s.focus ? " rdFocus" : "") +
+      '"><div class="rdTools">' +
+      btn("All readings", back, "soft", "left") +
+      btn(
+        r.pin ? "★ Saved" : "☆ Save",
+        () => {
+          update(u, { pin: !r.pin });
+          render();
+        },
+        "soft",
+      ) +
+      btn(
+        done(u) ? "✓ Completed" : "Mark complete",
+        () => {
+          db.learn[u.key] = !done(u);
+          save();
+          render();
+        },
+        "primary",
+      ) +
+      btn(
+        s.focus ? "Exit focus" : "Focus",
+        () => {
+          s.focus = !s.focus;
+          render();
+        },
+        "soft",
+      ) +
+      btn(
+        "Print / PDF",
+        () => (Device.printArticle ? Device.printArticle() : window.print()),
+        "soft",
+      ) +
+      '<progress max="1" value="0" aria-label="Reading position"></progress></div>' +
+      '<nav class="rdRail" aria-label="Readings"><b>' +
+      E(names[page]) +
+      "</b>" +
+      rail +
+      "</nav>" +
+      '<article class="lxread rdPaper"><div class="rdMeta">' +
+      E(u.g) +
+      (u.module && u.module !== u.g ? " · " + E(u.module) : "") +
+      (u.legacy
+        ? " · 1.5 archive"
+        : " · " + u.level + " · " + u.minutes + " min · " + u.date) +
+      "</div><h1>" +
+      E(u.title) +
+      "</h1>" +
+      (u.prerequisites
+        ? "<p><b>Before reading</b> · " +
+          E(u.prerequisites) +
+          "</p>" +
+          before
+            .map((c) => btn(c.title, () => open(byId.get(c.id)), "soft"))
+            .join("")
+        : "") +
+      (modes.length > 1
+        ? tabs(modes, s.mode, (v) => {
+            s.mode = v;
+            scrollTo(0, 0);
+          })
+        : "") +
+      '<details class="rdFold"><summary>On this page</summary>' +
+      outline +
+      "</details>" +
+      visible
+        .map(
+          (v, n) =>
+            '<section id="rd' +
+            n +
+            '"><h2>' +
+            E(v.name) +
+            "</h2>" +
+            v.html +
+            "</section>",
+        )
+        .join("") +
+      '<section class="rdPersonal" id="rd' +
+      visible.length +
+      '"><h2>Reading notes</h2>' +
+      area("Personal notes", "rdMemo", note(u) || "") +
+      '<div class="actions">' +
+      btn(
+        "Save notes",
+        () => {
+          if (saveMemo()) notice("Notes saved");
+        },
+        "soft",
+      ) +
+      btn(
+        "Ask tutor",
+        () =>
+          startChat(
+            "Explain " + u.title + " with an example.",
+            u.title,
+            index.get(u.id).slice(0, 6000),
+          ),
+        "soft",
+        "ai",
+      ) +
+      "</div></section>" +
+      (Object.keys(sources).length
+        ? '<h2>References</h2><div class="actions">' +
+          Object.entries(sources)
+            .map(([name, url]) =>
+              btn(name, () => Device.browse(url), "soft", "link"),
+            )
+            .join("") +
+          "</div>"
+        : "") +
+      (related.length
+        ? "<h2>Related reading</h2>" +
+          related.map((c) => btn(c.title, () => open(c), "soft")).join("")
+        : "") +
+      '<footer class="actions">' +
+      (i ? btn("Previous", () => open(pool[i - 1]), "soft", "left") : "") +
+      (i + 1 < pool.length
+        ? btn("Next", () => open(pool[i + 1]), "soft", "right")
+        : "") +
+      "</footer></article>" +
+      '<nav class="rdOutline" aria-label="On this page"><b>On this page</b>' +
+      outline +
+      "</nav></div>"
+    );
   }
-  return { view, back, classic, mount, has, map };
+  function saveMemo() {
+    const u = state().u,
+      t = $("#rdMemo").value;
+    if (u.quick) {
+      db.notes[u.key] = t;
+      return save();
+    }
+    return update(u, { note: t });
+  }
+  const extent = () =>
+    Math.max(1, document.documentElement.scrollHeight - innerHeight);
+  let pending;
+  function position(persist = true) {
+    const progress = $(".rdTools progress");
+    if (!progress) return;
+    const u = state().u,
+      f = Math.min(1, Math.max(0, scrollY / extent()));
+    progress.value = f;
+    let n = 0;
+    document.querySelectorAll(".rdPaper section[id^=rd]").forEach((el, i) => {
+      if (el.getBoundingClientRect().top < innerHeight * 0.35) n = i;
+    });
+    document
+      .querySelectorAll(".rdOutline button")
+      .forEach((el, i) => el.classList.toggle("current", n === i));
+    if (!persist) return;
+    clearTimeout(pending);
+    if (state().mode === "Read" && record(u).seen) {
+      db.workshop[u.id].position = f;
+      pending = setTimeout(save, 450);
+    }
+  }
+  window.addEventListener("scroll", () => position(), { passive: true });
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-read]");
+    if (b) open(byId.get(b.dataset.read));
+  });
+  function mount() {
+    const s = state();
+    if (s.tracker) return;
+    if (!s.u) {
+      const refresh = () => {
+        $("#rdResults").innerHTML = results() || empty("Try another search.");
+      };
+      $("#rdQ").oninput = (e) => {
+        s.q = e.target.value;
+        refresh();
+      };
+      $("#rdScope").onchange = (e) => {
+        s.global = e.target.selectedIndex === 1;
+        s.group = "All modules";
+        render();
+      };
+      $("#rdFilter").onchange = (e) => {
+        s.filter = e.target.value;
+        s.group = "All modules";
+        s.level = "All levels";
+        render();
+      };
+      for (const k of ["Group", "Level"])
+        $("#rd" + k).onchange = (e) => {
+          s[k.toLowerCase()] = e.target.value;
+          refresh();
+        };
+      return;
+    }
+    $("#rdMemo").onchange = saveMemo;
+    for (const link of document.querySelectorAll(".rdPaper figure img")) {
+      link.alt =
+        s.u.title +
+        " diagram · " +
+        link.closest("section").querySelector("h2").textContent;
+    }
+    $("#rdMemo").oninput = () => {
+      const u = s.u,
+        t = $("#rdMemo").value;
+      if (u.quick) db.notes[u.key] = t;
+      else {
+        db.workshop ??= {};
+        db.workshop[u.id] = { ...record(u), note: t };
+      }
+    };
+    const active = $(".rdRail [aria-current]");
+    active.closest(".rdRail").scrollTop = active.offsetTop - 80;
+    for (const pre of document.querySelectorAll(".rdPaper pre[data-lang]")) {
+      const text = pre.textContent;
+      const wrap = document.createElement("div");
+      wrap.className = "rdCode";
+      pre.before(wrap);
+      wrap.innerHTML =
+        "<div><b>" +
+        E(pre.dataset.lang) +
+        "</b>" +
+        btn(
+          "Copy",
+          () => {
+            Device.copy(text);
+            notice("Copied");
+          },
+          "soft",
+        ) +
+        (text.split("\n").length > 18
+          ? btn(
+              "Expand",
+              () => {
+                wrap.classList.toggle("expanded");
+                wrap.querySelector("button:last-child").textContent =
+                  wrap.classList.contains("expanded") ? "Collapse" : "Expand";
+              },
+              "soft",
+            )
+          : "") +
+        "</div>";
+      const nums = document.createElement("span");
+      nums.setAttribute("aria-hidden", "true");
+      nums.textContent = text
+        .split("\n")
+        .map((_, i) => i + 1)
+        .join("\n");
+      pre.prepend(nums);
+      wrap.append(pre);
+    }
+    position(false);
+  }
+  function view() {
+    const s = state();
+    if (s.tracker) return btn("All readings", back, "soft", "left") + studio();
+    return s.u ? detail(s.u) : catalog();
+  }
+  return { has, view, mount, back, map };
 })();

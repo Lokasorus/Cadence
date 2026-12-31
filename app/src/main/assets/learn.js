@@ -201,8 +201,7 @@ const lessons = {
     ],
   ],
 };
-let coreTab = "Operating systems",
-  aiTab = "GenAI";
+let aiTab = "GenAI";
 function tabs(names, active, set) {
   return (
     '<div class="tabs">' +
@@ -221,52 +220,6 @@ function tabs(names, active, set) {
     "</div>"
   );
 }
-function lessonSet(k) {
-  let n = lessons[k].filter((x) => db.learn[k + x[0]]).length;
-  return `<div class="stack"><div><div class="between"><b>${E(k)}</b><small>${n} of ${lessons[k].length} completed</small></div>${bar(n, lessons[k].length)}</div><div class="grid">${lessons[
-    k
-  ]
-    .map(([title, q, body, ex], i) => {
-      let id = k + title;
-      return button(
-        `<div class="between"><div class="eyebrow lessonNo">${icon(["book", "system", "ai", "target", "code"][i % 5])} Lesson ${pad(i + 1)}</div>${db.learn[id] ? tag("Complete", "mint") : icon("right")}</div><h2>${E(title)}</h2><p>${E(q)}</p>`,
-        () =>
-          modal(
-            title,
-            () =>
-              `<div class="eyebrow">${E(k)} · Recall first</div><h2>${E(q)}</h2><div class="card"><p>${E(body)}</p></div><div class="box"><b>Worked example</b><p>${E(ex)}</p></div>${area("Explain it in your own words", "studyNote", db.notes[id] || "")}<div class="actions">${btn(
-                "Save note",
-                () => {
-                  db.notes[id] = val("studyNote");
-                  commit();
-                },
-              )}${btn(
-                db.learn[id] ? "Mark incomplete" : "Mark complete",
-                () => {
-                  db.notes[id] = val("studyNote");
-                  db.learn[id] = !db.learn[id];
-                  commit();
-                },
-                "primary",
-                "check",
-              )}${btn(
-                "Plan a review",
-                () => {
-                  db.notes[id] = val("studyNote");
-                  save();
-                  day = today();
-                  taskForm("Day");
-                  $("#taskTitle").value = "Review " + title;
-                },
-                "soft",
-                "calendar",
-              )}</div>`,
-          ),
-        "card lesson",
-      );
-    })
-    .join("")}</div></div>`;
-}
 function linked(k) {
   let a = repos.filter((r) =>
     db.tracks[r.rid]
@@ -279,54 +232,6 @@ function linked(k) {
         }[k].test(r.name),
   );
   return `<div class="stack"><div class="between"><h2>Related repositories</h2>${link("Organize", () => go("repo"))}</div>${a.length ? '<div class="grid">' + repoRows(a) + "</div>" : '<div class="box">Connect GitHub or use Organize on a repository to put it in this track.</div>'}</div>`;
-}
-function core() {
-  return (
-    head("CS core", "Practice explaining the idea before reading the example.") +
-    tabs(Object.keys(lessons).slice(0, 4), coreTab, (k) => (coreTab = k)) +
-    `<div class="stack">${lessonSet(coreTab)}${linked("CS core")}</div>`
-  );
-}
-function classicSystem() {
-  return (
-    
-    `<div class="stack"><div class="card stack"><div class="between"><h2>Survive the spike</h2>${btn("Reset", render, "soft", "sync")}</div><p>Keep the queue stable after one server fails. Each worker handles 100 requests per second. The database can process 160 cache misses per second.</p>
- <div class="grid"><div class="stack">${[
-   ["traffic", "Requests / sec", 50, 2000, 50, 600],
-   ["workers", "Servers", 1, 15, 1, 5],
-   ["hits", "Cache hits (%)", 0, 100, 5, 60],
- ]
-   .map(
-     ([id, s, min, max, step, value]) =>
-       `<label>${s} · <b id="${id}N"></b><input id="${id}" type="range" min="${min}" max="${max}" step="${step}" value="${value}"></label>`,
-   )
-   .join("")}<div class="actions">${btn(
-   "Traffic ×2",
-   () => {
-     $("#traffic").value = +val("traffic") * 2;
-     simulation();
-   },
-   "soft",
- )}${btn("Lose a server", () => {
-   $("#workers").value = +val("workers") - 1;
-   simulation();
- })}</div></div><div class="card dark stack" id="lab"></div></div><small>Illustrative steady-state model with uniform traffic and cache-aside reads. A growing queue assumes no rejections or timeouts.</small></div>${lessonSet("System design")}${linked("System design")}
- </div>`
-  );
-}
-function simulation() {
-  let a = +val("traffic"),
-    b = +val("workers"),
-    c = +val("hits"),
-    dbCap = c === 100 ? Infinity : 160 / (1 - c / 100),
-    out = Math.min(a, b * 100, dbCap),
-    deficit = Math.round((a - out) * 60);
-  for (let id of ["traffic", "workers", "hits"]) {
-    $("#" + id + "N").textContent = val(id);
-    $("#" + id).oninput = simulation;
-  }
-  $("#lab").innerHTML =
-    `<div class="between"><div class="eyebrow">Throughput</div>${deficit ? tag(Math.abs(dbCap - b * 100) < 0.001 ? "Workers + DB limited" : dbCap < b * 100 ? "DB limited" : "Worker limited", "peach") : tag("Stable", "mint")}</div><div><div class="stat">${Math.round(out)} / ${a} rps</div>${bar(out, a)}</div>${loadGraph(a, b, out, c)}<div style="display:flex;gap:4px">${Array.from({ length: b }, () => `<div style="height:35px;border-radius:5px;flex:1;background:linear-gradient(0deg,#d9f69a ${Math.min(100, a / b)}%,#376254 0)"></div>`).join("")}</div><small>${b} workers · ${Math.round(a * (1 - c / 100))} DB reads/s demanded</small><b>${deficit ? "+" + deficit + " requests waiting after 1 min" : "No queue growth at this load"}</b>`;
 }
 function studio() {
   let k = aiTab,
@@ -396,6 +301,6 @@ function studio() {
      "square " + (a.done[i] ? "primary" : db.notes[k + i] ? "purple" : ""),
      "Video " + i,
    );
- }).join("")}</div></div>${linked(k)}${lessonSet(k)}</div>`
+ }).join("")}</div></div>${linked(k)}</div>`
   );
 }
