@@ -866,6 +866,91 @@
 - [Move Constructors in C++ - GeeksforGeeks](https://www.geeksforgeeks.org/cpp/move-constructors-in-c-with-examples/)
 - [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
 
+## Single responsibility
+
+- [Coder Army · LLD lecture 5](https://www.youtube.com/watch?v=UsNl8kcU4UA)
+- [LLD lecture 5 · repository examples](https://github.com/adityatandon15/Low-Level-Design-Course/tree/e9128270e1669ca45f4fe1c3b73fe46db92110fb/Lecture%2005)
+- [SOLID Principles with Real Life Examples - GeeksforGeeks](https://www.geeksforgeeks.org/system-design/solid-principle-in-programming-understand-with-real-life-examples/)
+- [Architectural principles - .NET | Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/architectural-principles)
+
+## Open-closed
+
+- [Coder Army · LLD lecture 5](https://www.youtube.com/watch?v=UsNl8kcU4UA)
+- [LLD lecture 5 · repository examples](https://github.com/adityatandon15/Low-Level-Design-Course/tree/e9128270e1669ca45f4fe1c3b73fe46db92110fb/Lecture%2005)
+- [SOLID Principles with Real Life Examples - GeeksforGeeks](https://www.geeksforgeeks.org/system-design/solid-principle-in-programming-understand-with-real-life-examples/)
+
+## Liskov substitution
+
+- [Coder Army · LLD lecture 5](https://www.youtube.com/watch?v=UsNl8kcU4UA)
+- [LLD lecture 5 · repository examples](https://github.com/adityatandon15/Low-Level-Design-Course/tree/e9128270e1669ca45f4fe1c3b73fe46db92110fb/Lecture%2005)
+- [Coder Army · LLD lecture 6](https://www.youtube.com/watch?v=hU9koy6A2I0)
+- [LLD lecture 6 · repository examples](https://github.com/adityatandon15/Low-Level-Design-Course/tree/e9128270e1669ca45f4fe1c3b73fe46db92110fb/Lecture%2006)
+- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
+
+## Interface segregation
+
+- [Coder Army · LLD lecture 6](https://www.youtube.com/watch?v=hU9koy6A2I0)
+- [LLD lecture 6 · repository examples](https://github.com/adityatandon15/Low-Level-Design-Course/tree/e9128270e1669ca45f4fe1c3b73fe46db92110fb/Lecture%2006)
+- [SOLID Principles with Real Life Examples - GeeksforGeeks](https://www.geeksforgeeks.org/system-design/solid-principle-in-programming-understand-with-real-life-examples/)
+
+## Dependency inversion
+
+- [Coder Army · LLD lecture 6](https://www.youtube.com/watch?v=hU9koy6A2I0)
+- [LLD lecture 6 · repository examples](https://github.com/adityatandon15/Low-Level-Design-Course/tree/e9128270e1669ca45f4fe1c3b73fe46db92110fb/Lecture%2006)
+- [SOLID Principles with Real Life Examples - GeeksforGeeks](https://www.geeksforgeeks.org/system-design/solid-principle-in-programming-understand-with-real-life-examples/)
+- [Architectural principles - .NET | Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/architectural-principles)
+
+## DRY
+
+- [Pragmatic Programmer Tips](https://pragprog.com/tips/)
+- [Architectural principles - .NET | Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/architectural-principles)
+
+## KISS
+
+- [KISS Principle in Software Development - GeeksforGeeks](https://www.geeksforgeeks.org/software-engineering/kiss-principle-in-software-development/)
+- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
+
+## YAGNI
+
+- [Yagni](https://martinfowler.com/bliki/Yagni.html)
+- [KISS Principle in Software Development - GeeksforGeeks](https://www.geeksforgeeks.org/software-engineering/kiss-principle-in-software-development/)
+
+## Separation of concerns
+
+- [Architectural principles - .NET | Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/architectural-principles)
+- [Introduction to Software Engineering - GeeksforGeeks](https://www.geeksforgeeks.org/software-engineering/software-engineering-introduction-to-software-engineering/)
+
+## Composition over inheritance
+
+- [Replace Inheritance with Delegation](https://refactoring.guru/replace-inheritance-with-delegation)
+- [Object Composition-Delegation in C++ with Examples - GeeksforGeeks](https://www.geeksforgeeks.org/cpp/object-composition-delegation-in-c-with-examples/)
+- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
+
+## Dependency injection
+
+- [Inversion of Control Containers and the Dependency Injection pattern](https://martinfowler.com/articles/injection.html)
+- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
+
+## Coupling and cohesion
+
+- [Coupling and Cohesion - Software Engineering - GeeksforGeeks](https://www.geeksforgeeks.org/software-engineering/software-engineering-coupling-and-cohesion/)
+- [Architectural principles - .NET | Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/architectural-principles)
+
+## Law of Demeter
+
+- [Message Chains](https://refactoring.guru/smells/message-chains)
+- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
+
+## Code smells
+
+- [Code Smells](https://refactoring.guru/refactoring/smells)
+- [Extract Method](https://refactoring.guru/extract-method)
+
+## Refactoring
+
+- [Refactoring](https://refactoring.com/)
+- [Extract Method](https://refactoring.guru/extract-method)
+
 ## Strategy · choosing the next revision task
 
 - [Coder Army · Strategy](https://www.youtube.com/watch?v=PpKvPrl_gRg)

@@ -1,6 +1,6 @@
 # Chapter progress
 
-157 implemented out of 679. 522 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
+172 implemented out of 679. 507 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
 
 |Subject|Module|Topic|Status|Article ID|
 |---|---|---|---|---|
@@ -153,21 +153,21 @@
 |Low-level design|Object model|Object relationships|Implemented|lld-relationships|
 |Low-level design|Object model|Memory management|Implemented|lld-memory|
 |Low-level design|Object model|Shallow and deep copy|Implemented|lld-copy|
-|Low-level design|Principles|Single responsibility|Pending||
-|Low-level design|Principles|Open-closed|Pending||
-|Low-level design|Principles|Liskov substitution|Pending||
-|Low-level design|Principles|Interface segregation|Pending||
-|Low-level design|Principles|Dependency inversion|Pending||
-|Low-level design|Principles|DRY|Pending||
-|Low-level design|Principles|KISS|Pending||
-|Low-level design|Principles|YAGNI|Pending||
-|Low-level design|Principles|Separation of concerns|Pending||
-|Low-level design|Principles|Composition over inheritance|Pending||
-|Low-level design|Principles|Dependency injection|Pending||
-|Low-level design|Principles|Coupling and cohesion|Pending||
-|Low-level design|Principles|Law of Demeter|Pending||
-|Low-level design|Principles|Code smells|Pending||
-|Low-level design|Principles|Refactoring|Pending||
+|Low-level design|Principles|Single responsibility|Implemented|srp|
+|Low-level design|Principles|Open-closed|Implemented|ocp|
+|Low-level design|Principles|Liskov substitution|Implemented|lsp|
+|Low-level design|Principles|Interface segregation|Implemented|isp|
+|Low-level design|Principles|Dependency inversion|Implemented|dip|
+|Low-level design|Principles|DRY|Implemented|dry|
+|Low-level design|Principles|KISS|Implemented|kiss|
+|Low-level design|Principles|YAGNI|Implemented|yagni|
+|Low-level design|Principles|Separation of concerns|Implemented|separate-concerns|
+|Low-level design|Principles|Composition over inheritance|Implemented|prefer-composition|
+|Low-level design|Principles|Dependency injection|Implemented|dependency-injection|
+|Low-level design|Principles|Coupling and cohesion|Implemented|coupling|
+|Low-level design|Principles|Law of Demeter|Implemented|demeter|
+|Low-level design|Principles|Code smells|Implemented|smells|
+|Low-level design|Principles|Refactoring|Implemented|refactoring|
 |Low-level design|UML|Class|Pending||
 |Low-level design|UML|Object|Pending||
 |Low-level design|UML|Sequence|Pending||

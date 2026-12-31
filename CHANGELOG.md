@@ -1,5 +1,10 @@
 # Changelog
 
+## Low-level design principles
+- Added course/handoff.py to verify and package matching source, handoff, preview and file hashes.
+- Added all 15 Principles articles. Each SOLID chapter includes both C++17 and Java 17 versions with shared expected output. The remaining ten include C++17 examples.
+- Added 10,000 equivalence cases and boundary assertions to the refactoring example.
+
 ## Low-level design object model
 - Added 18 original C++17 chapters, with design cases, ownership and relationship diagrams, tests and answered interview questions.
 - The build now rejects missing diagrams, missing executable examples, absent output and incomplete interview sections.
