@@ -1,6 +1,6 @@
 # Chapter progress
 
-360 implemented out of 679. 319 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
+390 implemented out of 679. 289 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
 
 |Subject|Module|Topic|Status|Article ID|
 |---|---|---|---|---|
@@ -360,36 +360,36 @@
 |High-level design|Production|Canary|Implemented|hld-canary|
 |High-level design|Production|Cost|Implemented|hld-cost|
 |High-level design|Case studies|URL shortener|Implemented|shortener|
-|High-level design|Case studies|WhatsApp|Pending||
-|High-level design|Case studies|Instagram|Pending||
-|High-level design|Case studies|YouTube|Pending||
-|High-level design|Case studies|Netflix|Pending||
-|High-level design|Case studies|Twitter|Pending||
-|High-level design|Case studies|Facebook news feed|Pending||
-|High-level design|Case studies|Uber|Pending||
-|High-level design|Case studies|Google Maps|Pending||
-|High-level design|Case studies|Google Drive|Pending||
-|High-level design|Case studies|Dropbox|Pending||
-|High-level design|Case studies|Google Docs|Pending||
-|High-level design|Case studies|Amazon|Pending||
-|High-level design|Case studies|Flipkart|Pending||
-|High-level design|Case studies|Swiggy and Zomato|Pending||
-|High-level design|Case studies|BookMyShow|Pending||
-|High-level design|Case studies|Spotify|Pending||
-|High-level design|Case studies|Discord|Pending||
-|High-level design|Case studies|Zoom|Pending||
-|High-level design|Case studies|Gmail|Pending||
-|High-level design|Case studies|Search engine|Pending||
-|High-level design|Case studies|Web crawler|Pending||
-|High-level design|Case studies|Notifications|Pending||
-|High-level design|Case studies|Distributed cache|Pending||
-|High-level design|Case studies|Distributed rate limiter|Pending||
-|High-level design|Case studies|Distributed job scheduler|Pending||
-|High-level design|Case studies|Payments|Pending||
-|High-level design|Case studies|Stock exchange|Pending||
-|High-level design|Case studies|AI assistant|Pending||
-|High-level design|Case studies|Large-scale RAG|Pending||
-|High-level design|Case studies|Vector search|Pending||
+|High-level design|Case studies|WhatsApp|Implemented|case-whatsapp|
+|High-level design|Case studies|Instagram|Implemented|case-instagram|
+|High-level design|Case studies|YouTube|Implemented|case-youtube|
+|High-level design|Case studies|Netflix|Implemented|case-netflix|
+|High-level design|Case studies|Twitter|Implemented|case-twitter|
+|High-level design|Case studies|Facebook news feed|Implemented|case-facebook|
+|High-level design|Case studies|Uber|Implemented|case-uber|
+|High-level design|Case studies|Google Maps|Implemented|case-maps|
+|High-level design|Case studies|Google Drive|Implemented|case-drive|
+|High-level design|Case studies|Dropbox|Implemented|case-dropbox|
+|High-level design|Case studies|Google Docs|Implemented|case-docs|
+|High-level design|Case studies|Amazon|Implemented|case-amazon|
+|High-level design|Case studies|Flipkart|Implemented|case-flipkart|
+|High-level design|Case studies|Swiggy and Zomato|Implemented|case-food|
+|High-level design|Case studies|BookMyShow|Implemented|case-tickets|
+|High-level design|Case studies|Spotify|Implemented|case-spotify|
+|High-level design|Case studies|Discord|Implemented|case-discord|
+|High-level design|Case studies|Zoom|Implemented|case-zoom|
+|High-level design|Case studies|Gmail|Implemented|case-gmail|
+|High-level design|Case studies|Search engine|Implemented|case-search|
+|High-level design|Case studies|Web crawler|Implemented|case-crawler|
+|High-level design|Case studies|Notifications|Implemented|case-notifications|
+|High-level design|Case studies|Distributed cache|Implemented|case-cache|
+|High-level design|Case studies|Distributed rate limiter|Implemented|case-limiter|
+|High-level design|Case studies|Distributed job scheduler|Implemented|case-scheduler|
+|High-level design|Case studies|Payments|Implemented|case-payments|
+|High-level design|Case studies|Stock exchange|Implemented|case-exchange|
+|High-level design|Case studies|AI assistant|Implemented|case-assistant|
+|High-level design|Case studies|Large-scale RAG|Implemented|case-rag|
+|High-level design|Case studies|Vector search|Implemented|case-vectors|
 |Generative AI|Mathematics|Linear algebra|Pending||
 |Generative AI|Mathematics|Vectors and matrices|Pending||
 |Generative AI|Mathematics|Dot product|Pending||

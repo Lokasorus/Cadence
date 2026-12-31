@@ -2060,6 +2060,171 @@
 - [PostgreSQL · INSERT](https://www.postgresql.org/docs/current/sql-insert.html)
 - [Redis · Eviction](https://redis.io/docs/latest/develop/reference/eviction/)
 
+## WhatsApp
+
+- [Meta Engineering · WhatsApp multi-device capability](https://engineering.fb.com/2021/07/14/security/whatsapp-multi-device/)
+- [Google Cloud · Pub/Sub](https://cloud.google.com/pubsub/docs/overview)
+- [AWS · At-least-once delivery](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues-at-least-once-delivery.html)
+
+## Instagram
+
+- [Meta Engineering · Scaling Instagram Explore recommendations](https://engineering.fb.com/2023/08/09/ml-applications/scaling-instagram-explore-recommendations-system/)
+- [Meta Engineering · News Feed ranking](https://engineering.fb.com/2021/01/26/ml-applications/news-feed-ranking/)
+
+## YouTube
+
+- [YouTube Data API · Resumable uploads](https://developers.google.com/youtube/v3/guides/using_resumable_upload_protocol)
+- [IETF · RFC8216](https://www.rfc-editor.org/rfc/rfc8216.html)
+- [AWS Lambda · Best practices](https://docs.aws.amazon.com/lambda/latest/dg/best-practices.html)
+
+## Netflix
+
+- [Netflix · Open Connect](https://openconnect.netflix.com/en/)
+- [IETF · RFC8216](https://www.rfc-editor.org/rfc/rfc8216.html)
+
+## Twitter
+
+- [Twitter · Published recommendation source](https://github.com/twitter/the-algorithm)
+- [Meta Engineering · News Feed ranking](https://engineering.fb.com/2021/01/26/ml-applications/news-feed-ranking/)
+- [Donne Martin · System Design Primer](https://github.com/donnemartin/system-design-primer)
+
+## Facebook news feed
+
+- [Meta Engineering · News Feed ranking](https://engineering.fb.com/2021/01/26/ml-applications/news-feed-ranking/)
+- [Meta Engineering · Scaling Instagram Explore recommendations](https://engineering.fb.com/2023/08/09/ml-applications/scaling-instagram-explore-recommendations-system/)
+
+## Uber
+
+- [Uber Engineering · H3 spatial index](https://www.uber.com/blog/h3/)
+- [H3 · Introduction](https://h3geo.org/docs/)
+- [PostgreSQL · Explicit locking](https://www.postgresql.org/docs/current/explicit-locking.html)
+
+## Google Maps
+
+- [Google Maps Platform · Compute Routes](https://developers.google.com/maps/documentation/routes/overview)
+- [Google Maps Platform · Route optimization overview](https://developers.google.com/maps/documentation/route-optimization/overview)
+
+## Google Drive
+
+- [Google Drive API · Upload file data](https://developers.google.com/workspace/drive/api/guides/manage-uploads)
+- [Google Docs API · Batch updates](https://developers.google.com/workspace/docs/api/reference/rest/v1/documents/batchUpdate)
+
+## Dropbox
+
+- [Dropbox · Rewriting the heart of our sync engine](https://dropbox.tech/infrastructure/rewriting-the-heart-of-our-sync-engine)
+- [Google Drive API · Upload file data](https://developers.google.com/workspace/drive/api/guides/manage-uploads)
+
+## Google Docs
+
+- [Google Docs API · Batch updates](https://developers.google.com/workspace/docs/api/reference/rest/v1/documents/batchUpdate)
+- [Preguiça · Conflict-free Replicated Data Types](https://arxiv.org/abs/1805.06358)
+
+## Amazon
+
+- [DynamoDB · Concurrent updates](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/BestPractices_ImplementingVersionControl.html)
+- [Stripe · Idempotent requests](https://docs.stripe.com/api/idempotent_requests)
+- [Microservices.io · Transactional outbox](https://microservices.io/patterns/data/transactional-outbox.html)
+
+## Flipkart
+
+- [Google SRE · Addressing cascading failures](https://sre.google/sre-book/addressing-cascading-failures/)
+- [Redis · Rate limiting algorithms](https://redis.io/learn/howtos/ratelimiting)
+- [DynamoDB · Concurrent updates](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/BestPractices_ImplementingVersionControl.html)
+
+## Swiggy and Zomato
+
+- [Google Maps Platform · Route optimization overview](https://developers.google.com/maps/documentation/route-optimization/overview)
+- [Google Maps Platform · Compute Routes](https://developers.google.com/maps/documentation/routes/overview)
+- [H3 · Introduction](https://h3geo.org/docs/)
+
+## BookMyShow
+
+- [PostgreSQL · Explicit locking](https://www.postgresql.org/docs/current/explicit-locking.html)
+- [DynamoDB · Concurrent updates](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/BestPractices_ImplementingVersionControl.html)
+- [Stripe · Idempotent requests](https://docs.stripe.com/api/idempotent_requests)
+
+## Spotify
+
+- [Spotify · Playlists](https://developer.spotify.com/documentation/web-api/concepts/playlists)
+- [IETF · RFC8216](https://www.rfc-editor.org/rfc/rfc8216.html)
+
+## Discord
+
+- [Discord · How Discord stores trillions of messages](https://discord.com/blog/how-discord-stores-trillions-of-messages)
+- [Introduction | Apache Cassandra Documentation](https://cassandra.apache.org/doc/latest/cassandra/developing/data-modeling/intro.html)
+- [Google SRE · Addressing cascading failures](https://sre.google/sre-book/addressing-cascading-failures/)
+
+## Zoom
+
+- [IETF · RFC7667](https://www.rfc-editor.org/rfc/rfc7667.html)
+- [WebRTC · Getting started](https://webrtc.org/getting-started/overview)
+
+## Gmail
+
+- [Gmail API · Synchronizing clients](https://developers.google.com/workspace/gmail/api/guides/sync)
+- [sqlite3 — DB-API 2.0 interface for SQLite databases — Python 3.15.3 documentation](https://docs.python.org/3/library/sqlite3.html)
+
+## Search engine
+
+- [Elasticsearch · Full-text search](https://www.elastic.co/docs/solutions/search/full-text)
+- [Donne Martin · System Design Primer](https://github.com/donnemartin/system-design-primer)
+
+## Web crawler
+
+- [IETF · RFC9309](https://www.rfc-editor.org/rfc/rfc9309.html)
+- [IETF · RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html)
+
+## Notifications
+
+- [Firebase · Understanding message delivery](https://firebase.google.com/docs/cloud-messaging/understand-delivery)
+- [Microservices.io · Transactional outbox](https://microservices.io/patterns/data/transactional-outbox.html)
+
+## Distributed cache
+
+- [Microsoft Azure · Cache-aside](https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside)
+- [Azure · Caching guidance](https://learn.microsoft.com/en-us/azure/architecture/best-practices/caching)
+- [Cloudflare · Probabilistic cache revalidation](https://blog.cloudflare.com/sometimes-i-cache/)
+
+## Distributed rate limiter
+
+- [Redis · Rate limiting algorithms](https://redis.io/learn/howtos/ratelimiting)
+- [Redis · INCR](https://redis.io/docs/latest/commands/incr/)
+- [Google SRE · Managing Critical State](https://sre.google/sre-book/managing-critical-state/)
+
+## Distributed job scheduler
+
+- [Google SRE · Distributed periodic scheduling](https://sre.google/sre-book/distributed-periodic-scheduling/)
+- [AWS Builders’ Library · Leader election](https://aws.amazon.com/builders-library/leader-election-in-distributed-systems/)
+- [Microservices.io · Transactional outbox](https://microservices.io/patterns/data/transactional-outbox.html)
+
+## Payments
+
+- [Stripe · Idempotent requests](https://docs.stripe.com/api/idempotent_requests)
+- [Microservices.io · Transactional outbox](https://microservices.io/patterns/data/transactional-outbox.html)
+- [sqlite3 — DB-API 2.0 interface for SQLite databases — Python 3.15.3 documentation](https://docs.python.org/3/library/sqlite3.html)
+
+## Stock exchange
+
+- [Coinbase Exchange · Matching engine](https://docs.cdp.coinbase.com/exchange/concepts/matching-engine)
+- [Azure · Event sourcing](https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing)
+
+## AI assistant
+
+- [Anthropic · Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
+- [OpenTelemetry · Observability primer](https://opentelemetry.io/docs/concepts/observability-primer/)
+- [OWASP · Authorization](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html)
+
+## Large-scale RAG
+
+- [Lewis et al. · Retrieval-Augmented Generation](https://arxiv.org/abs/2005.11401)
+- [pgvector · Similarity search for PostgreSQL](https://github.com/pgvector/pgvector)
+- [OWASP · Authorization](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html)
+
+## Vector search
+
+- [scikit-learn · Cosine similarity](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.pairwise.cosine_similarity.html)
+- [pgvector · Similarity search for PostgreSQL](https://github.com/pgvector/pgvector)
+
 ## Cosine similarity
 
 - [scikit-learn · Cosine similarity](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.pairwise.cosine_similarity.html)

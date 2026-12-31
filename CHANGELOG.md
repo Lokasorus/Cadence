@@ -1,5 +1,8 @@
 # Changelog
 
+## High-level design case studies
+- Completed High-level design with 30 new case studies, 60 diagrams, 90 answered interview questions and 30 Python programs. Preserved the original URL shortener. Each proposed architecture states its assumptions and separates the local exercise from live service behavior.
+
 ## High-level design production
 - Added 23 chapters, 46 diagrams and 69 answered questions with executable Python examples. Included offline identity checks, a Prometheus registry, OpenTelemetry propagation, backup restoration, rollout policy and cost analysis. Added course/requirements-production.txt.
 
