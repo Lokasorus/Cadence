@@ -14,32 +14,13 @@ The original 1.4 signing key was unavailable. The 1.5 installer uses a different
 2. Install Cadence-1.5.apk and launch **Cadence Plus**. Before creating new entries or signing in, use **Accounts → Restore backup** and select that file. A restore replaces the receiving journal.
 3. Check your tasks, notes and progress. Reconnect accounts and reimport local PDFs as needed. Books, reader state, tokens and cached files are outside the manual transfer. Keep the old installation for anything you still need.
 
-### Read and Run
+### Study library preview
 
-Each Read view includes an explanation, a worked example and a failure case or design tradeoff. Read the core material offline. Use the related GeeksforGeeks button for optional further study online. These are original learning notes with topic references. Some sources cover the surrounding subject. The 307 entries and URLs are listed in Reading-map.csv.
+Open CS core, Low-level design, System design or AI studio to read the new chapters. Use the module selector to narrow a subject or change the scope to search all subjects. The chapter list, outline and reading controls collapse on small screens. Revision and Interview questions show selected sections without a quiz. Code runs in the development environment described in each chapter. The reader works offline.
 
-In Run, select a scenario or slider input, pin it and try another setting. The comparison shows before and after values and the numerical change. A dash marks an absent metric. Low-level design compares recorded C++17 traces by line. Predict an alternate result and check it against the bundled model. Pins are per lesson for the current session. AI lessons use 20 model types with live explanations and illustrative inputs. They run without a hosted AI model.
+The first 11 chapters include 13 runnable examples and 12 diagrams. See [chapter progress](CONTENT_PROGRESS.md) for the full backlog. Use **Collection → Archive** for earlier readings and **Everything** to search both collections. Use **Saved** for bookmarks and **Recent** for reading history. Course tracker keeps the previous AI video checklist. Journal keys and archived completions are separate from new chapter IDs.
 
-Edit the four files under course/reading, then run the following from the project root. Python 3 and Node.js are required. The compiler compares lesson titles and order to the actual application data. The Node test exercises all Read and Run panels and simulated interaction handlers.
-
-```sh
-python3 course/notes.py
-node tests/notes.cjs
-```
-
-### Learning workshops
-
-The 207 workshop lessons have individual notes, examples, a question, recall practice and a space for personal notes. **Run** changes a model or replays a compiled example. **Read** shows notes, comparison cases and references. **Code** lets you copy a sample. **Practice** opens a longer exercise shared by the track. **Quiz** records a pass. **Recall → Save notes** stores your explanation. **Mark complete** adds progress to the journal. The star saves a lesson for later. Search works across the selected subject's titles, notes, examples and personal annotations. The six longer practice exercises reset when the app restarts.
-
-| Section | Contents | Recommended first exercise |
-| --- | --- | --- |
-| CS core | 24 operating systems, 20 database, 19 networking, 13 OOP and 11 architecture lessons | Compare FIFO with LRU, switch the SQL filter from ON to WHERE or simulate a cached DNS answer |
-| Low-level design | 40 Coder Army topics and four additional exercises. Each has a C++17 example and three recorded runs | Trace an oversell and compare synchronized claims with client-side checks |
-| AI studio | 21 CampusX topics, 51 DSwithBappy topics and four extra chapters covering transformer attention, training, LoRA and DPO | Search the bundled corpus using cosine similarity, then guide a bounded agent through an approval decision |
-
-**Course tracker** preserves the previous video checklist and personal video notes. Lesson completion and watching a video are tracked independently. **CS core → Quick review** preserves the earlier short lessons. System design keeps the original HLD library.
-
-The JavaScript models are simplified calculations and case studies. AI lessons share 20 parameterized demonstrations. The retrieval practice uses word overlap, and the approval exercise is a simulated state machine. SQL practice evaluates the displayed join rules over a small fixture. The app does not host a Python interpreter, C++ compiler, SQL console or live model for these lessons. Python fragments may need installed libraries, supplied inputs, provider access or a configured service. **Ask tutor** is optional and uses the existing OpenRouter setup when you send a message.
+[Setup](SETUP.md) covers the optional side-by-side Android preview and how to rebuild the content. The hosted web edition is separate and has not been updated by this branch.
 
 ### Device sync
 
@@ -76,19 +57,15 @@ java -cp build/tests:json.jar app.cadence.MergeTest
 ```
 
 
-### System design
+### System design archive
 
-- **Topics** contains 100 searchable interactive models. Change a slider, compare values, open **Code** to see the exact JavaScript function and use **Copy code** to take it elsewhere. The numerical examples are simplified teaching models. They do not measure live traffic.
-- All 100 topics have **Read** pages. Chapters 01–35 also include Python demo and implementation files, a four-question quiz and eight flashcards each. Each chapter includes a scrollable diagram. Python is displayed as text. The application does not execute imported code.
-- **Incidents** contains 89 independent decision exercises. Pick an intervention, read feedback and explore the related model. **Designs** contains five worked systems with Python. **Interviews** has eleven mock interviews.
-- **Simulator** has five scenarios. Use the plus and minus controls to size components, then run one second of traffic. Check budget, failed workers and queued writes. **Review** includes the original capacity exercise and previously linked repository material.
-- **Mark complete** records a topic in your learning journal. Quiz answers, incident choices, passed challenges and slider values persist on the device. **Ask tutor** drafts a question with context. Sending it is optional and uses your configured OpenRouter account. Internet and provider access are unnecessary for the offline workshop.
+The Archive collection includes the 100 historical design topics, five worked systems and eleven interview transcripts. The first 35 topics include the original longer chapters, code files, diagrams and question explanations. The numerical examples illustrate assumptions rather than measured performance. Original sources and licensing are available below and through Credits.
 
 ### Credits and reproducibility
 
 The study chapters, source examples, illustrations, questions and cards are adapted from [Mannie's System Design Mastery](https://github.com/mannietech15/system-design-mastery/tree/1c4ff32cf813f9cdf88d225e26ee926a736932f5). See MASTERY-LICENSE.txt and the in-app license. A bundled offline snapshot is included. To regenerate it from an extracted checkout use Python with markdown-it-py installed and run `python3 pack.py /path/to/system-design-mastery`. The generator parses the question data without running the downloaded Python. Static upstream links are rendered as text. 
 
-The new simulations and scenario exercises draw on topics covered by [Sam Rose](https://samwho.dev/), [Bugpit](https://www.bugpit.dev/learn) and [Server Survival](https://github.com/pshenok/server-survival). They are original exercises. The third-party sites, games and video playlists are not mirrored.
+The original simulations and scenario exercises drew on topics covered by [Sam Rose](https://samwho.dev/), [Bugpit](https://www.bugpit.dev/learn) and [Server Survival](https://github.com/pshenok/server-survival). They are original exercises. The third-party sites, games and video playlists are not mirrored.
 
 Run `CHROME_BIN=/path/to/chrome python3 tests/labs.py` from this directory with Python Playwright installed. These checks use a simulated device bridge and cover the numerical models, sample simulator solutions, diagram decoding, navigation, screen widths and journal writes. Device testing is still needed for Android-specific behavior.
 
@@ -198,7 +175,7 @@ The supplied APK reuses the unchanged native DEX and resources from the saved 1.
 - Main.java exposes a small bridge between packaged local content and native storage, Android’s document picker, external browser and account controls.
 - Daily.java schedules refreshes, manages the encrypted token and serializes downloads.
 - Profiles.java implements the public clients and archive reader.
-- app.js handles date logic and the journal. code.js covers accounts, import and spaced review. repo.js builds source guides. learn.js contains lessons and the simulator.
+- app.js handles date logic and the journal. code.js covers accounts, import and spaced review. repo.js builds source guides. learn.js holds archived short readings and the course tracker. workshop.js renders new and archived chapters.
 - tests/ArchiveTest.java runs an offline repository fixture. tests/SyncTest.java accepts platform and username arguments such as LeetCode~YOUR_HANDLE. Use a desktop JDK with org.json 20240303 on its classpath. Network tests save snapshots locally.
 
 ```sh

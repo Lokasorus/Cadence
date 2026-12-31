@@ -20,3 +20,11 @@ Native Java Android host plus bundled HTML, CSS and JS. The release includes the
 
 ## Maintenance
 Use SETUP.md for builds. Keep commits small, preserve attribution and notices, and update README, CHANGELOG and this file after meaningful changes. Test locally before publishing a release.
+
+## Study library branch
+
+The four learning routes now use the documentation reader in workshop.js and workshop.css. App navigation and Study map both go there. The 1.5 Run, Quiz and Practice routes have been retired. Historical comparison code remains available for the legacy Node tests. New chapters compile from course/chapters, independently of the original archive. Consult SETUP.md before rebuilding. Avoid editing generated assets directly.
+
+The journal stores new completion keys under learn["Chapter "+id]. The workshop map holds pin, note, seen and position by article ID. Archived workshop titles use group.index IDs, HLD completions retain System lab N and quick notes retain their original labels. Preserve these keys when editing content. There is no bulk journal migration.
+
+See CONTENT_PROGRESS.md for implementation status and NEXT_TASKS.md for remaining work. The preview build uses a distinct package when -PstudyPreview is set. Hosted web, production signing and device sync remain separate.

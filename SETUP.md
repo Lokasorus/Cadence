@@ -26,3 +26,29 @@ See the README's workshop checks for C++ generation (g++, clang-format), optiona
 ## Optional integrations
 
 Configure your own Nextcloud HTTPS server, OpenRouter key, or read-only GitHub token through Accounts and AI setup in-app. Do not put secrets or backups into Git. Use a test account for sync and confirm restoration before relying on it.
+
+## Study library branch
+
+The committed chapters.js allows an Android build without npm. Use JDK 17, platform android-35 and Android build tools 34.0.0. For a debug preview with its own app ID app.cadence.plus.study and empty journal, run:
+
+```sh
+./gradlew -PstudyPreview :app:assembleDebug
+```
+
+Without the property the normal application ID stays unchanged. Avoid replacing a signed install with a debug package. Use test data in the preview. Connecting both packages to the same Nextcloud account can still merge the two journals.
+
+### Editing chapters
+
+Use a recent Node release (tested with Node 26). Start a file in course/chapters with JSON metadata on one line followed by Markdown. Use a unique permanent ID, match the exact title from course/plan.txt and set g to the module or subject name. Use level-two headings. Declare prerequisites and related IDs in metadata. Use fenced dot for Graphviz and math for KaTeX. No raw HTML or external images. Rebuild from the root:
+
+```sh
+npm ci --prefix course --ignore-scripts
+node course/build.cjs
+python tests/chapters.py
+python tests/workshop.py
+python tests/labs.py
+python tests/interaction.py
+python tests/chat.py
+```
+
+The example test runs trusted repository code. Use Python 3.11+ with NumPy and PyTorch, g++ supporting C++17 and JDK 17 on PATH. Browser checks require Python Playwright and CHROME_BIN pointing to Chrome. Set PYTHONUTF8=1 on Windows. The build regenerates chapters.js, CURRICULUM.md, CONTENT_PROGRESS.md and SOURCES.md. Historical notes use the separate course/notes.py pipeline above.

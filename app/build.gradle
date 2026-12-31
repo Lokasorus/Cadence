@@ -6,8 +6,18 @@ android {
         applicationId 'app.cadence.plus'
         minSdk 29
         targetSdk 35
+        manifestPlaceholders = [cadenceLabel: 'Cadence Plus']
         versionCode 6
         versionName '1.5'
+    }
+    if (project.hasProperty("studyPreview")) {
+        buildTypes {
+            debug {
+                manifestPlaceholders = [cadenceLabel: 'Cadence Study Preview']
+                applicationIdSuffix ".study"
+                versionNameSuffix "-study"
+            }
+        }
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_1_8
