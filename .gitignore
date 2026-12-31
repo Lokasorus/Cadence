@@ -42,3 +42,4 @@ pulse-*.png
 *.pdf
 Cadence-*.json
 journal
+/course/node_modules/

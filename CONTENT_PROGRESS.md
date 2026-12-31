@@ -1,0 +1,685 @@
+# Chapter progress
+
+11 implemented out of 679. 668 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
+
+|Subject|Module|Topic|Status|Article ID|
+|---|---|---|---|---|
+|CS core|Operating systems|OS roles and types|Pending||
+|CS core|Operating systems|Kernel and system calls|Pending||
+|CS core|Operating systems|User mode and kernel mode|Pending||
+|CS core|Operating systems|Processes and threads|Pending||
+|CS core|Operating systems|Process control block|Pending||
+|CS core|Operating systems|Process states and context switches|Pending||
+|CS core|Operating systems|CPU scheduling|Pending||
+|CS core|Operating systems|FCFS|Pending||
+|CS core|Operating systems|SJF and SRTF|Pending||
+|CS core|Operating systems|Round robin and preemption|Implemented|round-robin|
+|CS core|Operating systems|Priority scheduling|Pending||
+|CS core|Operating systems|Multilevel queue|Pending||
+|CS core|Operating systems|Multilevel feedback queue|Pending||
+|CS core|Operating systems|Interprocess communication|Pending||
+|CS core|Operating systems|Races and critical sections|Pending||
+|CS core|Operating systems|Mutexes|Pending||
+|CS core|Operating systems|Semaphores|Pending||
+|CS core|Operating systems|Monitors|Pending||
+|CS core|Operating systems|Producer-consumer|Pending||
+|CS core|Operating systems|Readers-writers|Pending||
+|CS core|Operating systems|Dining philosophers|Pending||
+|CS core|Operating systems|Deadlocks|Pending||
+|CS core|Operating systems|Banker's algorithm|Pending||
+|CS core|Operating systems|Starvation and aging|Pending||
+|CS core|Operating systems|Memory management|Pending||
+|CS core|Operating systems|Paging|Pending||
+|CS core|Operating systems|Segmentation|Pending||
+|CS core|Operating systems|Virtual memory|Pending||
+|CS core|Operating systems|Demand paging|Pending||
+|CS core|Operating systems|Page replacement|Pending||
+|CS core|Operating systems|Thrashing|Pending||
+|CS core|Operating systems|TLB|Pending||
+|CS core|Operating systems|File systems|Pending||
+|CS core|Operating systems|Disk scheduling|Pending||
+|CS core|Operating systems|Linux|Pending||
+|CS core|DBMS|DBMS and RDBMS|Pending||
+|CS core|DBMS|Architecture and data models|Pending||
+|CS core|DBMS|ER models|Pending||
+|CS core|DBMS|Keys|Pending||
+|CS core|DBMS|Constraints|Pending||
+|CS core|DBMS|Relational algebra|Pending||
+|CS core|DBMS|Functional dependencies|Pending||
+|CS core|DBMS|Attribute closure|Pending||
+|CS core|DBMS|Normalization|Pending||
+|CS core|DBMS|1NF to 3NF|Pending||
+|CS core|DBMS|BCNF|Pending||
+|CS core|DBMS|4NF and 5NF|Pending||
+|CS core|DBMS|Denormalization|Pending||
+|CS core|DBMS|SQL fundamentals|Pending||
+|CS core|DBMS|Joins|Pending||
+|CS core|DBMS|Subqueries|Pending||
+|CS core|DBMS|Correlated subqueries|Pending||
+|CS core|DBMS|Aggregates|Pending||
+|CS core|DBMS|Window functions and tied scores|Implemented|rank|
+|CS core|DBMS|CTEs|Pending||
+|CS core|DBMS|Views|Pending||
+|CS core|DBMS|Stored procedures|Pending||
+|CS core|DBMS|Triggers|Pending||
+|CS core|DBMS|Indexes|Pending||
+|CS core|DBMS|Transactions and ACID|Pending||
+|CS core|DBMS|Concurrency control|Pending||
+|CS core|DBMS|Serializability|Pending||
+|CS core|DBMS|Locking|Pending||
+|CS core|DBMS|Recovery|Pending||
+|CS core|DBMS|Query optimization|Pending||
+|CS core|DBMS|NoSQL|Pending||
+|CS core|Networks|Network fundamentals|Pending||
+|CS core|Networks|Topologies|Pending||
+|CS core|Networks|OSI|Pending||
+|CS core|Networks|TCP/IP|Pending||
+|CS core|Networks|Physical layer|Pending||
+|CS core|Networks|Data link layer|Pending||
+|CS core|Networks|Network layer|Pending||
+|CS core|Networks|Transport layer|Pending||
+|CS core|Networks|Application layer|Pending||
+|CS core|Networks|Ethernet and MAC|Pending||
+|CS core|Networks|IP addressing|Pending||
+|CS core|Networks|IPv4 and IPv6|Pending||
+|CS core|Networks|Subnetting and CIDR|Implemented|subnets|
+|CS core|Networks|ARP|Pending||
+|CS core|Networks|DHCP|Pending||
+|CS core|Networks|DNS|Pending||
+|CS core|Networks|NAT|Pending||
+|CS core|Networks|Routing|Pending||
+|CS core|Networks|Switching|Pending||
+|CS core|Networks|TCP|Pending||
+|CS core|Networks|UDP|Pending||
+|CS core|Networks|Three-way handshake|Pending||
+|CS core|Networks|Connection termination|Pending||
+|CS core|Networks|Flow control|Pending||
+|CS core|Networks|Congestion control|Pending||
+|CS core|Networks|HTTP and HTTPS|Pending||
+|CS core|Networks|TLS|Pending||
+|CS core|Networks|FTP|Pending||
+|CS core|Networks|SMTP|Pending||
+|CS core|Networks|POP3 and IMAP|Pending||
+|CS core|Networks|WebSockets|Pending||
+|CS core|Networks|Firewalls|Pending||
+|CS core|Networks|Proxies|Pending||
+|CS core|Networks|VPN|Pending||
+|CS core|Networks|Browser URL lifecycle|Pending||
+|CS core|OOP|Four pillars|Pending||
+|CS core|OOP|Constructors and destructors|Pending||
+|CS core|OOP|Inheritance types|Pending||
+|CS core|OOP|Polymorphism|Pending||
+|CS core|OOP|Abstraction and interfaces|Pending||
+|CS core|OOP|Virtual functions|Pending||
+|CS core|OOP|Abstract classes|Pending||
+|CS core|OOP|Friends and statics|Pending||
+|CS core|OOP|Operators and overrides|Pending||
+|CS core|OOP|Diamond problem|Pending||
+|CS core|OOP|Copy constructors|Pending||
+|CS core|OOP|Memory and garbage collection|Pending||
+|CS core|OOP|Exceptions|Pending||
+|CS core|OOP|Interview scenarios|Pending||
+|CS core|Computer architecture|Organization and CPU|Pending||
+|CS core|Computer architecture|Memory hierarchy|Pending||
+|CS core|Computer architecture|Caches|Pending||
+|CS core|Computer architecture|Instruction cycle|Pending||
+|CS core|Computer architecture|Pipelining|Pending||
+|CS core|Computer architecture|Compiler fundamentals|Pending||
+|CS core|Computer architecture|Programming languages|Pending||
+|CS core|Computer architecture|Data structures and algorithms|Pending||
+|CS core|Computer architecture|Time and space complexity|Pending||
+|CS core|Computer architecture|Software engineering|Pending||
+|CS core|Computer architecture|SDLC|Pending||
+|CS core|Computer architecture|Git and GitHub|Pending||
+|CS core|Computer architecture|Linux shell|Pending||
+|CS core|Computer architecture|Testing|Pending||
+|CS core|Computer architecture|Design principles|Pending||
+|CS core|Computer architecture|Concurrency and parallelism|Pending||
+|Low-level design|Object model|Classes and objects|Pending||
+|Low-level design|Object model|Access modifiers|Pending||
+|Low-level design|Object model|Encapsulation|Pending||
+|Low-level design|Object model|Abstraction|Pending||
+|Low-level design|Object model|Inheritance|Pending||
+|Low-level design|Object model|Static and dynamic polymorphism|Pending||
+|Low-level design|Object model|Constructors and destructors|Pending||
+|Low-level design|Object model|Interfaces and abstract classes|Pending||
+|Low-level design|Object model|Static members|Pending||
+|Low-level design|Object model|Virtual functions|Pending||
+|Low-level design|Object model|Overload and override|Pending||
+|Low-level design|Object model|Association|Pending||
+|Low-level design|Object model|Aggregation|Pending||
+|Low-level design|Object model|Composition|Pending||
+|Low-level design|Object model|Dependency|Pending||
+|Low-level design|Object model|Object relationships|Pending||
+|Low-level design|Object model|Memory management|Pending||
+|Low-level design|Object model|Shallow and deep copy|Pending||
+|Low-level design|Principles|Single responsibility|Pending||
+|Low-level design|Principles|Open-closed|Pending||
+|Low-level design|Principles|Liskov substitution|Pending||
+|Low-level design|Principles|Interface segregation|Pending||
+|Low-level design|Principles|Dependency inversion|Pending||
+|Low-level design|Principles|DRY|Pending||
+|Low-level design|Principles|KISS|Pending||
+|Low-level design|Principles|YAGNI|Pending||
+|Low-level design|Principles|Separation of concerns|Pending||
+|Low-level design|Principles|Composition over inheritance|Pending||
+|Low-level design|Principles|Dependency injection|Pending||
+|Low-level design|Principles|Coupling and cohesion|Pending||
+|Low-level design|Principles|Law of Demeter|Pending||
+|Low-level design|Principles|Code smells|Pending||
+|Low-level design|Principles|Refactoring|Pending||
+|Low-level design|UML|Class|Pending||
+|Low-level design|UML|Object|Pending||
+|Low-level design|UML|Sequence|Pending||
+|Low-level design|UML|Use case|Pending||
+|Low-level design|UML|Activity|Pending||
+|Low-level design|UML|State|Pending||
+|Low-level design|UML|Component|Pending||
+|Low-level design|UML|Relations and multiplicity|Pending||
+|Low-level design|Design patterns|Singleton|Pending||
+|Low-level design|Design patterns|Factory Method|Pending||
+|Low-level design|Design patterns|Abstract Factory|Pending||
+|Low-level design|Design patterns|Builder|Pending||
+|Low-level design|Design patterns|Prototype|Pending||
+|Low-level design|Design patterns|Adapter|Pending||
+|Low-level design|Design patterns|Bridge|Pending||
+|Low-level design|Design patterns|Composite|Pending||
+|Low-level design|Design patterns|Decorator|Pending||
+|Low-level design|Design patterns|Facade|Pending||
+|Low-level design|Design patterns|Flyweight|Pending||
+|Low-level design|Design patterns|Proxy|Pending||
+|Low-level design|Design patterns|Strategy · choosing the next revision task|Implemented|strategy|
+|Low-level design|Design patterns|Observer|Pending||
+|Low-level design|Design patterns|Command|Pending||
+|Low-level design|Design patterns|State|Pending||
+|Low-level design|Design patterns|Template Method|Pending||
+|Low-level design|Design patterns|Chain of Responsibility|Pending||
+|Low-level design|Design patterns|Iterator|Pending||
+|Low-level design|Design patterns|Mediator|Pending||
+|Low-level design|Design patterns|Memento|Pending||
+|Low-level design|Design patterns|Visitor|Pending||
+|Low-level design|Design patterns|Interpreter|Pending||
+|Low-level design|Machine coding|Parking lot|Pending||
+|Low-level design|Machine coding|Elevator|Pending||
+|Low-level design|Machine coding|Library|Pending||
+|Low-level design|Machine coding|Vending machine|Pending||
+|Low-level design|Machine coding|ATM|Pending||
+|Low-level design|Machine coding|Snakes and ladders|Pending||
+|Low-level design|Machine coding|Tic-tac-toe|Pending||
+|Low-level design|Machine coding|Chess|Pending||
+|Low-level design|Machine coding|Splitwise|Pending||
+|Low-level design|Machine coding|BookMyShow|Pending||
+|Low-level design|Machine coding|Food delivery|Pending||
+|Low-level design|Machine coding|Ride booking|Pending||
+|Low-level design|Machine coding|Hotel|Pending||
+|Low-level design|Machine coding|Inventory|Pending||
+|Low-level design|Machine coding|Shopping cart|Pending||
+|Low-level design|Machine coding|E-commerce|Pending||
+|Low-level design|Machine coding|Logging|Pending||
+|Low-level design|Machine coding|Notifications|Pending||
+|Low-level design|Machine coding|File system|Pending||
+|Low-level design|Machine coding|LRU cache|Implemented|lru|
+|Low-level design|Machine coding|LFU cache|Pending||
+|Low-level design|Machine coding|Rate limiter|Pending||
+|Low-level design|Machine coding|Scheduler|Pending||
+|Low-level design|Machine coding|Meeting room booking|Pending||
+|Low-level design|Machine coding|URL shortener|Pending||
+|Low-level design|Machine coding|Payment processing|Pending||
+|Low-level design|Machine coding|Social media|Pending||
+|Low-level design|Machine coding|Music streaming|Pending||
+|Low-level design|Machine coding|Car rental|Pending||
+|Low-level design|Machine coding|Pub/sub|Pending||
+|High-level design|Fundamentals|Design process|Pending||
+|High-level design|Fundamentals|Client-server|Pending||
+|High-level design|Fundamentals|Monoliths|Pending||
+|High-level design|Fundamentals|Microservices|Pending||
+|High-level design|Fundamentals|Distributed systems|Pending||
+|High-level design|Fundamentals|Scaling horizontally and vertically|Pending||
+|High-level design|Fundamentals|Scalability|Pending||
+|High-level design|Fundamentals|Availability|Pending||
+|High-level design|Fundamentals|Reliability|Pending||
+|High-level design|Fundamentals|Maintainability|Pending||
+|High-level design|Fundamentals|Fault tolerance|Pending||
+|High-level design|Fundamentals|Latency|Pending||
+|High-level design|Fundamentals|Throughput|Pending||
+|High-level design|Fundamentals|Bandwidth|Pending||
+|High-level design|Fundamentals|Performance metrics|Pending||
+|High-level design|Fundamentals|Capacity estimates|Pending||
+|High-level design|Fundamentals|Back-of-envelope calculations|Pending||
+|High-level design|Fundamentals|SLA SLO SLI|Pending||
+|High-level design|Communication|HTTP and HTTPS|Pending||
+|High-level design|Communication|HTTP versions|Pending||
+|High-level design|Communication|TCP and UDP|Pending||
+|High-level design|Communication|DNS|Pending||
+|High-level design|Communication|REST|Pending||
+|High-level design|Communication|GraphQL|Pending||
+|High-level design|Communication|gRPC|Pending||
+|High-level design|Communication|WebSockets|Pending||
+|High-level design|Communication|Long polling|Pending||
+|High-level design|Communication|Server-sent events|Pending||
+|High-level design|Communication|Reverse proxies|Pending||
+|High-level design|Communication|Forward proxies|Pending||
+|High-level design|Communication|API gateways|Pending||
+|High-level design|Communication|Load balancers|Pending||
+|High-level design|Communication|Balancing algorithms|Pending||
+|High-level design|Communication|CDNs|Pending||
+|High-level design|Databases|SQL versus NoSQL|Pending||
+|High-level design|Databases|Relational|Pending||
+|High-level design|Databases|Document|Pending||
+|High-level design|Databases|Key-value|Pending||
+|High-level design|Databases|Wide column|Pending||
+|High-level design|Databases|Graph|Pending||
+|High-level design|Databases|Time series|Pending||
+|High-level design|Databases|Indexes|Pending||
+|High-level design|Databases|B-trees and B+ trees|Pending||
+|High-level design|Databases|Replication|Pending||
+|High-level design|Databases|Partitioning|Pending||
+|High-level design|Databases|Sharding|Pending||
+|High-level design|Databases|Consistent hashing|Pending||
+|High-level design|Databases|Federation|Pending||
+|High-level design|Databases|ACID|Pending||
+|High-level design|Databases|BASE|Pending||
+|High-level design|Databases|Transactions|Pending||
+|High-level design|Databases|Isolation|Pending||
+|High-level design|Databases|CAP|Pending||
+|High-level design|Databases|PACELC|Pending||
+|High-level design|Databases|Consistency models|Pending||
+|High-level design|Databases|Distributed transactions|Pending||
+|High-level design|Databases|Two-phase commit|Pending||
+|High-level design|Databases|Saga|Pending||
+|High-level design|Databases|Write-ahead logging|Pending||
+|High-level design|Databases|LSM|Pending||
+|High-level design|Databases|Connection pooling|Pending||
+|High-level design|Caching|Local caching|Pending||
+|High-level design|Caching|Redis|Pending||
+|High-level design|Caching|Memcached|Pending||
+|High-level design|Caching|Cache-aside|Pending||
+|High-level design|Caching|Read-through|Pending||
+|High-level design|Caching|Write-through|Pending||
+|High-level design|Caching|Write-behind|Pending||
+|High-level design|Caching|Invalidation|Pending||
+|High-level design|Caching|Eviction|Pending||
+|High-level design|Caching|Stampede|Pending||
+|High-level design|Caching|Penetration|Pending||
+|High-level design|Caching|Avalanche|Pending||
+|High-level design|Caching|Distributed caching|Pending||
+|High-level design|Messaging|Queues|Pending||
+|High-level design|Messaging|Kafka|Pending||
+|High-level design|Messaging|RabbitMQ|Pending||
+|High-level design|Messaging|Pub/sub|Pending||
+|High-level design|Messaging|Event-driven systems|Pending||
+|High-level design|Messaging|Event sourcing|Pending||
+|High-level design|Messaging|CQRS|Pending||
+|High-level design|Messaging|Delivery guarantees|Pending||
+|High-level design|Messaging|Dead letters|Pending||
+|High-level design|Messaging|Backpressure|Pending||
+|High-level design|Messaging|Stream processing|Pending||
+|High-level design|Messaging|Batch processing|Pending||
+|High-level design|Messaging|Transactional outbox|Pending||
+|High-level design|Distributed systems|Consensus|Pending||
+|High-level design|Distributed systems|Leader election|Pending||
+|High-level design|Distributed systems|Raft|Pending||
+|High-level design|Distributed systems|Paxos|Pending||
+|High-level design|Distributed systems|Distributed locks|Pending||
+|High-level design|Distributed systems|Coordination|Pending||
+|High-level design|Distributed systems|Logical clocks|Pending||
+|High-level design|Distributed systems|Vector clocks|Pending||
+|High-level design|Distributed systems|Gossip|Pending||
+|High-level design|Distributed systems|Quorum|Pending||
+|High-level design|Distributed systems|Heartbeats|Pending||
+|High-level design|Distributed systems|Failure detection|Pending||
+|High-level design|Distributed systems|Service discovery|Pending||
+|High-level design|Distributed systems|Circuit breaker|Pending||
+|High-level design|Distributed systems|Idempotent APIs and ambiguous retries|Implemented|idempotency|
+|High-level design|Distributed systems|Exponential backoff|Pending||
+|High-level design|Distributed systems|Bulkheads|Pending||
+|High-level design|Distributed systems|Replication|Pending||
+|High-level design|Distributed systems|Conflict resolution|Pending||
+|High-level design|Distributed systems|Multi-region systems|Pending||
+|High-level design|Production|Authentication and authorization|Pending||
+|High-level design|Production|OAuth 2|Pending||
+|High-level design|Production|OpenID Connect|Pending||
+|High-level design|Production|JWT|Pending||
+|High-level design|Production|Sessions|Pending||
+|High-level design|Production|Rate limits|Pending||
+|High-level design|Production|Secure APIs|Pending||
+|High-level design|Production|Encryption fundamentals|Pending||
+|High-level design|Production|Secrets|Pending||
+|High-level design|Production|Logging|Pending||
+|High-level design|Production|Monitoring|Pending||
+|High-level design|Production|Tracing|Pending||
+|High-level design|Production|Observability|Pending||
+|High-level design|Production|Docker|Pending||
+|High-level design|Production|Kubernetes|Pending||
+|High-level design|Production|CI/CD|Pending||
+|High-level design|Production|Cloud|Pending||
+|High-level design|Production|Serverless|Pending||
+|High-level design|Production|Disaster recovery|Pending||
+|High-level design|Production|Backups|Pending||
+|High-level design|Production|Blue-green|Pending||
+|High-level design|Production|Canary|Pending||
+|High-level design|Production|Cost|Pending||
+|High-level design|Case studies|URL shortener|Implemented|shortener|
+|High-level design|Case studies|WhatsApp|Pending||
+|High-level design|Case studies|Instagram|Pending||
+|High-level design|Case studies|YouTube|Pending||
+|High-level design|Case studies|Netflix|Pending||
+|High-level design|Case studies|Twitter|Pending||
+|High-level design|Case studies|Facebook news feed|Pending||
+|High-level design|Case studies|Uber|Pending||
+|High-level design|Case studies|Google Maps|Pending||
+|High-level design|Case studies|Google Drive|Pending||
+|High-level design|Case studies|Dropbox|Pending||
+|High-level design|Case studies|Google Docs|Pending||
+|High-level design|Case studies|Amazon|Pending||
+|High-level design|Case studies|Flipkart|Pending||
+|High-level design|Case studies|Swiggy and Zomato|Pending||
+|High-level design|Case studies|BookMyShow|Pending||
+|High-level design|Case studies|Spotify|Pending||
+|High-level design|Case studies|Discord|Pending||
+|High-level design|Case studies|Zoom|Pending||
+|High-level design|Case studies|Gmail|Pending||
+|High-level design|Case studies|Search engine|Pending||
+|High-level design|Case studies|Web crawler|Pending||
+|High-level design|Case studies|Notifications|Pending||
+|High-level design|Case studies|Distributed cache|Pending||
+|High-level design|Case studies|Distributed rate limiter|Pending||
+|High-level design|Case studies|Distributed job scheduler|Pending||
+|High-level design|Case studies|Payments|Pending||
+|High-level design|Case studies|Stock exchange|Pending||
+|High-level design|Case studies|AI assistant|Pending||
+|High-level design|Case studies|Large-scale RAG|Pending||
+|High-level design|Case studies|Vector search|Pending||
+|Generative AI|Mathematics|Linear algebra|Pending||
+|Generative AI|Mathematics|Vectors and matrices|Pending||
+|Generative AI|Mathematics|Dot product|Pending||
+|Generative AI|Mathematics|Cosine similarity|Implemented|cosine|
+|Generative AI|Mathematics|Probability|Pending||
+|Generative AI|Mathematics|Statistics|Pending||
+|Generative AI|Mathematics|Calculus|Pending||
+|Generative AI|Mathematics|Gradients|Pending||
+|Generative AI|Mathematics|Gradient descent|Pending||
+|Generative AI|Mathematics|Loss functions|Pending||
+|Generative AI|Mathematics|Softmax|Pending||
+|Generative AI|Mathematics|Cross entropy|Pending||
+|Generative AI|ML|AI and machine learning|Pending||
+|Generative AI|ML|Deep learning|Pending||
+|Generative AI|ML|Supervised learning|Pending||
+|Generative AI|ML|Unsupervised learning|Pending||
+|Generative AI|ML|Reinforcement learning|Pending||
+|Generative AI|ML|Training and inference|Pending||
+|Generative AI|ML|Overfitting and underfitting|Pending||
+|Generative AI|ML|Bias and variance|Pending||
+|Generative AI|ML|Neural networks|Pending||
+|Generative AI|ML|Activation functions|Pending||
+|Generative AI|ML|Backpropagation|Pending||
+|Generative AI|ML|Optimizers|Pending||
+|Generative AI|NLP|NLP basics|Pending||
+|Generative AI|NLP|Cleaning|Pending||
+|Generative AI|NLP|Tokenization|Pending||
+|Generative AI|NLP|BPE|Pending||
+|Generative AI|NLP|Embeddings|Pending||
+|Generative AI|NLP|Word2Vec|Pending||
+|Generative AI|NLP|GloVe|Pending||
+|Generative AI|NLP|Contextual embeddings|Pending||
+|Generative AI|NLP|RNN|Pending||
+|Generative AI|NLP|LSTM|Pending||
+|Generative AI|NLP|GRU|Pending||
+|Generative AI|NLP|Attention|Pending||
+|Generative AI|NLP|Causal self-attention from first principles|Implemented|attention|
+|Generative AI|NLP|Multi-head attention|Pending||
+|Generative AI|NLP|Position encoding|Pending||
+|Generative AI|NLP|Transformers|Pending||
+|Generative AI|NLP|Encoders and decoders|Pending||
+|Generative AI|NLP|BERT|Pending||
+|Generative AI|NLP|GPT|Pending||
+|Generative AI|NLP|Decoder-only|Pending||
+|Generative AI|NLP|Mixture of experts|Pending||
+|Generative AI|LLMs|Architecture|Pending||
+|Generative AI|LLMs|Pretraining|Pending||
+|Generative AI|LLMs|Instruction tuning|Pending||
+|Generative AI|LLMs|SFT|Pending||
+|Generative AI|LLMs|RLHF|Pending||
+|Generative AI|LLMs|DPO|Pending||
+|Generative AI|LLMs|Context windows|Pending||
+|Generative AI|LLMs|Tokens|Pending||
+|Generative AI|LLMs|Temperature|Pending||
+|Generative AI|LLMs|Top-k and top-p|Pending||
+|Generative AI|LLMs|Sampling|Pending||
+|Generative AI|LLMs|Hallucinations|Pending||
+|Generative AI|LLMs|Reasoning models|Pending||
+|Generative AI|LLMs|Structured outputs|Pending||
+|Generative AI|LLMs|Function calling|Pending||
+|Generative AI|LLMs|Multimodal models|Pending||
+|Generative AI|LLMs|Selection and evaluation|Pending||
+|Generative AI|Prompting|Zero shot|Pending||
+|Generative AI|Prompting|Few shot|Pending||
+|Generative AI|Prompting|Role prompting|Pending||
+|Generative AI|Prompting|Task decomposition|Pending||
+|Generative AI|Prompting|Templates|Pending||
+|Generative AI|Prompting|Context engineering|Pending||
+|Generative AI|Prompting|Chaining|Pending||
+|Generative AI|Prompting|Structured output|Pending||
+|Generative AI|Prompting|Evaluation|Pending||
+|Generative AI|Prompting|Versioning|Pending||
+|Generative AI|Prompting|Defensive prompt injection mitigation|Pending||
+|Generative AI|Vector search|Embedding models|Pending||
+|Generative AI|Vector search|Semantic search|Pending||
+|Generative AI|Vector search|Vector representation|Pending||
+|Generative AI|Vector search|Similarity metrics|Pending||
+|Generative AI|Vector search|Nearest neighbors|Pending||
+|Generative AI|Vector search|Approximate neighbors|Pending||
+|Generative AI|Vector search|HNSW|Pending||
+|Generative AI|Vector search|IVF|Pending||
+|Generative AI|Vector search|FAISS|Pending||
+|Generative AI|Vector search|Chroma|Pending||
+|Generative AI|Vector search|Qdrant|Pending||
+|Generative AI|Vector search|Pinecone|Pending||
+|Generative AI|Vector search|Weaviate|Pending||
+|Generative AI|Vector search|pgvector|Pending||
+|Generative AI|Vector search|Hybrid search|Pending||
+|Generative AI|Vector search|Metadata filters|Pending||
+|Generative AI|Vector search|Reranking|Pending||
+|Generative AI|RAG|Architecture|Pending||
+|Generative AI|RAG|Loading|Pending||
+|Generative AI|RAG|Cleaning|Pending||
+|Generative AI|RAG|Chunking|Pending||
+|Generative AI|RAG|Embedding|Pending||
+|Generative AI|RAG|Storage|Pending||
+|Generative AI|RAG|Retrieval|Pending||
+|Generative AI|RAG|Context construction|Pending||
+|Generative AI|RAG|Answer generation|Pending||
+|Generative AI|RAG|Citations|Pending||
+|Generative AI|RAG|Query transformation|Pending||
+|Generative AI|RAG|Multi-query|Pending||
+|Generative AI|RAG|Hybrid|Pending||
+|Generative AI|RAG|Advanced RAG|Pending||
+|Generative AI|RAG|Graph RAG|Pending||
+|Generative AI|RAG|Multimodal RAG|Pending||
+|Generative AI|RAG|Agentic RAG|Pending||
+|Generative AI|RAG|Corrective RAG|Pending||
+|Generative AI|RAG|Evaluation|Pending||
+|Generative AI|RAG|RAGAS|Pending||
+|Generative AI|RAG|Production|Pending||
+|Generative AI|Optimization|Full tuning|Pending||
+|Generative AI|Optimization|PEFT|Pending||
+|Generative AI|Optimization|LoRA|Pending||
+|Generative AI|Optimization|QLoRA|Pending||
+|Generative AI|Optimization|Quantization|Pending||
+|Generative AI|Optimization|Distillation|Pending||
+|Generative AI|Optimization|Pruning|Pending||
+|Generative AI|Optimization|KV cache|Pending||
+|Generative AI|Optimization|Continuous batching|Pending||
+|Generative AI|Optimization|Inference|Pending||
+|Generative AI|Optimization|vLLM|Pending||
+|Generative AI|Optimization|Local deployment|Pending||
+|Generative AI|Optimization|Ollama|Pending||
+|Generative AI|Production|APIs|Pending||
+|Generative AI|Production|Streaming|Pending||
+|Generative AI|Production|Structured outputs|Pending||
+|Generative AI|Production|Routing|Pending||
+|Generative AI|Production|Fallbacks|Pending||
+|Generative AI|Production|Semantic caching|Pending||
+|Generative AI|Production|Rate limits|Pending||
+|Generative AI|Production|Tokens|Pending||
+|Generative AI|Production|Cost|Pending||
+|Generative AI|Production|Evaluation|Pending||
+|Generative AI|Production|Observability|Pending||
+|Generative AI|Production|Guardrails|Pending||
+|Generative AI|Production|Privacy|Pending||
+|Generative AI|Production|Responsible AI|Pending||
+|Generative AI|Production|Deployment|Pending||
+|Generative AI|Production|Docker|Pending||
+|Generative AI|Production|FastAPI|Pending||
+|Generative AI|Production|LLMOps|Pending||
+|Generative AI|Projects|Chatbot|Pending||
+|Generative AI|Projects|PDF Q&A|Pending||
+|Generative AI|Projects|Knowledge base|Pending||
+|Generative AI|Projects|Semantic search|Pending||
+|Generative AI|Projects|Research papers|Pending||
+|Generative AI|Projects|Resume analyzer|Pending||
+|Generative AI|Projects|Coding assistant|Pending||
+|Generative AI|Projects|Multimodal documents|Pending||
+|Generative AI|Projects|Production RAG|Pending||
+|Generative AI|Projects|Fine-tuned assistant|Pending||
+|Agentic AI|Foundations|Agents|Pending||
+|Agentic AI|Foundations|LLMs versus agents|Pending||
+|Agentic AI|Foundations|Generative versus agentic|Pending||
+|Agentic AI|Foundations|Workflows|Pending||
+|Agentic AI|Foundations|Autonomy|Pending||
+|Agentic AI|Foundations|Architecture|Pending||
+|Agentic AI|Foundations|Perception|Pending||
+|Agentic AI|Foundations|Planning|Pending||
+|Agentic AI|Foundations|Decision making|Pending||
+|Agentic AI|Foundations|Action|Pending||
+|Agentic AI|Foundations|Observation|Pending||
+|Agentic AI|Foundations|Feedback|Pending||
+|Agentic AI|Foundations|Execution loop|Pending||
+|Agentic AI|Tools|Function calling|Pending||
+|Agentic AI|Tools|Tool definitions|Pending||
+|Agentic AI|Tools|JSON Schema|Pending||
+|Agentic AI|Tools|Selection|Pending||
+|Agentic AI|Tools|Execution|Pending||
+|Agentic AI|Tools|Parallel calls|Implemented|parallel-tools|
+|Agentic AI|Tools|Sequential calls|Pending||
+|Agentic AI|Tools|Errors|Pending||
+|Agentic AI|Tools|Retries|Pending||
+|Agentic AI|Tools|Timeouts|Pending||
+|Agentic AI|Tools|Permissions|Pending||
+|Agentic AI|Tools|Human approval|Pending||
+|Agentic AI|Tools|Sandboxing|Pending||
+|Agentic AI|Patterns|ReAct|Pending||
+|Agentic AI|Patterns|Plan and execute|Pending||
+|Agentic AI|Patterns|Reflection|Pending||
+|Agentic AI|Patterns|Self-correction|Pending||
+|Agentic AI|Patterns|Routing|Pending||
+|Agentic AI|Patterns|Prompt chaining|Pending||
+|Agentic AI|Patterns|Parallelization|Pending||
+|Agentic AI|Patterns|Orchestrator-worker|Pending||
+|Agentic AI|Patterns|Evaluator-optimizer|Pending||
+|Agentic AI|Patterns|Supervisor|Pending||
+|Agentic AI|Patterns|Hierarchy|Pending||
+|Agentic AI|Patterns|Collaboration|Pending||
+|Agentic AI|Patterns|Human in the loop|Pending||
+|Agentic AI|Patterns|Agentic RAG|Pending||
+|Agentic AI|Memory|Short term|Pending||
+|Agentic AI|Memory|Long term|Pending||
+|Agentic AI|Memory|Working|Pending||
+|Agentic AI|Memory|Episodic|Pending||
+|Agentic AI|Memory|Semantic|Pending||
+|Agentic AI|Memory|Procedural|Pending||
+|Agentic AI|Memory|History|Pending||
+|Agentic AI|Memory|Summarization|Pending||
+|Agentic AI|Memory|Vector memory|Pending||
+|Agentic AI|Memory|State management|Pending||
+|Agentic AI|Memory|Persistence|Pending||
+|Agentic AI|Memory|Context engineering|Pending||
+|Agentic AI|Memory|Retrieval|Pending||
+|Agentic AI|Frameworks|LangChain|Pending||
+|Agentic AI|Frameworks|LangGraph|Pending||
+|Agentic AI|Frameworks|OpenAI Agents SDK|Pending||
+|Agentic AI|Frameworks|CrewAI|Pending||
+|Agentic AI|Frameworks|AutoGen|Pending||
+|Agentic AI|Frameworks|Google ADK|Pending||
+|Agentic AI|Frameworks|PydanticAI|Pending||
+|Agentic AI|Frameworks|LlamaIndex|Pending||
+|Agentic AI|LangGraph|State|Pending||
+|Agentic AI|LangGraph|Nodes|Pending||
+|Agentic AI|LangGraph|Edges|Pending||
+|Agentic AI|LangGraph|Conditional edges|Pending||
+|Agentic AI|LangGraph|StateGraph|Pending||
+|Agentic AI|LangGraph|Reducers|Pending||
+|Agentic AI|LangGraph|Cycles|Pending||
+|Agentic AI|LangGraph|Tool nodes|Pending||
+|Agentic AI|LangGraph|Checkpoints, approval and safe resumption|Implemented|checkpoint|
+|Agentic AI|LangGraph|Persistence|Pending||
+|Agentic AI|LangGraph|Interrupts|Pending||
+|Agentic AI|LangGraph|Human approval|Pending||
+|Agentic AI|LangGraph|Subgraphs|Pending||
+|Agentic AI|LangGraph|Streaming|Pending||
+|Agentic AI|LangGraph|Durable execution|Pending||
+|Agentic AI|LangGraph|Multi-agent workflows|Pending||
+|Agentic AI|MCP|Fundamentals|Pending||
+|Agentic AI|MCP|Motivation|Pending||
+|Agentic AI|MCP|Architecture|Pending||
+|Agentic AI|MCP|Hosts|Pending||
+|Agentic AI|MCP|Clients|Pending||
+|Agentic AI|MCP|Servers|Pending||
+|Agentic AI|MCP|Tools|Pending||
+|Agentic AI|MCP|Resources|Pending||
+|Agentic AI|MCP|Prompts|Pending||
+|Agentic AI|MCP|Transports|Pending||
+|Agentic AI|MCP|STDIO|Pending||
+|Agentic AI|MCP|Streamable HTTP|Pending||
+|Agentic AI|MCP|Authentication|Pending||
+|Agentic AI|MCP|Authorization|Pending||
+|Agentic AI|MCP|Server implementation|Pending||
+|Agentic AI|MCP|Client implementation|Pending||
+|Agentic AI|MCP|Connecting agents|Pending||
+|Agentic AI|MCP|Security|Pending||
+|Agentic AI|MCP|Production|Pending||
+|Agentic AI|Multi-agent|Communication|Pending||
+|Agentic AI|Multi-agent|Delegation|Pending||
+|Agentic AI|Multi-agent|Distribution|Pending||
+|Agentic AI|Multi-agent|Shared state|Pending||
+|Agentic AI|Multi-agent|Shared memory|Pending||
+|Agentic AI|Multi-agent|Coordination|Pending||
+|Agentic AI|Multi-agent|Supervisors|Pending||
+|Agentic AI|Multi-agent|Workers|Pending||
+|Agentic AI|Multi-agent|Research|Pending||
+|Agentic AI|Multi-agent|Planning|Pending||
+|Agentic AI|Multi-agent|Evaluation|Pending||
+|Agentic AI|Multi-agent|Conflict resolution|Pending||
+|Agentic AI|Multi-agent|A2A|Pending||
+|Agentic AI|Multi-agent|Evaluation across agents|Pending||
+|Agentic AI|Production|Reliability|Pending||
+|Agentic AI|Production|Determinism|Pending||
+|Agentic AI|Production|Guardrails|Pending||
+|Agentic AI|Production|Permission boundaries|Pending||
+|Agentic AI|Production|Approval gates|Pending||
+|Agentic AI|Production|Defensive prompt injection mitigation|Pending||
+|Agentic AI|Production|Evaluation|Pending||
+|Agentic AI|Production|Tool call evaluation|Pending||
+|Agentic AI|Production|Tracing|Pending||
+|Agentic AI|Production|LangSmith|Pending||
+|Agentic AI|Production|OpenTelemetry|Pending||
+|Agentic AI|Production|Cost|Pending||
+|Agentic AI|Production|Iteration limits|Pending||
+|Agentic AI|Production|Loop prevention|Pending||
+|Agentic AI|Production|Failure recovery|Pending||
+|Agentic AI|Production|Durable execution|Pending||
+|Agentic AI|Production|Idempotency|Pending||
+|Agentic AI|Production|Deployment and scaling|Pending||
+|Agentic AI|Projects|Personal productivity|Pending||
+|Agentic AI|Projects|Research assistant|Pending||
+|Agentic AI|Projects|Multi-agent research|Pending||
+|Agentic AI|Projects|Study planner|Pending||
+|Agentic AI|Projects|Customer support|Pending||
+|Agentic AI|Projects|Calendar assistant|Pending||
+|Agentic AI|Projects|Document processing|Pending||
+|Agentic AI|Projects|Read-only SQL|Pending||
+|Agentic AI|Projects|Code review|Pending||
+|Agentic AI|Projects|Agentic RAG|Pending||
+|Agentic AI|Projects|MCP assistant|Pending||
+|Agentic AI|Projects|Software development workflow|Pending||
+|Agentic AI|Projects|Agent platform|Pending||

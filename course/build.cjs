@@ -1,0 +1,151 @@
+// Compile trusted, repository-authored Markdown. No runtime network or parser.
+const fs = require("node:fs"),
+  path = require("node:path"),
+  assert = require("node:assert/strict");
+const { Marked } = require("marked"),
+  hl = require("highlight.js"),
+  katex = require("katex");
+const root = path.join(__dirname, "..");
+const track = {
+  book: "CS core",
+  system: "High-level design",
+  lld: "Low-level design",
+  ai: "AI",
+};
+async function build() {
+  const viz = await require("@viz-js/viz").instance();
+  const chapters = [];
+  for (const file of fs.readdirSync(path.join(__dirname, "chapters")).sort()) {
+    if (!file.endsWith(".md")) continue;
+    const [header, ...rest] = fs
+      .readFileSync(path.join(__dirname, "chapters", file), "utf8")
+      .split(/\r?\n/);
+    const c = JSON.parse(header),
+      md = rest.join("\n");
+    assert(
+      /^[a-z0-9-]+$/.test(c.id) && !chapters.some((x) => x.id === c.id),
+      file,
+    );
+    assert(
+      track[c.p] &&
+        c.g &&
+        c.title &&
+        c.tags?.length &&
+        c.prerequisites &&
+        c.related,
+      file,
+    );
+    assert(
+      ["Beginner", "Intermediate", "Advanced"].includes(c.level) &&
+        /^\d{4}-\d\d-\d\d$/.test(c.date),
+      file,
+    );
+    assert(
+      Object.keys(c.sources).length &&
+        Object.values(c.sources).every(
+          (url) => new URL(url).protocol === "https:",
+        ),
+      file,
+    );
+    assert.equal((md.match(/^```/gm) || []).length % 2, 0, file);
+    assert(/^[\p{L}0-9 ,·-]+$/u.test(c.title), file);
+    assert(md.trim().startsWith("## "), file);
+    c.sections = [];
+    const parser = new Marked({
+      renderer: {
+        html() {
+          throw Error("Raw HTML: " + file);
+        },
+        link() {
+          throw Error("Use sources or related IDs: " + file);
+        },
+        image() {
+          throw Error("Use a local figure: " + file);
+        },
+        code({ text, lang }) {
+          if (lang === "dot") {
+            const svg = viz.renderString(
+              'digraph { graph [bgcolor="transparent",pad="0.2",ranksep=0.36]; node [shape=box,style="filled,rounded",color="#7765be",fillcolor="#f1efff",fontname="Arial",fontcolor="#242244",fontsize=14,margin="0.15,0.09"]; edge [color="#867abb",fontname="Arial",fontsize=12,arrowsize=0.7]; ' +
+                text +
+                " }",
+              { format: "svg" },
+            );
+            return (
+              '<figure><img alt="' +
+              c.title +
+              '" src="data:image/svg+xml;base64,' +
+              Buffer.from(svg).toString("base64") +
+              '"></figure>'
+            );
+          }
+          if (lang === "math")
+            return katex.renderToString(text, {
+              output: "mathml",
+              displayMode: true,
+              throwOnError: true,
+            });
+          assert(hl.getLanguage(lang), file + ": " + lang);
+          return (
+            '<pre data-lang="' +
+            lang +
+            '"><code>' +
+            hl.highlight(text, { language: lang }).value +
+            "</code></pre>"
+          );
+        },
+      },
+    });
+    for (const part of md.trim().split(/^## /m).slice(1)) {
+      const [name, ...lines] = part.trim().split("\n");
+      assert(
+        lines.join("").trim() && !c.sections.some((s) => s.name === name),
+        file,
+      );
+      c.sections.push({ name, html: parser.parse(lines.join("\n")) });
+    }
+    for (const key of [
+      "Worked example",
+      "Implementation",
+      "Interview questions",
+      "Revision",
+    ])
+      assert(
+        c.sections.some((s) => s.name === key),
+        file + " missing " + key,
+      );
+    c.minutes = Math.max(1, Math.ceil(md.trim().split(/\s+/).length / 180));
+    chapters.push(c);
+  }
+  for (const c of chapters)
+    for (const id of [...c.related, ...(c.requires || [])])
+      assert(
+        chapters.some((x) => x.id === id && x !== c),
+        c.id + " -> " + id,
+      );
+  require("./inventory.cjs")(chapters);
+  fs.writeFileSync(
+    path.join(root, "app/src/main/assets/chapters.js"),
+    "const chapters = " + JSON.stringify(chapters) + ";\n",
+  );
+  fs.writeFileSync(
+    path.join(root, "SOURCES.md"),
+    "# Reading sources\n\n" +
+      chapters
+        .map(
+          (c) =>
+            "## " +
+            c.title +
+            "\n\n" +
+            Object.entries(c.sources)
+              .map(([name, url]) => "- [" + name + "](" + url + ")")
+              .join("\n"),
+        )
+        .join("\n\n") +
+      "\n\nHistorical links are recorded separately in Reading-map.csv and README.md. They have not all been rechecked.\n",
+  );
+  console.log(chapters.length, "new chapters");
+}
+build().catch((err) => {
+  console.error(err);
+  process.exitCode = 1;
+});
