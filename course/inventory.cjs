@@ -25,6 +25,7 @@ module.exports = (chapters) => {
       seen.add(key);
       if (c) {
         c.module = module;
+        c.order = rows.length;
         assert(!rows.some((row) => row.id === c.id), title);
       }
       curriculum += "- " + title + "\n";
@@ -36,6 +37,7 @@ module.exports = (chapters) => {
     chapters.length,
     "Every chapter needs a matching curriculum entry",
   );
+  chapters.sort((a,b) => a.order - b.order);
   const progress =
     "# Chapter progress\n\n" +
     chapters.length +

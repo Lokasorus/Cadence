@@ -13,7 +13,11 @@ for file in sorted(Path('course/chapters').glob('*.md')):
         root = Path(folder)
         for language,src in blocks:
             if language in ('text','math','dot') or src.startswith('// Fragment'): continue
-            if language=='sql':
+            if language=='sql' and src.startswith('-- PostgreSQL'):
+                out=subprocess.check_output(
+                    ['node','course/check-postgres.cjs'],input=src,text=True,timeout=60
+                ).strip()
+            elif language=='sql':
                 db=sqlite3.connect(':memory:')
                 setup,query=src.strip().rsplit(';\n',1)
                 db.executescript(setup)

@@ -1,6 +1,6 @@
 # Chapter progress
 
-45 implemented out of 679. 634 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
+75 implemented out of 679. 604 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
 
 |Subject|Module|Topic|Status|Article ID|
 |---|---|---|---|---|
@@ -39,37 +39,37 @@
 |CS core|Operating systems|File systems|Implemented|filesystem|
 |CS core|Operating systems|Disk scheduling|Implemented|disk|
 |CS core|Operating systems|Linux|Implemented|linux|
-|CS core|DBMS|DBMS and RDBMS|Pending||
-|CS core|DBMS|Architecture and data models|Pending||
-|CS core|DBMS|ER models|Pending||
-|CS core|DBMS|Keys|Pending||
-|CS core|DBMS|Constraints|Pending||
-|CS core|DBMS|Relational algebra|Pending||
-|CS core|DBMS|Functional dependencies|Pending||
-|CS core|DBMS|Attribute closure|Pending||
-|CS core|DBMS|Normalization|Pending||
-|CS core|DBMS|1NF to 3NF|Pending||
-|CS core|DBMS|BCNF|Pending||
-|CS core|DBMS|4NF and 5NF|Pending||
-|CS core|DBMS|Denormalization|Pending||
-|CS core|DBMS|SQL fundamentals|Pending||
-|CS core|DBMS|Joins|Pending||
-|CS core|DBMS|Subqueries|Pending||
-|CS core|DBMS|Correlated subqueries|Pending||
-|CS core|DBMS|Aggregates|Pending||
+|CS core|DBMS|DBMS and RDBMS|Implemented|dbms|
+|CS core|DBMS|Architecture and data models|Implemented|models|
+|CS core|DBMS|ER models|Implemented|er|
+|CS core|DBMS|Keys|Implemented|keys|
+|CS core|DBMS|Constraints|Implemented|constraints|
+|CS core|DBMS|Relational algebra|Implemented|relational|
+|CS core|DBMS|Functional dependencies|Implemented|fd|
+|CS core|DBMS|Attribute closure|Implemented|closure|
+|CS core|DBMS|Normalization|Implemented|normalization|
+|CS core|DBMS|1NF to 3NF|Implemented|forms|
+|CS core|DBMS|BCNF|Implemented|bcnf|
+|CS core|DBMS|4NF and 5NF|Implemented|higher-forms|
+|CS core|DBMS|Denormalization|Implemented|denorm|
+|CS core|DBMS|SQL fundamentals|Implemented|sql-basics|
+|CS core|DBMS|Joins|Implemented|joins|
+|CS core|DBMS|Subqueries|Implemented|subquery|
+|CS core|DBMS|Correlated subqueries|Implemented|correlated|
+|CS core|DBMS|Aggregates|Implemented|aggregates|
 |CS core|DBMS|Window functions and tied scores|Implemented|rank|
-|CS core|DBMS|CTEs|Pending||
-|CS core|DBMS|Views|Pending||
-|CS core|DBMS|Stored procedures|Pending||
-|CS core|DBMS|Triggers|Pending||
-|CS core|DBMS|Indexes|Pending||
-|CS core|DBMS|Transactions and ACID|Pending||
-|CS core|DBMS|Concurrency control|Pending||
-|CS core|DBMS|Serializability|Pending||
-|CS core|DBMS|Locking|Pending||
-|CS core|DBMS|Recovery|Pending||
-|CS core|DBMS|Query optimization|Pending||
-|CS core|DBMS|NoSQL|Pending||
+|CS core|DBMS|CTEs|Implemented|ctes|
+|CS core|DBMS|Views|Implemented|views|
+|CS core|DBMS|Stored procedures|Implemented|procedures|
+|CS core|DBMS|Triggers|Implemented|triggers|
+|CS core|DBMS|Indexes|Implemented|indexes|
+|CS core|DBMS|Transactions and ACID|Implemented|acid|
+|CS core|DBMS|Concurrency control|Implemented|concurrency|
+|CS core|DBMS|Serializability|Implemented|serial|
+|CS core|DBMS|Locking|Implemented|locking|
+|CS core|DBMS|Recovery|Implemented|recovery|
+|CS core|DBMS|Query optimization|Implemented|query-plan|
+|CS core|DBMS|NoSQL|Implemented|nosql|
 |CS core|Networks|Network fundamentals|Pending||
 |CS core|Networks|Topologies|Pending||
 |CS core|Networks|OSI|Pending||
