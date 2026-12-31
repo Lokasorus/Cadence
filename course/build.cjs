@@ -48,7 +48,7 @@ async function build() {
       file,
     );
     assert.equal((md.match(/^```/gm) || []).length % 2, 0, file);
-    assert(/^[\p{L}0-9 ,·-]+$/u.test(c.title), file);
+    assert(/^[\p{L}0-9 ,·'/?+-]+$/u.test(c.title), file);
     assert(md.trim().startsWith("## "), file);
     c.sections = [];
     const parser = new Marked({

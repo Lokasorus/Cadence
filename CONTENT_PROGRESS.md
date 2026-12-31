@@ -1,44 +1,44 @@
 # Chapter progress
 
-11 implemented out of 679. 668 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
+45 implemented out of 679. 634 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
 
 |Subject|Module|Topic|Status|Article ID|
 |---|---|---|---|---|
-|CS core|Operating systems|OS roles and types|Pending||
-|CS core|Operating systems|Kernel and system calls|Pending||
-|CS core|Operating systems|User mode and kernel mode|Pending||
-|CS core|Operating systems|Processes and threads|Pending||
-|CS core|Operating systems|Process control block|Pending||
-|CS core|Operating systems|Process states and context switches|Pending||
-|CS core|Operating systems|CPU scheduling|Pending||
-|CS core|Operating systems|FCFS|Pending||
-|CS core|Operating systems|SJF and SRTF|Pending||
+|CS core|Operating systems|OS roles and types|Implemented|os-roles|
+|CS core|Operating systems|Kernel and system calls|Implemented|kernel|
+|CS core|Operating systems|User mode and kernel mode|Implemented|privilege|
+|CS core|Operating systems|Processes and threads|Implemented|workers|
+|CS core|Operating systems|Process control block|Implemented|pcb|
+|CS core|Operating systems|Process states and context switches|Implemented|switching|
+|CS core|Operating systems|CPU scheduling|Implemented|scheduler|
+|CS core|Operating systems|FCFS|Implemented|fcfs|
+|CS core|Operating systems|SJF and SRTF|Implemented|shortest|
 |CS core|Operating systems|Round robin and preemption|Implemented|round-robin|
-|CS core|Operating systems|Priority scheduling|Pending||
-|CS core|Operating systems|Multilevel queue|Pending||
-|CS core|Operating systems|Multilevel feedback queue|Pending||
-|CS core|Operating systems|Interprocess communication|Pending||
-|CS core|Operating systems|Races and critical sections|Pending||
-|CS core|Operating systems|Mutexes|Pending||
-|CS core|Operating systems|Semaphores|Pending||
-|CS core|Operating systems|Monitors|Pending||
-|CS core|Operating systems|Producer-consumer|Pending||
-|CS core|Operating systems|Readers-writers|Pending||
-|CS core|Operating systems|Dining philosophers|Pending||
-|CS core|Operating systems|Deadlocks|Pending||
-|CS core|Operating systems|Banker's algorithm|Pending||
-|CS core|Operating systems|Starvation and aging|Pending||
-|CS core|Operating systems|Memory management|Pending||
-|CS core|Operating systems|Paging|Pending||
-|CS core|Operating systems|Segmentation|Pending||
-|CS core|Operating systems|Virtual memory|Pending||
-|CS core|Operating systems|Demand paging|Pending||
-|CS core|Operating systems|Page replacement|Pending||
-|CS core|Operating systems|Thrashing|Pending||
-|CS core|Operating systems|TLB|Pending||
-|CS core|Operating systems|File systems|Pending||
-|CS core|Operating systems|Disk scheduling|Pending||
-|CS core|Operating systems|Linux|Pending||
+|CS core|Operating systems|Priority scheduling|Implemented|priority|
+|CS core|Operating systems|Multilevel queue|Implemented|multiqueue|
+|CS core|Operating systems|Multilevel feedback queue|Implemented|feedback|
+|CS core|Operating systems|Interprocess communication|Implemented|ipc|
+|CS core|Operating systems|Races and critical sections|Implemented|races|
+|CS core|Operating systems|Mutexes|Implemented|mutex|
+|CS core|Operating systems|Semaphores|Implemented|semaphores|
+|CS core|Operating systems|Monitors|Implemented|monitor|
+|CS core|Operating systems|Producer-consumer|Implemented|producer|
+|CS core|Operating systems|Readers-writers|Implemented|rw|
+|CS core|Operating systems|Dining philosophers|Implemented|philosophers|
+|CS core|Operating systems|Deadlocks|Implemented|deadlock|
+|CS core|Operating systems|Banker's algorithm|Implemented|banker|
+|CS core|Operating systems|Starvation and aging|Implemented|aging|
+|CS core|Operating systems|Memory management|Implemented|allocation|
+|CS core|Operating systems|Paging|Implemented|paging|
+|CS core|Operating systems|Segmentation|Implemented|segments|
+|CS core|Operating systems|Virtual memory|Implemented|virtual|
+|CS core|Operating systems|Demand paging|Implemented|demand|
+|CS core|Operating systems|Page replacement|Implemented|replacement|
+|CS core|Operating systems|Thrashing|Implemented|thrash|
+|CS core|Operating systems|TLB|Implemented|tlb|
+|CS core|Operating systems|File systems|Implemented|filesystem|
+|CS core|Operating systems|Disk scheduling|Implemented|disk|
+|CS core|Operating systems|Linux|Implemented|linux|
 |CS core|DBMS|DBMS and RDBMS|Pending||
 |CS core|DBMS|Architecture and data models|Pending||
 |CS core|DBMS|ER models|Pending||
