@@ -1,5 +1,8 @@
 # Changelog
 
+## UML
+- Added eight library lending chapters with C++17 examples and diagrams. They cover type and instance relationships, checkout and retry order, renewal goals, parallel returns, state transitions, components and time-based multiplicity checks.
+
 ## Low-level design principles
 - Added course/handoff.py to verify and package matching source, handoff, preview and file hashes.
 - Added all 15 Principles articles. Each SOLID chapter includes both C++17 and Java 17 versions with shared expected output. The remaining ten include C++17 examples.

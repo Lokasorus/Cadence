@@ -1,5 +1,9 @@
 # Study preview validation
 
+## UML checkpoint
+
+All 187 executable examples across 180 articles matched their expected results. Chrome opened 534 readings including the archive. All eight UML diagrams were visually inspected at 330 pixels wide and the class diagram spacing was corrected. Android build verification below applies to the preceding release.
+
 ## Low-level design principles checkpoint
 
 The build contains 172 of 679 planned chapters, with all 131 CS core topics, 35 low-level design topics and two each in high-level design, generative AI and agentic AI. The reader also retains 354 archive readings. They comprise 307 historical lessons, 31 quick notes, five design cases and eleven interview readings. No archive item counts toward the rewrite.

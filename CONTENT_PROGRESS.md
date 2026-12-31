@@ -1,6 +1,6 @@
 # Chapter progress
 
-172 implemented out of 679. 507 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
+180 implemented out of 679. 499 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
 
 |Subject|Module|Topic|Status|Article ID|
 |---|---|---|---|---|
@@ -168,14 +168,14 @@
 |Low-level design|Principles|Law of Demeter|Implemented|demeter|
 |Low-level design|Principles|Code smells|Implemented|smells|
 |Low-level design|Principles|Refactoring|Implemented|refactoring|
-|Low-level design|UML|Class|Pending||
-|Low-level design|UML|Object|Pending||
-|Low-level design|UML|Sequence|Pending||
-|Low-level design|UML|Use case|Pending||
-|Low-level design|UML|Activity|Pending||
-|Low-level design|UML|State|Pending||
-|Low-level design|UML|Component|Pending||
-|Low-level design|UML|Relations and multiplicity|Pending||
+|Low-level design|UML|Class|Implemented|uml-class|
+|Low-level design|UML|Object|Implemented|uml-object|
+|Low-level design|UML|Sequence|Implemented|uml-sequence|
+|Low-level design|UML|Use case|Implemented|uml-use-case|
+|Low-level design|UML|Activity|Implemented|uml-activity|
+|Low-level design|UML|State|Implemented|uml-state|
+|Low-level design|UML|Component|Implemented|uml-component|
+|Low-level design|UML|Relations and multiplicity|Implemented|uml-multiplicity|
 |Low-level design|Design patterns|Singleton|Pending||
 |Low-level design|Design patterns|Factory Method|Pending||
 |Low-level design|Design patterns|Abstract Factory|Pending||

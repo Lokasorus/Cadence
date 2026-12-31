@@ -951,6 +951,55 @@
 - [Refactoring](https://refactoring.com/)
 - [Extract Method](https://refactoring.guru/extract-method)
 
+## Class
+
+- [LLD lecture 4 · repository notes](https://github.com/adityatandon15/Low-Level-Design-Course/blob/e9128270e1669ca45f4fe1c3b73fe46db92110fb/Lecture%2004/notes.pdf)
+- [Coder Army · LLD lecture 4](https://www.youtube.com/watch?v=nPJyyO9pb5s)
+- [About the Unified Modeling Language Specification Version 2.5.1](https://www.omg.org/spec/UML/2.5.1/)
+- [Unified Modeling Language (UML) Diagrams - GeeksforGeeks](https://www.geeksforgeeks.org/system-design/unified-modeling-language-uml-introduction/)
+
+## Object
+
+- [About the Unified Modeling Language Specification Version 2.5.1](https://www.omg.org/spec/UML/2.5.1/)
+- [Unified Modeling Language (UML) Diagrams - GeeksforGeeks](https://www.geeksforgeeks.org/system-design/unified-modeling-language-uml-introduction/)
+- [LLD lecture 4 · repository notes](https://github.com/adityatandon15/Low-Level-Design-Course/blob/e9128270e1669ca45f4fe1c3b73fe46db92110fb/Lecture%2004/notes.pdf)
+
+## Sequence
+
+- [LLD lecture 4 · repository notes](https://github.com/adityatandon15/Low-Level-Design-Course/blob/e9128270e1669ca45f4fe1c3b73fe46db92110fb/Lecture%2004/notes.pdf)
+- [Coder Army · LLD lecture 4](https://www.youtube.com/watch?v=nPJyyO9pb5s)
+- [Unified Modeling Language (UML) Diagrams - GeeksforGeeks](https://www.geeksforgeeks.org/system-design/unified-modeling-language-uml-introduction/)
+- [About the Unified Modeling Language Specification Version 2.5.1](https://www.omg.org/spec/UML/2.5.1/)
+
+## Use case
+
+- [Use Case Diagram - Unified Modeling Language (UML) - GeeksforGeeks](https://www.geeksforgeeks.org/system-design/use-case-diagram/)
+- [About the Unified Modeling Language Specification Version 2.5.1](https://www.omg.org/spec/UML/2.5.1/)
+- [Unified Modeling Language (UML) Diagrams - GeeksforGeeks](https://www.geeksforgeeks.org/system-design/unified-modeling-language-uml-introduction/)
+
+## Activity
+
+- [About the Unified Modeling Language Specification Version 2.5.1](https://www.omg.org/spec/UML/2.5.1/)
+- [Unified Modeling Language (UML) Diagrams - GeeksforGeeks](https://www.geeksforgeeks.org/system-design/unified-modeling-language-uml-introduction/)
+
+## State
+
+- [About the Unified Modeling Language Specification Version 2.5.1](https://www.omg.org/spec/UML/2.5.1/)
+- [Unified Modeling Language (UML) Diagrams - GeeksforGeeks](https://www.geeksforgeeks.org/system-design/unified-modeling-language-uml-introduction/)
+
+## Component
+
+- [About the Unified Modeling Language Specification Version 2.5.1](https://www.omg.org/spec/UML/2.5.1/)
+- [Unified Modeling Language (UML) Diagrams - GeeksforGeeks](https://www.geeksforgeeks.org/system-design/unified-modeling-language-uml-introduction/)
+- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
+
+## Relations and multiplicity
+
+- [LLD lecture 4 · repository notes](https://github.com/adityatandon15/Low-Level-Design-Course/blob/e9128270e1669ca45f4fe1c3b73fe46db92110fb/Lecture%2004/notes.pdf)
+- [Coder Army · LLD lecture 4](https://www.youtube.com/watch?v=nPJyyO9pb5s)
+- [About the Unified Modeling Language Specification Version 2.5.1](https://www.omg.org/spec/UML/2.5.1/)
+- [Unified Modeling Language (UML) Diagrams - GeeksforGeeks](https://www.geeksforgeeks.org/system-design/unified-modeling-language-uml-introduction/)
+
 ## Strategy · choosing the next revision task
 
 - [Coder Army · Strategy](https://www.youtube.com/watch?v=PpKvPrl_gRg)
