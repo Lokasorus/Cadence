@@ -1,0 +1,11 @@
+{
+  "runtime": "npm",
+  "entry": "verify.mjs",
+  "files": {
+    "package.json": "json",
+    "label/package.json": "json",
+    "label/index.js": "javascript",
+    "package-lock.json": "json",
+    "verify.mjs": "javascript"
+  }
+}

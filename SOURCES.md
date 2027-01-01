@@ -4107,4 +4107,58 @@
 - [Storage quotas and eviction criteria - Web APIs | MDN](https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria)
 - [Using the Fetch API - Web APIs | MDN](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch)
 
+## Type inference and annotations
+
+- [TypeScript: Documentation - Everyday Types](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html)
+- [Modules: TypeScript | Node.js v26.15.1 Documentation](https://nodejs.org/api/typescript.html)
+
+## Unions and narrowing
+
+- [TypeScript: Documentation - Narrowing](https://www.typescriptlang.org/docs/handbook/2/narrowing.html)
+- [TypeScript: Documentation - Everyday Types](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html)
+
+## Interfaces and structural typing
+
+- [TypeScript: Documentation - Type Compatibility](https://www.typescriptlang.org/docs/handbook/type-compatibility.html)
+- [TypeScript: Documentation - Object Types](https://www.typescriptlang.org/docs/handbook/2/objects.html)
+- [TypeScript: Documentation - Everyday Types](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html)
+
+## Generic functions and constraints
+
+- [TypeScript: Documentation - Generics](https://www.typescriptlang.org/docs/handbook/2/generics.html)
+- [TypeScript: Documentation - Object Types](https://www.typescriptlang.org/docs/handbook/2/objects.html)
+
+## Discriminated unions for UI state
+
+- [TypeScript: Documentation - Narrowing](https://www.typescriptlang.org/docs/handbook/2/narrowing.html)
+- [TypeScript: Documentation - Everyday Types](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html)
+
+## Runtime validation of external data
+
+- [TypeScript: Documentation - TypeScript 3.0](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-0.html)
+- [TypeScript: Documentation - Narrowing](https://www.typescriptlang.org/docs/handbook/2/narrowing.html)
+- [TypeScript: Documentation - More on Functions](https://www.typescriptlang.org/docs/handbook/2/functions.html)
+
+## Strict compiler settings
+
+- [TypeScript: TSConfig Option: strict](https://www.typescriptlang.org/tsconfig/strict.html)
+- [TypeScript: TSConfig Option: noUncheckedIndexedAccess](https://www.typescriptlang.org/tsconfig/noUncheckedIndexedAccess.html)
+- [TypeScript: Documentation - Object Types](https://www.typescriptlang.org/docs/handbook/2/objects.html)
+
+## Package managers and lockfiles
+
+- [npm-ci | npm Docs](https://docs.npmjs.com/cli/v11/commands/npm-ci/)
+- [package-lock.json | npm Docs](https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json)
+
+## Vite builds and environment variables
+
+- [Env Variables and Modes | Vite](https://vite.dev/guide/env-and-mode)
+- [Building for Production | Vite](https://vite.dev/guide/build)
+
+## Build a typed API client
+
+- [TypeScript: Documentation - Generics](https://www.typescriptlang.org/docs/handbook/2/generics.html)
+- [TypeScript: Documentation - Narrowing](https://www.typescriptlang.org/docs/handbook/2/narrowing.html)
+- [Using the Fetch API - Web APIs | MDN](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch)
+
 Historical links are recorded separately in Reading-map.csv and README.md. They have not all been rechecked.

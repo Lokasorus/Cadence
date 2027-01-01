@@ -1,0 +1,6 @@
+{
+  "name":"study-build",
+  "private":true,
+  "type":"module",
+  "devDependencies":{"vite":"8.4.6"}
+}

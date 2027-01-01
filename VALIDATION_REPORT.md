@@ -4,6 +4,12 @@
 
 These checks supplement the original release below. The existing examples have not all been re-executed for each incremental change.
 
+### TypeScript and tooling · 719 of 979
+
+- Added ten lessons on TypeScript, reproducible dependencies, browser builds and a typed task client. TypeScript 7.1.2 and Node.js 26.7.0 checked and ran eight programs. npm 11.19 verified lockfile drift and Chrome loaded the Vite 8.4.6 build. Updated course/package.json and lock, tests/chapters.py, tests/projects.py and tests/browser_examples.py. Replaced a deprecated Vite option before the clean rerun. The API client uses six local response fixtures.
+- All ten passed `python tests/chapters.py --match "42??-mern-*.md"`. Inspected diagrams at 330 px. Ran `node course/build.cjs`, `node tests/locate.cjs`, `python tests/curriculum.py --partial` and `python tests/expansion.py`. Verified 42 module filters, search, note reload, copy, interview view, map and four reader widths with the simulated bridge.
+- Standard and study preview debug builds passed. Preview identity and v2 signature verified. Reader data 13,525,629 bytes, preview APK 6,828,577 bytes. Device and live sync remain untested.
+
 ### Browser programming · 709 of 979
 
 - Added ten browser programming lessons and a copyable offline catalogue with a service worker. Playwright and Chrome ran HTML against disposable files and Python 3.12 loopback servers. The tests cover CORS, reversed search completion, IndexedDB rollback, geometry and an offline reload of course/examples/mern-offline. Multi-file rendering and verification live in course/build.cjs, tests/browser_examples.py, tests/chapters.py and tests/projects.py.

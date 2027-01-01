@@ -1,0 +1,6 @@
+{
+  "name": "planner-lock-lab",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": { "study-label": "file:./label" }
+}

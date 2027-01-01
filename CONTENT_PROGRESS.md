@@ -1,6 +1,6 @@
 # Chapter progress
 
-709 implemented out of 979. 270 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
+719 implemented out of 979. 260 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
 
 |Subject|Module|Topic|Status|Article ID|
 |---|---|---|---|---|
@@ -713,16 +713,16 @@
 |MERN full stack|Browser programming|Rendering layout and paint|Implemented|mern-paint|
 |MERN full stack|Browser programming|Profiling web performance|Implemented|mern-profiling|
 |MERN full stack|Browser programming|Build a searchable offline catalogue|Implemented|mern-offline|
-|MERN full stack|TypeScript and tooling|Type inference and annotations|Pending||
-|MERN full stack|TypeScript and tooling|Unions and narrowing|Pending||
-|MERN full stack|TypeScript and tooling|Interfaces and structural typing|Pending||
-|MERN full stack|TypeScript and tooling|Generic functions and constraints|Pending||
-|MERN full stack|TypeScript and tooling|Discriminated unions for UI state|Pending||
-|MERN full stack|TypeScript and tooling|Runtime validation of external data|Pending||
-|MERN full stack|TypeScript and tooling|Strict compiler settings|Pending||
-|MERN full stack|TypeScript and tooling|Package managers and lockfiles|Pending||
-|MERN full stack|TypeScript and tooling|Vite builds and environment variables|Pending||
-|MERN full stack|TypeScript and tooling|Build a typed API client|Pending||
+|MERN full stack|TypeScript and tooling|Type inference and annotations|Implemented|mern-inference|
+|MERN full stack|TypeScript and tooling|Unions and narrowing|Implemented|mern-narrowing|
+|MERN full stack|TypeScript and tooling|Interfaces and structural typing|Implemented|mern-interfaces|
+|MERN full stack|TypeScript and tooling|Generic functions and constraints|Implemented|mern-generics|
+|MERN full stack|TypeScript and tooling|Discriminated unions for UI state|Implemented|mern-ui-states|
+|MERN full stack|TypeScript and tooling|Runtime validation of external data|Implemented|mern-validation|
+|MERN full stack|TypeScript and tooling|Strict compiler settings|Implemented|mern-strict|
+|MERN full stack|TypeScript and tooling|Package managers and lockfiles|Implemented|mern-lock|
+|MERN full stack|TypeScript and tooling|Vite builds and environment variables|Implemented|mern-vite|
+|MERN full stack|TypeScript and tooling|Build a typed API client|Implemented|mern-typed-client|
 |MERN full stack|React fundamentals|Components JSX and props|Pending||
 |MERN full stack|React fundamentals|Rendering lists and stable keys|Pending||
 |MERN full stack|React fundamentals|Events and state snapshots|Pending||

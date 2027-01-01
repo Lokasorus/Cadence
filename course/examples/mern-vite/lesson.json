@@ -1,0 +1,10 @@
+{
+  "runtime": "vite",
+  "entry": "build.mjs",
+  "files": {
+    "package.json": "json",
+    "index.html": "html",
+    "main.js": "javascript",
+    "build.mjs": "javascript"
+  }
+}

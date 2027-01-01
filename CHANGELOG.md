@@ -1,5 +1,8 @@
 # Changelog
 
+## MERN full stack · TypeScript and tooling
+- Added ten lessons on TypeScript, reproducible dependencies, browser builds and a typed task client.
+
 ## MERN full stack · Browser programming
 - Added ten browser programming lessons and a copyable offline catalogue with a service worker.
 

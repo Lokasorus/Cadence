@@ -70,8 +70,8 @@ for file in files:
                 path.write_text(src, encoding="utf8")
                 if language == "typescript":
                     run("node", "course/node_modules/typescript/bin/tsc", "--strict",
-                        "--noEmit", "--target", "es2023", "--module", "nodenext",
-                        "--skipLibCheck", str(path))
+                        "--noUncheckedIndexedAccess", "--exactOptionalPropertyTypes",
+                        "--noEmit", "--target", "es2023", "--module", "nodenext", str(path))
                 out = subprocess.check_output(["node",str(path)], cwd=root, text=True, timeout=60).strip()
             elif language=='cpp':
                 (root/'example.cpp').write_text(src, encoding="utf8")

@@ -50,7 +50,7 @@ def render(root, html, key):
     stack = ExitStack()
     try:
         url = path.as_uri()
-        if key in {"mern-fetch", "mern-cancel", "mern-origins", "mern-idb", "mern-offline"}:
+        if root.name == "dist" or key in {"mern-fetch", "mern-cancel", "mern-origins", "mern-idb", "mern-offline"}:
             port = stack.enter_context(serve(root))
             url = f"http://127.0.0.1:{port}/index.html"
             if key == "mern-origins":
