@@ -1,5 +1,8 @@
 # Changelog
 
+## MERN full stack · Node.js backend
+- Added ten Node.js backend lessons from module loading to a streaming CSV importer.
+
 ## MERN full stack · Advanced React
 - Added ten Advanced React projects through a searchable revision dashboard with one-step undo.
 

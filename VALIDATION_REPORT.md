@@ -4,6 +4,12 @@
 
 These checks supplement the original release below. The existing examples have not all been re-executed for each incremental change.
 
+### Node.js backend · 749 of 979
+
+- Added ten Node.js backend lessons from module loading to a streaming CSV importer. Node.js 26.7.0 ran local files, workers, loopback HTTP and controlled shutdown. csv-parse 7.0.3 handled quoted fields and partial chunks. Changed course dependencies and tests/projects.py. Verified read failures, concurrent file creation, transfer ownership and staged import rejection. The deadline test triggers shutdown directly without OS signals.
+- All ten passed `python tests/chapters.py --match "45??-mern-*.md"`. Inspected diagrams at 330 px. Ran `node course/build.cjs`, `node tests/locate.cjs`, `python tests/curriculum.py --partial` and `python tests/expansion.py`. Verified 45 module filters, search, note reload, copy, interview view, map and four reader widths with the simulated bridge.
+- Standard and study preview debug builds passed. Preview identity and v2 signature verified. Reader data 14,158,634 bytes, preview APK 6,985,033 bytes. Device and live sync remain untested.
+
 ### Advanced React · 739 of 979
 
 - Added ten Advanced React projects through a searchable revision dashboard with one-step undo. React Router 8.5.5 and TanStack Query 5.109.0 passed the tests in tests/react_examples.py. The build emitted dependency-level use client warnings for these browser bundles. Updated course dependencies. Reads and optimistic responses are simulated locally. Confirmed lazy chunk loading and corrected the four-file copy instruction before rebuilding both APKs.

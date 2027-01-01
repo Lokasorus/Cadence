@@ -22,7 +22,7 @@ def exercise(root, key):
         return render(root, (root / entry).read_text("utf8"), key)
     if manifest["runtime"] == "npm":
         return subprocess.check_output(["node", entry], cwd=root, text=True, timeout=45).strip()
-    if manifest["runtime"] in {"vite", "react"}:
+    if manifest["runtime"] in {"vite", "react", "node"}:
         # Stage under course so Node resolves the exact tools installed by npm ci.
         with tempfile.TemporaryDirectory(dir=Path("course").resolve()) as tmp:
             work = Path(tmp)
@@ -31,6 +31,8 @@ def exercise(root, key):
             for dep, version in (package.get("dependencies", {}) | package.get("devDependencies", {})).items():
                 info = work.parent / "node_modules" / dep / "package.json"
                 assert json.loads(info.read_text("utf8"))["version"] == version, dep
+            if manifest["runtime"] == "node":
+                return subprocess.check_output(["node", entry], cwd=work, text=True, timeout=60).strip()
             command = ["node", entry]
             if manifest["runtime"] == "react":
                 assert entry == "index.html"

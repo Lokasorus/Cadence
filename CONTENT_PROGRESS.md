@@ -1,6 +1,6 @@
 # Chapter progress
 
-739 implemented out of 979. 240 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
+749 implemented out of 979. 230 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
 
 |Subject|Module|Topic|Status|Article ID|
 |---|---|---|---|---|
@@ -743,16 +743,16 @@
 |MERN full stack|Advanced React|Code splitting and lazy loading|Implemented|mern-lazy|
 |MERN full stack|Advanced React|Profiling memoization and large lists|Implemented|mern-profile|
 |MERN full stack|Advanced React|Build a revision dashboard|Implemented|mern-dashboard|
-|MERN full stack|Node.js backend|Node runtime and module loading|Pending||
-|MERN full stack|Node.js backend|Event loop and worker pool|Pending||
-|MERN full stack|Node.js backend|Async error propagation|Pending||
-|MERN full stack|Node.js backend|Files and paths|Pending||
-|MERN full stack|Node.js backend|Buffers streams and backpressure|Pending||
-|MERN full stack|Node.js backend|HTTP server lifecycle|Pending||
-|MERN full stack|Node.js backend|Configuration and startup checks|Pending||
-|MERN full stack|Node.js backend|Worker threads for CPU work|Pending||
-|MERN full stack|Node.js backend|Graceful shutdown and cancellation|Pending||
-|MERN full stack|Node.js backend|Build a streaming CSV importer|Pending||
+|MERN full stack|Node.js backend|Node runtime and module loading|Implemented|mern-node-modules|
+|MERN full stack|Node.js backend|Event loop and worker pool|Implemented|mern-node-loop|
+|MERN full stack|Node.js backend|Async error propagation|Implemented|mern-node-errors|
+|MERN full stack|Node.js backend|Files and paths|Implemented|mern-paths|
+|MERN full stack|Node.js backend|Buffers streams and backpressure|Implemented|mern-streams|
+|MERN full stack|Node.js backend|HTTP server lifecycle|Implemented|mern-http-server|
+|MERN full stack|Node.js backend|Configuration and startup checks|Implemented|mern-startup|
+|MERN full stack|Node.js backend|Worker threads for CPU work|Implemented|mern-workers|
+|MERN full stack|Node.js backend|Graceful shutdown and cancellation|Implemented|mern-shutdown|
+|MERN full stack|Node.js backend|Build a streaming CSV importer|Implemented|mern-csv|
 |MERN full stack|Express and API design|Resources methods and status codes|Pending||
 |MERN full stack|Express and API design|Routes and middleware order|Pending||
 |MERN full stack|Express and API design|Request schemas and validation|Pending||

@@ -1,0 +1,11 @@
+{
+  "name": "mern-csv",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node main.mjs"
+  },
+  "dependencies": {
+    "csv-parse": "7.0.3"
+  }
+}

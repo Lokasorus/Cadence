@@ -4280,4 +4280,67 @@
 - [Rendering Lists – React](https://react.dev/learn/rendering-lists)
 - [<input> – React](https://react.dev/reference/react-dom/components/input)
 
+## Node runtime and module loading
+
+- [Modules: CommonJS modules | Node.js v26.15.1 Documentation](https://nodejs.org/api/modules.html)
+- [Modules: ECMAScript modules | Node.js v26.15.1 Documentation](https://nodejs.org/api/esm.html)
+- [Modules: `node:module` API | Node.js v26.15.1 Documentation](https://nodejs.org/api/module.html)
+
+## Event loop and worker pool
+
+- [Don't Block the Event Loop (or the Worker Pool) | Node.js Learn](https://nodejs.org/en/learn/asynchronous-work/dont-block-the-event-loop)
+- [The Node.js Event Loop | Node.js Learn](https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick)
+- [File system | Node.js v26.15.1 Documentation](https://nodejs.org/api/fs.html)
+- [Timers | Node.js v26.15.1 Documentation](https://nodejs.org/api/timers.html)
+
+## Async error propagation
+
+- [Errors | Node.js v26.15.1 Documentation](https://nodejs.org/api/errors.html)
+- [File system | Node.js v26.15.1 Documentation](https://nodejs.org/api/fs.html)
+- [Using promises - JavaScript | MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises)
+
+## Files and paths
+
+- [Path | Node.js v26.15.1 Documentation](https://nodejs.org/api/path.html)
+- [File system | Node.js v26.15.1 Documentation](https://nodejs.org/api/fs.html)
+- [URL | Node.js v26.15.1 Documentation](https://nodejs.org/api/url.html)
+
+## Buffers streams and backpressure
+
+- [Buffer | Node.js v26.15.1 Documentation](https://nodejs.org/api/buffer.html)
+- [Stream | Node.js v26.15.1 Documentation](https://nodejs.org/api/stream.html)
+- [Backpressuring in Streams | Node.js Learn](https://nodejs.org/en/learn/modules/backpressuring-in-streams)
+- [String decoder | Node.js v26.15.1 Documentation](https://nodejs.org/api/string_decoder.html)
+
+## HTTP server lifecycle
+
+- [HTTP | Node.js v26.15.1 Documentation](https://nodejs.org/api/http.html#serverclosecallback)
+- [Anatomy of an HTTP Transaction | Node.js Learn](https://nodejs.org/en/learn/http/anatomy-of-an-http-transaction)
+- [Net | Node.js v26.15.1 Documentation](https://nodejs.org/api/net.html)
+
+## Configuration and startup checks
+
+- [Environment Variables | Node.js v26.15.1 Documentation](https://nodejs.org/api/environment_variables.html)
+- [Process | Node.js v26.15.1 Documentation](https://nodejs.org/api/process.html)
+- [Errors | Node.js v26.15.1 Documentation](https://nodejs.org/api/errors.html)
+
+## Worker threads for CPU work
+
+- [Worker threads | Node.js v26.15.1 Documentation](https://nodejs.org/api/worker_threads.html)
+- [Don't Block the Event Loop (or the Worker Pool) | Node.js Learn](https://nodejs.org/en/learn/asynchronous-work/dont-block-the-event-loop)
+- [Errors | Node.js v26.15.1 Documentation](https://nodejs.org/api/errors.html)
+
+## Graceful shutdown and cancellation
+
+- [HTTP | Node.js v26.15.1 Documentation](https://nodejs.org/api/http.html#serverclosecallback)
+- [Timers | Node.js v26.15.1 Documentation](https://nodejs.org/api/timers.html)
+- [Process | Node.js v26.15.1 Documentation](https://nodejs.org/api/process.html)
+- [Global objects | Node.js v26.15.1 Documentation](https://nodejs.org/api/globals.html)
+
+## Build a streaming CSV importer
+
+- [CSV Parse - Stream API](https://csv.js.org/parse/api/stream/)
+- [CSV Parse - Options](https://csv.js.org/parse/options/)
+- [Stream | Node.js v26.15.1 Documentation](https://nodejs.org/api/stream.html)
+
 Historical links are recorded separately in Reading-map.csv and README.md. They have not all been rechecked.
