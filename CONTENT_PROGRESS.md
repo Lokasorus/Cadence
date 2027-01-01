@@ -1,6 +1,6 @@
 # Chapter progress
 
-499 implemented out of 679. 180 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
+512 implemented out of 679. 167 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
 
 |Subject|Module|Topic|Status|Article ID|
 |---|---|---|---|---|
@@ -501,19 +501,19 @@
 |Generative AI|RAG|Evaluation|Implemented|rag-evaluation|
 |Generative AI|RAG|RAGAS|Implemented|rag-ragas|
 |Generative AI|RAG|Production|Implemented|rag-production|
-|Generative AI|Optimization|Full tuning|Pending||
-|Generative AI|Optimization|PEFT|Pending||
-|Generative AI|Optimization|LoRA|Pending||
-|Generative AI|Optimization|QLoRA|Pending||
-|Generative AI|Optimization|Quantization|Pending||
-|Generative AI|Optimization|Distillation|Pending||
-|Generative AI|Optimization|Pruning|Pending||
-|Generative AI|Optimization|KV cache|Pending||
-|Generative AI|Optimization|Continuous batching|Pending||
-|Generative AI|Optimization|Inference|Pending||
-|Generative AI|Optimization|vLLM|Pending||
-|Generative AI|Optimization|Local deployment|Pending||
-|Generative AI|Optimization|Ollama|Pending||
+|Generative AI|Optimization|Full tuning|Implemented|opt-full|
+|Generative AI|Optimization|PEFT|Implemented|opt-peft|
+|Generative AI|Optimization|LoRA|Implemented|opt-lora|
+|Generative AI|Optimization|QLoRA|Implemented|opt-qlora|
+|Generative AI|Optimization|Quantization|Implemented|opt-quantization|
+|Generative AI|Optimization|Distillation|Implemented|opt-distill|
+|Generative AI|Optimization|Pruning|Implemented|opt-pruning|
+|Generative AI|Optimization|KV cache|Implemented|opt-kv|
+|Generative AI|Optimization|Continuous batching|Implemented|opt-batching|
+|Generative AI|Optimization|Inference|Implemented|opt-inference|
+|Generative AI|Optimization|vLLM|Implemented|opt-vllm|
+|Generative AI|Optimization|Local deployment|Implemented|opt-local|
+|Generative AI|Optimization|Ollama|Implemented|opt-ollama|
 |Generative AI|Production|APIs|Pending||
 |Generative AI|Production|Streaming|Pending||
 |Generative AI|Production|Structured outputs|Pending||

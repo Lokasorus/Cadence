@@ -2847,6 +2847,76 @@
 - [Gao et al. · Retrieval-augmented generation for large language models](https://arxiv.org/abs/2312.10997)
 - [Anthropic · Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
 
+## Full tuning
+
+- [Hugging Face · Fine-tuning](https://huggingface.co/docs/transformers/en/training)
+- [Hugging Face TRL · SFT Trainer](https://huggingface.co/docs/trl/en/sft_trainer)
+
+## PEFT
+
+- [Hugging Face PEFT · Low-rank adapters](https://huggingface.co/docs/peft/en/conceptual_guides/adapter)
+- [Hu et al. · LoRA](https://arxiv.org/abs/2106.09685)
+
+## LoRA
+
+- [Hu et al. · LoRA](https://arxiv.org/abs/2106.09685)
+- [Hugging Face PEFT · LoRA](https://huggingface.co/docs/peft/en/developer_guides/lora)
+
+## QLoRA
+
+- [Dettmers et al. · QLoRA](https://arxiv.org/abs/2305.14314)
+- [Hugging Face PEFT · Quantization](https://huggingface.co/docs/peft/en/developer_guides/quantization)
+- [Hugging Face · Bitsandbytes](https://huggingface.co/docs/transformers/en/quantization/bitsandbytes)
+
+## Quantization
+
+- [PyTorch · Quantize per tensor](https://docs.pytorch.org/docs/2.16/generated/torch.quantize_per_tensor.html)
+- [Hugging Face · Bitsandbytes](https://huggingface.co/docs/transformers/en/quantization/bitsandbytes)
+
+## Distillation
+
+- [Hinton et al. · Distilling the knowledge in a neural network](https://arxiv.org/abs/1503.02531)
+- [PyTorch · Knowledge distillation tutorial](https://docs.pytorch.org/tutorials/beginner/knowledge_distillation_tutorial.html)
+
+## Pruning
+
+- [PyTorch · Pruning tutorial](https://docs.pytorch.org/tutorials/intermediate/pruning_tutorial.html)
+- [PyTorch · Optimizing model parameters](https://docs.pytorch.org/tutorials/beginner/basics/optimization_tutorial.html)
+
+## KV cache
+
+- [Hugging Face · Cache strategies](https://huggingface.co/docs/transformers/en/kv_cache)
+- [Kwon et al. · Efficient memory management with PagedAttention](https://arxiv.org/abs/2309.06180)
+
+## Continuous batching
+
+- [Hugging Face · Continuous batching](https://huggingface.co/docs/transformers/en/continuous_batching)
+- [Kwon et al. · Efficient memory management with PagedAttention](https://arxiv.org/abs/2309.06180)
+
+## Inference
+
+- [PyTorch · Inference mode](https://docs.pytorch.org/docs/2.16/generated/torch.autograd.grad_mode.inference_mode.html)
+- [Hugging Face · Text generation](https://huggingface.co/docs/transformers/en/llm_tutorial)
+- [PyTorch · Saving and loading models](https://docs.pytorch.org/tutorials/beginner/saving_loading_models.html)
+
+## vLLM
+
+- [Kwon et al. · Efficient memory management with PagedAttention](https://arxiv.org/abs/2309.06180)
+- [vLLM · Quickstart](https://docs.vllm.ai/en/latest/getting_started/quickstart/)
+- [vLLM · Compatible serving interfaces](https://docs.vllm.ai/en/latest/serving/online_serving/)
+
+## Local deployment
+
+- [PyTorch · Saving and loading models](https://docs.pytorch.org/tutorials/beginner/saving_loading_models.html)
+- [llama.cpp · Local inference](https://github.com/ggml-org/llama.cpp)
+- [Hugging Face · Text generation](https://huggingface.co/docs/transformers/en/llm_tutorial)
+
+## Ollama
+
+- [Ollama · Introduction](https://docs.ollama.com/api/introduction)
+- [Ollama · Generate a chat message](https://docs.ollama.com/api/chat)
+- [Ollama · Streaming](https://docs.ollama.com/api/streaming)
+
 ## Parallel calls
 
 - [Python · Tasks and cancellation](https://docs.python.org/3/library/asyncio-task.html)

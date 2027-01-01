@@ -1,5 +1,8 @@
 # Changelog
 
+## Generative AI optimization
+- Added all 13 chapters with 13 Python programs, 13 diagrams, eight equations and 39 answered interview questions. Included full adaptation, LoRA merging, quantization error, distillation, structural pruning, cache and scheduling simulations, local inference and streaming.
+
 ## Generative AI retrieval-augmented generation
 - Added 21 RAG chapters, 21 runnable programs, 21 diagrams, five equations and 63 answered questions. The programs cover ingestion, provenance, graph and multimodal evidence, bounded retrieval, corrections, Ragas metrics and production safeguards.
 
