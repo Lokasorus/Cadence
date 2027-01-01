@@ -3,6 +3,8 @@ import json
 import subprocess
 import tempfile
 import shutil
+import re
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from browser_examples import render
 
@@ -21,6 +23,28 @@ def prepare_database():
         _prepared = True
 
 
+def serve_application(work, key):
+    """Exercise a disposable local Express server behind the built client."""
+    server = subprocess.Popen(["node", "server.mjs"], cwd=work, stdin=subprocess.PIPE,
+                              stdout=subprocess.PIPE, text=True)
+    reader = ThreadPoolExecutor(max_workers=1)
+    try:
+        url = reader.submit(server.stdout.readline).result(timeout=30).strip()
+        assert re.fullmatch(r"http://127\.0\.0\.1:\d+", url), key
+        return render(work / "dist", None, key, url)
+    finally:
+        server.stdin.close()
+        try:
+            if "mongodb-memory-server-core" in (work / "package.json").read_text("utf8"):
+                server.wait(timeout=10)
+        finally:
+            if server.poll() is None:
+                server.terminate()
+                server.wait(timeout=10)
+            reader.shutdown()
+            server.stdout.close()
+
+
 def exercise(root, key):
     base = Path("course/examples") / key
     manifest = json.loads((base / "lesson.json").read_text("utf8"))
@@ -36,7 +60,7 @@ def exercise(root, key):
         return render(root, (root / entry).read_text("utf8"), key)
     if manifest["runtime"] == "npm":
         return subprocess.check_output(["node", entry], cwd=root, text=True, timeout=45).strip()
-    if manifest["runtime"] in {"vite", "react", "node"}:
+    if manifest["runtime"] in {"vite", "react", "node", "full"}:
         # Stage under course so Node resolves the exact tools installed by npm ci.
         with tempfile.TemporaryDirectory(dir=Path("course").resolve()) as tmp:
             work = Path(tmp)
@@ -50,10 +74,12 @@ def exercise(root, key):
             if manifest["runtime"] == "node":
                 return subprocess.check_output(["node", entry], cwd=work, text=True, timeout=60).strip()
             command = ["node", entry]
-            if manifest["runtime"] == "react":
+            if manifest["runtime"] in {"react", "full"}:
                 assert entry == "index.html"
                 command = ["node", str(work.parent / "node_modules/vite/bin/vite.js"), "build"]
             subprocess.run(command, cwd=work, check=True, timeout=45, stdout=subprocess.PIPE)
+            if manifest["runtime"] == "full":
+                return serve_application(work, key)
             dist = work / "dist"
             return render(dist, (dist / "index.html").read_text("utf8"), key)
     raise ValueError(manifest["runtime"])

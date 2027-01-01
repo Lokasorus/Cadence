@@ -73,6 +73,8 @@ MongoDB examples use mongodb 8.0.0, Mongoose 9.14.2 and mongodb-memory-server-co
 
 For identity and production backend labs run `python tests/chapters.py --match "48??-mern-*.md"`. Pinned course dependencies include Argon2 0.45.3, express-session 1.19.0, csrf-sync 4.2.1, Multer 2.5.0, express-rate-limit 8.7.6 and Nodemailer 11.4.1. Use a platform supported by the Argon2 native binding. Accounts and grant values are generated in memory. The cookie configuration check simulates HTTPS termination. Mail is rendered to a local buffer and objects are stored in a local map. These programs require no real accounts, secrets, uploads or email delivery.
 
+Full-stack examples use runtime `full`. The harness stages the exact displayed files, builds the React client, starts Express on a loopback port chosen by the OS and checks interactions through Chrome. It closes the temporary service after each exercise. Run `python tests/chapters.py --match "49??-mern-*.md"`. These lab builds are separate from Cadence web publishing.
+
 The complete-library test compares the reader with course/plan.txt and the generated checkpoint. It checks chapter IDs and order in every module at a 390 px viewport, including repeated titles across the two AI tracks. Use tests/locate.cjs for resolver checks during incremental editing.
 
 ### SDK examples

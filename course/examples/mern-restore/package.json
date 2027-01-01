@@ -1,0 +1,19 @@
+{
+  "name": "mern-restore",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "express": "5.3.0",
+    "express-session": "1.19.0",
+    "csrf-sync": "4.2.1"
+  },
+  "devDependencies": {
+    "vite": "8.4.6"
+  }
+}

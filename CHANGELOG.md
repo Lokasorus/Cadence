@@ -1,5 +1,8 @@
 # Changelog
 
+## MERN full stack · Full stack integration
+- Built ten full-stack labs with local React and Express integration checks. Two browser contexts verified stale claim recovery on MongoDB.
+
 ## MERN full stack · Identity and production backend
 - Added ten identity and backend projects with a two-client private workspace test.
 

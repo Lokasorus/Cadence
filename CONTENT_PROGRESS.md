@@ -1,6 +1,6 @@
 # Chapter progress
 
-779 implemented out of 979. 200 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
+789 implemented out of 979. 190 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
 
 |Subject|Module|Topic|Status|Article ID|
 |---|---|---|---|---|
@@ -783,16 +783,16 @@
 |MERN full stack|Identity and production backend|Rate limits and quotas|Implemented|mern-quotas|
 |MERN full stack|Identity and production backend|Audit events and privacy|Implemented|mern-audit|
 |MERN full stack|Identity and production backend|Build a protected workspace API|Implemented|mern-protected-api|
-|MERN full stack|Full stack integration|Connect React to Express|Pending||
-|MERN full stack|Full stack integration|Share schemas across boundaries|Pending||
-|MERN full stack|Full stack integration|Loading empty error and retry states|Pending||
-|MERN full stack|Full stack integration|Server validation in client forms|Pending||
-|MERN full stack|Full stack integration|Session restoration and logout|Pending||
-|MERN full stack|Full stack integration|Cache invalidation after writes|Pending||
-|MERN full stack|Full stack integration|Live updates with server sent events|Pending||
-|MERN full stack|Full stack integration|Background jobs and notifications|Pending||
-|MERN full stack|Full stack integration|Tracing requests across the stack|Pending||
-|MERN full stack|Full stack integration|Build a collaborative task inbox|Pending||
+|MERN full stack|Full stack integration|Connect React to Express|Implemented|mern-connect|
+|MERN full stack|Full stack integration|Share schemas across boundaries|Implemented|mern-shared|
+|MERN full stack|Full stack integration|Loading empty error and retry states|Implemented|mern-retry|
+|MERN full stack|Full stack integration|Server validation in client forms|Implemented|mern-server-form|
+|MERN full stack|Full stack integration|Session restoration and logout|Implemented|mern-restore|
+|MERN full stack|Full stack integration|Cache invalidation after writes|Implemented|mern-invalidate|
+|MERN full stack|Full stack integration|Live updates with server sent events|Implemented|mern-sse|
+|MERN full stack|Full stack integration|Background jobs and notifications|Implemented|mern-jobs|
+|MERN full stack|Full stack integration|Tracing requests across the stack|Implemented|mern-trace|
+|MERN full stack|Full stack integration|Build a collaborative task inbox|Implemented|mern-inbox|
 |MERN full stack|MERN testing and projects|Unit testing domain logic|Pending||
 |MERN full stack|MERN testing and projects|React component and accessibility tests|Pending||
 |MERN full stack|MERN testing and projects|API tests with Supertest|Pending||

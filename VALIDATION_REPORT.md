@@ -4,6 +4,12 @@
 
 These checks supplement the original release below. The existing examples have not all been re-executed for each incremental change.
 
+### Full stack integration · 789 of 979
+
+- Built ten full-stack labs with local React and Express integration checks. Two browser contexts verified stale claim recovery on MongoDB. Node.js 26.7.0, React 19.3.1, Express 5.3.0, Vite 8.4.6, MongoDB 8.3.16 and Chrome. Updated tests/projects.py, tests/browser_examples.py and tests/react_examples.py. The job queue uses timers and session restoration uses a demo account. Live browser tests covered SSE and a real loopback API. Vite emitted dependency-level use client warnings in the cache lab.
+- All ten passed `python tests/chapters.py --match "49??-mern-*.md"`. Inspected diagrams at 330 px. Ran `node course/build.cjs`, `node tests/locate.cjs`, `python tests/curriculum.py --partial` and `python tests/expansion.py`. Verified 49 module filters, search, note reload, copy, interview view, map and four reader widths with the simulated bridge.
+- Standard and study preview debug builds passed. Preview identity and v2 signature verified. Reader data 15,153,587 bytes, preview APK 7,217,473 bytes. Device and live sync remain untested.
+
 ### Identity and production backend · 779 of 979
 
 - Added ten identity and backend projects with a two-client private workspace test. Node.js 26.7.0, Argon2 0.45.3, express-session 1.19.0, csrf-sync 4.2.1, Multer 2.5.0, express-rate-limit 8.7.6 and Nodemailer 11.4.1 passed. Updated course dependencies. Fixed a 403 by completing guest bootstrap before constructing the Supertest login request. Synthetic accounts, simulated TLS termination, in-memory objects and local stream mail only. Verified independent logout, owner isolation and denied writes.

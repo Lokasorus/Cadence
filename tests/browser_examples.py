@@ -35,14 +35,15 @@ def serve(root):
             thread.join()
 
 
-def render(root, html, key):
+def render(root, html, key, server_url=None):
     global _driver, _browser
     if not _driver:
         _driver = sync_playwright().start()
         atexit.register(close)
         _browser = _driver.chromium.launch(executable_path=os.environ["CHROME_BIN"])
     path = root / "index.html"
-    path.write_text(html, encoding="utf8")
+    if html is not None:
+        path.write_text(html, encoding="utf8")
     page = _browser.new_page(viewport={"width": 800, "height": 720})
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
@@ -50,7 +51,9 @@ def render(root, html, key):
     stack = ExitStack()
     try:
         url = path.as_uri()
-        if root.name == "dist" or key in {"mern-fetch", "mern-cancel", "mern-origins", "mern-idb", "mern-offline"}:
+        if server_url:
+            url = server_url
+        elif root.name == "dist" or key in {"mern-fetch", "mern-cancel", "mern-origins", "mern-idb", "mern-offline"}:
             port = stack.enter_context(serve(root))
             url = f"http://127.0.0.1:{port}/index.html"
             if key == "mern-origins":

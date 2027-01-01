@@ -210,5 +210,80 @@ def check(page, key):
         status("0 done, 0 visible")
         click("Clear filters")
         status("0 done, 2 visible")
+    elif key == "mern-connect":
+        click("Next")
+        status("2 SQL")
+        click("Next")
+        status("No lesson")
+        click("Restart")
+        status("1 Grid")
+    elif key == "mern-shared":
+        box = page.get_by_label("Title")
+        box.fill("   ")
+        click("Add")
+        status("Invalid title")
+        box.fill("  Grid ")
+        click("Add")
+        status("Saved Grid")
+        assert page.request.post(page.url + "api/tasks",data={"title":5}).status == 422
+    elif key == "mern-retry":
+        click("Retry")
+        status("No lessons")
+        click("Reload")
+        status("Grid")
+    elif key == "mern-server-form":
+        box = page.get_by_label("Title")
+        box.fill("grid")
+        click("Create")
+        status("Title already used")
+        expect(box).to_have_value("grid")
+        expect(box).to_be_focused()
+        box.fill("Promises")
+        click("Create")
+        status("Saved Promises")
+        expect(box).to_have_value("")
+    elif key == "mern-restore":
+        click("Start demo")
+        status("Signed in as A")
+        page.reload()
+        status("Signed in as A")
+        click("Sign out")
+        status("Signed out")
+        page.reload()
+        status("Signed out")
+    elif key == "mern-invalidate":
+        click("Add JS")
+        status("Grid, JS")
+        page.reload()
+        status("Grid, JS")
+    elif key == "mern-sse":
+        click("Publish")
+        status("Revision 1")
+        page.reload()
+        status("Revision 1")
+    elif key == "mern-jobs":
+        click("Queue export")
+        status("Ready after 2 attempts")
+        click("Queue export")
+        status("Ready after 2 attempts")
+        assert page.request.get(page.url + "api/stats").json() == {"created":1}
+    elif key == "mern-trace":
+        with page.expect_response("**/api/tasks") as response:
+            click("Load tasks")
+        status("2 tasks, correlation verified")
+        assert response.value.headers.get("x-request-id")
+    elif key == "mern-inbox":
+        other = page.context.browser.new_page()
+        try:
+            other.goto(page.url)
+            expect(other.locator("#report")).to_have_text("Grid open")
+            click("Claim")
+            status("Grid claimed")
+            other.get_by_role("button",name="Claim").click()
+            expect(other.locator("#report")).to_have_text("Changed elsewhere")
+            other.get_by_role("button",name="Refresh").click()
+            expect(other.locator("#report")).to_have_text("Grid claimed")
+        finally:
+            other.close()
     else:
         raise AssertionError("Missing React journey for " + key)

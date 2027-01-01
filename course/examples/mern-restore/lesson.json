@@ -1,0 +1,10 @@
+{
+  "entry": "index.html",
+  "runtime": "full",
+  "files": {
+    "package.json": "json",
+    "index.html": "html",
+    "main.jsx": "javascript",
+    "server.mjs": "javascript"
+  }
+}

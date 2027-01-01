@@ -4538,4 +4538,68 @@
 - [Authorization - OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html)
 - [GitHub - ranisalt/node-argon2: Node.js bindings for Argon2 hashing algorithm ·](https://github.com/ranisalt/node-argon2)
 
+## Connect React to Express
+
+- [Serving static files in Express · Express.js](https://expressjs.com/en/starter/static-files.html)
+- [Using the Fetch API - Web APIs | MDN](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch)
+- [Synchronizing with Effects – React](https://react.dev/learn/synchronizing-with-effects)
+- [Routing · Express.js](https://expressjs.com/en/guide/routing.html)
+
+## Share schemas across boundaries
+
+- [Basic usage | Zod](https://zod.dev/basics)
+- [Defining schemas | Zod](https://zod.dev/api)
+- [JavaScript modules - JavaScript | MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules)
+
+## Loading empty error and retry states
+
+- [Using the Fetch API - Web APIs | MDN](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch)
+- [Synchronizing with Effects – React](https://react.dev/learn/synchronizing-with-effects)
+- [AbortSignal - Web APIs | MDN](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal)
+
+## Server validation in client forms
+
+- [<input> – React](https://react.dev/reference/react-dom/components/input)
+- [Using the Fetch API - Web APIs | MDN](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch)
+- [5.x API Reference · Express.js 5.x](https://expressjs.com/en/5x/api.html)
+- [User Notification | Web Accessibility Initiative (WAI) | W3C](https://www.w3.org/WAI/tutorials/forms/notifications/)
+
+## Session restoration and logout
+
+- [session middleware · Express.js](https://expressjs.com/en/resources/middleware/session.html)
+- [GitHub - Psifi-Solutions/csrf-sync: A utility package to help implement statef](https://github.com/Psifi-Solutions/csrf-sync)
+- [Session Management - OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html)
+- [Synchronizing with Effects – React](https://react.dev/learn/synchronizing-with-effects)
+
+## Cache invalidation after writes
+
+- [Query Invalidation | TanStack Query React Docs](https://tanstack.com/query/latest/docs/framework/react/guides/query-invalidation)
+- [Query Keys | TanStack Query React Docs](https://tanstack.com/query/latest/docs/framework/react/guides/query-keys)
+- [Caching Examples | TanStack Query React Docs](https://tanstack.com/query/latest/docs/framework/react/guides/caching)
+
+## Live updates with server sent events
+
+- [Using server-sent events - Web APIs | MDN](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events)
+- [EventSource - Web APIs | MDN](https://developer.mozilla.org/en-US/docs/Web/API/EventSource)
+- [5.x API Reference · Express.js 5.x](https://expressjs.com/en/5x/api.html)
+
+## Background jobs and notifications
+
+- [Idempotent jobs | BullMQ](https://docs.bullmq.io/patterns/idempotent-jobs)
+- [IETF · RFC9110](https://www.rfc-editor.org/rfc/rfc9110.html)
+- [Timers | Node.js v26.15.1 Documentation](https://nodejs.org/api/timers.html)
+
+## Tracing requests across the stack
+
+- [Asynchronous context tracking | Node.js v26.15.1 Documentation](https://nodejs.org/api/async_context.html)
+- [Trace Context](https://www.w3.org/TR/trace-context/)
+- [Modules: CommonJS modules | Node.js v26.15.1 Documentation](https://nodejs.org/api/modules.html)
+
+## Build a collaborative task inbox
+
+- [Atomicity and Transactions - Database Manual - MongoDB Docs](https://www.mongodb.com/docs/manual/core/write-operations-atomicity/)
+- [If-Match header - HTTP | MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/If-Match)
+- [Using the Fetch API - Web APIs | MDN](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch)
+- [Synchronizing with Effects – React](https://react.dev/learn/synchronizing-with-effects)
+
 Historical links are recorded separately in Reading-map.csv and README.md. They have not all been rechecked.
