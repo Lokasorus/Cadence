@@ -18,7 +18,7 @@ The original 1.4 signing key was unavailable. The 1.5 installer uses a different
 
 Open CS core, Low-level design, System design or AI studio to read the new chapters. Use the module selector to narrow a subject or change the scope to search all subjects. The chapter list, outline and reading controls collapse on small screens. Revision and Interview questions show selected sections without a quiz. Code runs in the development environment described in each chapter. The reader works offline.
 
-The [study library](CURRICULUM.md) now has **909 of 979 chapters**. All 679 original chapters across 38 modules remain available. The [SDE expansion](SDE_EXPANSION_PROMPT.md) adds four tracks progressively as their lessons are verified. The 354 archived readings remain available separately.
+The [study library](CURRICULUM.md) now has **919 of 979 chapters**. All 679 original chapters across 38 modules remain available. The [SDE expansion](SDE_EXPANSION_PROMPT.md) adds four tracks progressively as their lessons are verified. The 354 archived readings remain available separately.
 
 | Track | Chapters | Coverage |
 |---|---:|---|
@@ -29,7 +29,7 @@ The [study library](CURRICULUM.md) now has **909 of 979 chapters**. All 679 orig
 | Agentic AI | 141 | Tools, memory, patterns, frameworks, LangGraph, MCP, multi-agent systems, production and thirteen projects |
 | MERN full stack | 120 | Web and frontend foundations, JavaScript fundamentals, Browser programming, TypeScript and tooling, React fundamentals, Advanced React, Node.js backend, Express and API design, MongoDB and Mongoose, Identity and production backend, Full stack integration, MERN testing and projects |
 | DevOps and testing | 80 | Systems for developers, Docker, Integration testing, Continuous integration, Kubernetes essentials, Kubernetes operations, Continuous delivery and infrastructure, Operations and reliability |
-| Data analysis | 30 | Analytical thinking, Excel and Google Sheets, SQL for analysts |
+| Data analysis | 40 | Analytical thinking, Excel and Google Sheets, SQL for analysts, Python for analysts |
 
 Find a topic in the [chapter index](CONTENT_PROGRESS.md), check its [references](SOURCES.md), or inspect the [validation report](VALIDATION_REPORT.md). The [model handoff](MODEL_HANDOFF.md) explains how to maintain the content and produce the preview bundle. The code samples use offline fixtures or local services, including CPU training, SQLite, PostgreSQL via PGlite and local MCP transports.
 

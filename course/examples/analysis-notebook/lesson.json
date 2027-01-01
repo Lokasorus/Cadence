@@ -1,0 +1,14 @@
+{
+  "entry": "check.py",
+  "runtime": "python",
+  "files": {
+    "study.py": "python",
+    "clean.py": "python",
+    "check.py": "python",
+    "metric.py": "python"
+  },
+  "shared": [
+    "study.py",
+    "clean.py"
+  ]
+}

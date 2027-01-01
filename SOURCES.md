@@ -5411,4 +5411,70 @@
 - [Date And Time Functions](https://www.sqlite.org/lang_datefunc.html)
 - [SELECT](https://www.sqlite.org/lang_select.html)
 
+## Notebooks scripts and reproducibility
+
+- [Executing notebooks — nbclient](https://nbclient.readthedocs.io/en/latest/client.html)
+- [Python API for working with notebook files — nbformat 5.11 documentation](https://nbformat.readthedocs.io/en/latest/api.html)
+- [The Jupyter Notebook — Jupyter Notebook 7.7.0 documentation](https://jupyter-notebook.readthedocs.io/en/stable/notebook.html)
+- [Executing notebooks — nbconvert 7.18.0 documentation](https://nbconvert.readthedocs.io/en/latest/execute_api.html)
+
+## NumPy arrays and vectorization
+
+- [Broadcasting — NumPy v2.5 Manual](https://numpy.org/doc/stable/user/basics.broadcasting.html)
+- [numpy.where — NumPy v2.5 Manual](https://numpy.org/doc/stable/reference/generated/numpy.where.html)
+- [Copies and views — NumPy v2.5 Manual](https://numpy.org/doc/stable/user/basics.copies.html)
+- [numpy.divide — NumPy v2.5 Manual](https://numpy.org/doc/stable/reference/generated/numpy.divide.html)
+
+## Loading CSV JSON and Parquet
+
+- [pandas.read_csv — pandas 3.1.2 documentation](https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html)
+- [pandas.read_json — pandas 3.1.2 documentation](https://pandas.pydata.org/docs/reference/api/pandas.read_json.html)
+- [pandas.read_parquet — pandas 3.1.2 documentation](https://pandas.pydata.org/docs/reference/api/pandas.read_parquet.html)
+- [pandas.testing.assert_frame_equal — pandas 3.1.2 documentation](https://pandas.pydata.org/docs/reference/api/pandas.testing.assert_frame_equal.html)
+
+## Pandas indexing and data types
+
+- [Indexing and selecting data — pandas 3.1.2 documentation](https://pandas.pydata.org/docs/user_guide/indexing.html)
+- [Nullable integer data type — pandas 3.1.2 documentation](https://pandas.pydata.org/docs/user_guide/integer_na.html)
+- [pandas.to_datetime — pandas 3.1.2 documentation](https://pandas.pydata.org/docs/reference/api/pandas.to_datetime.html)
+
+## Missing data and nullable columns
+
+- [Working with missing data — pandas 3.1.2 documentation](https://pandas.pydata.org/docs/user_guide/missing_data.html)
+- [Nullable integer data type — pandas 3.1.2 documentation](https://pandas.pydata.org/docs/user_guide/integer_na.html)
+- [Indexing and selecting data — pandas 3.1.2 documentation](https://pandas.pydata.org/docs/user_guide/indexing.html)
+
+## Merge cardinality and validation
+
+- [pandas.merge — pandas 3.1.2 documentation](https://pandas.pydata.org/docs/reference/api/pandas.merge.html)
+- [Merge, join, concatenate and compare — pandas 3.1.2 documentation](https://pandas.pydata.org/docs/user_guide/merging.html)
+- [pandas.DataFrame.duplicated — pandas 3.1.2 documentation](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.duplicated.html)
+
+## Grouping and reshaping
+
+- [Group by: split-apply-combine — pandas 3.1.2 documentation](https://pandas.pydata.org/docs/user_guide/groupby.html)
+- [Reshaping and pivot tables — pandas 3.1.2 documentation](https://pandas.pydata.org/docs/user_guide/reshaping.html)
+- [pandas.DataFrame.reindex — pandas 3.1.2 documentation](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.reindex.html)
+
+## Time series and resampling
+
+- [pandas.DataFrame.resample — pandas 3.1.2 documentation](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.resample.html)
+- [Time series / date functionality — pandas 3.1.2 documentation](https://pandas.pydata.org/docs/user_guide/timeseries.html)
+- [pandas.to_datetime — pandas 3.1.2 documentation](https://pandas.pydata.org/docs/reference/api/pandas.to_datetime.html)
+- [pandas.date_range — pandas 3.1.2 documentation](https://pandas.pydata.org/docs/reference/api/pandas.date_range.html)
+
+## Plotting with Matplotlib and Seaborn
+
+- [Quick start guide — Matplotlib 3.11.2 documentation](https://matplotlib.org/stable/users/explain/quick_start.html)
+- [matplotlib.figure.Figure.savefig — Matplotlib 3.11.2 documentation](https://matplotlib.org/stable/api/_as_gen/matplotlib.figure.Figure.savefig.html)
+- [seaborn.barplot — seaborn 0.13.2 documentation](https://seaborn.pydata.org/generated/seaborn.barplot.html)
+- [Data visualisation: charts – Government Analysis Function](https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-charts/)
+
+## Build an automated data cleaning report
+
+- [pandas.merge — pandas 3.1.2 documentation](https://pandas.pydata.org/docs/reference/api/pandas.merge.html)
+- [pandas.DataFrame.duplicated — pandas 3.1.2 documentation](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.duplicated.html)
+- [pandas.testing.assert_frame_equal — pandas 3.1.2 documentation](https://pandas.pydata.org/docs/reference/api/pandas.testing.assert_frame_equal.html)
+- [Working with missing data — pandas 3.1.2 documentation](https://pandas.pydata.org/docs/user_guide/missing_data.html)
+
 Historical links are recorded separately in Reading-map.csv and README.md. They have not all been rechecked.

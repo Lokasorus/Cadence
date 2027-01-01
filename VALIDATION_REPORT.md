@@ -4,6 +4,12 @@
 
 These checks supplement the original release below. The existing examples have not all been re-executed for each incremental change.
 
+### Python for analysts · 919 of 979
+
+- Added Python for analysts, ten labs from fresh Jupyter execution through an automated report and exception ledger. Python 3.12, nbformat 5.11.1, nbclient 0.11.0, ipykernel 7.4.0, NumPy 2.5.4, pandas 3.1.2, PyArrow 27, Matplotlib 3.11.2, Seaborn 0.13.2. Added local project PNG embedding to course/build.cjs and inspected the rendered weekly chart and ten diagrams. Matched Excel and SQLite weekly counts. SETUP.md records isolated dependencies. Notebook runs emitted a Windows selector fallback and a warning about unencrypted kernel TCP on local synthetic runs. No external kernel used. Installation into isolated target directories warned about unrelated existing sherlock-project, google-genai and Streamlit version constraints.
+- All ten passed `python tests/chapters.py --match "62??-analysis-*.md"`. Inspected diagrams at 330 px. Ran `node course/build.cjs`, `node tests/locate.cjs`, `python tests/curriculum.py --partial` and `python tests/expansion.py`. Verified 62 module filters, search, note reload, copy, interview view, map and four reader widths with the simulated bridge.
+- Standard and study preview debug builds passed. Preview identity and v2 signature verified. Reader data 19,048,218 bytes, preview APK 8,199,645 bytes. Device and live sync remain untested.
+
 ### SQL for analysts · 909 of 979
 
 - Added ten executable SQLite chapters covering aggregation, join errors, missing dates, ranking and a reusable weekly query. Python 3.12 with SQLite 3.45.3. Ran each report.sql through the in-memory warehouse.py fixture. Verified counts 3, 4 and 2 against spreadsheet controls, duplicate rejection, eight empty dates and zero qualifying rows. A 16,000-row history changed from a scan with a temporary sort to a covering index search with identical rows. Plan text is version-specific. See SETUP.md.

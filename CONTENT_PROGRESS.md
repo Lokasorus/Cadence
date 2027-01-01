@@ -1,6 +1,6 @@
 # Chapter progress
 
-909 implemented out of 979. 70 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
+919 implemented out of 979. 60 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
 
 |Subject|Module|Topic|Status|Article ID|
 |---|---|---|---|---|
@@ -913,16 +913,16 @@
 |Data analysis|SQL for analysts|Date spines and zero activity days|Implemented|analysis-spine|
 |Data analysis|SQL for analysts|Query plans for analytical workloads|Implemented|analysis-plan|
 |Data analysis|SQL for analysts|Build a reusable weekly reporting query|Implemented|analysis-weekly-query|
-|Data analysis|Python for analysts|Notebooks scripts and reproducibility|Pending||
-|Data analysis|Python for analysts|NumPy arrays and vectorization|Pending||
-|Data analysis|Python for analysts|Loading CSV JSON and Parquet|Pending||
-|Data analysis|Python for analysts|Pandas indexing and data types|Pending||
-|Data analysis|Python for analysts|Missing data and nullable columns|Pending||
-|Data analysis|Python for analysts|Merge cardinality and validation|Pending||
-|Data analysis|Python for analysts|Grouping and reshaping|Pending||
-|Data analysis|Python for analysts|Time series and resampling|Pending||
-|Data analysis|Python for analysts|Plotting with Matplotlib and Seaborn|Pending||
-|Data analysis|Python for analysts|Build an automated data cleaning report|Pending||
+|Data analysis|Python for analysts|Notebooks scripts and reproducibility|Implemented|analysis-notebook|
+|Data analysis|Python for analysts|NumPy arrays and vectorization|Implemented|analysis-numpy|
+|Data analysis|Python for analysts|Loading CSV JSON and Parquet|Implemented|analysis-files|
+|Data analysis|Python for analysts|Pandas indexing and data types|Implemented|analysis-indexing|
+|Data analysis|Python for analysts|Missing data and nullable columns|Implemented|analysis-nullable|
+|Data analysis|Python for analysts|Merge cardinality and validation|Implemented|analysis-merge|
+|Data analysis|Python for analysts|Grouping and reshaping|Implemented|analysis-reshape|
+|Data analysis|Python for analysts|Time series and resampling|Implemented|analysis-resample|
+|Data analysis|Python for analysts|Plotting with Matplotlib and Seaborn|Implemented|analysis-plot|
+|Data analysis|Python for analysts|Build an automated data cleaning report|Implemented|analysis-clean-report|
 |Data analysis|Statistics and experiments|Mean median spread and percentiles|Pending||
 |Data analysis|Statistics and experiments|Probability distributions and sampling|Pending||
 |Data analysis|Statistics and experiments|Standard error and confidence intervals|Pending||

@@ -99,8 +99,13 @@ async function build() {
         link() {
           throw Error("Use sources or related IDs: " + file);
         },
-        image() {
-          throw Error("Use a local figure: " + file);
+        image({ href, text }) {
+          assert(c.project && href === "result.png" && /^[a-z0-9-]+$/.test(c.id), file);
+          assert(text && !/[<>"&]/.test(text), file);
+          const png = fs.readFileSync(path.join(__dirname, "examples", c.id, href));
+          assert(png.length < 300000 && png.subarray(0, 8).toString("hex") === "89504e470d0a1a0a", file);
+          return '<img alt="' + text + '" style="max-width:100%;height:auto" src="data:image/png;base64,' +
+            png.toString("base64") + '">';
         },
         code({ text, lang }) {
           if (lang === "dot") {

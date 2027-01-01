@@ -1,5 +1,8 @@
 # Changelog
 
+## Data analysis · Python for analysts
+- Added Python for analysts, ten labs from fresh Jupyter execution through an automated report and exception ledger.
+
 ## Data analysis · SQL for analysts
 - Added ten executable SQLite chapters covering aggregation, join errors, missing dates, ranking and a reusable weekly query.
 

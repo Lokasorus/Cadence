@@ -99,6 +99,8 @@ For the spreadsheet lessons run `python tests/chapters.py --match "60??-analysis
 
 SQL for analysts uses SQLite 3.45.3 in Python 3.12 and in-memory STRICT tables. Run `python tests/chapters.py --match "61??-analysis-*.md"`. For individual lessons stage the manifest including `warehouse.py` and `report.sql`. SQLite 3.37+ supports the required syntax. The captured EXPLAIN QUERY PLAN output can differ on other versions even when the rows match.
 
+For Python for analysts, use an isolated Python 3.12 environment with `python -m pip install nbformat==5.11.1 nbclient==0.11.0 ipykernel==7.4.0 numpy==2.5.4 pandas==3.1.2 pyarrow==27.0.0 tzdata==2026.6 matplotlib==3.11.2 seaborn==0.13.2`. Run `python tests/chapters.py --match "62??-analysis-*.md"`. The notebook exercise starts two temporary local python3 kernels. Keep the lab on the local machine with the synthetic inputs. No hosted notebook is needed. The plot exercise writes weekly.png in its lab directory. Its reviewed export is versioned as `course/examples/analysis-plot/result.png` for offline reading. Regenerate and compare it after changing the plotted data.
+
 The complete-library test compares the reader with course/plan.txt and the generated checkpoint. It checks chapter IDs and order in every module at a 390 px viewport, including repeated titles across the two AI tracks. Use tests/locate.cjs for resolver checks during incremental editing.
 
 ### SDK examples
