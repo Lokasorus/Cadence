@@ -1,6 +1,6 @@
 # Chapter progress
 
-769 implemented out of 979. 210 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
+779 implemented out of 979. 200 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
 
 |Subject|Module|Topic|Status|Article ID|
 |---|---|---|---|---|
@@ -773,16 +773,16 @@
 |MERN full stack|MongoDB and Mongoose|Aggregation pipelines|Implemented|mern-aggregate|
 |MERN full stack|MongoDB and Mongoose|Sessions and transaction boundaries|Implemented|mern-transactions|
 |MERN full stack|MongoDB and Mongoose|Build a searchable notes repository|Implemented|mern-notes-repository|
-|MERN full stack|Identity and production backend|Registration with established password libraries|Pending||
-|MERN full stack|Identity and production backend|Sign in and session lifecycle|Pending||
-|MERN full stack|Identity and production backend|Secure browser cookies and CSRF protection|Pending||
-|MERN full stack|Identity and production backend|Token lifetimes and revocation|Pending||
-|MERN full stack|Identity and production backend|Role and object authorization|Pending||
-|MERN full stack|Identity and production backend|Account recovery with a test mailer|Pending||
-|MERN full stack|Identity and production backend|Upload limits and object storage|Pending||
-|MERN full stack|Identity and production backend|Rate limits and quotas|Pending||
-|MERN full stack|Identity and production backend|Audit events and privacy|Pending||
-|MERN full stack|Identity and production backend|Build a protected workspace API|Pending||
+|MERN full stack|Identity and production backend|Registration with established password libraries|Implemented|mern-registration|
+|MERN full stack|Identity and production backend|Sign in and session lifecycle|Implemented|mern-sessions|
+|MERN full stack|Identity and production backend|Secure browser cookies and CSRF protection|Implemented|mern-csrf|
+|MERN full stack|Identity and production backend|Token lifetimes and revocation|Implemented|mern-revocation|
+|MERN full stack|Identity and production backend|Role and object authorization|Implemented|mern-authorization|
+|MERN full stack|Identity and production backend|Account recovery with a test mailer|Implemented|mern-recovery|
+|MERN full stack|Identity and production backend|Upload limits and object storage|Implemented|mern-uploads|
+|MERN full stack|Identity and production backend|Rate limits and quotas|Implemented|mern-quotas|
+|MERN full stack|Identity and production backend|Audit events and privacy|Implemented|mern-audit|
+|MERN full stack|Identity and production backend|Build a protected workspace API|Implemented|mern-protected-api|
 |MERN full stack|Full stack integration|Connect React to Express|Pending||
 |MERN full stack|Full stack integration|Share schemas across boundaries|Pending||
 |MERN full stack|Full stack integration|Loading empty error and retry states|Pending||

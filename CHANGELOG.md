@@ -1,5 +1,8 @@
 # Changelog
 
+## MERN full stack · Identity and production backend
+- Added ten identity and backend projects with a two-client private workspace test.
+
 ## MERN full stack · MongoDB and Mongoose
 - Added ten MongoDB and Mongoose projects ending with an owner-scoped searchable notes repository.
 

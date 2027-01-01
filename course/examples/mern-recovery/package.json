@@ -1,0 +1,11 @@
+{
+  "name": "mern-recovery",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node main.mjs"
+  },
+  "dependencies": {
+    "nodemailer": "11.4.1"
+  }
+}

@@ -4477,4 +4477,65 @@
 - [Data Modeling in MongoDB - Database Manual - MongoDB Docs](https://www.mongodb.com/docs/manual/data-modeling/)
 - [MongoMemoryServer | mongodb-memory-server](https://typegoose.github.io/mongodb-memory-server/docs/api/classes/mongo-memory-server/)
 
+## Registration with established password libraries
+
+- [Password Storage - OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html)
+- [GitHub - ranisalt/node-argon2: Node.js bindings for Argon2 hashing algorithm ·](https://github.com/ranisalt/node-argon2)
+- [Authentication - OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html)
+
+## Sign in and session lifecycle
+
+- [Session Management - OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html)
+- [session middleware · Express.js](https://expressjs.com/en/resources/middleware/session.html)
+- [Authentication - OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html)
+
+## Secure browser cookies and CSRF protection
+
+- [Set-Cookie header - HTTP | MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie)
+- [Cross-Site Request Forgery Prevention - OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html)
+- [GitHub - Psifi-Solutions/csrf-sync: A utility package to help implement statef](https://github.com/Psifi-Solutions/csrf-sync)
+- [session middleware · Express.js](https://expressjs.com/en/resources/middleware/session.html)
+
+## Token lifetimes and revocation
+
+- [Session Management - OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html)
+- [REST Security - OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html)
+- [Crypto | Node.js v26.15.1 Documentation](https://nodejs.org/api/crypto.html)
+
+## Role and object authorization
+
+- [Authorization - OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html)
+- [REST Security - OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html)
+- [5.x API Reference · Express.js 5.x](https://expressjs.com/en/5x/api.html)
+
+## Account recovery with a test mailer
+
+- [Forgot Password - OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html)
+- [Stream transport | Nodemailer](https://nodemailer.com/transports/stream)
+- [Crypto | Node.js v26.15.1 Documentation](https://nodejs.org/api/crypto.html)
+
+## Upload limits and object storage
+
+- [File Upload - OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html)
+- [multer middleware · Express.js](https://expressjs.com/en/resources/middleware/multer.html)
+- [Amazon S3 objects overview - Amazon Simple Storage Service](https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingObjects.html)
+
+## Rate limits and quotas
+
+- [Configuration - express-rate-limit](https://express-rate-limit.mintlify.app/reference/configuration)
+- [GitHub - express-rate-limit/express-rate-limit: Basic rate-limiting middleware](https://github.com/express-rate-limit/express-rate-limit)
+- [429 Too Many Requests - HTTP | MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/429)
+
+## Audit events and privacy
+
+- [Logging - OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html)
+- [Authorization - OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html)
+
+## Build a protected workspace API
+
+- [session middleware · Express.js](https://expressjs.com/en/resources/middleware/session.html)
+- [GitHub - Psifi-Solutions/csrf-sync: A utility package to help implement statef](https://github.com/Psifi-Solutions/csrf-sync)
+- [Authorization - OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html)
+- [GitHub - ranisalt/node-argon2: Node.js bindings for Argon2 hashing algorithm ·](https://github.com/ranisalt/node-argon2)
+
 Historical links are recorded separately in Reading-map.csv and README.md. They have not all been rechecked.

@@ -9,7 +9,9 @@ Continue the explicitly authorized implementation of all 300 chapters in `SDE_EX
 The plan now has 979 topics across 68 modules. All 300 additions are in curriculum order in `course/plan.txt`. Subtract 679 from implemented coverage below for the new article count. The reader shows an expansion route only when its first article is available. An implemented row is distinct from verification.
 
 <!-- expansion-checks:start -->
-Verified through 4710-mern-notes-repository. MERN 90/120, DevOps 0/80, Data analysis 0/80 and Product management 0/20. See VALIDATION_REPORT.md for commands, scope and limitations. Cadence-checkpoint.json pins the packaged commit.
+Verified through 4810-mern-protected-api. MERN 100/120, DevOps 0/80, Data analysis 0/80 and Product management 0/20. See VALIDATION_REPORT.md for commands, scope and limitations. Cadence-checkpoint.json pins the packaged commit.
+
+- Identity and production backend in `course/chapters/48??-mern-*.md`. Node.js 26.7.0, Argon2 0.45.3, express-session 1.19.0, csrf-sync 4.2.1, Multer 2.5.0, express-rate-limit 8.7.6 and Nodemailer 11.4.1 passed. Updated course dependencies. Fixed a 403 by completing guest bootstrap before constructing the Supertest login request. Synthetic accounts, simulated TLS termination, in-memory objects and local stream mail only. Verified independent logout, owner isolation and denied writes. IDs in order are `mern-registration`, `mern-sessions`, `mern-csrf`, `mern-revocation`, `mern-authorization`, `mern-recovery`, `mern-uploads`, `mern-quotas`, `mern-audit`, `mern-protected-api`.
 
 - MongoDB and Mongoose in `course/chapters/47??-mern-*.md`. MongoDB 8.3.16, mongodb 8.0.0, Mongoose 9.14.2 and mongodb-memory-server-core 12.1.0 ran locally. Updated course dependencies and tests/projects.py. The one-seat race yielded one acceptance and seven rejections. The forced plans examined 1000 versus five documents for five results. Verified rollback and commit on a single-member replica set. No replica failover test. npm retried downloads before succeeding. IDs in order are `mern-bson`, `mern-access-patterns`, `mern-embedding`, `mern-migration`, `mern-mongoose`, `mern-atomic`, `mern-explain`, `mern-aggregate`, `mern-transactions`, `mern-notes-repository`.
 
@@ -40,7 +42,7 @@ The original library ends with Agent platform. New chapters start at MERN full s
 <!-- curriculum:start -->
 ## Current checkpoint
 
-**769 of 979 chapters implemented, 210 pending.** Archived readings are excluded.
+**779 of 979 chapters implemented, 200 pending.** Archived readings are excluded.
 
 |Track|Implemented|Pending|First unfinished topic|
 |---|---:|---:|---|
@@ -49,23 +51,23 @@ The original library ends with Agent platform. New chapters start at MERN full s
 |High-level design|161|0|Complete|
 |Generative AI|152|0|Complete|
 |Agentic AI|141|0|Complete|
-|MERN full stack|90|30|Identity and production backend → Registration with established password libraries|
+|MERN full stack|100|20|Full stack integration → Connect React to Express|
 |DevOps and testing|0|80|Systems for developers → Processes signals and exit status|
 |Data analysis|0|80|Analytical thinking → From a business question to a decision|
 |Product management|0|20|Product discovery and prioritization → Product thinking for software engineers|
 
 ### Next ten in curriculum order
 
-1. MERN full stack / Identity and production backend / Registration with established password libraries
-2. MERN full stack / Identity and production backend / Sign in and session lifecycle
-3. MERN full stack / Identity and production backend / Secure browser cookies and CSRF protection
-4. MERN full stack / Identity and production backend / Token lifetimes and revocation
-5. MERN full stack / Identity and production backend / Role and object authorization
-6. MERN full stack / Identity and production backend / Account recovery with a test mailer
-7. MERN full stack / Identity and production backend / Upload limits and object storage
-8. MERN full stack / Identity and production backend / Rate limits and quotas
-9. MERN full stack / Identity and production backend / Audit events and privacy
-10. MERN full stack / Identity and production backend / Build a protected workspace API
+1. MERN full stack / Full stack integration / Connect React to Express
+2. MERN full stack / Full stack integration / Share schemas across boundaries
+3. MERN full stack / Full stack integration / Loading empty error and retry states
+4. MERN full stack / Full stack integration / Server validation in client forms
+5. MERN full stack / Full stack integration / Session restoration and logout
+6. MERN full stack / Full stack integration / Cache invalidation after writes
+7. MERN full stack / Full stack integration / Live updates with server sent events
+8. MERN full stack / Full stack integration / Background jobs and notifications
+9. MERN full stack / Full stack integration / Tracing requests across the stack
+10. MERN full stack / Full stack integration / Build a collaborative task inbox
 
 Generated by `node course/build.cjs`. See CONTENT_PROGRESS.md for every row. Check VALIDATION_REPORT.md separately for tested coverage.
 <!-- curriculum:end -->
