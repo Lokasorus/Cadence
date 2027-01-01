@@ -2364,10 +2364,114 @@
 - [PyTorch · Optimizing model parameters](https://docs.pytorch.org/tutorials/beginner/basics/optimization_tutorial.html)
 - [Dive into Deep Learning · Gradient descent](https://d2l.ai/chapter_optimization/gd.html)
 
+## NLP basics
+
+- [NLTK Book · Language processing and Python](https://www.nltk.org/book/ch01.html)
+- [Hugging Face · Tokenization algorithms](https://huggingface.co/docs/transformers/tokenizer_summary)
+- [scikit-learn · Common pitfalls](https://scikit-learn.org/stable/common_pitfalls.html)
+
+## Cleaning
+
+- [Python · Unicode database](https://docs.python.org/3/library/unicodedata.html)
+- [NLTK Book · Language processing and Python](https://www.nltk.org/book/ch01.html)
+- [Hugging Face · Tokenization algorithms](https://huggingface.co/docs/transformers/tokenizer_summary)
+
+## Tokenization
+
+- [Hugging Face · Tokenization algorithms](https://huggingface.co/docs/transformers/tokenizer_summary)
+- [NLTK Book · Language processing and Python](https://www.nltk.org/book/ch01.html)
+- [Python · Unicode database](https://docs.python.org/3/library/unicodedata.html)
+
+## BPE
+
+- [Sennrich, Haddow and Birch · Subword units](https://arxiv.org/abs/1508.07909)
+- [Hugging Face · Tokenization algorithms](https://huggingface.co/docs/transformers/tokenizer_summary)
+
+## Embeddings
+
+- [PyTorch · Embedding](https://docs.pytorch.org/docs/2.16/generated/torch.nn.Embedding.html)
+- [NumPy · Matrix product](https://numpy.org/doc/stable/reference/generated/numpy.matmul.html)
+
+## Word2Vec
+
+- [Mikolov et al. · Efficient Estimation of Word Representations](https://arxiv.org/abs/1301.3781)
+- [Mikolov et al. · Distributed Representations of Words and Phrases](https://arxiv.org/abs/1310.4546)
+
+## GloVe
+
+- [Pennington, Socher and Manning · GloVe](https://aclanthology.org/D14-1162/)
+
+## Contextual embeddings
+
+- [Peters et al. · Deep contextualized word representations](https://arxiv.org/abs/1802.05365)
+- [Devlin et al. · BERT](https://arxiv.org/abs/1810.04805)
+
+## RNN
+
+- [PyTorch · RNN](https://docs.pytorch.org/docs/2.16/generated/torch.nn.RNN.html)
+- [Dive into Deep Learning · Backpropagation](https://d2l.ai/chapter_multilayer-perceptrons/backprop.html)
+
+## LSTM
+
+- [PyTorch · LSTM](https://docs.pytorch.org/docs/2.16/generated/torch.nn.LSTM.html)
+- [PyTorch · RNN](https://docs.pytorch.org/docs/2.16/generated/torch.nn.RNN.html)
+
+## GRU
+
+- [PyTorch · GRU](https://docs.pytorch.org/docs/2.16/generated/torch.nn.GRU.html)
+- [PyTorch · LSTM](https://docs.pytorch.org/docs/2.16/generated/torch.nn.LSTM.html)
+
+## Attention
+
+- [Bahdanau, Cho and Bengio · Neural machine translation with alignment](https://arxiv.org/abs/1409.0473)
+- [Vaswani et al. · Attention Is All You Need](https://arxiv.org/abs/1706.03762)
+
 ## Causal self-attention from first principles
 
 - [Attention Is All You Need](https://arxiv.org/abs/1706.03762)
 - [PyTorch · Scaled dot product attention](https://docs.pytorch.org/docs/stable/generated/torch.nn.functional.scaled_dot_product_attention)
+
+## Multi-head attention
+
+- [Vaswani et al. · Attention Is All You Need](https://arxiv.org/abs/1706.03762)
+- [PyTorch · MultiheadAttention](https://docs.pytorch.org/docs/2.16/generated/torch.nn.MultiheadAttention.html)
+
+## Position encoding
+
+- [Vaswani et al. · Attention Is All You Need](https://arxiv.org/abs/1706.03762)
+- [Su et al. · RoFormer](https://arxiv.org/abs/2104.09864)
+
+## Transformers
+
+- [Vaswani et al. · Attention Is All You Need](https://arxiv.org/abs/1706.03762)
+- [PyTorch · Transformer](https://docs.pytorch.org/docs/2.16/generated/torch.nn.Transformer.html)
+
+## Encoders and decoders
+
+- [PyTorch · Transformer](https://docs.pytorch.org/docs/2.16/generated/torch.nn.Transformer.html)
+- [Vaswani et al. · Attention Is All You Need](https://arxiv.org/abs/1706.03762)
+
+## BERT
+
+- [Devlin et al. · BERT](https://arxiv.org/abs/1810.04805)
+- [PyTorch · Transformer](https://docs.pytorch.org/docs/2.16/generated/torch.nn.Transformer.html)
+
+## GPT
+
+- [Brown et al. · Language Models are Few-Shot Learners](https://arxiv.org/abs/2005.14165)
+- [Hugging Face · GPT-2](https://huggingface.co/docs/transformers/en/model_doc/gpt2)
+- [PyTorch · Cross entropy](https://docs.pytorch.org/docs/2.16/generated/torch.nn.CrossEntropyLoss.html)
+
+## Decoder-only
+
+- [Hugging Face · GPT-2](https://huggingface.co/docs/transformers/en/model_doc/gpt2)
+- [Touvron et al. · LLaMA](https://arxiv.org/abs/2302.13971)
+- [Vaswani et al. · Attention Is All You Need](https://arxiv.org/abs/1706.03762)
+
+## Mixture of experts
+
+- [Shazeer et al. · Sparsely-Gated Mixture-of-Experts](https://arxiv.org/abs/1701.06538)
+- [Fedus, Zoph and Shazeer · Switch Transformers](https://arxiv.org/abs/2101.03961)
 
 ## Parallel calls
 

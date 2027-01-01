@@ -1,5 +1,8 @@
 # Changelog
 
+## Generative AI natural language processing
+- Completed all 21 NLP chapters, preserving the original self-attention article. Added 20 tested programs, 20 figures, 16 equations and 60 answered interview questions covering text preparation, embeddings, sequence models, attention and expert routing.
+
 ## Generative AI machine learning
 - Completed 12 ML chapters with 12 tested Python examples, 18 displayed equations, 12 diagrams and 36 answered interview questions. Examples cover evaluation splits, sequential rewards, model modes, sample variation, nonlinear units, gradient paths and optimizer state.
 

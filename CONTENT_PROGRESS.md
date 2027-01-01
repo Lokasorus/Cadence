@@ -1,6 +1,6 @@
 # Chapter progress
 
-413 implemented out of 679. 266 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
+433 implemented out of 679. 246 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
 
 |Subject|Module|Topic|Status|Article ID|
 |---|---|---|---|---|
@@ -414,27 +414,27 @@
 |Generative AI|ML|Activation functions|Implemented|gen-activations|
 |Generative AI|ML|Backpropagation|Implemented|gen-backprop|
 |Generative AI|ML|Optimizers|Implemented|gen-optimizers|
-|Generative AI|NLP|NLP basics|Pending||
-|Generative AI|NLP|Cleaning|Pending||
-|Generative AI|NLP|Tokenization|Pending||
-|Generative AI|NLP|BPE|Pending||
-|Generative AI|NLP|Embeddings|Pending||
-|Generative AI|NLP|Word2Vec|Pending||
-|Generative AI|NLP|GloVe|Pending||
-|Generative AI|NLP|Contextual embeddings|Pending||
-|Generative AI|NLP|RNN|Pending||
-|Generative AI|NLP|LSTM|Pending||
-|Generative AI|NLP|GRU|Pending||
-|Generative AI|NLP|Attention|Pending||
+|Generative AI|NLP|NLP basics|Implemented|gen-nlp|
+|Generative AI|NLP|Cleaning|Implemented|gen-cleaning|
+|Generative AI|NLP|Tokenization|Implemented|gen-tokenization|
+|Generative AI|NLP|BPE|Implemented|gen-bpe|
+|Generative AI|NLP|Embeddings|Implemented|gen-embeddings|
+|Generative AI|NLP|Word2Vec|Implemented|gen-word2vec|
+|Generative AI|NLP|GloVe|Implemented|gen-glove|
+|Generative AI|NLP|Contextual embeddings|Implemented|gen-contextual|
+|Generative AI|NLP|RNN|Implemented|gen-rnn|
+|Generative AI|NLP|LSTM|Implemented|gen-lstm|
+|Generative AI|NLP|GRU|Implemented|gen-gru|
+|Generative AI|NLP|Attention|Implemented|gen-attention|
 |Generative AI|NLP|Causal self-attention from first principles|Implemented|attention|
-|Generative AI|NLP|Multi-head attention|Pending||
-|Generative AI|NLP|Position encoding|Pending||
-|Generative AI|NLP|Transformers|Pending||
-|Generative AI|NLP|Encoders and decoders|Pending||
-|Generative AI|NLP|BERT|Pending||
-|Generative AI|NLP|GPT|Pending||
-|Generative AI|NLP|Decoder-only|Pending||
-|Generative AI|NLP|Mixture of experts|Pending||
+|Generative AI|NLP|Multi-head attention|Implemented|gen-mha|
+|Generative AI|NLP|Position encoding|Implemented|gen-position|
+|Generative AI|NLP|Transformers|Implemented|gen-transformer|
+|Generative AI|NLP|Encoders and decoders|Implemented|gen-encoder-decoder|
+|Generative AI|NLP|BERT|Implemented|gen-bert|
+|Generative AI|NLP|GPT|Implemented|gen-gpt|
+|Generative AI|NLP|Decoder-only|Implemented|gen-decoder-only|
+|Generative AI|NLP|Mixture of experts|Implemented|gen-moe|
 |Generative AI|LLMs|Architecture|Pending||
 |Generative AI|LLMs|Pretraining|Pending||
 |Generative AI|LLMs|Instruction tuning|Pending||
