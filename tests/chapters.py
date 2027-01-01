@@ -36,6 +36,14 @@ for file in files:
     expected = [s.strip() for lang,s in blocks if lang=="text"][-1]
     with tempfile.TemporaryDirectory() as folder:
         root = Path(folder)
+        meta = json.loads(content.splitlines()[0])
+        if meta.get("project"):
+            from projects import exercise
+            assert content.count("\n@@project\n") == 1
+            out = exercise(root, meta["id"])
+            assert out == expected, (file, out, expected)
+            print(file.name, "project passed")
+            continue
         for language,src in blocks:
             if language in ('text','math','dot') or src.startswith('// Fragment'): continue
             if language=='sql' and src.startswith('-- PostgreSQL'):

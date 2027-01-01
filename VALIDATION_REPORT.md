@@ -4,6 +4,12 @@
 
 These checks supplement the original release below. The existing examples have not all been re-executed for each incremental change.
 
+### Browser programming · 709 of 979
+
+- Added ten browser programming lessons and a copyable offline catalogue with a service worker. Playwright and Chrome ran HTML against disposable files and Python 3.12 loopback servers. The tests cover CORS, reversed search completion, IndexedDB rollback, geometry and an offline reload of course/examples/mern-offline. Multi-file rendering and verification live in course/build.cjs, tests/browser_examples.py, tests/chapters.py and tests/projects.py.
+- All ten passed `python tests/chapters.py --match "41??-mern-*.md"`. Inspected diagrams at 330 px. Ran `node course/build.cjs`, `node tests/locate.cjs`, `python tests/curriculum.py --partial` and `python tests/expansion.py`. Verified 41 module filters, search, note reload, copy, interview view, map and four reader widths with the simulated bridge.
+- Standard and study preview debug builds passed. Preview identity and v2 signature verified. Reader data 13,334,953 bytes, preview APK 6,777,481 bytes. Device and live sync remain untested.
+
 ### JavaScript fundamentals · 699 of 979
 
 - Added ten JavaScript chapters from input coercion through a tested planner filter. Node.js 26.7.0 ran each standalone ES module. Checks include stale history, duplicate credits, shared module state and stable task order.

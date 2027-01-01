@@ -1,5 +1,9 @@
 """Run self-contained, reviewed HTML examples in isolated browser contexts."""
 import atexit
+from contextlib import contextmanager, ExitStack
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from threading import Thread
 import os
 from playwright.sync_api import sync_playwright
 
@@ -11,6 +15,24 @@ def close():
         _browser.close()
     if _driver:
         _driver.stop()
+
+
+class QuietHandler(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+@contextmanager
+def serve(root):
+    handler = partial(QuietHandler, directory=str(root))
+    with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
+        thread = Thread(target=server.serve_forever, args=(0.05,), daemon=True)
+        thread.start()
+        try:
+            yield server.server_port
+        finally:
+            server.shutdown()
+            thread.join()
 
 
 def render(root, html, key):
@@ -25,8 +47,15 @@ def render(root, html, key):
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.set_default_timeout(4000)
+    stack = ExitStack()
     try:
-        page.goto(path.as_uri())
+        url = path.as_uri()
+        if key in {"mern-fetch", "mern-cancel", "mern-origins", "mern-idb", "mern-offline"}:
+            port = stack.enter_context(serve(root))
+            url = f"http://127.0.0.1:{port}/index.html"
+            if key == "mern-origins":
+                url += f"?peer={stack.enter_context(serve(root))}"
+        page.goto(url)
         page.wait_for_function("document.querySelector('#report')?.textContent.trim().length")
         result = page.locator("#report").inner_text().strip()
         check(page, key)
@@ -34,6 +63,7 @@ def render(root, html, key):
         return result
     finally:
         page.close()
+        stack.close()
 
 
 def check(page, key):
@@ -60,6 +90,27 @@ def check(page, key):
             assert page.locator("main").evaluate(
                 "m => getComputedStyle(m).gridTemplateColumns.split(' ').length") == columns
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    elif key == "mern-offline":
+        page.context.set_offline(True)
+        response = page.reload()
+        assert response and response.from_service_worker
+        page.wait_for_function("document.querySelector('#report').textContent === '3 matches'")
+        field = page.get_by_label("Find a lesson")
+        for term, count in [(" css ", 2), ("sql", 0), ("", 3)]:
+            field.fill(term)
+            assert page.get_by_role("listitem").count() == count
+            assert page.locator("#report").inner_text() == f"{count} matches"
+    elif key == "mern-profiling":
+        assert page.locator("li").last.inner_text() == "76"
+    elif key == "mern-delegation":
+        row = page.locator("li").last
+        row.click(position={"x":3,"y":8})
+        assert page.locator("li").count() == 2
+        row.locator("span").click()
+        assert page.locator("li").count() == 1
+        page.keyboard.press("Enter")
+        assert page.locator("li").count() == 0
+        assert page.locator("h1").evaluate("el=>el===document.activeElement")
     elif key == "mern-reading-list":
         entry = page.get_by_label("Book title")
         for title in ("  ", "Design", "Design", "Databases"):

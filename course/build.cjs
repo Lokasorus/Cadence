@@ -16,6 +16,20 @@ const track = {
   analysis: "Data analysis",
   product: "Product management",
 };
+// Materialize each file from the same manifest the exercise harness runs.
+function projectSource(id) {
+  const dir = path.join(__dirname, "examples", id);
+  const manifest = JSON.parse(fs.readFileSync(path.join(dir, "lesson.json"), "utf8"));
+  assert(Object.hasOwn(manifest.files, manifest.entry), id + " missing entry point");
+  return Object.entries(manifest.files).map(([name, lang]) => {
+    assert(/^[a-zA-Z0-9_.-]+(\/[a-zA-Z0-9_.-]+)*$/.test(name) && !name.split("/").includes(".."), name);
+    assert(/^[a-z0-9]+$/.test(lang) && hl.getLanguage(lang), lang);
+    const source = fs.readFileSync(path.join(dir, name), "utf8").replaceAll("\r\n", "\n").trimEnd();
+    assert(source && !/^(```|## )/m.test(source), name);
+    return "### `" + name + "`\n\n```" + lang + "\n" + source + "\n```";
+  }).join("\n\n");
+}
+
 async function build() {
   const viz = await require("@viz-js/viz").instance();
   const chapters = [];
@@ -24,8 +38,8 @@ async function build() {
     const [header, ...rest] = fs
       .readFileSync(path.join(__dirname, "chapters", file), "utf8")
       .split(/\r?\n/);
-    const c = JSON.parse(header),
-      md = rest.join("\n");
+    const c = JSON.parse(header);
+    let md = rest.join("\n");
     assert(
       /^[a-z0-9-]+$/.test(c.id) && !chapters.some((x) => x.id === c.id),
       file,
@@ -51,6 +65,10 @@ async function build() {
         ),
       file,
     );
+    if (c.project) {
+      assert.equal(md.match(/^@@project$/gm)?.length, 1, file);
+      md = md.replace(/^@@project$/m, () => projectSource(c.id));
+    }
     assert.equal((md.match(/^```/gm) || []).length % 2, 0, file);
     assert(/^[\p{L}0-9 ,·'/?&+-]+$/u.test(c.title), file);
     assert(md.trim().startsWith("## "), file);

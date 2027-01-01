@@ -1,5 +1,8 @@
 # Changelog
 
+## MERN full stack · Browser programming
+- Added ten browser programming lessons and a copyable offline catalogue with a service worker.
+
 ## MERN full stack · JavaScript fundamentals
 - Added ten JavaScript chapters from input coercion through a tested planner filter.
 

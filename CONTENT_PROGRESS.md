@@ -1,6 +1,6 @@
 # Chapter progress
 
-699 implemented out of 979. 280 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
+709 implemented out of 979. 270 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
 
 |Subject|Module|Topic|Status|Article ID|
 |---|---|---|---|---|
@@ -703,16 +703,16 @@
 |MERN full stack|JavaScript fundamentals|Maps sets and iteration|Implemented|mern-collections|
 |MERN full stack|JavaScript fundamentals|Modules and dependency boundaries|Implemented|mern-modules|
 |MERN full stack|JavaScript fundamentals|Build a task filtering engine|Implemented|mern-task-filter|
-|MERN full stack|Browser programming|Event loop tasks and microtasks|Pending||
-|MERN full stack|Browser programming|Promises and async control flow|Pending||
-|MERN full stack|Browser programming|DOM updates and event delegation|Pending||
-|MERN full stack|Browser programming|HTTP requests with Fetch|Pending||
-|MERN full stack|Browser programming|Cancellation timeouts and stale responses|Pending||
-|MERN full stack|Browser programming|Origins cookies and CORS|Pending||
-|MERN full stack|Browser programming|Storage lifecycle and IndexedDB|Pending||
-|MERN full stack|Browser programming|Rendering layout and paint|Pending||
-|MERN full stack|Browser programming|Profiling web performance|Pending||
-|MERN full stack|Browser programming|Build a searchable offline catalogue|Pending||
+|MERN full stack|Browser programming|Event loop tasks and microtasks|Implemented|mern-loop|
+|MERN full stack|Browser programming|Promises and async control flow|Implemented|mern-promises|
+|MERN full stack|Browser programming|DOM updates and event delegation|Implemented|mern-delegation|
+|MERN full stack|Browser programming|HTTP requests with Fetch|Implemented|mern-fetch|
+|MERN full stack|Browser programming|Cancellation timeouts and stale responses|Implemented|mern-cancel|
+|MERN full stack|Browser programming|Origins cookies and CORS|Implemented|mern-origins|
+|MERN full stack|Browser programming|Storage lifecycle and IndexedDB|Implemented|mern-idb|
+|MERN full stack|Browser programming|Rendering layout and paint|Implemented|mern-paint|
+|MERN full stack|Browser programming|Profiling web performance|Implemented|mern-profiling|
+|MERN full stack|Browser programming|Build a searchable offline catalogue|Implemented|mern-offline|
 |MERN full stack|TypeScript and tooling|Type inference and annotations|Pending||
 |MERN full stack|TypeScript and tooling|Unions and narrowing|Pending||
 |MERN full stack|TypeScript and tooling|Interfaces and structural typing|Pending||

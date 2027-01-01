@@ -1,0 +1,8 @@
+{
+  "runtime": "browser",
+  "entry": "index.html",
+  "files": {
+    "index.html": "html",
+    "sw.js": "javascript"
+  }
+}
