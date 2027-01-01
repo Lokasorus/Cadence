@@ -1,5 +1,8 @@
 # Changelog
 
+## Generative AI large language models
+- Added all 17 LLM chapters, 17 runnable examples, 17 diagrams, 12 displayed equations and 51 answered interview questions. The examples cover parameter accounting, training objectives, decoding, grounding, read-only tools, multimodal matching and paired evaluation.
+
 ## Generative AI natural language processing
 - Completed all 21 NLP chapters, preserving the original self-attention article. Added 20 tested programs, 20 figures, 16 equations and 60 answered interview questions covering text preparation, embeddings, sequence models, attention and expert routing.
 

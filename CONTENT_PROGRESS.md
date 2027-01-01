@@ -1,6 +1,6 @@
 # Chapter progress
 
-433 implemented out of 679. 246 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
+450 implemented out of 679. 229 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
 
 |Subject|Module|Topic|Status|Article ID|
 |---|---|---|---|---|
@@ -435,23 +435,23 @@
 |Generative AI|NLP|GPT|Implemented|gen-gpt|
 |Generative AI|NLP|Decoder-only|Implemented|gen-decoder-only|
 |Generative AI|NLP|Mixture of experts|Implemented|gen-moe|
-|Generative AI|LLMs|Architecture|Pending||
-|Generative AI|LLMs|Pretraining|Pending||
-|Generative AI|LLMs|Instruction tuning|Pending||
-|Generative AI|LLMs|SFT|Pending||
-|Generative AI|LLMs|RLHF|Pending||
-|Generative AI|LLMs|DPO|Pending||
-|Generative AI|LLMs|Context windows|Pending||
-|Generative AI|LLMs|Tokens|Pending||
-|Generative AI|LLMs|Temperature|Pending||
-|Generative AI|LLMs|Top-k and top-p|Pending||
-|Generative AI|LLMs|Sampling|Pending||
-|Generative AI|LLMs|Hallucinations|Pending||
-|Generative AI|LLMs|Reasoning models|Pending||
-|Generative AI|LLMs|Structured outputs|Pending||
-|Generative AI|LLMs|Function calling|Pending||
-|Generative AI|LLMs|Multimodal models|Pending||
-|Generative AI|LLMs|Selection and evaluation|Pending||
+|Generative AI|LLMs|Architecture|Implemented|llm-architecture|
+|Generative AI|LLMs|Pretraining|Implemented|llm-pretraining|
+|Generative AI|LLMs|Instruction tuning|Implemented|llm-instruction|
+|Generative AI|LLMs|SFT|Implemented|llm-sft|
+|Generative AI|LLMs|RLHF|Implemented|llm-rlhf|
+|Generative AI|LLMs|DPO|Implemented|llm-dpo|
+|Generative AI|LLMs|Context windows|Implemented|llm-window|
+|Generative AI|LLMs|Tokens|Implemented|llm-tokens|
+|Generative AI|LLMs|Temperature|Implemented|llm-temperature|
+|Generative AI|LLMs|Top-k and top-p|Implemented|llm-truncation|
+|Generative AI|LLMs|Sampling|Implemented|llm-sampling|
+|Generative AI|LLMs|Hallucinations|Implemented|llm-hallucinations|
+|Generative AI|LLMs|Reasoning models|Implemented|llm-reasoning|
+|Generative AI|LLMs|Structured outputs|Implemented|llm-structured|
+|Generative AI|LLMs|Function calling|Implemented|llm-function|
+|Generative AI|LLMs|Multimodal models|Implemented|llm-multimodal|
+|Generative AI|LLMs|Selection and evaluation|Implemented|llm-evaluation|
 |Generative AI|Prompting|Zero shot|Pending||
 |Generative AI|Prompting|Few shot|Pending||
 |Generative AI|Prompting|Role prompting|Pending||

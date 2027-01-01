@@ -2473,6 +2473,101 @@
 - [Shazeer et al. · Sparsely-Gated Mixture-of-Experts](https://arxiv.org/abs/1701.06538)
 - [Fedus, Zoph and Shazeer · Switch Transformers](https://arxiv.org/abs/2101.03961)
 
+## Architecture
+
+- [Touvron et al. · LLaMA](https://arxiv.org/abs/2302.13971)
+- [Vaswani et al. · Attention Is All You Need](https://arxiv.org/abs/1706.03762)
+- [Hugging Face · GPT-2](https://huggingface.co/docs/transformers/en/model_doc/gpt2)
+
+## Pretraining
+
+- [Hoffmann et al. · Training compute-optimal large language models](https://arxiv.org/abs/2203.15556)
+- [Kaplan et al. · Scaling laws for neural language models](https://arxiv.org/abs/2001.08361)
+- [Brown et al. · Language Models are Few-Shot Learners](https://arxiv.org/abs/2005.14165)
+
+## Instruction tuning
+
+- [Wei et al. · Finetuned language models are zero-shot learners](https://arxiv.org/abs/2109.01652)
+- [Ouyang et al. · Instruction following with human feedback](https://arxiv.org/abs/2203.02155)
+- [Hugging Face · Chat templates](https://huggingface.co/docs/transformers/en/chat_templating)
+
+## SFT
+
+- [Hugging Face TRL · SFT Trainer](https://huggingface.co/docs/trl/en/sft_trainer)
+- [Hugging Face · Chat templates](https://huggingface.co/docs/transformers/en/chat_templating)
+- [PyTorch · Cross entropy](https://docs.pytorch.org/docs/2.16/generated/torch.nn.CrossEntropyLoss.html)
+
+## RLHF
+
+- [Ouyang et al. · Instruction following with human feedback](https://arxiv.org/abs/2203.02155)
+- [Schulman et al. · Proximal policy optimization algorithms](https://arxiv.org/abs/1707.06347)
+
+## DPO
+
+- [Rafailov et al. · Direct preference optimization](https://arxiv.org/abs/2305.18290)
+- [Ouyang et al. · Instruction following with human feedback](https://arxiv.org/abs/2203.02155)
+
+## Context windows
+
+- [Liu et al. · Lost in the Middle](https://arxiv.org/abs/2307.03172)
+- [Hugging Face · Chat templates](https://huggingface.co/docs/transformers/en/chat_templating)
+- [Hugging Face · Generation](https://huggingface.co/docs/transformers/en/main_classes/text_generation)
+
+## Tokens
+
+- [Hugging Face · Tokenization algorithms](https://huggingface.co/docs/transformers/tokenizer_summary)
+- [Hugging Face · Chat templates](https://huggingface.co/docs/transformers/en/chat_templating)
+- [Python · Unicode database](https://docs.python.org/3/library/unicodedata.html)
+
+## Temperature
+
+- [Hugging Face · Generation](https://huggingface.co/docs/transformers/en/main_classes/text_generation)
+- [Hugging Face · Generation strategies](https://huggingface.co/docs/transformers/en/generation_strategies)
+
+## Top-k and top-p
+
+- [Holtzman et al. · The curious case of neural text degeneration](https://arxiv.org/abs/1904.09751)
+- [Hugging Face · Generation](https://huggingface.co/docs/transformers/en/main_classes/text_generation)
+
+## Sampling
+
+- [Hugging Face · Generation strategies](https://huggingface.co/docs/transformers/en/generation_strategies)
+- [Holtzman et al. · The curious case of neural text degeneration](https://arxiv.org/abs/1904.09751)
+
+## Hallucinations
+
+- [Lin et al. · TruthfulQA](https://arxiv.org/abs/2109.07958)
+- [Liu et al. · Lost in the Middle](https://arxiv.org/abs/2307.03172)
+
+## Reasoning models
+
+- [DeepSeek-AI · DeepSeek-R1](https://arxiv.org/abs/2501.12948)
+- [Cobbe et al. · Training verifiers to solve math word problems](https://arxiv.org/abs/2110.14168)
+- [Snell et al. · Scaling LLM test-time compute](https://arxiv.org/abs/2408.03314)
+
+## Structured outputs
+
+- [Understanding JSON Schema · Object](https://json-schema.org/understanding-json-schema/reference/object)
+- [Understanding JSON Schema · Enumerated values](https://json-schema.org/understanding-json-schema/reference/enum)
+- [Python · JSON encoder and decoder](https://docs.python.org/3/library/json.html)
+- [OpenAI API · Structured model outputs](https://platform.openai.com/docs/guides/structured-outputs)
+
+## Function calling
+
+- [OpenAI API · Function calling](https://platform.openai.com/docs/guides/function-calling)
+- [Hugging Face · Tool use](https://huggingface.co/docs/transformers/en/chat_extras)
+- [Understanding JSON Schema · Object](https://json-schema.org/understanding-json-schema/reference/object)
+
+## Multimodal models
+
+- [Radford et al. · CLIP and natural language supervision](https://arxiv.org/abs/2103.00020)
+- [Liu et al. · Visual instruction tuning](https://arxiv.org/abs/2304.08485)
+
+## Selection and evaluation
+
+- [Liang et al. · Holistic evaluation of language models](https://arxiv.org/abs/2211.09110)
+- [Zheng et al. · Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena](https://arxiv.org/abs/2306.05685)
+
 ## Parallel calls
 
 - [Python · Tasks and cancellation](https://docs.python.org/3/library/asyncio-task.html)
