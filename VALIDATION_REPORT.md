@@ -1,6 +1,16 @@
 # Study preview validation
 
-## Complete study library · 679 chapters
+## SDE expansion checks
+
+These checks supplement the original release below. The existing examples have not all been re-executed for each incremental change.
+
+### Web and frontend foundations · 689 of 979
+
+- All ten files 3901–3910 passed `python tests/chapters.py --match "39??-mern-*.md"`. Inspected ten diagrams at 330 px. Browser exercises cover native form validity, keyboard toggles, responsive boundaries and focus after removal.
+- `node tests/locate.cjs`, `python tests/curriculum.py --partial`, `python tests/expansion.py` and `python tests/interaction.py` passed. Checked 39 module filters and original IDs, notes on Local caching and MERN after reload, Study map, saved progress, interview view and copied markup. Expansion articles passed image decoding and width checks at 360, 800, 1160 and 1500 px. Chrome uses a simulated Device bridge.
+- Both Android debug builds passed with SDK 35. The preview package and v2 signature were verified. Screen-reader, physical device and live sync behavior remain untested.
+
+## Original study library checkpoint · 679 chapters
 
 Relative to `0830d26`, 387 chapters were added from Local caching through Agent platform. A separate source check confirmed that each has a worked example, implementation, sources, prerequisite text, related links, three interview questions and revision notes.
 

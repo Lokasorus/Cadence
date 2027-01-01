@@ -5,6 +5,10 @@ const routes = new Map([
   ["High-level design", "system"],
   ["Generative AI", "ai"],
   ["Agentic AI", "ai"],
+  ["MERN full stack", "mern"],
+  ["DevOps and testing", "devops"],
+  ["Data analysis", "analysis"],
+  ["Product management", "product"],
 ]);
 
 // Resolve against the entire plan before writing computed module fields.
@@ -23,7 +27,7 @@ module.exports = (plan, chapters) => {
   for (const c of chapters) {
     const matches = (topics.get(c.title) || []).filter(({ track, group }) =>
       routes.get(track) === c.p &&
-      (c.g === track || (c.p !== "ai" && c.g === group)) &&
+      (c.g === track || (["book","lld","system"].includes(c.p) && c.g === group)) &&
       (c.module === undefined || c.module === group)
     );
     assert.equal(matches.length, 1, c.id + ": check route, group and module for " + c.title);

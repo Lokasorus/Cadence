@@ -3941,4 +3941,58 @@
 - [OWASP · Authorization guidance](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html)
 - [Kubernetes · Horizontal pod autoscaling](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/)
 
+## From a URL to a rendered page
+
+- [Populating the page: how browsers work - Performance | MDN](https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/How_browsers_work)
+- [Document: DOMContentLoaded event - Web APIs | MDN](https://developer.mozilla.org/en-US/docs/Web/API/Document/DOMContentLoaded_event)
+
+## Semantic HTML and landmarks
+
+- [Page Regions | Web Accessibility Initiative (WAI) | W3C](https://www.w3.org/WAI/tutorials/page-structure/regions/)
+- [Headings | Web Accessibility Initiative (WAI) | W3C](https://www.w3.org/WAI/tutorials/page-structure/headings/)
+
+## Forms labels and native validation
+
+- [Using HTML form validation and the Constraint Validation API - HTML | MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Constraint_validation)
+- [Labeling Controls | Web Accessibility Initiative (WAI) | W3C](https://www.w3.org/WAI/tutorials/forms/labels/)
+
+## Accessible keyboard navigation
+
+- [Developing a Keyboard Interface | APG | WAI | W3C](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/)
+- [Button Pattern | APG | WAI | W3C](https://www.w3.org/WAI/ARIA/apg/patterns/button/)
+- [HTMLElement: focus() method - Web APIs | MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/focus)
+
+## CSS cascade and specificity
+
+- [Introduction to the CSS cascade - CSS | MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Introduction)
+- [Specificity - CSS | MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Specificity)
+
+## Box model and sizing
+
+- [box-sizing CSS property - CSS | MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/box-sizing)
+- [Element: getBoundingClientRect() method - Web APIs | MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/getBoundingClientRect)
+
+## Flexbox layouts
+
+- [Controlling ratios of flex items along the main axis - CSS | MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Flexible_box_layout/Controlling_flex_item_ratios)
+- [Element: getBoundingClientRect() method - Web APIs | MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/getBoundingClientRect)
+
+## Grid layouts
+
+- [Basic concepts of grid layout - CSS | MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Basic_concepts)
+- [Element: getBoundingClientRect() method - Web APIs | MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/getBoundingClientRect)
+
+## Responsive layouts and media queries
+
+- [<meta name="viewport"> HTML attribute value - HTML | MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta/name/viewport)
+- [Using media queries - CSS | MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries/Using)
+- [Basic concepts of grid layout - CSS | MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Basic_concepts)
+
+## Build an accessible reading list
+
+- [Understanding Success Criterion 4.1.3: Status Messages | WAI | W3C](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html)
+- [Labeling Controls | Web Accessibility Initiative (WAI) | W3C](https://www.w3.org/WAI/tutorials/forms/labels/)
+- [HTMLElement: focus() method - Web APIs | MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/focus)
+- [Button Pattern | APG | WAI | W3C](https://www.w3.org/WAI/ARIA/apg/patterns/button/)
+
 Historical links are recorded separately in Reading-map.csv and README.md. They have not all been rechecked.

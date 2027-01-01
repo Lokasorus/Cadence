@@ -1,5 +1,8 @@
 # Changelog
 
+## MERN · Web and frontend foundations
+- Added the first ten HTML and CSS chapters with rendered diagrams and browser-tested programs. Added progressive learning routes, Study map entries, a partial coverage check and an offline reload journey. Registered all 300 planned titles without adding placeholders.
+
 ## SDE expansion prompt and handoff
 
 - Added an implementation prompt proposing 300 additional chapters in MERN, DevOps and testing, data analysis and product management. The proposal is separate from the 679 implemented articles.

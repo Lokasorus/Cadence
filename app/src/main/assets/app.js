@@ -34,6 +34,10 @@ const icons = {
   lld: "M3 3H11V11H3ZM13 13H21V21H13ZM11 7H17V13M7 11V17H13",
   system: "M8 3H16V9H8ZM12 9V13M5 16V13H19V16M2 16H8V21H2ZM16 16H22V21H16Z",
   ai: "M10 3Q10 12 2 12Q10 12 10 21Q10 12 18 12Q10 12 10 3M19 2V8M16 5H22",
+  mern: "M2 4H22V20H2ZM2 9H22M9 12L6 15L9 18M15 12L18 15L15 18",
+  devops: "M12 12C7 2 2 6 2 12S7 22 12 12S22 2 22 12S17 22 12 12Z",
+  analysis: "M3 3V21H22M7 17V12M13 17V6M19 17V9",
+  product: "M5 21V3M5 4Q10 1 14 5Q17 8 21 4V14Q17 18 14 15Q10 11 5 14",
   account:
     "M12 3A4 4 0 1 0 12 11A4 4 0 1 0 12 3M4 21V19Q4 14 12 14Q20 14 20 19V21Z",
   plus: "M12 5V19M5 12H19",
@@ -150,6 +154,7 @@ const nav = {
   system: "System design",
   lld: "Low-level design",
   ai: "AI studio",
+  ...workshop.paths,
   account: "Accounts",
 };
 let page = "today",
@@ -234,7 +239,7 @@ function render() {
             ? '<div class="caption">Library</div>'
             : i === 6
               ? '<div class="caption">Learn</div>'
-              : i === 11
+              : k === "account"
                 ? '<div class="grow"></div>'
                 : "") +
           button(
@@ -257,6 +262,7 @@ function render() {
     lld: workshop.view,
     system: workshop.view,
     ai: workshop.view,
+    ...Object.fromEntries(Object.keys(workshop.paths).map(k => [k, workshop.view])),
     account: connections,
   }[page]();
   if (page === "shelf") shelfRows();

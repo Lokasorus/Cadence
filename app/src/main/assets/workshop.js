@@ -1,6 +1,14 @@
 "use strict";
 const workshop = (() => {
+  // Expose each new track only once it has readable material.
+  const paths = Object.fromEntries(Object.entries({
+    mern: "MERN full stack",
+    devops: "DevOps and testing",
+    analysis: "Data analysis",
+    product: "Product management",
+  }).filter(([key]) => chapters.some(c => c.p === key)));
   const names = {
+    ...paths,
     book: "CS core",
     lld: "Low-level design",
     system: "High-level design",
@@ -151,6 +159,8 @@ const workshop = (() => {
       [],
       ["Generative AI", "GenAI", "Model internals"],
       ["Agentic AI"],
+      [], // DSA is sourced from the problems journal.
+      ...Object.values(paths).map(name => [name]),
     ][i];
     if (!groups) return;
     for (const u of library)
@@ -159,7 +169,7 @@ const workshop = (() => {
           ? ["system", "lld"].includes(u.p)
           : groups.includes(u.g.replace("Quick notes · ", ""))
       )
-        add(u.p, u.title, (done(u) ? "Completed · " : "") + u.g, () => open(u));
+        add(u.p, u.title, (done(u) ? "Completed · " : "") + category(u), () => open(u));
   }
   function category(u) {
     return u.module && u.module !== u.g ? u.g + " · " + u.module : u.g;
@@ -271,7 +281,7 @@ const workshop = (() => {
       select(
         "Collection",
         "rdFilter",
-        ["Chapters", "Everything", "Archive", "Saved", "Recent", "Completed"],
+        ["Chapters", "Everything", ...(s.global || pool.some(u => u.legacy) ? ["Archive"] : []), "Saved", "Recent", "Completed"],
         s.filter,
       ) +
       select(
@@ -306,7 +316,7 @@ const workshop = (() => {
       '<div id="rdResults">' +
       results() +
       "</div>" +
-      btn(
+      (s.global || pool.some(u => u.legacy) ? btn(
         "Browse the 1.5 archive",
         () => {
           Object.assign(s, {
@@ -319,7 +329,7 @@ const workshop = (() => {
           scrollTo(0, 0);
         },
         "soft",
-      ) +
+      ) : "") +
       (page === "book" || page === "system"
         ? linked(page === "book" ? "CS core" : "System design")
         : "") +
@@ -627,6 +637,7 @@ const workshop = (() => {
       };
       $("#rdScope").onchange = (e) => {
         s.global = e.target.selectedIndex === 1;
+        if (!s.global && paths[page] && s.filter === "Archive") s.filter = "Chapters";
         s.group = "All modules";
         render();
       };
@@ -706,5 +717,5 @@ const workshop = (() => {
     if (s.tracker) return btn("All readings", back, "soft", "left") + studio();
     return s.u ? detail(s.u) : catalog();
   }
-  return { has, view, mount, back, map };
+  return { has, view, mount, back, map, paths };
 })();

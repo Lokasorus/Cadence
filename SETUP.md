@@ -51,12 +51,15 @@ node tests/locate.cjs
 python -m pip install -r course/requirements-communication.txt -r course/requirements-caching.txt -r course/requirements-messaging.txt -r course/requirements-production.txt -r course/requirements-ai.txt
 python course/setup_runtimes.py
 python tests/chapters.py
-python tests/curriculum.py
+python tests/curriculum.py --partial
+python tests/expansion.py
 python tests/workshop.py
 python tests/labs.py
 python tests/interaction.py
 python tests/chat.py
 ```
+
+Use `python tests/curriculum.py` without the partial flag for all 979 articles at release. The partial check verifies the original 679 identities and the complete set of implemented rows against the plan and handoff. `python tests/expansion.py` tests the cross-subject note workflow, reload, code copy, Study map and four reader widths. `python tests/chapters.py --match "39??-mern-*.md"` selects the first module. Self-contained HTML examples run in a fresh Chromium context and expose their initial result in `#report`. Browser actions live in tests/browser_examples.py. JavaScript examples use Node.js 26 ES modules. The reader renders source as escaped highlighted text.
 
 The complete-library test compares the reader with course/plan.txt and the generated checkpoint. It checks chapter IDs and order in every module at a 390 px viewport, including repeated titles across the two AI tracks. Use tests/locate.cjs for resolver checks during incremental editing.
 

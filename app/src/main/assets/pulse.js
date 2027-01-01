@@ -466,6 +466,7 @@ function homeDesk() {
    ["book", "CS core", "mint"],
    ["system", "System design", "peach"],
    ["ai", "AI studio", "purple"],
+   ...Object.entries(workshop.paths).map(([key,label], i) => [key,label,["mint","peach","purple"][i%3]]),
  ]
    .map(([i, t, c]) =>
      button(
@@ -588,6 +589,18 @@ function topicHits(idx) {
   return links;
 }
 function atlas() {
+  if (domains.length === 8) {
+    const extensions = {
+      mern: ["MERN", /mern|react|express|nodejs|mongodb/i, "#86edd7"],
+      devops: ["DevOps", /devops|kubernetes|docker|pipeline/i, "#f2ac8e"],
+      analysis: ["Analysis", /analytics|tableau|power bi|pandas/i, "#8fbcfc"],
+      product: ["Product", /product management|roadmap|prioritization/i, "#f8bbd4"],
+    };
+    for (const [key, title] of Object.entries(workshop.paths)) {
+      const [name, match, color] = extensions[key];
+      domains.push([title, name, match, 0, 0, color, key]);
+    }
+  }
   let all = domains.map((_, i) => topicHits(i)),
     rows = all[subject],
     k = domains[subject][0];
@@ -607,7 +620,12 @@ function atlas() {
     [5, 6],
     [6, 7],
   ];
-  const pos = (i) => positions[i] || domains[i].slice(3, 5);
+  // A third column of connections needs room for labels on narrow screens.
+  const layout = [[15,10],[50,12],[16,34],[83,10],[50,38],[84,36],
+                  [85,60],[50,61],[15,59],[15,85],[48,84],[82,85]];
+  const extraEdges = [[2,8],[4,8],[8,9],[7,10],[10,11],[6,11]];
+  edges.push(...extraEdges.filter(([,target]) => target < domains.length));
+  const pos = (i) => positions[i] || (domains.length > 8 ? layout[i] : domains[i].slice(3, 5));
   if (mapOffset >= rows.length) mapOffset = 0;
   const vis = rows.slice(mapOffset, mapOffset + 6);
   function pick(i) {

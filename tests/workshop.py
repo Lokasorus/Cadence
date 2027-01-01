@@ -73,7 +73,7 @@ with sync_playwright() as p:
         click("All readings")
         for w in [360,800,1160,1500]:
             t.set_viewport_size(dict(width=w,height=840))
-            for dest in ("book","ai","system","lld"):
+            for dest in ev("[...new Set(chapters.map(c=>c.p))]"):
                 ev("go('"+dest+"')")
                 width()
                 t.locator("#rdQ").fill("")

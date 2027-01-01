@@ -11,6 +11,10 @@ const track = {
   system: "High-level design",
   lld: "Low-level design",
   ai: "AI",
+  mern: "MERN full stack",
+  devops: "DevOps and testing",
+  analysis: "Data analysis",
+  product: "Product management",
 };
 async function build() {
   const viz = await require("@viz-js/viz").instance();
@@ -61,9 +65,12 @@ async function build() {
       file + " needs three answered interview questions",
     );
     assert(
-      /^```(python|cpp|sql|java)\n(?!\/\/ Fragment)/m.test(md) && /^```text\n/m.test(md),
+      /^```(python|cpp|sql|java|html|javascript|typescript)\n(?!\/\/ Fragment)/m.test(md) && /^```text\n/m.test(md),
       file + " needs a runnable example and expected output",
     );
+    if (["mern", "devops", "analysis", "product"].includes(c.p)) {
+      assert(c.g === track[c.p] && c.module && c.id.startsWith(c.p + "-"), file);
+    }
     c.sections = [];
     const parser = new Marked({
       renderer: {

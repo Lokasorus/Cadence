@@ -2,34 +2,28 @@
 
 ## Paste this instruction into the next model
 
-Work on [Lokasorus/Cadence](https://github.com/Lokasorus/Cadence/tree/feature/study-library) on `feature/study-library`. The requested 679-chapter rewrite is complete. Read this brief, HANDOFF.md, SETUP.md, VALIDATION_REPORT.md and NEXT_TASKS.md. Fetch the remote branch, check for local edits and compare against the checkpoint manifest before changing anything. Preserve edits from other sessions. The original chapter queue is complete. The proposed expansion below is still at the prompt stage. Begin implementation only when the user requests it. For a quality pass, prioritize physical Android verification and review individual chapters against the editorial contract below. Preserve article IDs, journal data, source notices and unrelated app features. Keep main and production signing separate. Update the generated inventory, tests, documentation and portable handoff after verified changes.
+Continue the explicitly authorized implementation of all 300 chapters in `SDE_EXPANSION_PROMPT.md` on [feature/study-library](https://github.com/Lokasorus/Cadence/tree/feature/study-library). The original 679 chapters are complete. Read this handoff, the entire master prompt, `SETUP.md` and `VALIDATION_REPORT.md`. Fetch the remote, check for local edits and use the first pending row below. Finish the working module and continue across all four tracks. Preserve existing IDs, local journals, unrelated changes, the 354 archive readings and production signing. Keep web publication paused.
 
-## Proposed SDE expansion · prompt ready
+## Expansion in progress
 
-Read [SDE_EXPANSION_PROMPT.md](SDE_EXPANSION_PROMPT.md) for the full implementation prompt and the ordered list of topics. The user requested a prompt for this phase. No additional chapters, application routes or build changes have been implemented. The proposed counts are a planning choice and may be revised before implementation. The generated checkpoint below still covers the original library.
+The plan now has 979 topics across 68 modules. All 300 additions are in curriculum order in `course/plan.txt`. Subtract 679 from implemented coverage below for the new article count. The reader shows an expansion route only when its first article is available. An implemented row is distinct from verification.
 
-| Proposed section | Modules | Planned | Implemented | Verified |
-|---|---:|---:|---:|---:|
-| MERN full stack | 12 | 120 | 0 | 0 |
-| DevOps and testing | 8 | 80 | 0 | 0 |
-| Data analysis | 8 | 80 | 0 | 0 |
-| Product management | 2 | 20 | 0 | 0 |
-| Total expansion | 30 | 300 | 0 | 0 |
+<!-- expansion-checks:start -->
+10 expansion chapters verified through 3910-mern-reading-list. All ten Web and frontend foundations examples passed in Chrome. Both Android builds passed. See VALIDATION_REPORT.md for the test matrix and Cadence-checkpoint.json for the exact packaged commit.
+<!-- expansion-checks:end -->
 
-**Next step when implementation is requested** — inspect the compiler, reader route mappings and test harness, then begin MERN full stack → Web and frontend foundations → From a URL to a rendered page. Preserve the 679 existing chapter IDs and 354 archive readings. Keep this table current after each batch. The projected total is 979 chapters if the proposed scope is adopted.
-
-**Web update paused by the user.** The separately hosted Cadence Labs site was last verified on version 2. The 679-chapter reader has not been deployed there. Leave the website unchanged until the user asks to resume. The Android preview from `c330c79` was uploaded privately to Google Drive. No Drive sharing permissions were changed. This documentation update keeps the Android assets and APK unchanged.
+The hosted site was last verified at version 2. The web update remains paused. Google Drive holds the original private Android preview from `c330c79` with 679 chapters. Do not treat it as the expanded version. The verified source ZIP and preview are refreshed together at release checkpoints. Between checkpoints a working copy of this brief can be newer than the previous ZIP. Compare the revision and hashes in `Cadence-checkpoint.json` before resuming.
 
 ## Using the bundle
 
 Give the next model this file and `Cadence-source-handoff.zip` together. The ZIP includes `SDE_EXPANSION_PROMPT.md` at the repository root. `Cadence-checkpoint.json` identifies the source commit and SHA-256 of each artifact, including the side-by-side debug build `Cadence-Study-Preview.apk`. The ZIP starts at `Cadence/`. An APK alone does not contain the editable Markdown sources or Git history.
 
-The reader contains 38 modules, 679 new chapters and 354 archived readings. The final chapter is **Agent platform** in Agentic AI → Projects. To check the requested continuation in the UI, open System design → Caching → Local caching and then use All subjects to find the last project. Each subject remembers its own filters. The code is shown with observed output and runs in the separate development environments described below.
+The original library ends with Agent platform. New chapters start at MERN full stack → Web and frontend foundations → From a URL to a rendered page. The four tracks are MERN full stack, DevOps and testing, Data analysis and Product management. Keep chapter examples separate from the app runtime. The reader shows code and observed output offline.
 
 <!-- curriculum:start -->
 ## Current checkpoint
 
-**679 of 679 chapters implemented, 0 pending.** Archived readings are excluded.
+**689 of 979 chapters implemented, 290 pending.** Archived readings are excluded.
 
 |Track|Implemented|Pending|First unfinished topic|
 |---|---:|---:|---|
@@ -38,6 +32,23 @@ The reader contains 38 modules, 679 new chapters and 354 archived readings. The 
 |High-level design|161|0|Complete|
 |Generative AI|152|0|Complete|
 |Agentic AI|141|0|Complete|
+|MERN full stack|10|110|JavaScript fundamentals → Values types and coercion|
+|DevOps and testing|0|80|Systems for developers → Processes signals and exit status|
+|Data analysis|0|80|Analytical thinking → From a business question to a decision|
+|Product management|0|20|Product discovery and prioritization → Product thinking for software engineers|
+
+### Next ten in curriculum order
+
+1. MERN full stack / JavaScript fundamentals / Values types and coercion
+2. MERN full stack / JavaScript fundamentals / Scope hoisting and the temporal dead zone
+3. MERN full stack / JavaScript fundamentals / Closures and private state
+4. MERN full stack / JavaScript fundamentals / Functions callbacks and this
+5. MERN full stack / JavaScript fundamentals / Prototypes and classes
+6. MERN full stack / JavaScript fundamentals / Arrays objects and transformations
+7. MERN full stack / JavaScript fundamentals / References and immutable updates
+8. MERN full stack / JavaScript fundamentals / Maps sets and iteration
+9. MERN full stack / JavaScript fundamentals / Modules and dependency boundaries
+10. MERN full stack / JavaScript fundamentals / Build a task filtering engine
 
 Generated by `node course/build.cjs`. See CONTENT_PROGRESS.md for every row. Check VALIDATION_REPORT.md separately for tested coverage.
 <!-- curriculum:end -->
@@ -73,7 +84,7 @@ Clone with `git clone --branch feature/study-library https://github.com/Lokasoru
 
 The preview was built with a debug key. Device installation, printing, live Nextcloud synchronization and hosted web changes are outside the completed local checks. Refer to VALIDATION_REPORT.md for the exact tested scope.
 
-The compiler checks for at least one diagram, an executable block with expected output, and three questions with answers per article. It does not certify that explanations are correct. Extend both course/build.cjs and tests/chapters.py before introducing more runnable languages. Use the generated checkpoint above in preference to historical release notes.
+Shared reader navigation now includes available MERN, DevOps, Data analysis and Product management paths on the dashboard, in the sidebar and on the Study map. Track name goes in `g` and module name in `module` for each new route. Use `tests/curriculum.py` without flags only for the full release. The compiler checks for at least one diagram, an executable block with expected output, and three questions with answers per article. It does not certify that explanations are correct. Extend both course/build.cjs and tests/chapters.py before introducing more runnable languages. Use the generated checkpoint above in preference to historical release notes.
 
 ## Editorial contract
 
@@ -106,7 +117,8 @@ node tests/locate.cjs
 python -m pip install -r course/requirements-communication.txt -r course/requirements-caching.txt -r course/requirements-messaging.txt -r course/requirements-production.txt -r course/requirements-ai.txt
 python course/setup_runtimes.py
 python tests/chapters.py
-python tests/curriculum.py
+python tests/curriculum.py --partial
+python tests/expansion.py
 python tests/workshop.py
 python tests/labs.py
 python tests/interaction.py

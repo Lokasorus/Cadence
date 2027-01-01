@@ -1,5 +1,5 @@
 """Run the trusted course examples on a development machine."""
-import os, re, sqlite3, subprocess, sys, tempfile
+import os, re, sqlite3, subprocess, sys, tempfile, argparse, json
 from pathlib import Path
 
 def runtime(src):
@@ -25,7 +25,12 @@ def runtime(src):
 def run(*args):
     return subprocess.check_output(args, text=True, timeout=60).strip()
 
-for file in sorted(Path('course/chapters').glob('*.md')):
+parser = argparse.ArgumentParser()
+parser.add_argument("--match", default="*.md", help="Chapter filename pattern")
+files = sorted(Path('course/chapters').glob(parser.parse_args().match))
+if not files:
+    raise SystemExit("No matching chapters")
+for file in files:
     content = file.read_text(encoding="utf8")
     blocks = re.findall(r"^```(\w+)\n(.*?)^```",content,re.S|re.M)
     expected = [s.strip() for lang,s in blocks if lang=="text"][-1]
@@ -49,6 +54,17 @@ for file in sorted(Path('course/chapters').glob('*.md')):
                 python, env = runtime(src)
                 out=subprocess.check_output([python, str(path)], cwd=root, env=env,
                                             text=True, timeout=60).strip()
+            elif language=='html':
+                from browser_examples import render
+                out = render(root, src, json.loads(content.splitlines()[0])["id"])
+            elif language in ("javascript", "typescript"):
+                path = root / ("lesson.mts" if language == "typescript" else "lesson.mjs")
+                path.write_text(src, encoding="utf8")
+                if language == "typescript":
+                    run("node", "course/node_modules/typescript/bin/tsc", "--strict",
+                        "--noEmit", "--target", "es2023", "--module", "nodenext",
+                        "--skipLibCheck", str(path))
+                out = subprocess.check_output(["node",str(path)], cwd=root, text=True, timeout=60).strip()
             elif language=='cpp':
                 (root/'example.cpp').write_text(src, encoding="utf8")
                 run('g++','-std=c++17',str(root/'example.cpp'),'-o',str(root/'example.exe'))

@@ -1,6 +1,6 @@
 # Cadence study library
 
-Base 52c1161. Read MODEL_HANDOFF.md, HANDOFF.md and SETUP.md before development. All five tracks and all 679 articles are implemented on the study branch. The design below records the scope of the rewrite. See NEXT_TASKS.md for remaining device checks.
+Base 52c1161. Read MODEL_HANDOFF.md, HANDOFF.md and SETUP.md before development. The original five tracks and 679 articles are implemented. The approved four-track SDE expansion is underway. Follow SDE_EXPANSION_PROMPT.md and the generated inventory. The design below records the scope of the rewrite. See NEXT_TASKS.md for remaining device checks.
 
 1. Retain the Java host, native Device storage, navigation and sync. Replace Workshop and System lab routes, including Study map links. Keep 1.5 readings and licensed material accessible as an archive. Never overwrite a historical completion to infer a new one.
 2. Compile original Markdown to a local asset. Validate references, section structure, code languages, duplicate IDs and cross-links. Render a searchable index, responsive outline, reading position, bookmarks, notes, revision, interview and print views.

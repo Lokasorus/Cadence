@@ -1,6 +1,6 @@
 # Chapter progress
 
-679 implemented out of 679. 0 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
+689 implemented out of 979. 290 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
 
 |Subject|Module|Topic|Status|Article ID|
 |---|---|---|---|---|
@@ -683,3 +683,303 @@
 |Agentic AI|Projects|MCP assistant|Implemented|capstone-mcp|
 |Agentic AI|Projects|Software development workflow|Implemented|capstone-workflow|
 |Agentic AI|Projects|Agent platform|Implemented|capstone-platform|
+|MERN full stack|Web and frontend foundations|From a URL to a rendered page|Implemented|mern-page|
+|MERN full stack|Web and frontend foundations|Semantic HTML and landmarks|Implemented|mern-landmarks|
+|MERN full stack|Web and frontend foundations|Forms labels and native validation|Implemented|mern-forms|
+|MERN full stack|Web and frontend foundations|Accessible keyboard navigation|Implemented|mern-keyboard|
+|MERN full stack|Web and frontend foundations|CSS cascade and specificity|Implemented|mern-cascade|
+|MERN full stack|Web and frontend foundations|Box model and sizing|Implemented|mern-box|
+|MERN full stack|Web and frontend foundations|Flexbox layouts|Implemented|mern-flex|
+|MERN full stack|Web and frontend foundations|Grid layouts|Implemented|mern-grid|
+|MERN full stack|Web and frontend foundations|Responsive layouts and media queries|Implemented|mern-responsive|
+|MERN full stack|Web and frontend foundations|Build an accessible reading list|Implemented|mern-reading-list|
+|MERN full stack|JavaScript fundamentals|Values types and coercion|Pending||
+|MERN full stack|JavaScript fundamentals|Scope hoisting and the temporal dead zone|Pending||
+|MERN full stack|JavaScript fundamentals|Closures and private state|Pending||
+|MERN full stack|JavaScript fundamentals|Functions callbacks and this|Pending||
+|MERN full stack|JavaScript fundamentals|Prototypes and classes|Pending||
+|MERN full stack|JavaScript fundamentals|Arrays objects and transformations|Pending||
+|MERN full stack|JavaScript fundamentals|References and immutable updates|Pending||
+|MERN full stack|JavaScript fundamentals|Maps sets and iteration|Pending||
+|MERN full stack|JavaScript fundamentals|Modules and dependency boundaries|Pending||
+|MERN full stack|JavaScript fundamentals|Build a task filtering engine|Pending||
+|MERN full stack|Browser programming|Event loop tasks and microtasks|Pending||
+|MERN full stack|Browser programming|Promises and async control flow|Pending||
+|MERN full stack|Browser programming|DOM updates and event delegation|Pending||
+|MERN full stack|Browser programming|HTTP requests with Fetch|Pending||
+|MERN full stack|Browser programming|Cancellation timeouts and stale responses|Pending||
+|MERN full stack|Browser programming|Origins cookies and CORS|Pending||
+|MERN full stack|Browser programming|Storage lifecycle and IndexedDB|Pending||
+|MERN full stack|Browser programming|Rendering layout and paint|Pending||
+|MERN full stack|Browser programming|Profiling web performance|Pending||
+|MERN full stack|Browser programming|Build a searchable offline catalogue|Pending||
+|MERN full stack|TypeScript and tooling|Type inference and annotations|Pending||
+|MERN full stack|TypeScript and tooling|Unions and narrowing|Pending||
+|MERN full stack|TypeScript and tooling|Interfaces and structural typing|Pending||
+|MERN full stack|TypeScript and tooling|Generic functions and constraints|Pending||
+|MERN full stack|TypeScript and tooling|Discriminated unions for UI state|Pending||
+|MERN full stack|TypeScript and tooling|Runtime validation of external data|Pending||
+|MERN full stack|TypeScript and tooling|Strict compiler settings|Pending||
+|MERN full stack|TypeScript and tooling|Package managers and lockfiles|Pending||
+|MERN full stack|TypeScript and tooling|Vite builds and environment variables|Pending||
+|MERN full stack|TypeScript and tooling|Build a typed API client|Pending||
+|MERN full stack|React fundamentals|Components JSX and props|Pending||
+|MERN full stack|React fundamentals|Rendering lists and stable keys|Pending||
+|MERN full stack|React fundamentals|Events and state snapshots|Pending||
+|MERN full stack|React fundamentals|Batching and functional updates|Pending||
+|MERN full stack|React fundamentals|Controlled inputs and forms|Pending||
+|MERN full stack|React fundamentals|State placement and derived data|Pending||
+|MERN full stack|React fundamentals|Effects and cleanup|Pending||
+|MERN full stack|React fundamentals|Refs and DOM integration|Pending||
+|MERN full stack|React fundamentals|Custom hooks|Pending||
+|MERN full stack|React fundamentals|Build a study timer with cleanup|Pending||
+|MERN full stack|Advanced React|Reducers and context|Pending||
+|MERN full stack|Advanced React|Routing layouts and nested views|Pending||
+|MERN full stack|Advanced React|Search parameters and browser history|Pending||
+|MERN full stack|Advanced React|Server state and query caching|Pending||
+|MERN full stack|Advanced React|Optimistic updates and rollback|Pending||
+|MERN full stack|Advanced React|Complex forms and accessible errors|Pending||
+|MERN full stack|Advanced React|Error boundaries and loading states|Pending||
+|MERN full stack|Advanced React|Code splitting and lazy loading|Pending||
+|MERN full stack|Advanced React|Profiling memoization and large lists|Pending||
+|MERN full stack|Advanced React|Build a revision dashboard|Pending||
+|MERN full stack|Node.js backend|Node runtime and module loading|Pending||
+|MERN full stack|Node.js backend|Event loop and worker pool|Pending||
+|MERN full stack|Node.js backend|Async error propagation|Pending||
+|MERN full stack|Node.js backend|Files and paths|Pending||
+|MERN full stack|Node.js backend|Buffers streams and backpressure|Pending||
+|MERN full stack|Node.js backend|HTTP server lifecycle|Pending||
+|MERN full stack|Node.js backend|Configuration and startup checks|Pending||
+|MERN full stack|Node.js backend|Worker threads for CPU work|Pending||
+|MERN full stack|Node.js backend|Graceful shutdown and cancellation|Pending||
+|MERN full stack|Node.js backend|Build a streaming CSV importer|Pending||
+|MERN full stack|Express and API design|Resources methods and status codes|Pending||
+|MERN full stack|Express and API design|Routes and middleware order|Pending||
+|MERN full stack|Express and API design|Request schemas and validation|Pending||
+|MERN full stack|Express and API design|Consistent error responses|Pending||
+|MERN full stack|Express and API design|Controllers services and repositories|Pending||
+|MERN full stack|Express and API design|Cursor pagination and sorting|Pending||
+|MERN full stack|Express and API design|Filtering and search endpoints|Pending||
+|MERN full stack|Express and API design|Idempotent writes and conditional updates|Pending||
+|MERN full stack|Express and API design|OpenAPI contracts and evolution|Pending||
+|MERN full stack|Express and API design|Build a versioned notes API|Pending||
+|MERN full stack|MongoDB and Mongoose|BSON documents and identifiers|Pending||
+|MERN full stack|MongoDB and Mongoose|Modeling access patterns|Pending||
+|MERN full stack|MongoDB and Mongoose|Embedding versus references|Pending||
+|MERN full stack|MongoDB and Mongoose|Schema validation and migrations|Pending||
+|MERN full stack|MongoDB and Mongoose|Mongoose schemas and middleware|Pending||
+|MERN full stack|MongoDB and Mongoose|Atomic updates and concurrency|Pending||
+|MERN full stack|MongoDB and Mongoose|Compound indexes and explain plans|Pending||
+|MERN full stack|MongoDB and Mongoose|Aggregation pipelines|Pending||
+|MERN full stack|MongoDB and Mongoose|Sessions and transaction boundaries|Pending||
+|MERN full stack|MongoDB and Mongoose|Build a searchable notes repository|Pending||
+|MERN full stack|Identity and production backend|Registration with established password libraries|Pending||
+|MERN full stack|Identity and production backend|Sign in and session lifecycle|Pending||
+|MERN full stack|Identity and production backend|Secure browser cookies and CSRF protection|Pending||
+|MERN full stack|Identity and production backend|Token lifetimes and revocation|Pending||
+|MERN full stack|Identity and production backend|Role and object authorization|Pending||
+|MERN full stack|Identity and production backend|Account recovery with a test mailer|Pending||
+|MERN full stack|Identity and production backend|Upload limits and object storage|Pending||
+|MERN full stack|Identity and production backend|Rate limits and quotas|Pending||
+|MERN full stack|Identity and production backend|Audit events and privacy|Pending||
+|MERN full stack|Identity and production backend|Build a protected workspace API|Pending||
+|MERN full stack|Full stack integration|Connect React to Express|Pending||
+|MERN full stack|Full stack integration|Share schemas across boundaries|Pending||
+|MERN full stack|Full stack integration|Loading empty error and retry states|Pending||
+|MERN full stack|Full stack integration|Server validation in client forms|Pending||
+|MERN full stack|Full stack integration|Session restoration and logout|Pending||
+|MERN full stack|Full stack integration|Cache invalidation after writes|Pending||
+|MERN full stack|Full stack integration|Live updates with server sent events|Pending||
+|MERN full stack|Full stack integration|Background jobs and notifications|Pending||
+|MERN full stack|Full stack integration|Tracing requests across the stack|Pending||
+|MERN full stack|Full stack integration|Build a collaborative task inbox|Pending||
+|MERN full stack|MERN testing and projects|Unit testing domain logic|Pending||
+|MERN full stack|MERN testing and projects|React component and accessibility tests|Pending||
+|MERN full stack|MERN testing and projects|API tests with Supertest|Pending||
+|MERN full stack|MERN testing and projects|MongoDB integration tests|Pending||
+|MERN full stack|MERN testing and projects|Consumer and provider contract tests|Pending||
+|MERN full stack|MERN testing and projects|Playwright user journeys|Pending||
+|MERN full stack|MERN testing and projects|Concurrency regression tests|Pending||
+|MERN full stack|MERN testing and projects|Build a booking app with conflict handling|Pending||
+|MERN full stack|MERN testing and projects|Build an inventory and orders app|Pending||
+|MERN full stack|MERN testing and projects|Ship a local study planner from UI to database|Pending||
+|DevOps and testing|Systems for developers|Processes signals and exit status|Pending||
+|DevOps and testing|Systems for developers|Files ownership and permissions|Pending||
+|DevOps and testing|Systems for developers|Environment configuration|Pending||
+|DevOps and testing|Systems for developers|Shell quoting pipes and exit codes|Pending||
+|DevOps and testing|Systems for developers|Ports DNS and service discovery|Pending||
+|DevOps and testing|Systems for developers|HTTP reverse proxies and TLS termination|Pending||
+|DevOps and testing|Systems for developers|Resource usage and logs|Pending||
+|DevOps and testing|Systems for developers|Git branches merge and rebase|Pending||
+|DevOps and testing|Systems for developers|Release tags and versioning|Pending||
+|DevOps and testing|Systems for developers|Diagnose a local service startup failure|Pending||
+|DevOps and testing|Docker|Images layers and containers|Pending||
+|DevOps and testing|Docker|Dockerfile instructions and build context|Pending||
+|DevOps and testing|Docker|Build cache and dependency layers|Pending||
+|DevOps and testing|Docker|Multi-stage builds|Pending||
+|DevOps and testing|Docker|Non-root execution and permissions|Pending||
+|DevOps and testing|Docker|Ports and container networks|Pending||
+|DevOps and testing|Docker|Volumes and persistent data|Pending||
+|DevOps and testing|Docker|Health checks and shutdown|Pending||
+|DevOps and testing|Docker|Compose for frontend API and database|Pending||
+|DevOps and testing|Docker|Package the MERN planner with Docker|Pending||
+|DevOps and testing|Integration testing|Unit integration contract and end-to-end boundaries|Pending||
+|DevOps and testing|Integration testing|Test fixtures and deterministic clocks|Pending||
+|DevOps and testing|Integration testing|Database isolation and cleanup|Pending||
+|DevOps and testing|Integration testing|Containerized dependencies with Testcontainers|Pending||
+|DevOps and testing|Integration testing|HTTP integration and mock servers|Pending||
+|DevOps and testing|Integration testing|Queues workers and eventual consistency|Pending||
+|DevOps and testing|Integration testing|Schema migrations and compatibility tests|Pending||
+|DevOps and testing|Integration testing|Browser tests in CI|Pending||
+|DevOps and testing|Integration testing|Flaky tests and parallel execution|Pending||
+|DevOps and testing|Integration testing|Build a repeatable integration suite|Pending||
+|DevOps and testing|Continuous integration|CI events and workflow triggers|Pending||
+|DevOps and testing|Continuous integration|Jobs steps and dependencies|Pending||
+|DevOps and testing|Continuous integration|Build matrices and runtime versions|Pending||
+|DevOps and testing|Continuous integration|Caching and artifact retention|Pending||
+|DevOps and testing|Continuous integration|Protected configuration and minimal permissions|Pending||
+|DevOps and testing|Continuous integration|Pull request quality checks|Pending||
+|DevOps and testing|Continuous integration|Test reports and failure diagnostics|Pending||
+|DevOps and testing|Continuous integration|Reproducible builds and artifact identity|Pending||
+|DevOps and testing|Continuous integration|Build and check a container image|Pending||
+|DevOps and testing|Continuous integration|Create a GitHub Actions pipeline for MERN|Pending||
+|DevOps and testing|Kubernetes essentials|Cluster architecture and desired state|Pending||
+|DevOps and testing|Kubernetes essentials|Pods and container lifecycle|Pending||
+|DevOps and testing|Kubernetes essentials|Deployments and ReplicaSets|Pending||
+|DevOps and testing|Kubernetes essentials|Labels selectors and namespaces|Pending||
+|DevOps and testing|Kubernetes essentials|Services and cluster DNS|Pending||
+|DevOps and testing|Kubernetes essentials|Ingress and Gateway concepts|Pending||
+|DevOps and testing|Kubernetes essentials|ConfigMaps and secret references|Pending||
+|DevOps and testing|Kubernetes essentials|Startup readiness and liveness probes|Pending||
+|DevOps and testing|Kubernetes essentials|Resource requests and limits|Pending||
+|DevOps and testing|Kubernetes essentials|Run a local cluster deployment|Pending||
+|DevOps and testing|Kubernetes operations|Persistent storage and claims|Pending||
+|DevOps and testing|Kubernetes operations|StatefulSets and stable identity|Pending||
+|DevOps and testing|Kubernetes operations|Jobs CronJobs and retry policies|Pending||
+|DevOps and testing|Kubernetes operations|Service accounts and scoped access|Pending||
+|DevOps and testing|Kubernetes operations|Network policies and service boundaries|Pending||
+|DevOps and testing|Kubernetes operations|Autoscaling and metrics|Pending||
+|DevOps and testing|Kubernetes operations|Scheduling affinity and disruption budgets|Pending||
+|DevOps and testing|Kubernetes operations|Rolling updates and rollback|Pending||
+|DevOps and testing|Kubernetes operations|Helm and Kustomize trade-offs|Pending||
+|DevOps and testing|Kubernetes operations|Diagnose a failed rollout|Pending||
+|DevOps and testing|Continuous delivery and infrastructure|Delivery versus deployment|Pending||
+|DevOps and testing|Continuous delivery and infrastructure|Environment promotion and gates|Pending||
+|DevOps and testing|Continuous delivery and infrastructure|Artifact registries and immutable versions|Pending||
+|DevOps and testing|Continuous delivery and infrastructure|Infrastructure as code with Terraform|Pending||
+|DevOps and testing|Continuous delivery and infrastructure|State review and drift detection|Pending||
+|DevOps and testing|Continuous delivery and infrastructure|GitOps reconciliation|Pending||
+|DevOps and testing|Continuous delivery and infrastructure|Compatible database changes|Pending||
+|DevOps and testing|Continuous delivery and infrastructure|Blue green deployments|Pending||
+|DevOps and testing|Continuous delivery and infrastructure|Canary analysis and rollback criteria|Pending||
+|DevOps and testing|Continuous delivery and infrastructure|Design a release pipeline with recovery|Pending||
+|DevOps and testing|Operations and reliability|Structured logs and correlation IDs|Pending||
+|DevOps and testing|Operations and reliability|Metrics and percentiles|Pending||
+|DevOps and testing|Operations and reliability|Distributed traces with OpenTelemetry|Pending||
+|DevOps and testing|Operations and reliability|Service indicators and objectives|Pending||
+|DevOps and testing|Operations and reliability|Error budgets and actionable alerts|Pending||
+|DevOps and testing|Operations and reliability|Load tests and bottleneck analysis|Pending||
+|DevOps and testing|Operations and reliability|Backups and restore drills|Pending||
+|DevOps and testing|Operations and reliability|Incident response and postmortems|Pending||
+|DevOps and testing|Operations and reliability|Capacity planning and cloud cost|Pending||
+|DevOps and testing|Operations and reliability|Rehearse a planner outage and recovery|Pending||
+|Data analysis|Analytical thinking|From a business question to a decision|Pending||
+|Data analysis|Analytical thinking|Metric definitions and denominators|Pending||
+|Data analysis|Analytical thinking|Table grain and primary keys|Pending||
+|Data analysis|Analytical thinking|Event schemas and data dictionaries|Pending||
+|Data analysis|Analytical thinking|Sampling and selection bias|Pending||
+|Data analysis|Analytical thinking|Missing values and duplicates|Pending||
+|Data analysis|Analytical thinking|Outliers and measurement errors|Pending||
+|Data analysis|Analytical thinking|Time zones and reporting windows|Pending||
+|Data analysis|Analytical thinking|Data quality checks and reconciliation|Pending||
+|Data analysis|Analytical thinking|Audit a synthetic study activity dataset|Pending||
+|Data analysis|Excel and Google Sheets|Clean imports and explicit data types|Pending||
+|Data analysis|Excel and Google Sheets|Relative absolute and mixed references|Pending||
+|Data analysis|Excel and Google Sheets|Conditional formulas and error handling|Pending||
+|Data analysis|Excel and Google Sheets|SUMIFS and COUNTIFS|Pending||
+|Data analysis|Excel and Google Sheets|Lookup joins with XLOOKUP|Pending||
+|Data analysis|Excel and Google Sheets|Text date and time transformations|Pending||
+|Data analysis|Excel and Google Sheets|Dynamic arrays and filtering|Pending||
+|Data analysis|Excel and Google Sheets|Pivot tables and calculated fields|Pending||
+|Data analysis|Excel and Google Sheets|Chart choice and misleading scales|Pending||
+|Data analysis|Excel and Google Sheets|Build a refreshable weekly KPI workbook|Pending||
+|Data analysis|SQL for analysts|Query order and filtering|Pending||
+|Data analysis|SQL for analysts|Safe aggregation and distinct counts|Pending||
+|Data analysis|SQL for analysts|Joins without double counting|Pending||
+|Data analysis|SQL for analysts|Anti joins and missing activity|Pending||
+|Data analysis|SQL for analysts|CTEs and staged transformations|Pending||
+|Data analysis|SQL for analysts|Window partitions and ranking|Pending||
+|Data analysis|SQL for analysts|LAG LEAD and rolling windows|Pending||
+|Data analysis|SQL for analysts|Date spines and zero activity days|Pending||
+|Data analysis|SQL for analysts|Query plans for analytical workloads|Pending||
+|Data analysis|SQL for analysts|Build a reusable weekly reporting query|Pending||
+|Data analysis|Python for analysts|Notebooks scripts and reproducibility|Pending||
+|Data analysis|Python for analysts|NumPy arrays and vectorization|Pending||
+|Data analysis|Python for analysts|Loading CSV JSON and Parquet|Pending||
+|Data analysis|Python for analysts|Pandas indexing and data types|Pending||
+|Data analysis|Python for analysts|Missing data and nullable columns|Pending||
+|Data analysis|Python for analysts|Merge cardinality and validation|Pending||
+|Data analysis|Python for analysts|Grouping and reshaping|Pending||
+|Data analysis|Python for analysts|Time series and resampling|Pending||
+|Data analysis|Python for analysts|Plotting with Matplotlib and Seaborn|Pending||
+|Data analysis|Python for analysts|Build an automated data cleaning report|Pending||
+|Data analysis|Statistics and experiments|Mean median spread and percentiles|Pending||
+|Data analysis|Statistics and experiments|Probability distributions and sampling|Pending||
+|Data analysis|Statistics and experiments|Standard error and confidence intervals|Pending||
+|Data analysis|Statistics and experiments|Hypothesis tests and interpretation|Pending||
+|Data analysis|Statistics and experiments|Effect sizes and practical significance|Pending||
+|Data analysis|Statistics and experiments|Power and minimum detectable effects|Pending||
+|Data analysis|Statistics and experiments|Randomization and sample ratio checks|Pending||
+|Data analysis|Statistics and experiments|Multiple testing and early stopping|Pending||
+|Data analysis|Statistics and experiments|Correlation regression and confounding|Pending||
+|Data analysis|Statistics and experiments|Analyze a controlled onboarding experiment|Pending||
+|Data analysis|Business intelligence|Facts dimensions and star schemas|Pending||
+|Data analysis|Business intelligence|Calendar tables and relationships|Pending||
+|Data analysis|Business intelligence|Power Query transformations|Pending||
+|Data analysis|Business intelligence|DAX measures and calculated columns|Pending||
+|Data analysis|Business intelligence|Filter context and evaluation context|Pending||
+|Data analysis|Business intelligence|Power BI drilldown and interactions|Pending||
+|Data analysis|Business intelligence|Tableau dimensions measures and filters|Pending||
+|Data analysis|Business intelligence|Dashboard layout accessibility and labels|Pending||
+|Data analysis|Business intelligence|Refresh checks and row-level visibility|Pending||
+|Data analysis|Business intelligence|Build an executive activity dashboard|Pending||
+|Data analysis|Product and business metrics|Active users and engagement|Pending||
+|Data analysis|Product and business metrics|Conversion funnels and drop-offs|Pending||
+|Data analysis|Product and business metrics|Cohort retention and churn|Pending||
+|Data analysis|Product and business metrics|Sessionization from events|Pending||
+|Data analysis|Product and business metrics|Revenue margin and unit economics|Pending||
+|Data analysis|Product and business metrics|Customer lifetime value assumptions|Pending||
+|Data analysis|Product and business metrics|Acquisition and attribution limits|Pending||
+|Data analysis|Product and business metrics|Segmentation and mix shifts|Pending||
+|Data analysis|Product and business metrics|Seasonality trends and simple forecasts|Pending||
+|Data analysis|Product and business metrics|Investigate a drop in weekly usage|Pending||
+|Data analysis|Analytics portfolio|Write an analysis brief and acceptance checks|Pending||
+|Data analysis|Analytics portfolio|Build a reproducible extract and transform pipeline|Pending||
+|Data analysis|Analytics portfolio|Design source to dashboard reconciliation|Pending||
+|Data analysis|Analytics portfolio|Investigate a sales and returns dataset|Pending||
+|Data analysis|Analytics portfolio|Build a customer retention case study|Pending||
+|Data analysis|Analytics portfolio|Analyze an experiment with guardrails|Pending||
+|Data analysis|Analytics portfolio|Model a support queue and staffing demand|Pending||
+|Data analysis|Analytics portfolio|Present a dashboard to stakeholders|Pending||
+|Data analysis|Analytics portfolio|Practice a timed SQL and insights interview|Pending||
+|Data analysis|Analytics portfolio|Deliver a Cadence usage study with synthetic data|Pending||
+|Product management|Product discovery and prioritization|Product thinking for software engineers|Pending||
+|Product management|Product discovery and prioritization|User segments and jobs to be done|Pending||
+|Product management|Product discovery and prioritization|Interview guides and unbiased discovery|Pending||
+|Product management|Product discovery and prioritization|From observations to problem statements|Pending||
+|Product management|Product discovery and prioritization|Competitor analysis and alternatives|Pending||
+|Product management|Product discovery and prioritization|Value propositions and product hypotheses|Pending||
+|Product management|Product discovery and prioritization|Opportunity sizing with assumptions|Pending||
+|Product management|Product discovery and prioritization|Prioritization with RICE and impact versus effort|Pending||
+|Product management|Product discovery and prioritization|MVP boundaries and explicit non-goals|Pending||
+|Product management|Product discovery and prioritization|Write a one-page study feature proposal|Pending||
+|Product management|Delivery and product decisions|Write a product requirements document|Pending||
+|Product management|Delivery and product decisions|User stories and acceptance criteria|Pending||
+|Product management|Delivery and product decisions|Roadmaps dependencies and engineering trade-offs|Pending||
+|Product management|Delivery and product decisions|North star metrics and guardrails|Pending||
+|Product management|Delivery and product decisions|Event instrumentation and measurement plans|Pending||
+|Product management|Delivery and product decisions|Experiment design and decision thresholds|Pending||
+|Product management|Delivery and product decisions|Launch readiness and staged rollout|Pending||
+|Product management|Delivery and product decisions|Investigate a metric regression|Pending||
+|Product management|Delivery and product decisions|Run a stakeholder review and product retrospective|Pending||
+|Product management|Delivery and product decisions|Defend a build revise or stop decision|Pending||

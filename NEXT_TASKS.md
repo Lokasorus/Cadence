@@ -2,11 +2,9 @@
 
 All 679 original chapters are implemented. Start with [MODEL_HANDOFF.md](MODEL_HANDOFF.md) and check [VALIDATION_REPORT.md](VALIDATION_REPORT.md) for what has actually been tested.
 
-## Proposed curriculum extension
+## SDE expansion in progress
 
-The [SDE expansion prompt](SDE_EXPANSION_PROMPT.md) proposes 120 MERN, 80 DevOps and testing, 80 data analysis and 20 product management chapters. All 300 are planned only. The original curriculum and generated counts remain unchanged. When the user requests implementation, start with the first MERN module and follow the prompt's per-batch verification and handoff instructions.
-
-The user paused the separate Cadence Labs web update before any site edits or deployment. Keep it paused until explicitly resumed.
+Continue [the approved curriculum](SDE_EXPANSION_PROMPT.md) from the generated queue in MODEL_HANDOFF.md. The initial library remains complete. Use `python tests/curriculum.py --partial` while rows remain. At release use the complete check without flags. Keep the website paused.
 
 ## Android checks still requiring a device
 

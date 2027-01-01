@@ -804,3 +804,401 @@ One item per planned chapter. See CONTENT_PROGRESS.md for current coverage.
 - MCP assistant
 - Software development workflow
 - Agent platform
+
+## MERN full stack
+
+### Web and frontend foundations
+
+- From a URL to a rendered page
+- Semantic HTML and landmarks
+- Forms labels and native validation
+- Accessible keyboard navigation
+- CSS cascade and specificity
+- Box model and sizing
+- Flexbox layouts
+- Grid layouts
+- Responsive layouts and media queries
+- Build an accessible reading list
+
+### JavaScript fundamentals
+
+- Values types and coercion
+- Scope hoisting and the temporal dead zone
+- Closures and private state
+- Functions callbacks and this
+- Prototypes and classes
+- Arrays objects and transformations
+- References and immutable updates
+- Maps sets and iteration
+- Modules and dependency boundaries
+- Build a task filtering engine
+
+### Browser programming
+
+- Event loop tasks and microtasks
+- Promises and async control flow
+- DOM updates and event delegation
+- HTTP requests with Fetch
+- Cancellation timeouts and stale responses
+- Origins cookies and CORS
+- Storage lifecycle and IndexedDB
+- Rendering layout and paint
+- Profiling web performance
+- Build a searchable offline catalogue
+
+### TypeScript and tooling
+
+- Type inference and annotations
+- Unions and narrowing
+- Interfaces and structural typing
+- Generic functions and constraints
+- Discriminated unions for UI state
+- Runtime validation of external data
+- Strict compiler settings
+- Package managers and lockfiles
+- Vite builds and environment variables
+- Build a typed API client
+
+### React fundamentals
+
+- Components JSX and props
+- Rendering lists and stable keys
+- Events and state snapshots
+- Batching and functional updates
+- Controlled inputs and forms
+- State placement and derived data
+- Effects and cleanup
+- Refs and DOM integration
+- Custom hooks
+- Build a study timer with cleanup
+
+### Advanced React
+
+- Reducers and context
+- Routing layouts and nested views
+- Search parameters and browser history
+- Server state and query caching
+- Optimistic updates and rollback
+- Complex forms and accessible errors
+- Error boundaries and loading states
+- Code splitting and lazy loading
+- Profiling memoization and large lists
+- Build a revision dashboard
+
+### Node.js backend
+
+- Node runtime and module loading
+- Event loop and worker pool
+- Async error propagation
+- Files and paths
+- Buffers streams and backpressure
+- HTTP server lifecycle
+- Configuration and startup checks
+- Worker threads for CPU work
+- Graceful shutdown and cancellation
+- Build a streaming CSV importer
+
+### Express and API design
+
+- Resources methods and status codes
+- Routes and middleware order
+- Request schemas and validation
+- Consistent error responses
+- Controllers services and repositories
+- Cursor pagination and sorting
+- Filtering and search endpoints
+- Idempotent writes and conditional updates
+- OpenAPI contracts and evolution
+- Build a versioned notes API
+
+### MongoDB and Mongoose
+
+- BSON documents and identifiers
+- Modeling access patterns
+- Embedding versus references
+- Schema validation and migrations
+- Mongoose schemas and middleware
+- Atomic updates and concurrency
+- Compound indexes and explain plans
+- Aggregation pipelines
+- Sessions and transaction boundaries
+- Build a searchable notes repository
+
+### Identity and production backend
+
+- Registration with established password libraries
+- Sign in and session lifecycle
+- Secure browser cookies and CSRF protection
+- Token lifetimes and revocation
+- Role and object authorization
+- Account recovery with a test mailer
+- Upload limits and object storage
+- Rate limits and quotas
+- Audit events and privacy
+- Build a protected workspace API
+
+### Full stack integration
+
+- Connect React to Express
+- Share schemas across boundaries
+- Loading empty error and retry states
+- Server validation in client forms
+- Session restoration and logout
+- Cache invalidation after writes
+- Live updates with server sent events
+- Background jobs and notifications
+- Tracing requests across the stack
+- Build a collaborative task inbox
+
+### MERN testing and projects
+
+- Unit testing domain logic
+- React component and accessibility tests
+- API tests with Supertest
+- MongoDB integration tests
+- Consumer and provider contract tests
+- Playwright user journeys
+- Concurrency regression tests
+- Build a booking app with conflict handling
+- Build an inventory and orders app
+- Ship a local study planner from UI to database
+
+## DevOps and testing
+
+### Systems for developers
+
+- Processes signals and exit status
+- Files ownership and permissions
+- Environment configuration
+- Shell quoting pipes and exit codes
+- Ports DNS and service discovery
+- HTTP reverse proxies and TLS termination
+- Resource usage and logs
+- Git branches merge and rebase
+- Release tags and versioning
+- Diagnose a local service startup failure
+
+### Docker
+
+- Images layers and containers
+- Dockerfile instructions and build context
+- Build cache and dependency layers
+- Multi-stage builds
+- Non-root execution and permissions
+- Ports and container networks
+- Volumes and persistent data
+- Health checks and shutdown
+- Compose for frontend API and database
+- Package the MERN planner with Docker
+
+### Integration testing
+
+- Unit integration contract and end-to-end boundaries
+- Test fixtures and deterministic clocks
+- Database isolation and cleanup
+- Containerized dependencies with Testcontainers
+- HTTP integration and mock servers
+- Queues workers and eventual consistency
+- Schema migrations and compatibility tests
+- Browser tests in CI
+- Flaky tests and parallel execution
+- Build a repeatable integration suite
+
+### Continuous integration
+
+- CI events and workflow triggers
+- Jobs steps and dependencies
+- Build matrices and runtime versions
+- Caching and artifact retention
+- Protected configuration and minimal permissions
+- Pull request quality checks
+- Test reports and failure diagnostics
+- Reproducible builds and artifact identity
+- Build and check a container image
+- Create a GitHub Actions pipeline for MERN
+
+### Kubernetes essentials
+
+- Cluster architecture and desired state
+- Pods and container lifecycle
+- Deployments and ReplicaSets
+- Labels selectors and namespaces
+- Services and cluster DNS
+- Ingress and Gateway concepts
+- ConfigMaps and secret references
+- Startup readiness and liveness probes
+- Resource requests and limits
+- Run a local cluster deployment
+
+### Kubernetes operations
+
+- Persistent storage and claims
+- StatefulSets and stable identity
+- Jobs CronJobs and retry policies
+- Service accounts and scoped access
+- Network policies and service boundaries
+- Autoscaling and metrics
+- Scheduling affinity and disruption budgets
+- Rolling updates and rollback
+- Helm and Kustomize trade-offs
+- Diagnose a failed rollout
+
+### Continuous delivery and infrastructure
+
+- Delivery versus deployment
+- Environment promotion and gates
+- Artifact registries and immutable versions
+- Infrastructure as code with Terraform
+- State review and drift detection
+- GitOps reconciliation
+- Compatible database changes
+- Blue green deployments
+- Canary analysis and rollback criteria
+- Design a release pipeline with recovery
+
+### Operations and reliability
+
+- Structured logs and correlation IDs
+- Metrics and percentiles
+- Distributed traces with OpenTelemetry
+- Service indicators and objectives
+- Error budgets and actionable alerts
+- Load tests and bottleneck analysis
+- Backups and restore drills
+- Incident response and postmortems
+- Capacity planning and cloud cost
+- Rehearse a planner outage and recovery
+
+## Data analysis
+
+### Analytical thinking
+
+- From a business question to a decision
+- Metric definitions and denominators
+- Table grain and primary keys
+- Event schemas and data dictionaries
+- Sampling and selection bias
+- Missing values and duplicates
+- Outliers and measurement errors
+- Time zones and reporting windows
+- Data quality checks and reconciliation
+- Audit a synthetic study activity dataset
+
+### Excel and Google Sheets
+
+- Clean imports and explicit data types
+- Relative absolute and mixed references
+- Conditional formulas and error handling
+- SUMIFS and COUNTIFS
+- Lookup joins with XLOOKUP
+- Text date and time transformations
+- Dynamic arrays and filtering
+- Pivot tables and calculated fields
+- Chart choice and misleading scales
+- Build a refreshable weekly KPI workbook
+
+### SQL for analysts
+
+- Query order and filtering
+- Safe aggregation and distinct counts
+- Joins without double counting
+- Anti joins and missing activity
+- CTEs and staged transformations
+- Window partitions and ranking
+- LAG LEAD and rolling windows
+- Date spines and zero activity days
+- Query plans for analytical workloads
+- Build a reusable weekly reporting query
+
+### Python for analysts
+
+- Notebooks scripts and reproducibility
+- NumPy arrays and vectorization
+- Loading CSV JSON and Parquet
+- Pandas indexing and data types
+- Missing data and nullable columns
+- Merge cardinality and validation
+- Grouping and reshaping
+- Time series and resampling
+- Plotting with Matplotlib and Seaborn
+- Build an automated data cleaning report
+
+### Statistics and experiments
+
+- Mean median spread and percentiles
+- Probability distributions and sampling
+- Standard error and confidence intervals
+- Hypothesis tests and interpretation
+- Effect sizes and practical significance
+- Power and minimum detectable effects
+- Randomization and sample ratio checks
+- Multiple testing and early stopping
+- Correlation regression and confounding
+- Analyze a controlled onboarding experiment
+
+### Business intelligence
+
+- Facts dimensions and star schemas
+- Calendar tables and relationships
+- Power Query transformations
+- DAX measures and calculated columns
+- Filter context and evaluation context
+- Power BI drilldown and interactions
+- Tableau dimensions measures and filters
+- Dashboard layout accessibility and labels
+- Refresh checks and row-level visibility
+- Build an executive activity dashboard
+
+### Product and business metrics
+
+- Active users and engagement
+- Conversion funnels and drop-offs
+- Cohort retention and churn
+- Sessionization from events
+- Revenue margin and unit economics
+- Customer lifetime value assumptions
+- Acquisition and attribution limits
+- Segmentation and mix shifts
+- Seasonality trends and simple forecasts
+- Investigate a drop in weekly usage
+
+### Analytics portfolio
+
+- Write an analysis brief and acceptance checks
+- Build a reproducible extract and transform pipeline
+- Design source to dashboard reconciliation
+- Investigate a sales and returns dataset
+- Build a customer retention case study
+- Analyze an experiment with guardrails
+- Model a support queue and staffing demand
+- Present a dashboard to stakeholders
+- Practice a timed SQL and insights interview
+- Deliver a Cadence usage study with synthetic data
+
+## Product management
+
+### Product discovery and prioritization
+
+- Product thinking for software engineers
+- User segments and jobs to be done
+- Interview guides and unbiased discovery
+- From observations to problem statements
+- Competitor analysis and alternatives
+- Value propositions and product hypotheses
+- Opportunity sizing with assumptions
+- Prioritization with RICE and impact versus effort
+- MVP boundaries and explicit non-goals
+- Write a one-page study feature proposal
+
+### Delivery and product decisions
+
+- Write a product requirements document
+- User stories and acceptance criteria
+- Roadmaps dependencies and engineering trade-offs
+- North star metrics and guardrails
+- Event instrumentation and measurement plans
+- Experiment design and decision thresholds
+- Launch readiness and staged rollout
+- Investigate a metric regression
+- Run a stakeholder review and product retrospective
+- Defend a build revise or stop decision
