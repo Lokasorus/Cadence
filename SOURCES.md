@@ -4730,4 +4730,80 @@
 - [http.client — HTTP protocol client — Python 3.12.16 documentation](https://docs.python.org/3.12/library/http.client.html)
 - [logging — Logging facility for Python — Python 3.12.16 documentation](https://docs.python.org/3.12/library/logging.html)
 
+## Images layers and containers
+
+- [What is a container? | Docker Learn](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-an-image/)
+- [How image layers and the build cache work | Docker Learn](https://docs.docker.com/get-started/docker-concepts/building-images/understanding-image-layers/)
+- [Dockerfile reference | Docker Docs](https://docs.docker.com/reference/dockerfile/)
+- [docker container diff | Docker Docs](https://docs.docker.com/reference/cli/docker/container/diff/)
+- [docker container run | Docker Docs](https://docs.docker.com/reference/cli/docker/container/run/)
+- [node - Official Image | Docker Hub](https://hub.docker.com/_/node)
+- [dockerfile-parse · PyPI](https://pypi.org/project/dockerfile-parse/)
+
+## Dockerfile instructions and build context
+
+- [Build context | Docker Docs](https://docs.docker.com/build/concepts/context/#dockerignore-files)
+- [Dockerfile reference | Docker Docs](https://docs.docker.com/reference/dockerfile/)
+- [Checking your build configuration | Docker Docs](https://docs.docker.com/build/checks/)
+
+## Build cache and dependency layers
+
+- [Optimize cache usage in builds | Docker Docs](https://docs.docker.com/build/cache/optimize/)
+- [Dockerfile reference | Docker Docs](https://docs.docker.com/reference/dockerfile/)
+- [npm-ci | npm Docs](https://docs.npmjs.com/cli/v11/commands/npm-ci/)
+- [How image layers and the build cache work | Docker Learn](https://docs.docker.com/get-started/docker-concepts/building-images/understanding-image-layers/)
+
+## Multi-stage builds
+
+- [Multi-stage builds | Docker Docs](https://docs.docker.com/build/building/multi-stage/)
+- [Dockerfile reference | Docker Docs](https://docs.docker.com/reference/dockerfile/)
+- [Building best practices | Docker Docs](https://docs.docker.com/build/building/best-practices/)
+
+## Non-root execution and permissions
+
+- [Dockerfile reference | Docker Docs](https://docs.docker.com/reference/dockerfile/)
+- [Building best practices | Docker Docs](https://docs.docker.com/build/building/best-practices/)
+- [node - Official Image | Docker Hub](https://hub.docker.com/_/node)
+- [chmod(2) - Linux manual page](https://man7.org/linux/man-pages/man2/chmod.2.html)
+
+## Ports and container networks
+
+- [Networking overview | Docker Docs](https://docs.docker.com/engine/network/)
+- [Port publishing and mapping | Docker Docs](https://docs.docker.com/engine/network/port-publishing/)
+- [Bridge network driver | Docker Docs](https://docs.docker.com/engine/network/drivers/bridge/)
+- [Define services in Docker Compose | Docker Docs](https://docs.docker.com/reference/compose-file/services/)
+- [docker compose config | Docker Docs](https://docs.docker.com/reference/cli/docker/compose/config/)
+
+## Volumes and persistent data
+
+- [Volumes | Docker Docs](https://docs.docker.com/engine/storage/volumes/)
+- [Bind mounts | Docker Docs](https://docs.docker.com/engine/storage/bind-mounts/)
+- [Define services in Docker Compose | Docker Docs](https://docs.docker.com/reference/compose-file/services/)
+- [docker compose down | Docker Docs](https://docs.docker.com/reference/cli/docker/compose/down/)
+
+## Health checks and shutdown
+
+- [docker container stop | Docker Docs](https://docs.docker.com/reference/cli/docker/container/stop/)
+- [Dockerfile reference | Docker Docs](https://docs.docker.com/reference/dockerfile/)
+- [Define services in Docker Compose | Docker Docs](https://docs.docker.com/reference/compose-file/services/)
+- [Control startup and shutdown order in Compose | Docker Docs](https://docs.docker.com/compose/how-tos/startup-order/)
+
+## Compose for frontend API and database
+
+- [Control startup and shutdown order in Compose | Docker Docs](https://docs.docker.com/compose/how-tos/startup-order/)
+- [Define services in Docker Compose | Docker Docs](https://docs.docker.com/reference/compose-file/services/)
+- [docker compose config | Docker Docs](https://docs.docker.com/reference/cli/docker/compose/config/)
+- [mongo - Official Image | Docker Hub](https://hub.docker.com/_/mongo)
+- [docker compose down | Docker Docs](https://docs.docker.com/reference/cli/docker/compose/down/)
+
+## Package the MERN planner with Docker
+
+- [Control startup and shutdown order in Compose | Docker Docs](https://docs.docker.com/compose/how-tos/startup-order/)
+- [Define services in Docker Compose | Docker Docs](https://docs.docker.com/reference/compose-file/services/)
+- [Multi-stage builds | Docker Docs](https://docs.docker.com/build/building/multi-stage/)
+- [mongo - Official Image | Docker Hub](https://hub.docker.com/_/mongo)
+- [node - Official Image | Docker Hub](https://hub.docker.com/_/node)
+- [npm-ci | npm Docs](https://docs.npmjs.com/cli/v11/commands/npm-ci/)
+- [docker compose down | Docker Docs](https://docs.docker.com/reference/cli/docker/compose/down/)
+
 Historical links are recorded separately in Reading-map.csv and README.md. They have not all been rechecked.

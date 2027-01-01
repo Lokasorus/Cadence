@@ -1,0 +1,12 @@
+{
+  "entry": "check.py",
+  "runtime": "python",
+  "files": {
+    ".dockerignore": "plaintext",
+    "scratch/debug.txt": "plaintext",
+    "packaging/Dockerfile": "plaintext",
+    "src/label.txt": "plaintext",
+    "src/show.mjs": "javascript",
+    "check.py": "python"
+  }
+}

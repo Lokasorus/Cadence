@@ -4,6 +4,12 @@
 
 These checks supplement the original release below. The existing examples have not all been re-executed for each incremental change.
 
+### Docker · 819 of 979
+
+- Added ten Docker projects with parsed Dockerfiles, Compose topology checks, probe tests and a two-service deployment and outage drill using the MERN planner. Node.js 26.7, npm 11.19, Python 3.12, dockerfile-parse 2.0.1, PyYAML 6.0.5 and standalone Compose 5.8.1. Extended tests/projects.py to run multi-file Python checks and compare the planner with its MERN original. Tests/expansion.py now revisits a Docker failure note and Local caching after reload. Verified image tags and digests against Docker Hub, executed host fixtures and Compose config, including negative cases. No running engine. Image builds, UID checks, container networking, volume recovery and container outage remain unverified.
+- All ten passed `python tests/chapters.py --match "52??-devops-*.md"`. Inspected diagrams at 330 px. Ran `node course/build.cjs`, `node tests/locate.cjs`, `python tests/curriculum.py --partial` and `python tests/expansion.py`. Verified 52 module filters, search, note reload, copy, interview view, map and four reader widths with the simulated bridge.
+- Standard and study preview debug builds passed. Preview identity and v2 signature verified. Reader data 15,960,468 bytes, preview APK 7,417,149 bytes. Device and live sync remain untested.
+
 ### Systems for developers · 809 of 979
 
 - Opened DevOps with processes, permissions, configuration, shell status, sockets, TLS proxying, memory, Git, release tags and a recoverable startup incident. Python 3.12, Bash 5.2.26, Git 2.46, OpenSSL 3.4.0 on Windows. Updated SETUP.md and tests/expansion.py for offline reloads and direct DOM clicks during layout coverage. Fixed initial WSL launcher selection by resolving Bash from PATH. TLS, TCP, subprocesses and local Git histories ran. Windows used the cooperative shutdown control line and permission model. POSIX-only branches remain untested.

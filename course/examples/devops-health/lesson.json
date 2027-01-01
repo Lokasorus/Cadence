@@ -1,0 +1,9 @@
+{
+  "entry": "check.py",
+  "runtime": "python",
+  "files": {
+    "compose.yaml": "yaml",
+    "service.mjs": "javascript",
+    "check.py": "python"
+  }
+}

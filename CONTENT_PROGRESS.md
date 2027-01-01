@@ -1,6 +1,6 @@
 # Chapter progress
 
-809 implemented out of 979. 170 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
+819 implemented out of 979. 160 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
 
 |Subject|Module|Topic|Status|Article ID|
 |---|---|---|---|---|
@@ -813,16 +813,16 @@
 |DevOps and testing|Systems for developers|Git branches merge and rebase|Implemented|devops-git|
 |DevOps and testing|Systems for developers|Release tags and versioning|Implemented|devops-tags|
 |DevOps and testing|Systems for developers|Diagnose a local service startup failure|Implemented|devops-startup|
-|DevOps and testing|Docker|Images layers and containers|Pending||
-|DevOps and testing|Docker|Dockerfile instructions and build context|Pending||
-|DevOps and testing|Docker|Build cache and dependency layers|Pending||
-|DevOps and testing|Docker|Multi-stage builds|Pending||
-|DevOps and testing|Docker|Non-root execution and permissions|Pending||
-|DevOps and testing|Docker|Ports and container networks|Pending||
-|DevOps and testing|Docker|Volumes and persistent data|Pending||
-|DevOps and testing|Docker|Health checks and shutdown|Pending||
-|DevOps and testing|Docker|Compose for frontend API and database|Pending||
-|DevOps and testing|Docker|Package the MERN planner with Docker|Pending||
+|DevOps and testing|Docker|Images layers and containers|Implemented|devops-images|
+|DevOps and testing|Docker|Dockerfile instructions and build context|Implemented|devops-context|
+|DevOps and testing|Docker|Build cache and dependency layers|Implemented|devops-build-cache|
+|DevOps and testing|Docker|Multi-stage builds|Implemented|devops-stages|
+|DevOps and testing|Docker|Non-root execution and permissions|Implemented|devops-nonroot|
+|DevOps and testing|Docker|Ports and container networks|Implemented|devops-networks|
+|DevOps and testing|Docker|Volumes and persistent data|Implemented|devops-volumes|
+|DevOps and testing|Docker|Health checks and shutdown|Implemented|devops-health|
+|DevOps and testing|Docker|Compose for frontend API and database|Implemented|devops-compose|
+|DevOps and testing|Docker|Package the MERN planner with Docker|Implemented|devops-planner|
 |DevOps and testing|Integration testing|Unit integration contract and end-to-end boundaries|Pending||
 |DevOps and testing|Integration testing|Test fixtures and deterministic clocks|Pending||
 |DevOps and testing|Integration testing|Database isolation and cleanup|Pending||

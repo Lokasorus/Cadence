@@ -1,0 +1,34 @@
+services:
+  db:
+    image: mongo:8.0.40@sha256:409c6c0c62512e19f2b24460e17d5114ed147d555ef4b782d72c902cb816c81c
+    healthcheck:
+      test: ["CMD","mongosh","--quiet","--eval","quit(db.adminCommand({ping:1}).ok === 1 ? 0 : 1)"]
+      interval: 4s
+      timeout: 8s
+      retries: 15
+      start_period: 10s
+    networks: [back]
+  api:
+    build: .
+    networks: [front, back]
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:8080/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 3s
+      timeout: 5s
+      retries: 10
+  web:
+    image: node:26.7.0-bookworm-slim@sha256:4db36457f406501e6f608802e5da617e5fbd0e80b75901b6a09de1ae5a667d32
+    command: ["node","/web.mjs"]
+    volumes: ["./web.mjs:/web.mjs:ro"]
+    networks: [front]
+    ports: ["127.0.0.1:18081:8081"]
+    depends_on:
+      api:
+        condition: service_healthy
+networks:
+  front: {}
+  back:
+    internal: true

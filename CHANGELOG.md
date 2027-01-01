@@ -1,5 +1,8 @@
 # Changelog
 
+## DevOps and testing · Docker
+- Added ten Docker projects with parsed Dockerfiles, Compose topology checks, probe tests and a two-service deployment and outage drill using the MERN planner.
+
 ## DevOps and testing · Systems for developers
 - Opened DevOps with processes, permissions, configuration, shell status, sockets, TLS proxying, memory, Git, release tags and a recoverable startup incident.
 

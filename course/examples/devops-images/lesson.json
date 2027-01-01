@@ -1,0 +1,9 @@
+{
+  "entry": "check.py",
+  "runtime": "python",
+  "files": {
+    "Dockerfile": "dockerfile",
+    "counter.mjs": "javascript",
+    "check.py": "python"
+  }
+}

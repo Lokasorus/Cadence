@@ -1,0 +1,11 @@
+{
+  "entry": "check.py",
+  "runtime": "python",
+  "files": {
+    "compose.yaml": "yaml",
+    "Dockerfile": "dockerfile",
+    "api.mjs": "javascript",
+    "web.mjs": "javascript",
+    "check.py": "python"
+  }
+}

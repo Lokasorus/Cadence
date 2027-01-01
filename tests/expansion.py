@@ -61,6 +61,28 @@ with sync_playwright() as p:
     assert t.evaluate("!!db.learn['Chapter mern-page']")
     action("All readings")
     t.locator("#rdFilter").select_option("Chapters")
+    def revisit(path, title, key, memo, code, interview):
+        nav(path)
+        t.locator("#rdQ").fill(title)
+        chapter(key)
+        assert t.locator(".rdPaper img").count() >= 1
+        assert code in t.locator(".rdPaper").inner_text()
+        note(memo)
+        action("Interview questions")
+        assert interview in t.locator(".rdPaper").inner_text()
+        t.reload()
+        nav("System design")
+        chapter("hld-local-cache")
+        assert t.locator("#rdMemo").input_value() == "Cache test"
+        nav(path)
+        chapter(key)
+        assert t.locator("#rdMemo").input_value() == memo
+        action("All readings")
+        t.locator("#rdQ").fill("")
+
+    revisit("DevOps and testing", "Package the MERN planner with Docker",
+            "devops-planner", "DB stopped, readiness 503", "PLANNER_CONTAINER",
+            "What should block promotion")
     t.context.set_offline(True)
     t.reload()
     for w in [360, 800, 1160, 1500]:

@@ -1,0 +1,15 @@
+{
+  "entry": "check.py",
+  "runtime": "python",
+  "files": {
+    "package.json": "json",
+    "index.html": "html",
+    "main.jsx": "javascript",
+    "server.mjs": "javascript",
+    "browser.py": "python",
+    ".dockerignore": "plaintext",
+    "Dockerfile": "dockerfile",
+    "compose.yaml": "yaml",
+    "check.py": "python"
+  }
+}

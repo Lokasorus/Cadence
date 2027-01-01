@@ -1,0 +1,11 @@
+{
+  "entry": "check.py",
+  "runtime": "python",
+  "files": {
+    "Dockerfile": "dockerfile",
+    "titles.txt": "plaintext",
+    "generate.mjs": "javascript",
+    "read.mjs": "javascript",
+    "check.py": "python"
+  }
+}

@@ -79,6 +79,8 @@ Run `python tests/chapters.py --match "50??-mern-*.md"` for the final MERN proje
 
 For Systems for developers use Python 3.12 with Bash 5.2 and its standard utilities, Git 2.46 and OpenSSL 3.4 on PATH. On Windows put Git for Windows bash ahead of the WSL launcher. Run `python tests/chapters.py --match "51??-devops-*.md"`. The tests use disposable repositories, a temporary TLS certificate and loopback listeners. On Windows the cancellation lab uses a control message and permissions are modeled. POSIX hosts use SIGTERM and also check a real directory mode change.
 
+For Docker use `python -m pip install dockerfile-parse==2.0.1 PyYAML==6.0.5`, Node 26.7, npm 11.19 and Docker Compose 5.8.1 (plugin or standalone on PATH). Run `python tests/chapters.py --match "52??-devops-*.md"`. The host suite stages the files from each lesson manifest in an isolated folder, checks the Dockerfiles and resolves Compose configuration. It runs no container daemon. The optional engine exercises in these chapters need a disposable Linux container environment. In a temporary copy of course/examples/devops-planner generate the npm lock before the build, use the separate browser.py test against fresh data and follow the chapter's scoped cleanup instructions.
+
 The complete-library test compares the reader with course/plan.txt and the generated checkpoint. It checks chapter IDs and order in every module at a 390 px viewport, including repeated titles across the two AI tracks. Use tests/locate.cjs for resolver checks during incremental editing.
 
 ### SDK examples

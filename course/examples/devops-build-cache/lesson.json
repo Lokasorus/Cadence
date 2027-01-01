@@ -1,0 +1,12 @@
+{
+  "entry": "check.py",
+  "runtime": "python",
+  "files": {
+    "package.json": "json",
+    "prefix/package.json": "json",
+    "prefix/index.js": "javascript",
+    "main.mjs": "javascript",
+    "Dockerfile": "dockerfile",
+    "check.py": "python"
+  }
+}
