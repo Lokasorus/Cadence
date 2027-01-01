@@ -1,6 +1,6 @@
 # Chapter progress
 
-565 implemented out of 679. 114 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
+579 implemented out of 679. 100 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
 
 |Subject|Module|Topic|Status|Article ID|
 |---|---|---|---|---|
@@ -568,20 +568,20 @@
 |Agentic AI|Tools|Permissions|Implemented|tool-permissions|
 |Agentic AI|Tools|Human approval|Implemented|tool-approval|
 |Agentic AI|Tools|Sandboxing|Implemented|tool-sandbox|
-|Agentic AI|Patterns|ReAct|Pending||
-|Agentic AI|Patterns|Plan and execute|Pending||
-|Agentic AI|Patterns|Reflection|Pending||
-|Agentic AI|Patterns|Self-correction|Pending||
-|Agentic AI|Patterns|Routing|Pending||
-|Agentic AI|Patterns|Prompt chaining|Pending||
-|Agentic AI|Patterns|Parallelization|Pending||
-|Agentic AI|Patterns|Orchestrator-worker|Pending||
-|Agentic AI|Patterns|Evaluator-optimizer|Pending||
-|Agentic AI|Patterns|Supervisor|Pending||
-|Agentic AI|Patterns|Hierarchy|Pending||
-|Agentic AI|Patterns|Collaboration|Pending||
-|Agentic AI|Patterns|Human in the loop|Pending||
-|Agentic AI|Patterns|Agentic RAG|Pending||
+|Agentic AI|Patterns|ReAct|Implemented|pattern-react|
+|Agentic AI|Patterns|Plan and execute|Implemented|pattern-plan|
+|Agentic AI|Patterns|Reflection|Implemented|pattern-reflection|
+|Agentic AI|Patterns|Self-correction|Implemented|pattern-correction|
+|Agentic AI|Patterns|Routing|Implemented|pattern-routing|
+|Agentic AI|Patterns|Prompt chaining|Implemented|pattern-prompt-chain|
+|Agentic AI|Patterns|Parallelization|Implemented|pattern-parallel|
+|Agentic AI|Patterns|Orchestrator-worker|Implemented|pattern-orchestrator|
+|Agentic AI|Patterns|Evaluator-optimizer|Implemented|pattern-evaluator|
+|Agentic AI|Patterns|Supervisor|Implemented|pattern-supervisor|
+|Agentic AI|Patterns|Hierarchy|Implemented|pattern-hierarchy|
+|Agentic AI|Patterns|Collaboration|Implemented|pattern-collaboration|
+|Agentic AI|Patterns|Human in the loop|Implemented|pattern-human|
+|Agentic AI|Patterns|Agentic RAG|Implemented|pattern-rag|
 |Agentic AI|Memory|Short term|Pending||
 |Agentic AI|Memory|Long term|Pending||
 |Agentic AI|Memory|Working|Pending||

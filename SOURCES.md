@@ -3237,6 +3237,90 @@
 - [SQLite · Query-only mode](https://www.sqlite.org/pragma.html#pragma_query_only)
 - [Python · SQLite progress handler](https://docs.python.org/3/library/sqlite3.html#sqlite3.Connection.set_progress_handler)
 
+## ReAct
+
+- [Yao et al. · ReAct](https://arxiv.org/abs/2210.03629)
+- [Anthropic · Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
+- [LangChain · Agents](https://docs.langchain.com/oss/python/langchain/agents)
+
+## Plan and execute
+
+- [Wang et al. · Plan-and-Solve prompting](https://arxiv.org/abs/2305.04091)
+- [LangGraph · Workflows and agents](https://docs.langchain.com/oss/python/langgraph/workflows-agents)
+- [Anthropic · Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
+
+## Reflection
+
+- [Shinn et al. · Reflexion](https://arxiv.org/abs/2303.11366)
+- [Madaan et al. · Self-Refine](https://arxiv.org/abs/2303.17651)
+- [Huang et al. · Limits of self-correction in reasoning](https://arxiv.org/abs/2310.01798)
+
+## Self-correction
+
+- [Madaan et al. · Self-Refine](https://arxiv.org/abs/2303.17651)
+- [Huang et al. · Limits of self-correction in reasoning](https://arxiv.org/abs/2310.01798)
+- [Anthropic · Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
+
+## Routing
+
+- [LangGraph · Workflows and agents](https://docs.langchain.com/oss/python/langgraph/workflows-agents)
+- [Ong et al. · RouteLLM](https://arxiv.org/abs/2406.18665)
+- [Anthropic · Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
+
+## Prompt chaining
+
+- [Wu et al. · AI Chains](https://arxiv.org/abs/2110.01691)
+- [Anthropic · Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
+- [LangGraph · Workflows and agents](https://docs.langchain.com/oss/python/langgraph/workflows-agents)
+
+## Parallelization
+
+- [Anthropic · Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
+- [LangGraph · Workflows and agents](https://docs.langchain.com/oss/python/langgraph/workflows-agents)
+- [Python · Coroutines and tasks](https://docs.python.org/3/library/asyncio-task.html)
+
+## Orchestrator-worker
+
+- [Anthropic · Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
+- [LangGraph · Workflows and agents](https://docs.langchain.com/oss/python/langgraph/workflows-agents)
+- [LangChain · Subagents](https://docs.langchain.com/oss/python/langchain/multi-agent/subagents)
+
+## Evaluator-optimizer
+
+- [Anthropic · Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
+- [Zheng et al. · Evaluating LLM judges with MT-Bench](https://arxiv.org/abs/2306.05685)
+- [LangSmith · Evaluation concepts](https://docs.langchain.com/langsmith/evaluation-concepts)
+
+## Supervisor
+
+- [LangChain · Multi-agent systems](https://docs.langchain.com/oss/python/langchain/multi-agent)
+- [LangChain · Subagents](https://docs.langchain.com/oss/python/langchain/multi-agent/subagents)
+- [LangGraph · Workflows and agents](https://docs.langchain.com/oss/python/langgraph/workflows-agents)
+
+## Hierarchy
+
+- [LangChain · Multi-agent systems](https://docs.langchain.com/oss/python/langchain/multi-agent)
+- [LangChain · Subagents](https://docs.langchain.com/oss/python/langchain/multi-agent/subagents)
+- [Anthropic · Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
+
+## Collaboration
+
+- [Wu et al. · AutoGen](https://arxiv.org/abs/2308.08155)
+- [LangChain · Multi-agent systems](https://docs.langchain.com/oss/python/langchain/multi-agent)
+- [OpenAI Agents SDK · Handoffs](https://openai.github.io/openai-agents-python/handoffs/)
+
+## Human in the loop
+
+- [LangChain · Human review](https://docs.langchain.com/oss/python/langchain/human-in-the-loop)
+- [LangGraph · Interrupts](https://docs.langchain.com/oss/python/langgraph/interrupts)
+- [Anthropic · Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
+
+## Agentic RAG
+
+- [LangGraph · Build a custom RAG agent](https://docs.langchain.com/oss/python/langgraph/agentic-rag)
+- [Lewis et al. · Retrieval-augmented generation](https://arxiv.org/abs/2005.11401)
+- [Gao et al. · Enabling large language models to generate text with citations](https://arxiv.org/abs/2305.14627)
+
 ## Checkpoints, approval and safe resumption
 
 - [LangGraph · Persistence](https://docs.langchain.com/oss/python/langgraph/persistence)

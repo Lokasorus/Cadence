@@ -1,5 +1,8 @@
 # Changelog
 
+## Agentic AI Patterns
+- Added 14 agent patterns with 42 interview answers. Tested concurrent reviews, replanning, budget and evidence checks and kept Prompt chaining separate from the Chain of Responsibility lesson.
+
 ## Agentic AI Tools
 - Completed Tools with twelve new chapters, preserving Parallel calls. Added 36 interview answers and tests for matching replies, contract drift, retries, cancellation, scope, review and reporting limits.
 
