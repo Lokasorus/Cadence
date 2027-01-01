@@ -1,6 +1,6 @@
 # Chapter progress
 
-749 implemented out of 979. 230 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
+759 implemented out of 979. 220 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
 
 |Subject|Module|Topic|Status|Article ID|
 |---|---|---|---|---|
@@ -753,16 +753,16 @@
 |MERN full stack|Node.js backend|Worker threads for CPU work|Implemented|mern-workers|
 |MERN full stack|Node.js backend|Graceful shutdown and cancellation|Implemented|mern-shutdown|
 |MERN full stack|Node.js backend|Build a streaming CSV importer|Implemented|mern-csv|
-|MERN full stack|Express and API design|Resources methods and status codes|Pending||
-|MERN full stack|Express and API design|Routes and middleware order|Pending||
-|MERN full stack|Express and API design|Request schemas and validation|Pending||
-|MERN full stack|Express and API design|Consistent error responses|Pending||
-|MERN full stack|Express and API design|Controllers services and repositories|Pending||
-|MERN full stack|Express and API design|Cursor pagination and sorting|Pending||
-|MERN full stack|Express and API design|Filtering and search endpoints|Pending||
-|MERN full stack|Express and API design|Idempotent writes and conditional updates|Pending||
-|MERN full stack|Express and API design|OpenAPI contracts and evolution|Pending||
-|MERN full stack|Express and API design|Build a versioned notes API|Pending||
+|MERN full stack|Express and API design|Resources methods and status codes|Implemented|mern-resources|
+|MERN full stack|Express and API design|Routes and middleware order|Implemented|mern-middleware|
+|MERN full stack|Express and API design|Request schemas and validation|Implemented|mern-schemas|
+|MERN full stack|Express and API design|Consistent error responses|Implemented|mern-problem|
+|MERN full stack|Express and API design|Controllers services and repositories|Implemented|mern-layers|
+|MERN full stack|Express and API design|Cursor pagination and sorting|Implemented|mern-cursor|
+|MERN full stack|Express and API design|Filtering and search endpoints|Implemented|mern-filters|
+|MERN full stack|Express and API design|Idempotent writes and conditional updates|Implemented|mern-conditional|
+|MERN full stack|Express and API design|OpenAPI contracts and evolution|Implemented|mern-openapi|
+|MERN full stack|Express and API design|Build a versioned notes API|Implemented|mern-notes-api|
 |MERN full stack|MongoDB and Mongoose|BSON documents and identifiers|Pending||
 |MERN full stack|MongoDB and Mongoose|Modeling access patterns|Pending||
 |MERN full stack|MongoDB and Mongoose|Embedding versus references|Pending||

@@ -4343,4 +4343,69 @@
 - [CSV Parse - Options](https://csv.js.org/parse/options/)
 - [Stream | Node.js v26.15.1 Documentation](https://nodejs.org/api/stream.html)
 
+## Resources methods and status codes
+
+- [HTTP request methods - HTTP | MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods)
+- [IETF · RFC9110](https://www.rfc-editor.org/rfc/rfc9110.html)
+- [5.x API Reference · Express.js 5.x](https://expressjs.com/en/5x/api.html)
+- [GitHub - forwardemail/supertest: 🕷 Super-agent driven library for testing nod](https://github.com/forwardemail/supertest)
+
+## Routes and middleware order
+
+- [Using middleware · Express.js](https://expressjs.com/en/guide/using-middleware.html)
+- [Writing middleware for use in Express apps · Express.js](https://expressjs.com/en/guide/writing-middleware.html)
+- [Routing · Express.js](https://expressjs.com/en/guide/routing.html)
+- [5.x API Reference · Express.js 5.x](https://expressjs.com/en/5x/api.html)
+
+## Request schemas and validation
+
+- [Basic usage | Zod](https://zod.dev/basics)
+- [Defining schemas | Zod](https://zod.dev/api)
+- [5.x API Reference · Express.js 5.x](https://expressjs.com/en/5x/api.html)
+
+## Consistent error responses
+
+- [Error Handling · Express.js](https://expressjs.com/en/guide/error-handling.html)
+- [Upgrade to Express v5 · Express.js](https://expressjs.com/en/guide/migrating-5.html)
+- [IETF · RFC9457](https://www.rfc-editor.org/rfc/rfc9457.html)
+- [GitHub - forwardemail/supertest: 🕷 Super-agent driven library for testing nod](https://github.com/forwardemail/supertest)
+
+## Controllers services and repositories
+
+- [Writing middleware for use in Express apps · Express.js](https://expressjs.com/en/guide/writing-middleware.html)
+- [5.x API Reference · Express.js 5.x](https://expressjs.com/en/5x/api.html)
+- [GitHub - forwardemail/supertest: 🕷 Super-agent driven library for testing nod](https://github.com/forwardemail/supertest)
+
+## Cursor pagination and sorting
+
+- [JSON API — “Cursor Pagination” Profile](https://jsonapi.org/profiles/ethanresnick/cursor-pagination/)
+- [5.x API Reference · Express.js 5.x](https://expressjs.com/en/5x/api.html)
+- [Buffer | Node.js v26.15.1 Documentation](https://nodejs.org/api/buffer.html)
+
+## Filtering and search endpoints
+
+- [5.x API Reference · Express.js 5.x](https://expressjs.com/en/5x/api.html)
+- [Basic usage | Zod](https://zod.dev/basics)
+- [URLSearchParams - Web APIs | MDN](https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams)
+
+## Idempotent writes and conditional updates
+
+- [If-Match header - HTTP | MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/If-Match)
+- [ETag header - HTTP | MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/ETag)
+- [IETF · RFC9110](https://www.rfc-editor.org/rfc/rfc9110.html)
+- [POST request method - HTTP | MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods/POST)
+
+## OpenAPI contracts and evolution
+
+- [OpenAPI Specification v3.1.1](https://spec.openapis.org/oas/v3.1.1.html)
+- [SwaggerParser class | swagger-parser](https://apidevtools.com/swagger-parser/swagger-parser.html)
+- [5.x API Reference · Express.js 5.x](https://expressjs.com/en/5x/api.html)
+
+## Build a versioned notes API
+
+- [Routing · Express.js](https://expressjs.com/en/guide/routing.html)
+- [5.x API Reference · Express.js 5.x](https://expressjs.com/en/5x/api.html)
+- [Basic usage | Zod](https://zod.dev/basics)
+- [If-Match header - HTTP | MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/If-Match)
+
 Historical links are recorded separately in Reading-map.csv and README.md. They have not all been rechecked.

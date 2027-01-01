@@ -1,0 +1,12 @@
+{
+  "name": "mern-conditional",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node main.mjs"
+  },
+  "dependencies": {
+    "express": "5.3.0",
+    "supertest": "7.3.2"
+  }
+}

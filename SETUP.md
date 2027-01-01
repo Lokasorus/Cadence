@@ -67,6 +67,8 @@ React lessons use a complete example directory per chapter with React and React 
 
 Node backend programs run locally with Node.js 26.7.0. The lab manifest uses runtime `node` and main.mjs for multi-file projects, or a standalone JavaScript block for built-in-only programs. Run `npm ci --prefix course` to install the pinned tools and `python tests/chapters.py --match "45??-mern-*.md"`. Use a machine that allows temporary files, worker threads and local HTTP on ephemeral loopback ports. No production services or account settings are required.
 
+The Express labs use Express 5.3.0, Supertest 7.3.2, Zod 4.6.7 and Swagger Parser 13.1.1. Run `python tests/chapters.py --match "46??-mern-*.md"`. Each test makes local requests to its own app. In-memory records exist only for that process.
+
 The complete-library test compares the reader with course/plan.txt and the generated checkpoint. It checks chapter IDs and order in every module at a 390 px viewport, including repeated titles across the two AI tracks. Use tests/locate.cjs for resolver checks during incremental editing.
 
 ### SDK examples

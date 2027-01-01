@@ -4,6 +4,12 @@
 
 These checks supplement the original release below. The existing examples have not all been re-executed for each incremental change.
 
+### Express and API design · 759 of 979
+
+- Added ten Express and API design projects from HTTP resources to a versioned notes service. Express 5.3.0, Supertest 7.3.2, Zod 4.6.7 and Swagger Parser 13.1.1 passed in local Node projects. Updated course dependencies. The two competing edits returned 200 and 412. Persistence is process-local and the OpenAPI response assertion covers the exercise subset. npm retried tarball downloads before installation succeeded.
+- All ten passed `python tests/chapters.py --match "46??-mern-*.md"`. Inspected diagrams at 330 px. Ran `node course/build.cjs`, `node tests/locate.cjs`, `python tests/curriculum.py --partial` and `python tests/expansion.py`. Verified 46 module filters, search, note reload, copy, interview view, map and four reader widths with the simulated bridge.
+- Standard and study preview debug builds passed. Preview identity and v2 signature verified. Reader data 14,396,784 bytes, preview APK 7,041,765 bytes. Device and live sync remain untested.
+
 ### Node.js backend · 749 of 979
 
 - Added ten Node.js backend lessons from module loading to a streaming CSV importer. Node.js 26.7.0 ran local files, workers, loopback HTTP and controlled shutdown. csv-parse 7.0.3 handled quoted fields and partial chunks. Changed course dependencies and tests/projects.py. Verified read failures, concurrent file creation, transfer ownership and staged import rejection. The deadline test triggers shutdown directly without OS signals.

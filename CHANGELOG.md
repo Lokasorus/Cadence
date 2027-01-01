@@ -1,5 +1,8 @@
 # Changelog
 
+## MERN full stack · Express and API design
+- Added ten Express and API design projects from HTTP resources to a versioned notes service.
+
 ## MERN full stack · Node.js backend
 - Added ten Node.js backend lessons from module loading to a streaming CSV importer.
 
