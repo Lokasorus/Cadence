@@ -5691,4 +5691,69 @@
 - [Amplitude · Interpret your retention analysis](https://amplitude.com/docs/analytics/charts/retention-analysis/retention-analysis-interpret)
 - [User stickiness - Analytics Help](https://support.google.com/analytics/answer/12993725?hl=en)
 
+## Write an analysis brief and acceptance checks
+
+- [How to set performance metrics for your service - Service Manual - GOV.UK](https://www.gov.uk/service-manual/measuring-success/how-to-set-performance-metrics-for-your-service)
+- [The AQuA Book - GOV.UK](https://www.gov.uk/government/publications/the-aqua-book-guidance-on-producing-quality-analysis-for-government)
+- [Communicating quality, uncertainty and change – Government Analysis Function](https://analysisfunction.civilservice.gov.uk/policy-store/communicating-quality-uncertainty-and-change/)
+- [The Government Data Quality Framework - GOV.UK](https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework)
+
+## Build a reproducible extract and transform pipeline
+
+- [os — Miscellaneous operating system interfaces — Python 3.12.16 documentation](https://docs.python.org/3.12/library/os.html#os.replace)
+- [pathlib — Object-oriented filesystem paths — Python 3.12.16 documentation](https://docs.python.org/3.12/library/pathlib.html)
+- [json — JSON encoder and decoder — Python 3.12.16 documentation](https://docs.python.org/3.12/library/json.html)
+- [The Government Data Quality Framework - GOV.UK](https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework)
+
+## Design source to dashboard reconciliation
+
+- [The Government Data Quality Framework - GOV.UK](https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework)
+- [The AQuA Book - GOV.UK](https://www.gov.uk/government/publications/the-aqua-book-guidance-on-producing-quality-analysis-for-government)
+- [csv — CSV File Reading and Writing — Python 3.12.16 documentation](https://docs.python.org/3.12/library/csv.html)
+
+## Investigate a sales and returns dataset
+
+- [Stripe · Refund and cancel payments](https://docs.stripe.com/refunds)
+- [SEC.gov | Beginners' Guide to Financial Statement](https://www.sec.gov/investor/pubs/begfinstmtguide.htm)
+- [What Are Net Sales? Formula and Examples (2026) - Shopify](https://www.shopify.com/blog/net-sales)
+
+## Build a customer retention case study
+
+- [Amplitude · Interpret your retention analysis](https://amplitude.com/docs/analytics/charts/retention-analysis/retention-analysis-interpret)
+- [[GA4] Cohort exploration - Analytics Help](https://support.google.com/analytics/answer/9670133?hl=en)
+- [Customer Lifetime Value: How to Calculate and Use CLV (2026) - Shopify](https://www.shopify.com/blog/customer-lifetime-value)
+
+## Analyze an experiment with guardrails
+
+- [Patterns of Trustworthy Experimentation: Pre-Experiment Stage - Microsoft Rese](https://www.microsoft.com/en-us/research/group/experimentation-platform-exp/articles/patterns-of-trustworthy-experimentation-pre-experiment-stage/)
+- [Patterns of Trustworthy Experimentation: During-Experiment Stage - Microsoft R](https://www.microsoft.com/en-us/research/group/experimentation-platform-exp/articles/patterns-of-trustworthy-experimentation-during-experiment-stage/)
+- [Patterns of Trustworthy Experimentation: Post-Experiment Stage - Microsoft Res](https://www.microsoft.com/en-us/research/group/experimentation-platform-exp/articles/patterns-of-trustworthy-experimentation-post-experiment-stage/)
+- [statsmodels.stats.proportion.confint_proportions_2indep — statsmodels 0.15.0](https://www.statsmodels.org/stable/generated/statsmodels.stats.proportion.confint_proportions_2indep.html)
+
+## Model a support queue and staffing demand
+
+- [heapq — Heap queue algorithm — Python 3.12.16 documentation](https://docs.python.org/3.12/library/heapq.html)
+- [Shared Resources — SimPy 4.1.2.dev16+gf43816490 documentation](https://simpy.readthedocs.io/en/latest/topical_guides/resources.html)
+- [Capacity planning in Connect Customer - Amazon Connect Customer](https://docs.aws.amazon.com/connect/latest/adminguide/capacity-planning.html)
+
+## Present a dashboard to stakeholders
+
+- [Communicating quality, uncertainty and change – Government Analysis Function](https://analysisfunction.civilservice.gov.uk/policy-store/communicating-quality-uncertainty-and-change/)
+- [Tips for Designing a Great Power BI Dashboard - Power BI | Microsoft Learn](https://learn.microsoft.com/en-us/power-bi/create-reports/service-dashboards-design-tips)
+- [Design Power BI Reports for Accessibility - Power BI | Microsoft Learn](https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-accessibility-creating-reports)
+
+## Practice a timed SQL and insights interview
+
+- [Window Functions](https://www.sqlite.org/windowfunctions.html)
+- [The WITH Clause](https://www.sqlite.org/lang_with.html)
+- [Built-in Aggregate Functions](https://www.sqlite.org/lang_aggfunc.html)
+- [Date And Time Functions](https://www.sqlite.org/lang_datefunc.html)
+
+## Deliver a Cadence usage study with synthetic data
+
+- [The AQuA Book - GOV.UK](https://www.gov.uk/government/publications/the-aqua-book-guidance-on-producing-quality-analysis-for-government)
+- [Communicating quality, uncertainty and change – Government Analysis Function](https://analysisfunction.civilservice.gov.uk/policy-store/communicating-quality-uncertainty-and-change/)
+- [Built-in Aggregate Functions](https://www.sqlite.org/lang_aggfunc.html)
+- [csv — CSV File Reading and Writing — Python 3.12.16 documentation](https://docs.python.org/3.12/library/csv.html)
+
 Historical links are recorded separately in Reading-map.csv and README.md. They have not all been rechecked.

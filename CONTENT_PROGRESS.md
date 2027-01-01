@@ -1,6 +1,6 @@
 # Chapter progress
 
-949 implemented out of 979. 30 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
+959 implemented out of 979. 20 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
 
 |Subject|Module|Topic|Status|Article ID|
 |---|---|---|---|---|
@@ -953,16 +953,16 @@
 |Data analysis|Product and business metrics|Segmentation and mix shifts|Implemented|analysis-mix|
 |Data analysis|Product and business metrics|Seasonality trends and simple forecasts|Implemented|analysis-forecast|
 |Data analysis|Product and business metrics|Investigate a drop in weekly usage|Implemented|analysis-drop|
-|Data analysis|Analytics portfolio|Write an analysis brief and acceptance checks|Pending||
-|Data analysis|Analytics portfolio|Build a reproducible extract and transform pipeline|Pending||
-|Data analysis|Analytics portfolio|Design source to dashboard reconciliation|Pending||
-|Data analysis|Analytics portfolio|Investigate a sales and returns dataset|Pending||
-|Data analysis|Analytics portfolio|Build a customer retention case study|Pending||
-|Data analysis|Analytics portfolio|Analyze an experiment with guardrails|Pending||
-|Data analysis|Analytics portfolio|Model a support queue and staffing demand|Pending||
-|Data analysis|Analytics portfolio|Present a dashboard to stakeholders|Pending||
-|Data analysis|Analytics portfolio|Practice a timed SQL and insights interview|Pending||
-|Data analysis|Analytics portfolio|Deliver a Cadence usage study with synthetic data|Pending||
+|Data analysis|Analytics portfolio|Write an analysis brief and acceptance checks|Implemented|analysis-brief|
+|Data analysis|Analytics portfolio|Build a reproducible extract and transform pipeline|Implemented|analysis-pipeline|
+|Data analysis|Analytics portfolio|Design source to dashboard reconciliation|Implemented|analysis-source-checks|
+|Data analysis|Analytics portfolio|Investigate a sales and returns dataset|Implemented|analysis-returns|
+|Data analysis|Analytics portfolio|Build a customer retention case study|Implemented|analysis-repeat|
+|Data analysis|Analytics portfolio|Analyze an experiment with guardrails|Implemented|analysis-guardrails|
+|Data analysis|Analytics portfolio|Model a support queue and staffing demand|Implemented|analysis-queue|
+|Data analysis|Analytics portfolio|Present a dashboard to stakeholders|Implemented|analysis-present|
+|Data analysis|Analytics portfolio|Practice a timed SQL and insights interview|Implemented|analysis-timed-sql|
+|Data analysis|Analytics portfolio|Deliver a Cadence usage study with synthetic data|Implemented|analysis-usage-study|
 |Product management|Product discovery and prioritization|Product thinking for software engineers|Pending||
 |Product management|Product discovery and prioritization|User segments and jobs to be done|Pending||
 |Product management|Product discovery and prioritization|Interview guides and unbiased discovery|Pending||

@@ -4,6 +4,12 @@
 
 These checks supplement the original release below. The existing examples have not all been re-executed for each incremental change.
 
+### Analytics portfolio · 959 of 979
+
+- Completed all 80 Data analysis chapters. The final ten include a versioned pipeline, reconciliation cases, a queue simulation, a timed SQL interview and an exportable study. Python 3.12, SQLite 3.45.3, NumPy 2.5.4 and SciPy 1.18.1. Updated SETUP.md and added pipeline.py. Verified weekly.csv and memo generation, the SQL and Python counts, a failed release preserving the last valid snapshot, both refund schedules, pending customer windows and synthetic staffing scenarios. No live sales or study data used.
+- All ten passed `python tests/chapters.py --match "66??-analysis-*.md"`. Inspected diagrams at 330 px. Ran `node course/build.cjs`, `node tests/locate.cjs`, `python tests/curriculum.py --partial` and `python tests/expansion.py`. Verified 66 module filters, search, note reload, copy, interview view, map and four reader widths with the simulated bridge.
+- Standard and study preview debug builds passed. Preview identity and v2 signature verified. Reader data 20,351,377 bytes, preview APK 8,510,105 bytes. Device and live sync remain untested.
+
 ### Product and business metrics · 949 of 979
 
 - Added ten metric chapters covering a seven-day funnel, SQL retention and sessionization, sales, attribution, forecasts and a usage decline. Python 3.12 and SQLite 3.45.3. Extended tests/expansion.py to reopen the cohort interview and verify its saved note and the Local caching note across reload. Verified null versus zero retention, 15,000 gross cents and 12,700 net, a late session merge and a threshold sensitivity check. Forecasts and lifetime values are synthetic scenarios. See SETUP.md.

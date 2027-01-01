@@ -1,5 +1,8 @@
 # Changelog
 
+## Data analysis · Analytics portfolio
+- Completed all 80 Data analysis chapters. The final ten include a versioned pipeline, reconciliation cases, a queue simulation, a timed SQL interview and an exportable study.
+
 ## Data analysis · Product and business metrics
 - Added ten metric chapters covering a seven-day funnel, SQL retention and sessionization, sales, attribution, forecasts and a usage decline.
 
