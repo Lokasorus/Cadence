@@ -1,0 +1,63 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: planner
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: planner
+  template:
+    metadata:
+      labels:
+        app: planner
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: api
+          image: node:26.7.0-bookworm-slim@sha256:4db36457f406501e6f608802e5da617e5fbd0e80b75901b6a09de1ae5a667d32
+          command: ["node","-e"]
+          args:
+            - |
+              const http = require("node:http");
+              http.createServer((req,res) => {
+                res.end("planner " + process.env.HOSTNAME);
+              }).listen(8080);
+          ports:
+            - name: web
+              containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: web
+            periodSeconds: 3
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: planner
+spec:
+  selector:
+    app: planner
+  ports:
+    - name: http
+      port: 80
+      targetPort: web
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: planner-entry
+spec:
+  ingressClassName: lab
+  rules:
+    - host: planner.test
+      http:
+        paths:
+          - path: /study
+            pathType: Prefix
+            backend:
+              service:
+                name: planner
+                port:
+                  number: 80

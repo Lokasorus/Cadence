@@ -1,6 +1,6 @@
 # Chapter progress
 
-839 implemented out of 979. 140 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
+849 implemented out of 979. 130 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
 
 |Subject|Module|Topic|Status|Article ID|
 |---|---|---|---|---|
@@ -843,16 +843,16 @@
 |DevOps and testing|Continuous integration|Reproducible builds and artifact identity|Implemented|devops-reproducible|
 |DevOps and testing|Continuous integration|Build and check a container image|Implemented|devops-ci-image|
 |DevOps and testing|Continuous integration|Create a GitHub Actions pipeline for MERN|Implemented|devops-pipeline|
-|DevOps and testing|Kubernetes essentials|Cluster architecture and desired state|Pending||
-|DevOps and testing|Kubernetes essentials|Pods and container lifecycle|Pending||
-|DevOps and testing|Kubernetes essentials|Deployments and ReplicaSets|Pending||
-|DevOps and testing|Kubernetes essentials|Labels selectors and namespaces|Pending||
-|DevOps and testing|Kubernetes essentials|Services and cluster DNS|Pending||
-|DevOps and testing|Kubernetes essentials|Ingress and Gateway concepts|Pending||
-|DevOps and testing|Kubernetes essentials|ConfigMaps and secret references|Pending||
-|DevOps and testing|Kubernetes essentials|Startup readiness and liveness probes|Pending||
-|DevOps and testing|Kubernetes essentials|Resource requests and limits|Pending||
-|DevOps and testing|Kubernetes essentials|Run a local cluster deployment|Pending||
+|DevOps and testing|Kubernetes essentials|Cluster architecture and desired state|Implemented|devops-desired-state|
+|DevOps and testing|Kubernetes essentials|Pods and container lifecycle|Implemented|devops-pods|
+|DevOps and testing|Kubernetes essentials|Deployments and ReplicaSets|Implemented|devops-replicasets|
+|DevOps and testing|Kubernetes essentials|Labels selectors and namespaces|Implemented|devops-selectors|
+|DevOps and testing|Kubernetes essentials|Services and cluster DNS|Implemented|devops-service-dns|
+|DevOps and testing|Kubernetes essentials|Ingress and Gateway concepts|Implemented|devops-gateway|
+|DevOps and testing|Kubernetes essentials|ConfigMaps and secret references|Implemented|devops-configuration|
+|DevOps and testing|Kubernetes essentials|Startup readiness and liveness probes|Implemented|devops-probes|
+|DevOps and testing|Kubernetes essentials|Resource requests and limits|Implemented|devops-resource-limits|
+|DevOps and testing|Kubernetes essentials|Run a local cluster deployment|Implemented|devops-kind|
 |DevOps and testing|Kubernetes operations|Persistent storage and claims|Pending||
 |DevOps and testing|Kubernetes operations|StatefulSets and stable identity|Pending||
 |DevOps and testing|Kubernetes operations|Jobs CronJobs and retry policies|Pending||

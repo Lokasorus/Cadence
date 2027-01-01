@@ -1,0 +1,35 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: planner-ui
+data:
+  page-size: "5"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: planner-config
+spec:
+  restartPolicy: Never
+  automountServiceAccountToken: false
+  containers:
+    - name: config
+      image: node:26.7.0-bookworm-slim@sha256:4db36457f406501e6f608802e5da617e5fbd0e80b75901b6a09de1ae5a667d32
+      command: ["node","-e"]
+      args:
+        - |
+          const size = process.env.PAGE_SIZE;
+          if (!process.env.SERVICE_INPUT) throw new Error("missing input");
+          if (!/^[1-9][0-9]?$/.test(size ?? "")) throw new Error("bad size");
+          console.log("rows",Number(size));
+      env:
+        - name: PAGE_SIZE
+          valueFrom:
+            configMapKeyRef:
+              name: planner-ui
+              key: page-size
+        - name: SERVICE_INPUT
+          valueFrom:
+            secretKeyRef:
+              name: planner-example
+              key: marker

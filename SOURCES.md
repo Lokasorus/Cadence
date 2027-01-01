@@ -4948,4 +4948,74 @@
 - [Control startup and shutdown order in Compose | Docker Docs](https://docs.docker.com/compose/how-tos/startup-order/)
 - [GitHub - rhysd/actionlint: :octocat: Static checker for GitHub Actions workflo](https://github.com/rhysd/actionlint)
 
+## Cluster architecture and desired state
+
+- [Cluster Architecture | Kubernetes](https://kubernetes.io/docs/concepts/architecture/)
+- [Controllers | Kubernetes](https://kubernetes.io/docs/concepts/architecture/controller/)
+- [Objects In Kubernetes | Kubernetes](https://kubernetes.io/docs/concepts/overview/working-with-objects/kubernetes-objects/)
+- [Deployments | Kubernetes](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)
+- [GitHub - yannh/kubeconform: A FAST Kubernetes manifests validator, with suppor](https://github.com/yannh/kubeconform)
+
+## Pods and container lifecycle
+
+- [Pods | Kubernetes](https://kubernetes.io/docs/concepts/workloads/pods/)
+- [Pod Lifecycle | Kubernetes](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/)
+- [Init Containers | Kubernetes](https://kubernetes.io/docs/concepts/workloads/pods/init-containers/)
+- [GitHub - yannh/kubeconform: A FAST Kubernetes manifests validator, with suppor](https://github.com/yannh/kubeconform)
+
+## Deployments and ReplicaSets
+
+- [Deployments | Kubernetes](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)
+- [ReplicaSet | Kubernetes](https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/)
+- [Controllers | Kubernetes](https://kubernetes.io/docs/concepts/architecture/controller/)
+- [GitHub - yannh/kubeconform: A FAST Kubernetes manifests validator, with suppor](https://github.com/yannh/kubeconform)
+
+## Labels selectors and namespaces
+
+- [Labels and Selectors | Kubernetes](https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/)
+- [Namespaces | Kubernetes](https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/)
+- [Service | Kubernetes](https://kubernetes.io/docs/concepts/services-networking/service/)
+- [GitHub - yannh/kubeconform: A FAST Kubernetes manifests validator, with suppor](https://github.com/yannh/kubeconform)
+
+## Services and cluster DNS
+
+- [Service | Kubernetes](https://kubernetes.io/docs/concepts/services-networking/service/)
+- [DNS for Services and Pods | Kubernetes](https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/)
+- [Use Port Forwarding to Access Applications in a Cluster | Kubernetes](https://kubernetes.io/docs/tasks/access-application-cluster/port-forward-access-application-cluster/)
+- [GitHub - yannh/kubeconform: A FAST Kubernetes manifests validator, with suppor](https://github.com/yannh/kubeconform)
+
+## Ingress and Gateway concepts
+
+- [Ingress | Kubernetes](https://kubernetes.io/docs/concepts/services-networking/ingress/)
+- [Gateway API | Kubernetes](https://kubernetes.io/docs/concepts/services-networking/gateway/)
+- [HTTP routing | Gateway API](https://gateway-api.sigs.k8s.io/guides/http-routing/)
+- [Service | Kubernetes](https://kubernetes.io/docs/concepts/services-networking/service/)
+
+## ConfigMaps and secret references
+
+- [ConfigMaps | Kubernetes](https://kubernetes.io/docs/concepts/configuration/configmap/)
+- [Secrets | Kubernetes](https://kubernetes.io/docs/concepts/configuration/secret/)
+- [Pods | Kubernetes](https://kubernetes.io/docs/concepts/workloads/pods/)
+
+## Startup readiness and liveness probes
+
+- [Configure Liveness, Readiness and Startup Probes | Kubernetes](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/)
+- [Pod Lifecycle | Kubernetes](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/)
+- [Deployments | Kubernetes](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)
+
+## Resource requests and limits
+
+- [Resource Management for Pods and Containers | Kubernetes](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/)
+- [Resource Quotas | Kubernetes](https://kubernetes.io/docs/concepts/policy/resource-quotas/)
+- [Configure Liveness, Readiness and Startup Probes | Kubernetes](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/)
+
+## Run a local cluster deployment
+
+- [kind – Quick Start](https://kind.sigs.k8s.io/docs/user/quick-start/#loading-an-image-into-your-cluster)
+- [Use Port Forwarding to Access Applications in a Cluster | Kubernetes](https://kubernetes.io/docs/tasks/access-application-cluster/port-forward-access-application-cluster/)
+- [Deployments | Kubernetes](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)
+- [Service | Kubernetes](https://kubernetes.io/docs/concepts/services-networking/service/)
+- [mongo - Official Image | Docker Hub](https://hub.docker.com/_/mongo)
+- [GitHub - yannh/kubeconform: A FAST Kubernetes manifests validator, with suppor](https://github.com/yannh/kubeconform)
+
 Historical links are recorded separately in Reading-map.csv and README.md. They have not all been rechecked.

@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: db
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels: {app: db}
+  template:
+    metadata:
+      labels: {app: db}
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: mongodb
+          image: mongo:8.0.40@sha256:409c6c0c62512e19f2b24460e17d5114ed147d555ef4b782d72c902cb816c81c
+          ports: [{name: mongo, containerPort: 27017}]
+          volumeMounts:
+            - name: scratch
+              mountPath: /data/db
+          readinessProbe:
+            exec:
+              command: ["mongosh","--quiet","--eval","quit(db.adminCommand({ping:1}).ok===1?0:1)"]
+            periodSeconds: 5
+            timeoutSeconds: 8
+      volumes:
+        - name: scratch
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: db
+spec:
+  selector: {app: db}
+  ports: [{port: 27017, targetPort: mongo}]

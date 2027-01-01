@@ -1,5 +1,8 @@
 # Changelog
 
+## DevOps and testing · Kubernetes essentials
+- Added Kubernetes essentials with runnable process fixtures, workload and routing checks and a disposable kind deployment guide for the complete MERN planner.
+
 ## DevOps and testing · Continuous integration
 - Added ten CI projects ending with a planner workflow for the source build, Docker Compose acceptance, diagnostic artifacts and cleanup.
 

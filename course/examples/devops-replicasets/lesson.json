@@ -1,0 +1,8 @@
+{
+  "entry": "check.py",
+  "runtime": "python",
+  "files": {
+    "lab.yaml": "yaml",
+    "check.py": "python"
+  }
+}

@@ -1,0 +1,6 @@
+*
+!package.json
+!package-lock.json
+!index.html
+!main.jsx
+!server.mjs

@@ -1,0 +1,35 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: planner-index
+spec:
+  automountServiceAccountToken: false
+  restartPolicy: Never
+  volumes:
+    - name: index
+      emptyDir: {}
+  initContainers:
+    - name: prepare
+      image: node:26.7.0-bookworm-slim@sha256:4db36457f406501e6f608802e5da617e5fbd0e80b75901b6a09de1ae5a667d32
+      command: ["node","-e"]
+      args:
+        - |
+          require("node:fs").writeFileSync(process.argv[1] + "/index.json",'["Grid"]');
+          console.log("prepared");
+        - /out
+      volumeMounts:
+        - name: index
+          mountPath: /out
+  containers:
+    - name: verify
+      image: node:26.7.0-bookworm-slim@sha256:4db36457f406501e6f608802e5da617e5fbd0e80b75901b6a09de1ae5a667d32
+      command: ["node","-e"]
+      args:
+        - |
+          const data = require("node:fs").readFileSync(process.argv[1]+"/index.json","utf8");
+          console.log(JSON.parse(data)[0]);
+        - /input
+      volumeMounts:
+        - name: index
+          mountPath: /input
+          readOnly: true

@@ -4,6 +4,12 @@
 
 These checks supplement the original release below. The existing examples have not all been re-executed for each incremental change.
 
+### Kubernetes essentials · 849 of 979
+
+- Added Kubernetes essentials with runnable process fixtures, workload and routing checks and a disposable kind deployment guide for the complete MERN planner. Kubeconform 0.8.0, Kubernetes 1.35.0 schemas, kubectl 1.35.0, PyYAML 6.0.5, Node.js 26.7 and dockerfile-parse 2.0.1. Extended tests/projects.py and SETUP.md. Validated the built-in manifests, separately checked HTTPRoute using the Datree CRDs catalog and inspected diagrams. Host tests covered shared directories, configuration, probe traces, placement arithmetic and service contracts. No live cluster, controller, Secret access, image load or in-cluster browser test.
+- All ten passed `python tests/chapters.py --match "55??-devops-*.md"`. Inspected diagrams at 330 px. Ran `node course/build.cjs`, `node tests/locate.cjs`, `python tests/curriculum.py --partial` and `python tests/expansion.py`. Verified 55 module filters, search, note reload, copy, interview view, map and four reader widths with the simulated bridge.
+- Standard and study preview debug builds passed. Preview identity and v2 signature verified. Reader data 16,888,313 bytes, preview APK 7,636,325 bytes. Device and live sync remain untested.
+
 ### Continuous integration · 839 of 979
 
 - Added ten CI projects ending with a planner workflow for the source build, Docker Compose acceptance, diagnostic artifacts and cleanup. Python 3.12, PyYAML 6.0.5, actionlint 1.7.12, Compose 5.8.1, Node.js 26.7.0 and an additional Windows path check using Node.js 24.14.0. Changed SETUP.md and tests/projects.py to compare the full capstone against the planner and its Docker packaging. Locally linted all ten workflows, checked the gate's sixteen outcomes, exercised failure reports and reproducibility and rejected the broken health route. Hosted jobs, branch rules, artifact transfer, Linux runners and Docker execution remain untested. Workflows are nested lab files only.

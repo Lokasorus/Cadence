@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: planner
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels: {app: planner}
+  template:
+    metadata:
+      labels: {app: planner}
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: api
+          image: planner:lab1
+          imagePullPolicy: Never
+          env:
+            - name: PLANNER_CONTAINER
+              value: "1"
+          ports: [{name: web, containerPort: 8080}]
+          startupProbe:
+            httpGet: {path: /live, port: web}
+            periodSeconds: 3
+            failureThreshold: 20
+          readinessProbe:
+            httpGet: {path: /ready, port: web}
+            periodSeconds: 4
+            timeoutSeconds: 5
+          livenessProbe:
+            httpGet: {path: /live, port: web}
+            periodSeconds: 10
+            timeoutSeconds: 3
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: planner
+spec:
+  selector:
+    app: planner
+  ports:
+    - name: http
+      port: 80
+      targetPort: web
