@@ -2917,6 +2917,111 @@
 - [Ollama · Generate a chat message](https://docs.ollama.com/api/chat)
 - [Ollama · Streaming](https://docs.ollama.com/api/streaming)
 
+## APIs
+
+- [IETF · RFC9110](https://www.rfc-editor.org/rfc/rfc9110.html)
+- [FastAPI · Request body](https://fastapi.tiangolo.com/tutorial/body/)
+- [AWS Builders’ Library · Timeouts, retries and backoff with jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)
+
+## Streaming
+
+- [WHATWG · Server-sent events](https://html.spec.whatwg.org/multipage/server-sent-events.html)
+- [IETF · RFC9110](https://www.rfc-editor.org/rfc/rfc9110.html)
+
+## Structured outputs
+
+- [Pydantic · Model validation](https://docs.pydantic.dev/latest/concepts/models/)
+- [Understanding JSON Schema · Object](https://json-schema.org/understanding-json-schema/reference/object)
+- [OpenAI API · Structured model outputs](https://platform.openai.com/docs/guides/structured-outputs)
+
+## Routing
+
+- [Ong et al. · RouteLLM](https://arxiv.org/abs/2406.18665)
+- [Liang et al. · Holistic evaluation of language models](https://arxiv.org/abs/2211.09110)
+- [OpenAI API · Cost optimization](https://platform.openai.com/docs/guides/cost-optimization)
+
+## Fallbacks
+
+- [AWS Builders’ Library · Timeouts, retries and backoff with jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)
+- [IETF · RFC9110](https://www.rfc-editor.org/rfc/rfc9110.html)
+- [IETF · RFC6585](https://www.rfc-editor.org/rfc/rfc6585.html)
+
+## Semantic caching
+
+- [Redis · LLM Cache](https://redis.io/docs/latest/develop/ai/redisvl/api/cache/)
+- [Sentence Transformers · Semantic search](https://www.sbert.net/examples/sentence_transformer/applications/semantic-search/README.html)
+
+## Rate limits
+
+- [OpenAI API · Rate limits](https://platform.openai.com/docs/guides/rate-limits)
+- [IETF · RFC6585](https://www.rfc-editor.org/rfc/rfc6585.html)
+- [AWS Builders’ Library · Timeouts, retries and backoff with jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)
+
+## Tokens
+
+- [Hugging Face · Chat templates](https://huggingface.co/docs/transformers/en/chat_templating)
+- [Hugging Face · Generation](https://huggingface.co/docs/transformers/en/main_classes/text_generation)
+- [OpenAI API · Cost optimization](https://platform.openai.com/docs/guides/cost-optimization)
+
+## Cost
+
+- [OpenAI API · Cost optimization](https://platform.openai.com/docs/guides/cost-optimization)
+- [OpenAI API · Rate limits](https://platform.openai.com/docs/guides/rate-limits)
+
+## Evaluation
+
+- [OpenAI API · Evaluation best practices](https://platform.openai.com/docs/guides/evaluation-best-practices)
+- [Liang et al. · Holistic evaluation of language models](https://arxiv.org/abs/2211.09110)
+- [Zheng et al. · Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena](https://arxiv.org/abs/2306.05685)
+
+## Observability
+
+- [OpenTelemetry · Python instrumentation](https://opentelemetry.io/docs/languages/python/instrumentation/)
+- [OpenTelemetry · Handling sensitive data](https://opentelemetry.io/docs/security/handling-sensitive-data/)
+- [OpenTelemetry · Generative AI conventions](https://opentelemetry.io/docs/specs/semconv/gen-ai/)
+
+## Guardrails
+
+- [Amazon Bedrock · Guardrails](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html)
+- [OpenAI API · Safety for agent workflows](https://platform.openai.com/docs/guides/agent-builder-safety)
+- [NIST · Generative artificial intelligence profile](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence)
+
+## Privacy
+
+- [NIST · Privacy Framework](https://www.nist.gov/privacy-framework)
+- [OpenTelemetry · Handling sensitive data](https://opentelemetry.io/docs/security/handling-sensitive-data/)
+- [NIST · Generative artificial intelligence profile](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence)
+
+## Responsible AI
+
+- [NIST · Risk management framework](https://www.nist.gov/itl/ai-risk-management-framework)
+- [NIST · Generative artificial intelligence profile](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence)
+- [OpenAI API · Evaluation best practices](https://platform.openai.com/docs/guides/evaluation-best-practices)
+- [Statsmodels · Proportion confidence intervals](https://www.statsmodels.org/stable/generated/statsmodels.stats.proportion.proportion_confint.html)
+
+## Deployment
+
+- [Kubernetes · Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)
+- [Kubernetes · Liveness, readiness and startup probes](https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/)
+- [PyTorch · Saving and loading models](https://docs.pytorch.org/tutorials/beginner/saving_loading_models.html)
+
+## Docker
+
+- [Docker · Building best practices](https://docs.docker.com/build/building/best-practices/)
+- [Docker · Dockerfile reference](https://docs.docker.com/reference/dockerfile/)
+
+## FastAPI
+
+- [FastAPI · Testing](https://fastapi.tiangolo.com/tutorial/testing/)
+- [FastAPI · Request body](https://fastapi.tiangolo.com/tutorial/body/)
+- [Pydantic · Model validation](https://docs.pydantic.dev/latest/concepts/models/)
+
+## LLMOps
+
+- [MLflow · Agents and LLMs](https://mlflow.org/docs/latest/genai/)
+- [MLflow · Prompt registry](https://mlflow.org/docs/latest/genai/prompt-registry/)
+- [OpenAI API · Evaluation best practices](https://platform.openai.com/docs/guides/evaluation-best-practices)
+
 ## Parallel calls
 
 - [Python · Tasks and cancellation](https://docs.python.org/3/library/asyncio-task.html)

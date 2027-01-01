@@ -1,5 +1,9 @@
 # Changelog
 
+## Generative AI production
+- Added 18 chapters covering model APIs, streaming, routing, operations, evaluation, privacy, serving and release management. Added 18 diagrams, 54 interview answers and tested Python programs.
+- Isolated the Python sample working directory to contain generated files.
+
 ## Generative AI optimization
 - Added all 13 chapters with 13 Python programs, 13 diagrams, eight equations and 39 answered interview questions. Included full adaptation, LoRA merging, quantization error, distillation, structural pruning, cache and scheduling simulations, local inference and streaming.
 

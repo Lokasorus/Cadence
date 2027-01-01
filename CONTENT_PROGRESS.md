@@ -1,6 +1,6 @@
 # Chapter progress
 
-512 implemented out of 679. 167 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
+530 implemented out of 679. 149 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
 
 |Subject|Module|Topic|Status|Article ID|
 |---|---|---|---|---|
@@ -514,24 +514,24 @@
 |Generative AI|Optimization|vLLM|Implemented|opt-vllm|
 |Generative AI|Optimization|Local deployment|Implemented|opt-local|
 |Generative AI|Optimization|Ollama|Implemented|opt-ollama|
-|Generative AI|Production|APIs|Pending||
-|Generative AI|Production|Streaming|Pending||
-|Generative AI|Production|Structured outputs|Pending||
-|Generative AI|Production|Routing|Pending||
-|Generative AI|Production|Fallbacks|Pending||
-|Generative AI|Production|Semantic caching|Pending||
-|Generative AI|Production|Rate limits|Pending||
-|Generative AI|Production|Tokens|Pending||
-|Generative AI|Production|Cost|Pending||
-|Generative AI|Production|Evaluation|Pending||
-|Generative AI|Production|Observability|Pending||
-|Generative AI|Production|Guardrails|Pending||
-|Generative AI|Production|Privacy|Pending||
-|Generative AI|Production|Responsible AI|Pending||
-|Generative AI|Production|Deployment|Pending||
-|Generative AI|Production|Docker|Pending||
-|Generative AI|Production|FastAPI|Pending||
-|Generative AI|Production|LLMOps|Pending||
+|Generative AI|Production|APIs|Implemented|ai-api|
+|Generative AI|Production|Streaming|Implemented|ai-stream|
+|Generative AI|Production|Structured outputs|Implemented|ai-records|
+|Generative AI|Production|Routing|Implemented|ai-routing|
+|Generative AI|Production|Fallbacks|Implemented|ai-fallback|
+|Generative AI|Production|Semantic caching|Implemented|ai-semcache|
+|Generative AI|Production|Rate limits|Implemented|ai-limits|
+|Generative AI|Production|Tokens|Implemented|ai-tokens|
+|Generative AI|Production|Cost|Implemented|ai-cost|
+|Generative AI|Production|Evaluation|Implemented|ai-evaluation|
+|Generative AI|Production|Observability|Implemented|ai-observability|
+|Generative AI|Production|Guardrails|Implemented|ai-guardrails|
+|Generative AI|Production|Privacy|Implemented|ai-privacy|
+|Generative AI|Production|Responsible AI|Implemented|ai-responsible|
+|Generative AI|Production|Deployment|Implemented|ai-deploy|
+|Generative AI|Production|Docker|Implemented|ai-docker|
+|Generative AI|Production|FastAPI|Implemented|ai-fastapi|
+|Generative AI|Production|LLMOps|Implemented|ai-llmops|
 |Generative AI|Projects|Chatbot|Pending||
 |Generative AI|Projects|PDF Q&A|Pending||
 |Generative AI|Projects|Knowledge base|Pending||

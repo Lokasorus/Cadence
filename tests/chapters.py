@@ -26,7 +26,8 @@ for file in sorted(Path('course/chapters').glob('*.md')):
             elif language=='python':
                 path=root/'lesson.py'
                 path.write_text(src, encoding="utf8")
-                out=run(sys.executable,str(path))
+                out=subprocess.check_output([sys.executable, str(path)], cwd=root,
+                                            text=True, timeout=60).strip()
             elif language=='cpp':
                 (root/'example.cpp').write_text(src, encoding="utf8")
                 run('g++','-std=c++17',str(root/'example.cpp'),'-o',str(root/'example.exe'))

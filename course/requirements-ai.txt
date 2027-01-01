@@ -7,3 +7,6 @@ faiss-cpu==1.16.1
 chromadb==1.5.9
 qdrant-client==1.21.0
 ragas==0.4.4
+fastapi==0.170.9
+httpx==0.28.1
+pydantic==2.14.4
