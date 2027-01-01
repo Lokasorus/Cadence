@@ -77,6 +77,8 @@ Full-stack examples use runtime `full`. The harness stages the exact displayed f
 
 Run `python tests/chapters.py --match "50??-mern-*.md"` for the final MERN projects. When a local full-stack project includes check.py, the harness also executes that learner-facing Playwright test against the newly built application. Python Playwright 1.66.1 uses CHROME_BIN when set. Keep these examples local. The planner uses generated synthetic study data, test accounts and a disposable database.
 
+For Systems for developers use Python 3.12 with Bash 5.2 and its standard utilities, Git 2.46 and OpenSSL 3.4 on PATH. On Windows put Git for Windows bash ahead of the WSL launcher. Run `python tests/chapters.py --match "51??-devops-*.md"`. The tests use disposable repositories, a temporary TLS certificate and loopback listeners. On Windows the cancellation lab uses a control message and permissions are modeled. POSIX hosts use SIGTERM and also check a real directory mode change.
+
 The complete-library test compares the reader with course/plan.txt and the generated checkpoint. It checks chapter IDs and order in every module at a 390 px viewport, including repeated titles across the two AI tracks. Use tests/locate.cjs for resolver checks during incremental editing.
 
 ### SDK examples

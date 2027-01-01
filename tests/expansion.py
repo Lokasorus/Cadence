@@ -61,17 +61,21 @@ with sync_playwright() as p:
     assert t.evaluate("!!db.learn['Chapter mern-page']")
     action("All readings")
     t.locator("#rdFilter").select_option("Chapters")
+    t.context.set_offline(True)
+    t.reload()
     for w in [360, 800, 1160, 1500]:
         t.set_viewport_size({"width":w,"height":820})
         for ident in t.evaluate("chapters.filter(c=>c.p in workshop.paths).map(c=>c.id)"):
-            t.evaluate("id=>go(chapters.find(c=>c.id===id).p)",ident)
-            chapter(ident)
-            assert t.evaluate("""async () => {
+            assert t.evaluate("""async id => {
+              go(chapters.find(c=>c.id===id).p);
+              document.querySelector('.rdRow[data-read="'+id+'"]').click();
               const imgs = [...document.querySelectorAll('.rdPaper img')];
               await Promise.all(imgs.map(i=>i.decode()));
-              return imgs.length > 0 && document.documentElement.scrollWidth <= innerWidth
-            }"""), (w, ident)
-            action("All readings")
+              const fits = imgs.length > 0 && document.documentElement.scrollWidth <= innerWidth;
+              [...document.querySelectorAll('main button')].find(
+                b => b.textContent.trim() === 'All readings').click();
+              return fits;
+            }""", ident), (w, ident)
     assert not errors, errors[:3]
     print("Archive-independent notes, reload, Study map, interview, copy and expansion layouts passed")
     browser.close()

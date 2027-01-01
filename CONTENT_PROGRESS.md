@@ -1,6 +1,6 @@
 # Chapter progress
 
-799 implemented out of 979. 180 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
+809 implemented out of 979. 170 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
 
 |Subject|Module|Topic|Status|Article ID|
 |---|---|---|---|---|
@@ -803,16 +803,16 @@
 |MERN full stack|MERN testing and projects|Build a booking app with conflict handling|Implemented|mern-booking|
 |MERN full stack|MERN testing and projects|Build an inventory and orders app|Implemented|mern-orders|
 |MERN full stack|MERN testing and projects|Ship a local study planner from UI to database|Implemented|mern-planner|
-|DevOps and testing|Systems for developers|Processes signals and exit status|Pending||
-|DevOps and testing|Systems for developers|Files ownership and permissions|Pending||
-|DevOps and testing|Systems for developers|Environment configuration|Pending||
-|DevOps and testing|Systems for developers|Shell quoting pipes and exit codes|Pending||
-|DevOps and testing|Systems for developers|Ports DNS and service discovery|Pending||
-|DevOps and testing|Systems for developers|HTTP reverse proxies and TLS termination|Pending||
-|DevOps and testing|Systems for developers|Resource usage and logs|Pending||
-|DevOps and testing|Systems for developers|Git branches merge and rebase|Pending||
-|DevOps and testing|Systems for developers|Release tags and versioning|Pending||
-|DevOps and testing|Systems for developers|Diagnose a local service startup failure|Pending||
+|DevOps and testing|Systems for developers|Processes signals and exit status|Implemented|devops-processes|
+|DevOps and testing|Systems for developers|Files ownership and permissions|Implemented|devops-permissions|
+|DevOps and testing|Systems for developers|Environment configuration|Implemented|devops-environment|
+|DevOps and testing|Systems for developers|Shell quoting pipes and exit codes|Implemented|devops-shell|
+|DevOps and testing|Systems for developers|Ports DNS and service discovery|Implemented|devops-ports|
+|DevOps and testing|Systems for developers|HTTP reverse proxies and TLS termination|Implemented|devops-proxy|
+|DevOps and testing|Systems for developers|Resource usage and logs|Implemented|devops-resources|
+|DevOps and testing|Systems for developers|Git branches merge and rebase|Implemented|devops-git|
+|DevOps and testing|Systems for developers|Release tags and versioning|Implemented|devops-tags|
+|DevOps and testing|Systems for developers|Diagnose a local service startup failure|Implemented|devops-startup|
 |DevOps and testing|Docker|Images layers and containers|Pending||
 |DevOps and testing|Docker|Dockerfile instructions and build context|Pending||
 |DevOps and testing|Docker|Build cache and dependency layers|Pending||

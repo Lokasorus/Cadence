@@ -4667,4 +4667,67 @@
 - [Sharing State Between Components – React](https://react.dev/learn/sharing-state-between-components)
 - [GitHub - ranisalt/node-argon2: Node.js bindings for Argon2 hashing algorithm ·](https://github.com/ranisalt/node-argon2)
 
+## Processes signals and exit status
+
+- [subprocess — Subprocess management — Python 3.12.16 documentation](https://docs.python.org/3.12/library/subprocess.html)
+- [signal — Set handlers for asynchronous events — Python 3.12.16 documentation](https://docs.python.org/3.12/library/signal.html)
+- [signal(7) - Linux manual page](https://man7.org/linux/man-pages/man7/signal.7.html)
+
+## Files ownership and permissions
+
+- [chmod(2) - Linux manual page](https://man7.org/linux/man-pages/man2/chmod.2.html)
+- [chown(2) - Linux manual page](https://man7.org/linux/man-pages/man2/chown.2.html)
+- [os — Miscellaneous operating system interfaces — Python 3.12.16 documentation](https://docs.python.org/3.12/library/os.html)
+- [stat — Interpreting stat() results — Python 3.12.16 documentation](https://docs.python.org/3.12/library/stat.html)
+
+## Environment configuration
+
+- [os — Miscellaneous operating system interfaces — Python 3.12.16 documentation](https://docs.python.org/3.12/library/os.html)
+- [subprocess — Subprocess management — Python 3.12.16 documentation](https://docs.python.org/3.12/library/subprocess.html)
+- [The Twelve-Factor App](https://12factor.net/config)
+
+## Shell quoting pipes and exit codes
+
+- [bash(1) - Linux manual page](https://man7.org/linux/man-pages/man1/bash.1.html)
+- [subprocess — Subprocess management — Python 3.12.16 documentation](https://docs.python.org/3.12/library/subprocess.html)
+
+## Ports DNS and service discovery
+
+- [socket — Low-level networking interface — Python 3.12.16 documentation](https://docs.python.org/3.12/library/socket.html)
+- [http.server — HTTP servers — Python 3.12.16 documentation](https://docs.python.org/3.12/library/http.server.html)
+- [Networking overview | Docker Docs](https://docs.docker.com/engine/network/)
+
+## HTTP reverse proxies and TLS termination
+
+- [ssl — TLS/SSL wrapper for socket objects — Python 3.12.16 documentation](https://docs.python.org/3.12/library/ssl.html)
+- [http.client — HTTP protocol client — Python 3.12.16 documentation](https://docs.python.org/3.12/library/http.client.html)
+- [http.server — HTTP servers — Python 3.12.16 documentation](https://docs.python.org/3.12/library/http.server.html)
+- [openssl-req - OpenSSL Documentation](https://docs.openssl.org/3.5/man1/openssl-req/)
+- [Module ngx_http_proxy_module](https://nginx.org/en/docs/http/ngx_http_proxy_module.html)
+
+## Resource usage and logs
+
+- [tracemalloc — Trace memory allocations — Python 3.12.16 documentation](https://docs.python.org/3.12/library/tracemalloc.html)
+- [logging — Logging facility for Python — Python 3.12.16 documentation](https://docs.python.org/3.12/library/logging.html)
+
+## Git branches merge and rebase
+
+- [Git - git Documentation](https://git-scm.com/docs/git)
+- [Git - git-branch Documentation](https://git-scm.com/docs/git-branch)
+- [Git - git-merge Documentation](https://git-scm.com/docs/git-merge)
+- [Git - git-rebase Documentation](https://git-scm.com/docs/git-rebase)
+
+## Release tags and versioning
+
+- [Git - git-tag Documentation](https://git-scm.com/docs/git-tag)
+- [Semantic Versioning 2.0.0 | Semantic Versioning](https://semver.org/)
+- [Git - git Documentation](https://git-scm.com/docs/git)
+
+## Diagnose a local service startup failure
+
+- [socket — Low-level networking interface — Python 3.12.16 documentation](https://docs.python.org/3.12/library/socket.html)
+- [http.server — HTTP servers — Python 3.12.16 documentation](https://docs.python.org/3.12/library/http.server.html)
+- [http.client — HTTP protocol client — Python 3.12.16 documentation](https://docs.python.org/3.12/library/http.client.html)
+- [logging — Logging facility for Python — Python 3.12.16 documentation](https://docs.python.org/3.12/library/logging.html)
+
 Historical links are recorded separately in Reading-map.csv and README.md. They have not all been rechecked.

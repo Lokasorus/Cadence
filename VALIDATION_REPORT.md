@@ -4,6 +4,12 @@
 
 These checks supplement the original release below. The existing examples have not all been re-executed for each incremental change.
 
+### Systems for developers · 809 of 979
+
+- Opened DevOps with processes, permissions, configuration, shell status, sockets, TLS proxying, memory, Git, release tags and a recoverable startup incident. Python 3.12, Bash 5.2.26, Git 2.46, OpenSSL 3.4.0 on Windows. Updated SETUP.md and tests/expansion.py for offline reloads and direct DOM clicks during layout coverage. Fixed initial WSL launcher selection by resolving Bash from PATH. TLS, TCP, subprocesses and local Git histories ran. Windows used the cooperative shutdown control line and permission model. POSIX-only branches remain untested.
+- All ten passed `python tests/chapters.py --match "51??-devops-*.md"`. Inspected diagrams at 330 px. Ran `node course/build.cjs`, `node tests/locate.cjs`, `python tests/curriculum.py --partial` and `python tests/expansion.py`. Verified 51 module filters, search, note reload, copy, interview view, map and four reader widths with the simulated bridge.
+- Standard and study preview debug builds passed. Preview identity and v2 signature verified. Reader data 15,660,660 bytes, preview APK 7,347,953 bytes. Device and live sync remain untested.
+
 ### MERN testing and projects · 799 of 979
 
 - Finished MERN with ten testing and project chapters covering component and API checks, MongoDB isolation, a forced booking race, transactional inventory and the private planner. Node.js 26.7.0, Express 5.3.0, React 19.3.1, MongoDB 8.3.16 and Python Playwright 1.66.1 with Chrome. Extended tests/projects.py and tests/react_examples.py. The initial planner locator failed on a filled textarea. Role-based lookup now passes. Distinct sort orders, pagination, stale edits, two-way note isolation and logout passed on loopback. Disposable demo accounts only. No external deployments.
