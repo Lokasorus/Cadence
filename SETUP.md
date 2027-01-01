@@ -50,6 +50,7 @@ node scripts/pack.mjs
 node scripts/validate-artifact.mjs
 node scripts/test.mjs
 node scripts/check-sync.mjs
+python scripts/test-sign-in.py https://cadence-study-labs.ceruleanray128.chatgpt.site
 cd ../Cadence
 python tests/paired.py ../Cadence-web
 ```

@@ -1,5 +1,9 @@
 # Changelog
 
+## Web version 5
+
+- Put Sign in with ChatGPT on Today and Accounts. Separated coding profile imports from sign-in and added a session renewal link. Preserved existing journals and Android pairing.
+
 ## 1.6 · Android study preview and hosted web version 4
 
 - Published the full 979-chapter library on the original site with ChatGPT sign-in, private progress, Android pairing and revocable tool access. Replaced Nextcloud setup.

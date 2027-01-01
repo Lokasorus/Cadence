@@ -38,7 +38,7 @@ Find a topic in the [chapter index](CONTENT_PROGRESS.md), check its [references]
 
 ### Device sync
 
-1. Back up your journal before linking devices. Open [Accounts](https://cadence-study-labs.ceruleanray128.chatgpt.site/#account) in a personal browser and choose **Sign in or sign up** with ChatGPT. You can use the planner locally as a guest. After signing in, choose **Merge guest progress** to bring in that browser's previous local journal.
+1. Back up your journal before linking devices. Open [Accounts](https://cadence-study-labs.ceruleanray128.chatgpt.site/#account) or Today in a personal browser and choose **Sign in with ChatGPT**. **Link coding profile** is a separate import action. You can use the planner locally as a guest. After signing in, choose **Merge guest progress** to bring in that browser's previous local journal.
 2. In web Accounts choose **Link Android**. On the phone open Accounts, paste the single-use code within five minutes and tap **Link and sync**. This merges your local progress. A linked Android journal stays bound to its first account, including after sign-out. Use **Devices and connected tools** on the web to revoke access.
 3. Change a problem mark on one device and check it on the other with **Sync now**. Sync also runs after changes, on return and periodically while open. Keep both devices online for the first merge. On a simultaneous edit to one field the server value wins. **Export recovery** saves the pre-conflict local copy. Keep private backups before switching versions. Old Nextcloud files are untouched and are not imported automatically.
 

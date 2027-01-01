@@ -4,7 +4,7 @@ All 979 planned chapters are implemented. Start with [MODEL_HANDOFF.md](MODEL_HA
 
 ## Completed SDE expansion
 
-There are no remaining chapter assignments in [the approved curriculum](SDE_EXPANSION_PROMPT.md). Keep `python tests/curriculum.py` strict. Check example logs with `tests/study_audit.py` after changes. Keep the previous Drive upload separate. Web version 4 is deployed to the original site.
+There are no remaining chapter assignments in [the approved curriculum](SDE_EXPANSION_PROMPT.md). Keep `python tests/curriculum.py` strict. Check example logs with `tests/study_audit.py` after changes. Keep the previous Drive upload separate. Web version 5 is deployed to the original site.
 
 Additional third-party checks need suitable environments. Exercise Docker and Testcontainers on a disposable engine, use a temporary Kubernetes cluster and validate CI/CD on an isolated runner if authorized. Repeat the spreadsheet work in Google Sheets and check native Power Query, DAX, refresh, filters and access behavior in Power BI and Tableau. The product study uses synthetic inputs only.
 

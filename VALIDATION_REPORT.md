@@ -1,5 +1,9 @@
 # Study preview validation
 
+## Web version 5 · OAuth entry points
+
+Web source `ee175c7be2e40cf468d53818291d1938b59e18c5` adds direct sign-in to Today, moves Accounts beside Today and separates coding profile imports from OAuth. The public site redirected to auth.openai.com. Local browser checks exercised the one-time Accounts return and expired-session prompt using synthetic responses. Guest controls passed at 320, 390, 768 and 1366 pixels. Browser to simulated Android pairing and worker tests passed again. No personal account was used. Completing hosted login and transfer on a physical device remains unverified. Android 1.6-study is unchanged.
+
 ## Cadence 1.6 · web version 4 and Android preview
 
 The [primary site](https://cadence-study-labs.ceruleanray128.chatgpt.site) deployed web commit `10684fd301baeed27314f0c0a4c99c155b32ca77`. Live responses for chapters.js, sync.js and Cadence-Session.vsix matched the build byte for byte. Both Gradle debug builds passed. The preview has package `app.cadence.plus.study`, code 7, version 1.6-study and a verified v2 debug signature.
