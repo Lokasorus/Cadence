@@ -1,5 +1,8 @@
 # Changelog
 
+## Agentic AI LangGraph
+- Completed LangGraph with 15 new tested programs, 15 diagrams and 45 interview answers. Preserved the earlier checkpoint and approval article.
+
 ## Agentic AI Frameworks
 - Added eight framework integrations with local models, real dispatch, message and event assertions, diagram reviews and isolated Python runtime support.
 

@@ -1,6 +1,6 @@
 # Chapter progress
 
-600 implemented out of 679. 79 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
+615 implemented out of 679. 64 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
 
 |Subject|Module|Topic|Status|Article ID|
 |---|---|---|---|---|
@@ -603,22 +603,22 @@
 |Agentic AI|Frameworks|Google ADK|Implemented|fw-google-adk|
 |Agentic AI|Frameworks|PydanticAI|Implemented|fw-pydantic|
 |Agentic AI|Frameworks|LlamaIndex|Implemented|fw-llamaindex|
-|Agentic AI|LangGraph|State|Pending||
-|Agentic AI|LangGraph|Nodes|Pending||
-|Agentic AI|LangGraph|Edges|Pending||
-|Agentic AI|LangGraph|Conditional edges|Pending||
-|Agentic AI|LangGraph|StateGraph|Pending||
-|Agentic AI|LangGraph|Reducers|Pending||
-|Agentic AI|LangGraph|Cycles|Pending||
-|Agentic AI|LangGraph|Tool nodes|Pending||
+|Agentic AI|LangGraph|State|Implemented|lg-state|
+|Agentic AI|LangGraph|Nodes|Implemented|lg-nodes|
+|Agentic AI|LangGraph|Edges|Implemented|lg-edges|
+|Agentic AI|LangGraph|Conditional edges|Implemented|lg-conditional|
+|Agentic AI|LangGraph|StateGraph|Implemented|lg-builder|
+|Agentic AI|LangGraph|Reducers|Implemented|lg-reducers|
+|Agentic AI|LangGraph|Cycles|Implemented|lg-cycles|
+|Agentic AI|LangGraph|Tool nodes|Implemented|lg-tool-node|
 |Agentic AI|LangGraph|Checkpoints, approval and safe resumption|Implemented|checkpoint|
-|Agentic AI|LangGraph|Persistence|Pending||
-|Agentic AI|LangGraph|Interrupts|Pending||
-|Agentic AI|LangGraph|Human approval|Pending||
-|Agentic AI|LangGraph|Subgraphs|Pending||
-|Agentic AI|LangGraph|Streaming|Pending||
-|Agentic AI|LangGraph|Durable execution|Pending||
-|Agentic AI|LangGraph|Multi-agent workflows|Pending||
+|Agentic AI|LangGraph|Persistence|Implemented|lg-persist|
+|Agentic AI|LangGraph|Interrupts|Implemented|lg-interrupt|
+|Agentic AI|LangGraph|Human approval|Implemented|lg-approval|
+|Agentic AI|LangGraph|Subgraphs|Implemented|lg-subgraph|
+|Agentic AI|LangGraph|Streaming|Implemented|lg-stream|
+|Agentic AI|LangGraph|Durable execution|Implemented|lg-durable|
+|Agentic AI|LangGraph|Multi-agent workflows|Implemented|lg-multi|
 |Agentic AI|MCP|Fundamentals|Pending||
 |Agentic AI|MCP|Motivation|Pending||
 |Agentic AI|MCP|Architecture|Pending||
