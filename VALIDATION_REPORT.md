@@ -4,6 +4,12 @@
 
 These checks supplement the original release below. The existing examples have not all been re-executed for each incremental change.
 
+### Operations and reliability · 879 of 979
+
+- Finished all 80 DevOps chapters with telemetry, capacity, incident analysis and a full browser-to-MongoDB disaster recovery rehearsal. Node 26.7, Python 3.12, Playwright 1.66.1, OpenTelemetry API and SDK 1.46.2, MongoDB 8.3.16 and Database Tools 100.20.1. Updated SETUP.md. Verified tracing with and without propagated headers, a controlled local overload and actual mongodump/mongorestore. The replacement was healthy with zero records. Restoring all four tasks, authorizing two accounts and committing revision three passed in two local runs (5,725 and 5,910 ms from stop request to final check). No external telemetry or production recovery tested.
+- All ten passed `python tests/chapters.py --match "58??-devops-*.md"`. Inspected diagrams at 330 px. Ran `node course/build.cjs`, `node tests/locate.cjs`, `python tests/curriculum.py --partial` and `python tests/expansion.py`. Verified 58 module filters, search, note reload, copy, interview view, map and four reader widths with the simulated bridge.
+- Standard and study preview debug builds passed. Preview identity and v2 signature verified. Reader data 17,630,400 bytes, preview APK 7,825,613 bytes. Device and live sync remain untested.
+
 ### Continuous delivery and infrastructure · 869 of 979
 
 - Added delivery and infrastructure through a release rehearsal with approval, backward compatibility, canary reversal and post-recovery verification. Terraform 1.14.3, hashicorp/local 2.9.1, actionlint 1.7.12, Git 2.46, Python 3.12, Node 26.7 and MongoDB 8.3.16. Updated SETUP.md. Confirmed actual local Terraform drift, database migration conflicts and blue-green HTTP switching. The registry, GitOps target, approval identities, canary metrics and promotion are synthetic. No cloud provisioning or hosted workflow execution.

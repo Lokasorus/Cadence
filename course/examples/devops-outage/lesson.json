@@ -1,0 +1,14 @@
+{
+  "entry": "check.py",
+  "runtime": "integration",
+  "files": {
+    "package.json": "json",
+    "index.html": "html",
+    "main.jsx": "javascript",
+    "server.mjs": "javascript",
+    "browser.py": "python",
+    "check.py": "python",
+    "drill.mjs": "javascript",
+    "verify.py": "python"
+  }
+}

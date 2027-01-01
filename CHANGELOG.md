@@ -1,5 +1,8 @@
 # Changelog
 
+## DevOps and testing · Operations and reliability
+- Finished all 80 DevOps chapters with telemetry, capacity, incident analysis and a full browser-to-MongoDB disaster recovery rehearsal.
+
 ## DevOps and testing · Continuous delivery and infrastructure
 - Added delivery and infrastructure through a release rehearsal with approval, backward compatibility, canary reversal and post-recovery verification.
 

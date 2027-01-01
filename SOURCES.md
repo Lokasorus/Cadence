@@ -5149,4 +5149,67 @@
 - [Google SRE: Role of Release Engineer and Best Practices](https://sre.google/sre-book/release-engineering/)
 - [Image digests | Docker Docs](https://docs.docker.com/dhi/core-concepts/digests/)
 
+## Structured logs and correlation IDs
+
+- [Logs | OpenTelemetry](https://opentelemetry.io/docs/concepts/signals/logs/)
+- [Logging Cookbook — Python 3.12.16 documentation](https://docs.python.org/3.12/howto/logging-cookbook.html)
+- [logging — Logging facility for Python — Python 3.12.16 documentation](https://docs.python.org/3.12/library/logging.html)
+
+## Metrics and percentiles
+
+- [Metrics | OpenTelemetry](https://opentelemetry.io/docs/concepts/signals/metrics/)
+- [Histograms and summaries | Prometheus](https://prometheus.io/docs/practices/histograms/)
+
+## Distributed traces with OpenTelemetry
+
+- [Instrumentation | OpenTelemetry](https://opentelemetry.io/docs/languages/python/instrumentation/)
+- [Traces | OpenTelemetry](https://opentelemetry.io/docs/concepts/signals/traces/)
+- [opentelemetry.sdk.trace.export — OpenTelemetry Python documentation](https://opentelemetry-python.readthedocs.io/en/latest/sdk/trace.export.html)
+
+## Service indicators and objectives
+
+- [Google SRE - Continuous Improvement To Get Reliability](https://sre.google/workbook/implementing-slos/)
+- [Google SRE - Error Budget Policy for Service Reliability](https://sre.google/workbook/error-budget-policy/)
+- [Metrics | OpenTelemetry](https://opentelemetry.io/docs/concepts/signals/metrics/)
+
+## Error budgets and actionable alerts
+
+- [Google SRE - Prometheus Alerting: Turn SLOs into Alerts](https://sre.google/workbook/alerting-on-slos/)
+- [Google SRE - Error Budget Policy for Service Reliability](https://sre.google/workbook/error-budget-policy/)
+- [Google SRE - Continuous Improvement To Get Reliability](https://sre.google/workbook/implementing-slos/)
+
+## Load tests and bottleneck analysis
+
+- [Google SRE: Load Balancing with Client Side Throttling](https://sre.google/sre-book/handling-overload/)
+- [concurrent.futures — Launching parallel tasks — Python 3.12.16 documentation](https://docs.python.org/3.12/library/concurrent.futures.html)
+- [threading — Thread-based parallelism — Python 3.12.16 documentation](https://docs.python.org/3.12/library/threading.html)
+- [http.server — HTTP servers — Python 3.12.16 documentation](https://docs.python.org/3.12/library/http.server.html)
+
+## Backups and restore drills
+
+- [mongodump - Database Tools - MongoDB Docs](https://www.mongodb.com/docs/database-tools/mongodump/)
+- [mongorestore - Database Tools - MongoDB Docs](https://www.mongodb.com/docs/database-tools/mongorestore/)
+- [Backup Methods for a Self-Managed Deployment - Database Manual - MongoDB Docs](https://www.mongodb.com/docs/manual/core/backups/)
+- [Unique Indexes and Duplicate Values - Database Manual - MongoDB Docs](https://www.mongodb.com/docs/manual/core/index-unique/)
+
+## Incident response and postmortems
+
+- [Google SRE - Root Cause Analysis for Probing Incident](https://sre.google/workbook/incident-response/)
+- [Google SRE - Blameless Postmortem for System Resilience](https://sre.google/sre-book/postmortem-culture/)
+- [Google SRE - Continuous Improvement To Get Reliability](https://sre.google/workbook/implementing-slos/)
+
+## Capacity planning and cloud cost
+
+- [Capability: Unit Economics](https://www.finops.org/framework/capabilities/unit-economics/)
+- [Google SRE: Load Balancing with Client Side Throttling](https://sre.google/sre-book/handling-overload/)
+
+## Rehearse a planner outage and recovery
+
+- [mongodump - Database Tools - MongoDB Docs](https://www.mongodb.com/docs/database-tools/mongodump/)
+- [mongorestore - Database Tools - MongoDB Docs](https://www.mongodb.com/docs/database-tools/mongorestore/)
+- [Backup Methods for a Self-Managed Deployment - Database Manual - MongoDB Docs](https://www.mongodb.com/docs/manual/core/backups/)
+- [MongoMemoryServer | mongodb-memory-server](https://typegoose.github.io/mongodb-memory-server/docs/api/classes/mongo-memory-server/)
+- [Continuous Integration | Playwright Python](https://playwright.dev/python/docs/ci)
+- [Google SRE - Root Cause Analysis for Probing Incident](https://sre.google/workbook/incident-response/)
+
 Historical links are recorded separately in Reading-map.csv and README.md. They have not all been rechecked.

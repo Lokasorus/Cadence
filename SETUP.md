@@ -91,6 +91,8 @@ Kubernetes operations adds Helm 4.3.3 and kubectl 1.35.0 (Kustomize 5.7.1) on PA
 
 Continuous delivery and infrastructure uses Terraform 1.14.3 on PATH, Git 2.46, actionlint 1.7.12, PyYAML 6.0.5, Node 26.7, the course npm install and MongoDB 8.3.16. Run `python tests/chapters.py --match "57??-devops-*.md"`. The drift test downloads hashicorp/local 2.9.1 and applies one local_file in its own fresh temporary directory, then inspects drift without applying the proposed repair. Terraform state, synthetic releases and Git history stay in temporary folders. There are no cloud resources or remote deployments.
 
+Operations and reliability uses `python -m pip install opentelemetry-api==1.46.2 opentelemetry-sdk==1.46.2 playwright==1.66.1` with Python 3.12, the course npm install and Chrome as above. Put MongoDB Database Tools 100.20.1 (mongodump and mongorestore) on PATH. Run `python tests/chapters.py --match "58??-devops-*.md"`. The drills use temporary archives and disposable loopback MongoDB processes. The outage test starts an independent replacement, restores its tasks, checks two accounts and reports measured drill duration on standard error. No external telemetry backend is required.
+
 The complete-library test compares the reader with course/plan.txt and the generated checkpoint. It checks chapter IDs and order in every module at a 390 px viewport, including repeated titles across the two AI tracks. Use tests/locate.cjs for resolver checks during incremental editing.
 
 ### SDK examples

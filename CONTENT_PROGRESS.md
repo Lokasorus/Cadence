@@ -1,6 +1,6 @@
 # Chapter progress
 
-869 implemented out of 979. 110 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
+879 implemented out of 979. 100 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
 
 |Subject|Module|Topic|Status|Article ID|
 |---|---|---|---|---|
@@ -873,16 +873,16 @@
 |DevOps and testing|Continuous delivery and infrastructure|Blue green deployments|Implemented|devops-blue-green|
 |DevOps and testing|Continuous delivery and infrastructure|Canary analysis and rollback criteria|Implemented|devops-canary|
 |DevOps and testing|Continuous delivery and infrastructure|Design a release pipeline with recovery|Implemented|devops-release-recovery|
-|DevOps and testing|Operations and reliability|Structured logs and correlation IDs|Pending||
-|DevOps and testing|Operations and reliability|Metrics and percentiles|Pending||
-|DevOps and testing|Operations and reliability|Distributed traces with OpenTelemetry|Pending||
-|DevOps and testing|Operations and reliability|Service indicators and objectives|Pending||
-|DevOps and testing|Operations and reliability|Error budgets and actionable alerts|Pending||
-|DevOps and testing|Operations and reliability|Load tests and bottleneck analysis|Pending||
-|DevOps and testing|Operations and reliability|Backups and restore drills|Pending||
-|DevOps and testing|Operations and reliability|Incident response and postmortems|Pending||
-|DevOps and testing|Operations and reliability|Capacity planning and cloud cost|Pending||
-|DevOps and testing|Operations and reliability|Rehearse a planner outage and recovery|Pending||
+|DevOps and testing|Operations and reliability|Structured logs and correlation IDs|Implemented|devops-logs|
+|DevOps and testing|Operations and reliability|Metrics and percentiles|Implemented|devops-percentiles|
+|DevOps and testing|Operations and reliability|Distributed traces with OpenTelemetry|Implemented|devops-tracing|
+|DevOps and testing|Operations and reliability|Service indicators and objectives|Implemented|devops-slo|
+|DevOps and testing|Operations and reliability|Error budgets and actionable alerts|Implemented|devops-error-budget|
+|DevOps and testing|Operations and reliability|Load tests and bottleneck analysis|Implemented|devops-load|
+|DevOps and testing|Operations and reliability|Backups and restore drills|Implemented|devops-backup|
+|DevOps and testing|Operations and reliability|Incident response and postmortems|Implemented|devops-incident|
+|DevOps and testing|Operations and reliability|Capacity planning and cloud cost|Implemented|devops-capacity|
+|DevOps and testing|Operations and reliability|Rehearse a planner outage and recovery|Implemented|devops-outage|
 |Data analysis|Analytical thinking|From a business question to a decision|Pending||
 |Data analysis|Analytical thinking|Metric definitions and denominators|Pending||
 |Data analysis|Analytical thinking|Table grain and primary keys|Pending||
