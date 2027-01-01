@@ -29,7 +29,7 @@ The four learning routes now use the documentation reader in workshop.js and wor
 
 The journal stores new completion keys under learn["Chapter "+id]. The workshop map holds pin, note, seen and position by article ID. Archived workshop titles use group.index IDs, HLD completions retain System lab N and quick notes retain their original labels. Preserve these keys when editing content. There is no bulk journal migration.
 
-All 679 chapters across 38 modules are implemented. The 354 historical readings remain separate. Consult [MODEL_HANDOFF.md](MODEL_HANDOFF.md) for the complete handoff, [CONTENT_PROGRESS.md](CONTENT_PROGRESS.md) for topic IDs and [VALIDATION_REPORT.md](VALIDATION_REPORT.md) for test results and limits.
+All 679 original chapters across 38 modules are implemented. The proposed [SDE expansion](SDE_EXPANSION_PROMPT.md) is a separate planning document. The web update is paused. The 354 historical readings remain separate. Consult [MODEL_HANDOFF.md](MODEL_HANDOFF.md) for the complete handoff, [CONTENT_PROGRESS.md](CONTENT_PROGRESS.md) for topic IDs and [VALIDATION_REPORT.md](VALIDATION_REPORT.md) for test results and limits.
 
 - Edit the original Markdown in `course/chapters`. Rebuild with `node course/build.cjs` and run `node tests/locate.cjs`. Identical titles in different tracks or modules require distinct permanent IDs.
 - Run `python course/setup_runtimes.py` for the isolated SDK environments after installing the main requirements. Run `python tests/chapters.py` to compare outputs, `python tests/curriculum.py` to check complete coverage and module order, and the browser suite in SETUP.md to exercise navigation.

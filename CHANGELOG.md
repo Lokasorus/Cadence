@@ -1,5 +1,10 @@
 # Changelog
 
+## SDE expansion prompt and handoff
+
+- Added an implementation prompt proposing 300 additional chapters in MERN, DevOps and testing, data analysis and product management. The proposal is separate from the 679 implemented articles.
+- Recorded the paused web update and the first proposed MERN chapter in the handoff. Android content and the preview APK are unchanged.
+
 ## Study library completion · 679 chapters
 - Completed Agentic AI Projects with 13 standalone programs from a personal planner to a durable multi-tenant execution service. The programs use local data, including an in-memory MCP service and a generated PDF.
 - Added tests/curriculum.py to compare every generated article with the independent plan, check all 38 module filters at phone width and verify cross-subject search from Local caching to Agent platform.

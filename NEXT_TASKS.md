@@ -1,6 +1,12 @@
 # Study library follow-up
 
-All 679 planned chapters are implemented. There are no remaining article assignments. Start with [MODEL_HANDOFF.md](MODEL_HANDOFF.md) and check [VALIDATION_REPORT.md](VALIDATION_REPORT.md) for what has actually been tested.
+All 679 original chapters are implemented. Start with [MODEL_HANDOFF.md](MODEL_HANDOFF.md) and check [VALIDATION_REPORT.md](VALIDATION_REPORT.md) for what has actually been tested.
+
+## Proposed curriculum extension
+
+The [SDE expansion prompt](SDE_EXPANSION_PROMPT.md) proposes 120 MERN, 80 DevOps and testing, 80 data analysis and 20 product management chapters. All 300 are planned only. The original curriculum and generated counts remain unchanged. When the user requests implementation, start with the first MERN module and follow the prompt's per-batch verification and handoff instructions.
+
+The user paused the separate Cadence Labs web update before any site edits or deployment. Keep it paused until explicitly resumed.
 
 ## Android checks still requiring a device
 

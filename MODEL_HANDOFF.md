@@ -2,11 +2,27 @@
 
 ## Paste this instruction into the next model
 
-Work on [Lokasorus/Cadence](https://github.com/Lokasorus/Cadence/tree/feature/study-library) on `feature/study-library`. The requested 679-chapter rewrite is complete. Read this brief, HANDOFF.md, SETUP.md, VALIDATION_REPORT.md and NEXT_TASKS.md. Fetch the remote branch, check for local edits and compare against the checkpoint manifest before changing anything. Preserve edits from other sessions. There is no remaining article queue. Use the user's next request to guide any extensions. For a quality pass, prioritize physical Android verification and review individual chapters against the editorial contract below. Preserve article IDs, journal data, source notices and unrelated app features. Keep main and production signing separate. Update the generated inventory, tests, documentation and portable handoff after verified changes.
+Work on [Lokasorus/Cadence](https://github.com/Lokasorus/Cadence/tree/feature/study-library) on `feature/study-library`. The requested 679-chapter rewrite is complete. Read this brief, HANDOFF.md, SETUP.md, VALIDATION_REPORT.md and NEXT_TASKS.md. Fetch the remote branch, check for local edits and compare against the checkpoint manifest before changing anything. Preserve edits from other sessions. The original chapter queue is complete. The proposed expansion below is still at the prompt stage. Begin implementation only when the user requests it. For a quality pass, prioritize physical Android verification and review individual chapters against the editorial contract below. Preserve article IDs, journal data, source notices and unrelated app features. Keep main and production signing separate. Update the generated inventory, tests, documentation and portable handoff after verified changes.
+
+## Proposed SDE expansion · prompt ready
+
+Read [SDE_EXPANSION_PROMPT.md](SDE_EXPANSION_PROMPT.md) for the full implementation prompt and the ordered list of topics. The user requested a prompt for this phase. No additional chapters, application routes or build changes have been implemented. The proposed counts are a planning choice and may be revised before implementation. The generated checkpoint below still covers the original library.
+
+| Proposed section | Modules | Planned | Implemented | Verified |
+|---|---:|---:|---:|---:|
+| MERN full stack | 12 | 120 | 0 | 0 |
+| DevOps and testing | 8 | 80 | 0 | 0 |
+| Data analysis | 8 | 80 | 0 | 0 |
+| Product management | 2 | 20 | 0 | 0 |
+| Total expansion | 30 | 300 | 0 | 0 |
+
+**Next step when implementation is requested** — inspect the compiler, reader route mappings and test harness, then begin MERN full stack → Web and frontend foundations → From a URL to a rendered page. Preserve the 679 existing chapter IDs and 354 archive readings. Keep this table current after each batch. The projected total is 979 chapters if the proposed scope is adopted.
+
+**Web update paused by the user.** The separately hosted Cadence Labs site was last verified on version 2. The 679-chapter reader has not been deployed there. Leave the website unchanged until the user asks to resume. The Android preview from `c330c79` was uploaded privately to Google Drive. No Drive sharing permissions were changed. This documentation update keeps the Android assets and APK unchanged.
 
 ## Using the bundle
 
-Give the next model this file and `Cadence-source-handoff.zip` together. `Cadence-checkpoint.json` identifies the source commit and SHA-256 of each artifact, including the side-by-side debug build `Cadence-Study-Preview.apk`. The ZIP starts at `Cadence/`. An APK alone does not contain the editable Markdown sources or Git history.
+Give the next model this file and `Cadence-source-handoff.zip` together. The ZIP includes `SDE_EXPANSION_PROMPT.md` at the repository root. `Cadence-checkpoint.json` identifies the source commit and SHA-256 of each artifact, including the side-by-side debug build `Cadence-Study-Preview.apk`. The ZIP starts at `Cadence/`. An APK alone does not contain the editable Markdown sources or Git history.
 
 The reader contains 38 modules, 679 new chapters and 354 archived readings. The final chapter is **Agent platform** in Agentic AI → Projects. To check the requested continuation in the UI, open System design → Caching → Local caching and then use All subjects to find the last project. Each subject remembers its own filters. The code is shown with observed output and runs in the separate development environments described below.
 
