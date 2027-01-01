@@ -1,0 +1,9 @@
+{
+  "entry": "index.html",
+  "runtime": "react",
+  "files": {
+    "package.json": "json",
+    "index.html": "html",
+    "main.jsx": "javascript"
+  }
+}

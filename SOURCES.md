@@ -4220,4 +4220,64 @@
 - [Performance: now() method - Web APIs | MDN](https://developer.mozilla.org/en-US/docs/Web/API/Performance/now)
 - [useEffect – React](https://react.dev/reference/react/useEffect)
 
+## Reducers and context
+
+- [Extracting State Logic into a Reducer – React](https://react.dev/learn/extracting-state-logic-into-a-reducer)
+- [Passing Data Deeply with Context – React](https://react.dev/learn/passing-data-deeply-with-context)
+- [Scaling Up with Reducer and Context – React](https://react.dev/learn/scaling-up-with-reducer-and-context)
+
+## Routing layouts and nested views
+
+- [Routing | React Router](https://reactrouter.com/start/declarative/routing)
+- [Outlet | React Router](https://reactrouter.com/api/components/Outlet)
+- [Navigating | React Router](https://reactrouter.com/start/declarative/navigating)
+
+## Search parameters and browser history
+
+- [useSearchParams | React Router](https://reactrouter.com/api/hooks/useSearchParams)
+- [URLSearchParams - Web APIs | MDN](https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams)
+- [Working with the History API - Web APIs | MDN](https://developer.mozilla.org/en-US/docs/Web/API/History_API/Working_with_the_History_API)
+
+## Server state and query caching
+
+- [Caching Examples | TanStack Query React Docs](https://tanstack.com/query/latest/docs/framework/react/guides/caching)
+- [Query Keys | TanStack Query React Docs](https://tanstack.com/query/latest/docs/framework/react/guides/query-keys)
+
+## Optimistic updates and rollback
+
+- [Optimistic Updates | TanStack Query React Docs](https://tanstack.com/query/latest/docs/framework/react/guides/optimistic-updates)
+- [Caching Examples | TanStack Query React Docs](https://tanstack.com/query/latest/docs/framework/react/guides/caching)
+
+## Complex forms and accessible errors
+
+- [User Notification | Web Accessibility Initiative (WAI) | W3C](https://www.w3.org/WAI/tutorials/forms/notifications/)
+- [<input> – React](https://react.dev/reference/react-dom/components/input)
+- [Manipulating the DOM with Refs – React](https://react.dev/learn/manipulating-the-dom-with-refs)
+
+## Error boundaries and loading states
+
+- [Component – React](https://react.dev/reference/react/Component)
+- [Preserving and Resetting State – React](https://react.dev/learn/preserving-and-resetting-state)
+- [<Suspense> – React](https://react.dev/reference/react/Suspense)
+
+## Code splitting and lazy loading
+
+- [lazy – React](https://react.dev/reference/react/lazy)
+- [<Suspense> – React](https://react.dev/reference/react/Suspense)
+- [Building for Production | Vite](https://vite.dev/guide/build)
+
+## Profiling memoization and large lists
+
+- [useMemo – React](https://react.dev/reference/react/useMemo)
+- [memo – React](https://react.dev/reference/react/memo)
+- [<Profiler> – React](https://react.dev/reference/react/Profiler)
+- [React Developer Tools – React](https://react.dev/learn/react-developer-tools)
+
+## Build a revision dashboard
+
+- [Choosing the State Structure – React](https://react.dev/learn/choosing-the-state-structure)
+- [Extracting State Logic into a Reducer – React](https://react.dev/learn/extracting-state-logic-into-a-reducer)
+- [Rendering Lists – React](https://react.dev/learn/rendering-lists)
+- [<input> – React](https://react.dev/reference/react-dom/components/input)
+
 Historical links are recorded separately in Reading-map.csv and README.md. They have not all been rechecked.

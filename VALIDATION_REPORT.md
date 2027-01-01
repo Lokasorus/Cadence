@@ -4,7 +4,15 @@
 
 These checks supplement the original release below. The existing examples have not all been re-executed for each incremental change.
 
+### Advanced React · 739 of 979
+
+- Added ten Advanced React projects through a searchable revision dashboard with one-step undo. React Router 8.5.5 and TanStack Query 5.109.0 passed the tests in tests/react_examples.py. The build emitted dependency-level use client warnings for these browser bundles. Updated course dependencies. Reads and optimistic responses are simulated locally. Confirmed lazy chunk loading and corrected the four-file copy instruction before rebuilding both APKs.
+- All ten passed `python tests/chapters.py --match "44??-mern-*.md"`. Inspected diagrams at 330 px. Ran `node course/build.cjs`, `node tests/locate.cjs`, `python tests/curriculum.py --partial` and `python tests/expansion.py`. Verified 44 module filters, search, note reload, copy, interview view, map and four reader widths with the simulated bridge.
+- Standard and study preview debug builds passed. Preview identity and v2 signature verified. Reader data 13,966,333 bytes, preview APK 6,931,921 bytes. Device and live sync remain untested.
+
 ### React fundamentals · 729 of 979
+
+- `python tests/workshop.py` passed with 84,684 numerical inputs and 1,083 readings opened, including the 354 archived readings. Covered the saved archive note, reading position and resume, focus mode, cross-subject math search, themes and diagram decoding at four viewport widths.
 
 - Added ten runnable React projects covering component identity, state, keyboard focus, subscriptions and a study timer. React and React DOM 19.3.1, Vite 8.4.6 and Chrome passed the interaction tests in tests/react_examples.py. The timer used a controlled clock and verified interval cleanup. Updated course dependencies and project harness. The broader python tests/interaction.py regression passed all viewports.
 - All ten passed `python tests/chapters.py --match "43??-mern-*.md"`. Inspected diagrams at 330 px. Ran `node course/build.cjs`, `node tests/locate.cjs`, `python tests/curriculum.py --partial` and `python tests/expansion.py`. Verified 43 module filters, search, note reload, copy, interview view, map and four reader widths with the simulated bridge.

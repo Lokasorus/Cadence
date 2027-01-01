@@ -1,6 +1,6 @@
 # Chapter progress
 
-729 implemented out of 979. 250 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
+739 implemented out of 979. 240 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
 
 |Subject|Module|Topic|Status|Article ID|
 |---|---|---|---|---|
@@ -733,16 +733,16 @@
 |MERN full stack|React fundamentals|Refs and DOM integration|Implemented|mern-refs|
 |MERN full stack|React fundamentals|Custom hooks|Implemented|mern-hooks|
 |MERN full stack|React fundamentals|Build a study timer with cleanup|Implemented|mern-timer|
-|MERN full stack|Advanced React|Reducers and context|Pending||
-|MERN full stack|Advanced React|Routing layouts and nested views|Pending||
-|MERN full stack|Advanced React|Search parameters and browser history|Pending||
-|MERN full stack|Advanced React|Server state and query caching|Pending||
-|MERN full stack|Advanced React|Optimistic updates and rollback|Pending||
-|MERN full stack|Advanced React|Complex forms and accessible errors|Pending||
-|MERN full stack|Advanced React|Error boundaries and loading states|Pending||
-|MERN full stack|Advanced React|Code splitting and lazy loading|Pending||
-|MERN full stack|Advanced React|Profiling memoization and large lists|Pending||
-|MERN full stack|Advanced React|Build a revision dashboard|Pending||
+|MERN full stack|Advanced React|Reducers and context|Implemented|mern-reducer|
+|MERN full stack|Advanced React|Routing layouts and nested views|Implemented|mern-routes|
+|MERN full stack|Advanced React|Search parameters and browser history|Implemented|mern-history|
+|MERN full stack|Advanced React|Server state and query caching|Implemented|mern-query|
+|MERN full stack|Advanced React|Optimistic updates and rollback|Implemented|mern-optimistic|
+|MERN full stack|Advanced React|Complex forms and accessible errors|Implemented|mern-form-errors|
+|MERN full stack|Advanced React|Error boundaries and loading states|Implemented|mern-boundary|
+|MERN full stack|Advanced React|Code splitting and lazy loading|Implemented|mern-lazy|
+|MERN full stack|Advanced React|Profiling memoization and large lists|Implemented|mern-profile|
+|MERN full stack|Advanced React|Build a revision dashboard|Implemented|mern-dashboard|
 |MERN full stack|Node.js backend|Node runtime and module loading|Pending||
 |MERN full stack|Node.js backend|Event loop and worker pool|Pending||
 |MERN full stack|Node.js backend|Async error propagation|Pending||
