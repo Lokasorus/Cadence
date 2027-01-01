@@ -1,5 +1,8 @@
 # Changelog
 
+## Generative AI prompting
+- Added 11 Prompting chapters with 11 runnable programs, 11 diagrams and 33 answered questions. The examples build and grade requests, validate source evidence, test version rollback and keep document reading separate from permission to act. Added the tested CPU example dependencies to the setup guide.
+
 ## Generative AI large language models
 - Added all 17 LLM chapters, 17 runnable examples, 17 diagrams, 12 displayed equations and 51 answered interview questions. The examples cover parameter accounting, training objectives, decoding, grounding, read-only tools, multimodal matching and paired evaluation.
 

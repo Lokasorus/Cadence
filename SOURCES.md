@@ -2568,6 +2568,68 @@
 - [Liang et al. · Holistic evaluation of language models](https://arxiv.org/abs/2211.09110)
 - [Zheng et al. · Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena](https://arxiv.org/abs/2306.05685)
 
+## Zero shot
+
+- [Wei et al. · Finetuned language models are zero-shot learners](https://arxiv.org/abs/2109.01652)
+- [OpenAI API · Prompt engineering](https://platform.openai.com/docs/guides/prompt-engineering)
+- [OpenAI API · Evaluation best practices](https://platform.openai.com/docs/guides/evaluation-best-practices)
+
+## Few shot
+
+- [Brown et al. · Language Models are Few-Shot Learners](https://arxiv.org/abs/2005.14165)
+- [Lu et al. · Fantastically ordered prompts and where to find them](https://arxiv.org/abs/2104.08786)
+- [OpenAI API · Prompt engineering](https://platform.openai.com/docs/guides/prompt-engineering)
+
+## Role prompting
+
+- [Zheng et al. · When a helpful assistant is not really helpful](https://arxiv.org/abs/2311.10054)
+- [OpenAI API · Prompt engineering](https://platform.openai.com/docs/guides/prompt-engineering)
+- [Hugging Face · Chat templates](https://huggingface.co/docs/transformers/en/chat_templating)
+
+## Task decomposition
+
+- [Zhou et al. · Least-to-most prompting](https://arxiv.org/abs/2205.10625)
+- [Anthropic · Building effective AI agents](https://www.anthropic.com/engineering/building-effective-agents)
+
+## Templates
+
+- [Python · Template strings](https://docs.python.org/3/library/string.html)
+- [OpenAI API · Prompt engineering](https://platform.openai.com/docs/guides/prompt-engineering)
+- [Hugging Face · Chat templates](https://huggingface.co/docs/transformers/en/chat_templating)
+
+## Context engineering
+
+- [Anthropic · Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
+- [Liu et al. · Lost in the Middle](https://arxiv.org/abs/2307.03172)
+
+## Chaining
+
+- [Anthropic · Building effective AI agents](https://www.anthropic.com/engineering/building-effective-agents)
+- [Zhou et al. · Least-to-most prompting](https://arxiv.org/abs/2205.10625)
+
+## Structured output
+
+- [JSON Schema · Draft 2020-12](https://json-schema.org/draft/2020-12)
+- [Python jsonschema · Schema validation](https://python-jsonschema.readthedocs.io/en/stable/validate/)
+- [Understanding JSON Schema · Array](https://json-schema.org/understanding-json-schema/reference/array)
+- [Understanding JSON Schema · Object](https://json-schema.org/understanding-json-schema/reference/object)
+
+## Evaluation
+
+- [OpenAI API · Evaluation best practices](https://platform.openai.com/docs/guides/evaluation-best-practices)
+- [Scikit-learn · Metrics and scoring](https://scikit-learn.org/stable/modules/model_evaluation.html)
+- [Zheng et al. · Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena](https://arxiv.org/abs/2306.05685)
+
+## Versioning
+
+- [OpenAI API · Prompting](https://platform.openai.com/docs/guides/prompting)
+- [OpenAI API · Evaluation best practices](https://platform.openai.com/docs/guides/evaluation-best-practices)
+
+## Defensive prompt injection mitigation
+
+- [OpenAI API · Safety for agent workflows](https://platform.openai.com/docs/guides/agent-builder-safety)
+- [OWASP · LLM prompt injection prevention](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html)
+
 ## Parallel calls
 
 - [Python · Tasks and cancellation](https://docs.python.org/3/library/asyncio-task.html)

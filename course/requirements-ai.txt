@@ -1,0 +1,5 @@
+# Python 3.12. These libraries are used by the offline course examples.
+# A matching CPU-only torch build also satisfies this version.
+numpy==2.5.4
+torch==2.16.0
+jsonschema==4.26.0

@@ -1,6 +1,6 @@
 # Chapter progress
 
-450 implemented out of 679. 229 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
+461 implemented out of 679. 218 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
 
 |Subject|Module|Topic|Status|Article ID|
 |---|---|---|---|---|
@@ -452,17 +452,17 @@
 |Generative AI|LLMs|Function calling|Implemented|llm-function|
 |Generative AI|LLMs|Multimodal models|Implemented|llm-multimodal|
 |Generative AI|LLMs|Selection and evaluation|Implemented|llm-evaluation|
-|Generative AI|Prompting|Zero shot|Pending||
-|Generative AI|Prompting|Few shot|Pending||
-|Generative AI|Prompting|Role prompting|Pending||
-|Generative AI|Prompting|Task decomposition|Pending||
-|Generative AI|Prompting|Templates|Pending||
-|Generative AI|Prompting|Context engineering|Pending||
-|Generative AI|Prompting|Chaining|Pending||
-|Generative AI|Prompting|Structured output|Pending||
-|Generative AI|Prompting|Evaluation|Pending||
-|Generative AI|Prompting|Versioning|Pending||
-|Generative AI|Prompting|Defensive prompt injection mitigation|Pending||
+|Generative AI|Prompting|Zero shot|Implemented|prompt-zero|
+|Generative AI|Prompting|Few shot|Implemented|prompt-few|
+|Generative AI|Prompting|Role prompting|Implemented|prompt-role|
+|Generative AI|Prompting|Task decomposition|Implemented|prompt-decompose|
+|Generative AI|Prompting|Templates|Implemented|prompt-templates|
+|Generative AI|Prompting|Context engineering|Implemented|prompt-context|
+|Generative AI|Prompting|Chaining|Implemented|prompt-chain|
+|Generative AI|Prompting|Structured output|Implemented|prompt-structured|
+|Generative AI|Prompting|Evaluation|Implemented|prompt-eval|
+|Generative AI|Prompting|Versioning|Implemented|prompt-version|
+|Generative AI|Prompting|Defensive prompt injection mitigation|Implemented|prompt-defense|
 |Generative AI|Vector search|Embedding models|Pending||
 |Generative AI|Vector search|Semantic search|Pending||
 |Generative AI|Vector search|Vector representation|Pending||
