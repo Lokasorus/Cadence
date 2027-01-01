@@ -1,5 +1,8 @@
 # Changelog
 
+## Agentic AI Frameworks
+- Added eight framework integrations with local models, real dispatch, message and event assertions, diagram reviews and isolated Python runtime support.
+
 ## Agentic AI Memory
 - Added 13 chapters on short-term and long-term memory, history, safe updates, persistence, context budgeting and retrieval, including 39 interview answers and three displayed formulas.
 

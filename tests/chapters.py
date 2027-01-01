@@ -1,6 +1,26 @@
 """Run the trusted course examples on a development machine."""
-import re, sqlite3, subprocess, sys, tempfile
+import os, re, sqlite3, subprocess, sys, tempfile
 from pathlib import Path
+
+def runtime(src):
+    env = os.environ.copy()
+    env.update(OPENAI_AGENTS_DISABLE_TRACING="1", LANGSMITH_TRACING="false",
+               CREWAI_DISABLE_TELEMETRY="true", CREWAI_TRACING_ENABLED="false",
+               RAGAS_DO_NOT_TRACK="true", HF_HUB_OFFLINE="1", ANONYMIZED_TELEMETRY="False")
+    for line in src.splitlines()[:3]:
+        if not line.startswith("# environment "):
+            continue
+        group = line.removeprefix("# environment ").strip()
+        if group not in {"agents", "adk", "crew", "mcp"}:
+            raise ValueError(f"Unknown environment {group}")
+        folder = Path(".study-envs") / group
+        default = folder / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+        python = Path(env.get("CADENCE_PYTHON_" + group.upper(), default)).absolute()
+        if not python.is_file():
+            raise RuntimeError(f"Missing {python}. Run python course/setup_runtimes.py")
+        env.pop("PYTHONPATH", None)
+        return str(python), env
+    return sys.executable, env
 
 def run(*args):
     return subprocess.check_output(args, text=True, timeout=60).strip()
@@ -26,7 +46,8 @@ for file in sorted(Path('course/chapters').glob('*.md')):
             elif language=='python':
                 path=root/'lesson.py'
                 path.write_text(src, encoding="utf8")
-                out=subprocess.check_output([sys.executable, str(path)], cwd=root,
+                python, env = runtime(src)
+                out=subprocess.check_output([python, str(path)], cwd=root, env=env,
                                             text=True, timeout=60).strip()
             elif language=='cpp':
                 (root/'example.cpp').write_text(src, encoding="utf8")

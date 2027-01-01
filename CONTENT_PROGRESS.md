@@ -1,6 +1,6 @@
 # Chapter progress
 
-592 implemented out of 679. 87 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
+600 implemented out of 679. 79 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
 
 |Subject|Module|Topic|Status|Article ID|
 |---|---|---|---|---|
@@ -595,14 +595,14 @@
 |Agentic AI|Memory|Persistence|Implemented|mem-persistence|
 |Agentic AI|Memory|Context engineering|Implemented|mem-context|
 |Agentic AI|Memory|Retrieval|Implemented|mem-retrieval|
-|Agentic AI|Frameworks|LangChain|Pending||
-|Agentic AI|Frameworks|LangGraph|Pending||
-|Agentic AI|Frameworks|OpenAI Agents SDK|Pending||
-|Agentic AI|Frameworks|CrewAI|Pending||
-|Agentic AI|Frameworks|AutoGen|Pending||
-|Agentic AI|Frameworks|Google ADK|Pending||
-|Agentic AI|Frameworks|PydanticAI|Pending||
-|Agentic AI|Frameworks|LlamaIndex|Pending||
+|Agentic AI|Frameworks|LangChain|Implemented|fw-langchain|
+|Agentic AI|Frameworks|LangGraph|Implemented|fw-langgraph|
+|Agentic AI|Frameworks|OpenAI Agents SDK|Implemented|fw-openai-agents|
+|Agentic AI|Frameworks|CrewAI|Implemented|fw-crewai|
+|Agentic AI|Frameworks|AutoGen|Implemented|fw-autogen|
+|Agentic AI|Frameworks|Google ADK|Implemented|fw-google-adk|
+|Agentic AI|Frameworks|PydanticAI|Implemented|fw-pydantic|
+|Agentic AI|Frameworks|LlamaIndex|Implemented|fw-llamaindex|
 |Agentic AI|LangGraph|State|Pending||
 |Agentic AI|LangGraph|Nodes|Pending||
 |Agentic AI|LangGraph|Edges|Pending||

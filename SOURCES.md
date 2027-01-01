@@ -3403,6 +3403,54 @@
 - [Sentence Transformers · Semantic search](https://www.sbert.net/examples/sentence_transformer/applications/semantic-search/README.html)
 - [Sentence Transformers · Retrieve and re-rank](https://www.sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html)
 
+## LangChain
+
+- [LangChain · Agents](https://docs.langchain.com/oss/python/langchain/agents)
+- [LangChain · Tools](https://docs.langchain.com/oss/python/langchain/tools)
+- [LangChain · Unit testing](https://docs.langchain.com/oss/python/langchain/test/unit-testing)
+
+## LangGraph
+
+- [LangGraph · Overview](https://docs.langchain.com/oss/python/langgraph/overview)
+- [LangGraph · Graph API](https://docs.langchain.com/oss/python/langgraph/graph-api)
+- [LangGraph · Workflows and agents](https://docs.langchain.com/oss/python/langgraph/workflows-agents)
+
+## OpenAI Agents SDK
+
+- [OpenAI Agents SDK · Agents](https://openai.github.io/openai-agents-python/agents/)
+- [OpenAI Agents SDK · Runner](https://openai.github.io/openai-agents-python/ref/run/)
+- [OpenAI Agents SDK · Model interface](https://openai.github.io/openai-agents-python/ref/models/interface/)
+- [OpenAI Agents SDK · Tools](https://openai.github.io/openai-agents-python/tools/)
+
+## CrewAI
+
+- [CrewAI · Flows](https://docs.crewai.com/en/concepts/flows)
+- [CrewAI · Custom language models](https://docs.crewai.com/en/learn/custom-llm)
+
+## AutoGen
+
+- [Microsoft AutoGen · AgentChat quickstart](https://microsoft.github.io/autogen/stable/user-guide/agentchat-user-guide/quickstart.html)
+- [Microsoft AutoGen · Replay model client](https://microsoft.github.io/autogen/stable/reference/python/autogen_ext.models.replay.html)
+- [Wu et al. · AutoGen](https://arxiv.org/abs/2308.08155)
+
+## Google ADK
+
+- [Google ADK · Custom workflows](https://google.github.io/adk-docs/agents/custom-agents/)
+- [Google ADK · Agent runtime](https://google.github.io/adk-docs/runtime/)
+- [LangGraph · Graph API](https://docs.langchain.com/oss/python/langgraph/graph-api)
+
+## PydanticAI
+
+- [Pydantic AI · Unit testing](https://ai.pydantic.dev/testing/)
+- [Pydantic · Model validation](https://docs.pydantic.dev/latest/concepts/models/)
+- [Pydantic · JSON Schema](https://docs.pydantic.dev/latest/concepts/json_schema/)
+
+## LlamaIndex
+
+- [LlamaIndex · Workflows](https://developers.llamaindex.ai/python/framework/module_guides/workflow/)
+- [LlamaIndex · Workflow introduction](https://developers.llamaindex.ai/python/workflows/)
+- [Gao et al. · Enabling large language models to generate text with citations](https://arxiv.org/abs/2305.14627)
+
 ## Checkpoints, approval and safe resumption
 
 - [LangGraph · Persistence](https://docs.langchain.com/oss/python/langgraph/persistence)
