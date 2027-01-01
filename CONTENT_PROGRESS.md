@@ -1,6 +1,6 @@
 # Chapter progress
 
-939 implemented out of 979. 40 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
+949 implemented out of 979. 30 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
 
 |Subject|Module|Topic|Status|Article ID|
 |---|---|---|---|---|
@@ -943,16 +943,16 @@
 |Data analysis|Business intelligence|Dashboard layout accessibility and labels|Implemented|analysis-accessible|
 |Data analysis|Business intelligence|Refresh checks and row-level visibility|Implemented|analysis-visibility|
 |Data analysis|Business intelligence|Build an executive activity dashboard|Implemented|analysis-dashboard|
-|Data analysis|Product and business metrics|Active users and engagement|Pending||
-|Data analysis|Product and business metrics|Conversion funnels and drop-offs|Pending||
-|Data analysis|Product and business metrics|Cohort retention and churn|Pending||
-|Data analysis|Product and business metrics|Sessionization from events|Pending||
-|Data analysis|Product and business metrics|Revenue margin and unit economics|Pending||
-|Data analysis|Product and business metrics|Customer lifetime value assumptions|Pending||
-|Data analysis|Product and business metrics|Acquisition and attribution limits|Pending||
-|Data analysis|Product and business metrics|Segmentation and mix shifts|Pending||
-|Data analysis|Product and business metrics|Seasonality trends and simple forecasts|Pending||
-|Data analysis|Product and business metrics|Investigate a drop in weekly usage|Pending||
+|Data analysis|Product and business metrics|Active users and engagement|Implemented|analysis-engagement|
+|Data analysis|Product and business metrics|Conversion funnels and drop-offs|Implemented|analysis-funnel|
+|Data analysis|Product and business metrics|Cohort retention and churn|Implemented|analysis-cohort|
+|Data analysis|Product and business metrics|Sessionization from events|Implemented|analysis-sessions|
+|Data analysis|Product and business metrics|Revenue margin and unit economics|Implemented|analysis-economics|
+|Data analysis|Product and business metrics|Customer lifetime value assumptions|Implemented|analysis-lifetime|
+|Data analysis|Product and business metrics|Acquisition and attribution limits|Implemented|analysis-attribution|
+|Data analysis|Product and business metrics|Segmentation and mix shifts|Implemented|analysis-mix|
+|Data analysis|Product and business metrics|Seasonality trends and simple forecasts|Implemented|analysis-forecast|
+|Data analysis|Product and business metrics|Investigate a drop in weekly usage|Implemented|analysis-drop|
 |Data analysis|Analytics portfolio|Write an analysis brief and acceptance checks|Pending||
 |Data analysis|Analytics portfolio|Build a reproducible extract and transform pipeline|Pending||
 |Data analysis|Analytics portfolio|Design source to dashboard reconciliation|Pending||

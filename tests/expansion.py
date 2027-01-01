@@ -83,6 +83,9 @@ with sync_playwright() as p:
     revisit("DevOps and testing", "Package the MERN planner with Docker",
             "devops-planner", "DB stopped, readiness 503", "PLANNER_CONTAINER",
             "What should block promotion")
+    revisit("Data analysis", "Cohort retention and churn",
+            "analysis-cohort", "Week three has an unobserved return window", "LEFT JOIN active",
+            "Why keep the cohort denominator fixed")
     t.context.set_offline(True)
     t.reload()
     for w in [360, 800, 1160, 1500]:

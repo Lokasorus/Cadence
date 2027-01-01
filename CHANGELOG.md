@@ -1,5 +1,8 @@
 # Changelog
 
+## Data analysis · Product and business metrics
+- Added ten metric chapters covering a seven-day funnel, SQL retention and sessionization, sales, attribution, forecasts and a usage decline.
+
 ## Data analysis · Business intelligence
 - Added ten BI chapters with Power BI and Tableau build steps, conditional measures, accessibility checks, row visibility and an offline browser dashboard.
 

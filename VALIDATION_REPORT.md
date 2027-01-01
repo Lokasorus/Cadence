@@ -4,6 +4,12 @@
 
 These checks supplement the original release below. The existing examples have not all been re-executed for each incremental change.
 
+### Product and business metrics · 949 of 979
+
+- Added ten metric chapters covering a seven-day funnel, SQL retention and sessionization, sales, attribution, forecasts and a usage decline. Python 3.12 and SQLite 3.45.3. Extended tests/expansion.py to reopen the cohort interview and verify its saved note and the Local caching note across reload. Verified null versus zero retention, 15,000 gross cents and 12,700 net, a late session merge and a threshold sensitivity check. Forecasts and lifetime values are synthetic scenarios. See SETUP.md.
+- All ten passed `python tests/chapters.py --match "65??-analysis-*.md"`. Inspected diagrams at 330 px. Ran `node course/build.cjs`, `node tests/locate.cjs`, `python tests/curriculum.py --partial` and `python tests/expansion.py`. Verified 65 module filters, search, note reload, copy, interview view, map and four reader widths with the simulated bridge.
+- Standard and study preview debug builds passed. Preview identity and v2 signature verified. Reader data 20,011,744 bytes, preview APK 8,428,749 bytes. Device and live sync remain untested.
+
 ### Business intelligence · 939 of 979
 
 - Added ten BI chapters with Power BI and Tableau build steps, conditional measures, accessibility checks, row visibility and an offline browser dashboard. Python 3.12, Node 26.7, @microsoft/powerquery-parser 6.1.0 and Playwright 1.66.1. Updated the npm lock, tests/projects.py, course/check-powerquery.cjs and SETUP.md. Verified M syntax only, including a negative parser control. Checked underlying rows and aggregates independently. Tested dashboard.html offline at 360 and 900 px including every filter, table value, label and reset, and visually checked the mobile output. Native Power BI and Tableau were unavailable. DAX, connector refresh, role enforcement, native charts and desktop interactions remain unverified.

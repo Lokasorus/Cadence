@@ -5626,4 +5626,69 @@
 - [Design Power BI Reports for Accessibility - Power BI | Microsoft Learn](https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-accessibility-creating-reports)
 - [Create a Dashboard - Tableau](https://help.tableau.com/current/pro/desktop/en-us/dashboards_create.htm)
 
+## Active users and engagement
+
+- [User stickiness - Analytics Help](https://support.google.com/analytics/answer/12993725?hl=en)
+- [[GA4] Understand user metrics - Analytics Help](https://support.google.com/analytics/answer/12253918?hl=en)
+- [How to set performance metrics for your service - Service Manual - GOV.UK](https://www.gov.uk/service-manual/measuring-success/how-to-set-performance-metrics-for-your-service)
+
+## Conversion funnels and drop-offs
+
+- [[GA4] Funnel exploration - Analytics Help](https://support.google.com/analytics/answer/9327974?hl=en)
+- [Amplitude · How Amplitude computes conversions](https://amplitude.com/docs/analytics/charts/funnel-analysis/funnel-analysis-how-amplitude-computes-conversions)
+- [How to set performance metrics for your service - Service Manual - GOV.UK](https://www.gov.uk/service-manual/measuring-success/how-to-set-performance-metrics-for-your-service)
+
+## Cohort retention and churn
+
+- [[GA4] Cohort exploration - Analytics Help](https://support.google.com/analytics/answer/9670133?hl=en)
+- [Amplitude · Interpret your retention analysis](https://amplitude.com/docs/analytics/charts/retention-analysis/retention-analysis-interpret)
+- [The WITH Clause](https://www.sqlite.org/lang_with.html)
+- [Built-in Aggregate Functions](https://www.sqlite.org/lang_aggfunc.html)
+
+## Sessionization from events
+
+- [About Analytics sessions - Analytics Help](https://support.google.com/analytics/answer/9191807?hl=en)
+- [Window Functions](https://www.sqlite.org/windowfunctions.html)
+- [Date And Time Functions](https://www.sqlite.org/lang_datefunc.html)
+- [The WITH Clause](https://www.sqlite.org/lang_with.html)
+
+## Revenue margin and unit economics
+
+- [3.1 Explain Contribution Margin and Calculate Contribution Margin per Unit, Co](https://openstax.org/books/principles-managerial-accounting/pages/3-1-explain-contribution-margin-and-calculate-contribution-margin-per-unit-contribution-margin-ratio-and-total-contribution-margin)
+- [SEC.gov | Beginners' Guide to Financial Statement](https://www.sec.gov/investor/pubs/begfinstmtguide.htm)
+- [Stripe · Refund and cancel payments](https://docs.stripe.com/refunds)
+- [What Are Net Sales? Formula and Examples (2026) - Shopify](https://www.shopify.com/blog/net-sales)
+
+## Customer lifetime value assumptions
+
+- [Customer Lifetime Value: How to Calculate and Use CLV (2026) - Shopify](https://www.shopify.com/blog/customer-lifetime-value)
+- [NPV function | Microsoft Support](https://support.microsoft.com/en-us/office/npv-function-8672cb67-2576-4d07-b67b-ac28acf2a568)
+- [3.1 Explain Contribution Margin and Calculate Contribution Margin per Unit, Co](https://openstax.org/books/principles-managerial-accounting/pages/3-1-explain-contribution-margin-and-calculate-contribution-margin-per-unit-contribution-margin-ratio-and-total-contribution-margin)
+
+## Acquisition and attribution limits
+
+- [Get started with attribution - Analytics Help](https://support.google.com/analytics/answer/10596866?hl=en)
+- [URL builders: Collect campaign data with custom URLs - Analytics Help](https://support.google.com/analytics/answer/10917952?hl=en)
+- [Customer Acquisition Cost: How To Reduce It (2026) - Shopify](https://www.shopify.com/blog/customer-acquisition-cost)
+
+## Segmentation and mix shifts
+
+- [3.2.2 Probability sampling](https://www150.statcan.gc.ca/n1/edu/power-pouvoir/ch13/prob/5214899-eng.htm)
+- [1.3.3.26. Scatter Plot](https://www.itl.nist.gov/div898/handbook/eda/section3/eda33q.htm)
+- [How to set performance metrics for your service - Service Manual - GOV.UK](https://www.gov.uk/service-manual/measuring-success/how-to-set-performance-metrics-for-your-service)
+
+## Seasonality trends and simple forecasts
+
+- [Forecasting Principles and Practice · Time series patterns](https://otexts.com/fpp3/tspatterns.html)
+- [Forecasting Principles and Practice · Simple methods](https://otexts.com/fpp3/simple-methods.html)
+- [Forecasting Principles and Practice · Time series cross-validation](https://otexts.com/fpp3/tscv.html)
+- [Forecasting Principles and Practice · Measuring forecast accuracy](https://otexts.com/fpp3/accuracy.html)
+
+## Investigate a drop in weekly usage
+
+- [The Government Data Quality Framework - GOV.UK](https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework)
+- [How to set performance metrics for your service - Service Manual - GOV.UK](https://www.gov.uk/service-manual/measuring-success/how-to-set-performance-metrics-for-your-service)
+- [Amplitude · Interpret your retention analysis](https://amplitude.com/docs/analytics/charts/retention-analysis/retention-analysis-interpret)
+- [User stickiness - Analytics Help](https://support.google.com/analytics/answer/12993725?hl=en)
+
 Historical links are recorded separately in Reading-map.csv and README.md. They have not all been rechecked.

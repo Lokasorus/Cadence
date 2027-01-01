@@ -9,7 +9,9 @@ Continue the explicitly authorized implementation of all 300 chapters in `SDE_EX
 The plan now has 979 topics across 68 modules. All 300 additions are in curriculum order in `course/plan.txt`. Subtract 679 from implemented coverage below for the new article count. The reader shows an expansion route only when its first article is available. An implemented row is distinct from verification.
 
 <!-- expansion-checks:start -->
-Verified through 6410-analysis-dashboard. MERN 120/120, DevOps 80/80, Data analysis 60/80 and Product management 0/20. See VALIDATION_REPORT.md for commands, scope and limitations. Cadence-checkpoint.json pins the packaged commit.
+Verified through 6510-analysis-drop. MERN 120/120, DevOps 80/80, Data analysis 70/80 and Product management 0/20. See VALIDATION_REPORT.md for commands, scope and limitations. Cadence-checkpoint.json pins the packaged commit.
+
+- Product and business metrics in `course/chapters/65??-analysis-*.md`. Python 3.12 and SQLite 3.45.3. Extended tests/expansion.py to reopen the cohort interview and verify its saved note and the Local caching note across reload. Verified null versus zero retention, 15,000 gross cents and 12,700 net, a late session merge and a threshold sensitivity check. Forecasts and lifetime values are synthetic scenarios. See SETUP.md. IDs in order are `analysis-engagement`, `analysis-funnel`, `analysis-cohort`, `analysis-sessions`, `analysis-economics`, `analysis-lifetime`, `analysis-attribution`, `analysis-mix`, `analysis-forecast`, `analysis-drop`.
 
 - Business intelligence in `course/chapters/64??-analysis-*.md`. Python 3.12, Node 26.7, @microsoft/powerquery-parser 6.1.0 and Playwright 1.66.1. Updated the npm lock, tests/projects.py, course/check-powerquery.cjs and SETUP.md. Verified M syntax only, including a negative parser control. Checked underlying rows and aggregates independently. Tested dashboard.html offline at 360 and 900 px including every filter, table value, label and reset, and visually checked the mobile output. Native Power BI and Tableau were unavailable. DAX, connector refresh, role enforcement, native charts and desktop interactions remain unverified. IDs in order are `analysis-star`, `analysis-calendar`, `analysis-power-query`, `analysis-measures`, `analysis-context`, `analysis-drill`, `analysis-tableau`, `analysis-accessible`, `analysis-visibility`, `analysis-dashboard`.
 
@@ -74,7 +76,7 @@ The original library ends with Agent platform. New chapters start at MERN full s
 <!-- curriculum:start -->
 ## Current checkpoint
 
-**939 of 979 chapters implemented, 40 pending.** Archived readings are excluded.
+**949 of 979 chapters implemented, 30 pending.** Archived readings are excluded.
 
 |Track|Implemented|Pending|First unfinished topic|
 |---|---:|---:|---|
@@ -85,21 +87,21 @@ The original library ends with Agent platform. New chapters start at MERN full s
 |Agentic AI|141|0|Complete|
 |MERN full stack|120|0|Complete|
 |DevOps and testing|80|0|Complete|
-|Data analysis|60|20|Product and business metrics → Active users and engagement|
+|Data analysis|70|10|Analytics portfolio → Write an analysis brief and acceptance checks|
 |Product management|0|20|Product discovery and prioritization → Product thinking for software engineers|
 
 ### Next ten in curriculum order
 
-1. Data analysis / Product and business metrics / Active users and engagement
-2. Data analysis / Product and business metrics / Conversion funnels and drop-offs
-3. Data analysis / Product and business metrics / Cohort retention and churn
-4. Data analysis / Product and business metrics / Sessionization from events
-5. Data analysis / Product and business metrics / Revenue margin and unit economics
-6. Data analysis / Product and business metrics / Customer lifetime value assumptions
-7. Data analysis / Product and business metrics / Acquisition and attribution limits
-8. Data analysis / Product and business metrics / Segmentation and mix shifts
-9. Data analysis / Product and business metrics / Seasonality trends and simple forecasts
-10. Data analysis / Product and business metrics / Investigate a drop in weekly usage
+1. Data analysis / Analytics portfolio / Write an analysis brief and acceptance checks
+2. Data analysis / Analytics portfolio / Build a reproducible extract and transform pipeline
+3. Data analysis / Analytics portfolio / Design source to dashboard reconciliation
+4. Data analysis / Analytics portfolio / Investigate a sales and returns dataset
+5. Data analysis / Analytics portfolio / Build a customer retention case study
+6. Data analysis / Analytics portfolio / Analyze an experiment with guardrails
+7. Data analysis / Analytics portfolio / Model a support queue and staffing demand
+8. Data analysis / Analytics portfolio / Present a dashboard to stakeholders
+9. Data analysis / Analytics portfolio / Practice a timed SQL and insights interview
+10. Data analysis / Analytics portfolio / Deliver a Cadence usage study with synthetic data
 
 Generated by `node course/build.cjs`. See CONTENT_PROGRESS.md for every row. Check VALIDATION_REPORT.md separately for tested coverage.
 <!-- curriculum:end -->
