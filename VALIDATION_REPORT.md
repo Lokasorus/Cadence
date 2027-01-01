@@ -4,6 +4,12 @@
 
 These checks supplement the original release below. The existing examples have not all been re-executed for each incremental change.
 
+### Excel and Google Sheets · 899 of 979
+
+- Added ten spreadsheet chapters from typed imports to a refreshable KPI workbook. The tests use the same formulas as the reader. Python 3.12, PowerShell 7.7.0 and desktop Excel 16.0 build 20625. Ran pwsh -File tests/excel.ps1 on a temporary workbook. Verified formulas, duplicate and missing IDs, timestamp round trips, spilled arrays, PivotTable calculated minutes, chart inputs and refresh controls. Counts 3, 4 and 2 matched Python. Changing a duplicate to a valid extension and updating independent controls changed the final week to three. Documented setup in SETUP.md. Google Sheets, import dialogs and chart formatting were not exercised.
+- All ten passed `python tests/chapters.py --match "60??-analysis-*.md"`. Inspected diagrams at 330 px. Ran `node course/build.cjs`, `node tests/locate.cjs`, `python tests/curriculum.py --partial` and `python tests/expansion.py`. Verified 60 module filters, search, note reload, copy, interview view, map and four reader widths with the simulated bridge.
+- Standard and study preview debug builds passed. Preview identity and v2 signature verified. Reader data 18,318,882 bytes, preview APK 7,997,589 bytes. Device and live sync remain untested.
+
 ### Analytical thinking · 889 of 979
 
 - Added ten Analytical thinking chapters with an event dictionary, synthetic study and business data, six learners and a reproducible seven-file audit. Python 3.12, SQLite 3.45.3 and tzdata 2026.6. Updated course/build.cjs and tests/projects.py to render and stage shared source files from course/examples/_shared. SETUP.md describes standalone use. Verified the 21 deliveries, 16 accepted measurements, 6,790 seconds, weekly active counts of 3, 4 and 2 and a corrupted export with unchanged totals. No real learner data.

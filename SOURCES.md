@@ -5276,4 +5276,73 @@
 - [The AQuA Book - GOV.UK](https://www.gov.uk/government/publications/the-aqua-book-guidance-on-producing-quality-analysis-for-government)
 - [How to set performance metrics for your service - Service Manual - GOV.UK](https://www.gov.uk/service-manual/measuring-success/how-to-set-performance-metrics-for-your-service)
 
+## Clean imports and explicit data types
+
+- [Import or export text (.txt or .csv) files | Microsoft Support](https://support.microsoft.com/en-us/office/import-or-export-text-txt-or-csv-files-5250ac4c-663c-47ce-937b-339e391393ba)
+- [Format numbers in a spreadsheet - Computer - Google Docs Editors Help](https://support.google.com/docs/answer/56470?hl=en)
+- [Google Sheets function list - Google Docs Editors Help](https://support.google.com/docs/table/25273?hl=en)
+- [csv — CSV File Reading and Writing — Python 3.12.16 documentation](https://docs.python.org/3.12/library/csv.html)
+
+## Relative absolute and mixed references
+
+- [Switch between relative, absolute, and mixed references | Microsoft Support](https://support.microsoft.com/en-us/office/switch-between-relative-absolute-and-mixed-references-dfec08cd-ae65-4f56-839e-5f0d8d0baca9)
+- [COUNTIFS function | Microsoft Support](https://support.microsoft.com/en-us/office/countifs-function-dda3dc6e-f74e-4aee-88bc-aa8c2a866842)
+- [COUNTIFS - Google Docs Editors Help](https://support.google.com/docs/answer/3256550?hl=en)
+
+## Conditional formulas and error handling
+
+- [IF function | Microsoft Support](https://support.microsoft.com/en-us/office/if-function-69aed7c9-4e8a-4755-a9bc-aa8bbff73be2)
+- [Google Sheets function list - Google Docs Editors Help](https://support.google.com/docs/table/25273?hl=en)
+- [IFNA function - Google Docs Editors Help](https://support.google.com/docs/answer/9365944?hl=en)
+
+## SUMIFS and COUNTIFS
+
+- [SUMIFS function | Microsoft Support](https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b)
+- [COUNTIFS function | Microsoft Support](https://support.microsoft.com/en-us/office/countifs-function-dda3dc6e-f74e-4aee-88bc-aa8c2a866842)
+- [SUMIFS function - Google Docs Editors Help](https://support.google.com/docs/answer/3238496?hl=en)
+- [COUNTIFS - Google Docs Editors Help](https://support.google.com/docs/answer/3256550?hl=en)
+
+## Lookup joins with XLOOKUP
+
+- [XLOOKUP function | Microsoft Support](https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929)
+- [XLOOKUP function - Google Docs Editors Help](https://support.google.com/docs/answer/12405947?hl=en)
+- [Google Sheets function list - Google Docs Editors Help](https://support.google.com/docs/table/25273?hl=en)
+
+## Text date and time transformations
+
+- [DATE function | Microsoft Support](https://support.microsoft.com/en-us/office/date-function-e36c0c8c-4104-49da-ab83-82328b832349)
+- [Google Sheets function list - Google Docs Editors Help](https://support.google.com/docs/table/25273?hl=en)
+- [Format numbers in a spreadsheet - Computer - Google Docs Editors Help](https://support.google.com/docs/answer/56470?hl=en)
+
+## Dynamic arrays and filtering
+
+- [FILTER function | Microsoft Support](https://support.microsoft.com/en-us/office/filter-function-f4f7cb66-82eb-4767-8f7c-4877ad80c759)
+- [UNIQUE function | Microsoft Support](https://support.microsoft.com/en-us/office/unique-function-c5ab87fd-30a3-4ce9-9d1a-40204fb85e1e)
+- [FILTER function - Google Docs Editors Help](https://support.google.com/docs/answer/3093197?hl=en)
+- [UNIQUE function - Google Docs Editors Help](https://support.google.com/docs/answer/10522653?hl=en)
+- [IFNA function - Google Docs Editors Help](https://support.google.com/docs/answer/9365944?hl=en)
+
+## Pivot tables and calculated fields
+
+- [Create a PivotTable to analyze worksheet data | Microsoft Support](https://support.microsoft.com/en-us/office/create-a-pivottable-to-analyze-worksheet-data-a9a84538-bfe9-40a9-a8e9-f99134456576)
+- [Create & use pivot tables - Computer - Google Docs Editors Help](https://support.google.com/docs/answer/1272900?hl=en)
+- [Refresh PivotTable data | Microsoft Support](https://support.microsoft.com/en-us/office/refresh-pivottable-data-6d24cece-a038-468a-8176-8b6568ca9be2)
+- [Google Sheets function list - Google Docs Editors Help](https://support.google.com/docs/table/25273?hl=en)
+
+## Chart choice and misleading scales
+
+- [Data visualisation: charts – Government Analysis Function](https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-charts/)
+- [Add & edit a chart or graph - Computer - Google Docs Editors Help](https://support.google.com/docs/answer/63824?hl=en)
+- [COUNTIFS - Google Docs Editors Help](https://support.google.com/docs/answer/3256550?hl=en)
+- [COUNTIFS function | Microsoft Support](https://support.microsoft.com/en-us/office/countifs-function-dda3dc6e-f74e-4aee-88bc-aa8c2a866842)
+
+## Build a refreshable weekly KPI workbook
+
+- [FILTER function | Microsoft Support](https://support.microsoft.com/en-us/office/filter-function-f4f7cb66-82eb-4767-8f7c-4877ad80c759)
+- [UNIQUE function | Microsoft Support](https://support.microsoft.com/en-us/office/unique-function-c5ab87fd-30a3-4ce9-9d1a-40204fb85e1e)
+- [FILTER function - Google Docs Editors Help](https://support.google.com/docs/answer/3093197?hl=en)
+- [UNIQUE function - Google Docs Editors Help](https://support.google.com/docs/answer/10522653?hl=en)
+- [Refresh PivotTable data | Microsoft Support](https://support.microsoft.com/en-us/office/refresh-pivottable-data-6d24cece-a038-468a-8176-8b6568ca9be2)
+- [COUNTIFS function | Microsoft Support](https://support.microsoft.com/en-us/office/countifs-function-dda3dc6e-f74e-4aee-88bc-aa8c2a866842)
+
 Historical links are recorded separately in Reading-map.csv and README.md. They have not all been rechecked.

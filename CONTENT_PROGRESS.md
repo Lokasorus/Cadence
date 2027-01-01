@@ -1,6 +1,6 @@
 # Chapter progress
 
-889 implemented out of 979. 90 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
+899 implemented out of 979. 80 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
 
 |Subject|Module|Topic|Status|Article ID|
 |---|---|---|---|---|
@@ -893,16 +893,16 @@
 |Data analysis|Analytical thinking|Time zones and reporting windows|Implemented|analysis-windows|
 |Data analysis|Analytical thinking|Data quality checks and reconciliation|Implemented|analysis-reconcile|
 |Data analysis|Analytical thinking|Audit a synthetic study activity dataset|Implemented|analysis-audit|
-|Data analysis|Excel and Google Sheets|Clean imports and explicit data types|Pending||
-|Data analysis|Excel and Google Sheets|Relative absolute and mixed references|Pending||
-|Data analysis|Excel and Google Sheets|Conditional formulas and error handling|Pending||
-|Data analysis|Excel and Google Sheets|SUMIFS and COUNTIFS|Pending||
-|Data analysis|Excel and Google Sheets|Lookup joins with XLOOKUP|Pending||
-|Data analysis|Excel and Google Sheets|Text date and time transformations|Pending||
-|Data analysis|Excel and Google Sheets|Dynamic arrays and filtering|Pending||
-|Data analysis|Excel and Google Sheets|Pivot tables and calculated fields|Pending||
-|Data analysis|Excel and Google Sheets|Chart choice and misleading scales|Pending||
-|Data analysis|Excel and Google Sheets|Build a refreshable weekly KPI workbook|Pending||
+|Data analysis|Excel and Google Sheets|Clean imports and explicit data types|Implemented|analysis-imports|
+|Data analysis|Excel and Google Sheets|Relative absolute and mixed references|Implemented|analysis-anchors|
+|Data analysis|Excel and Google Sheets|Conditional formulas and error handling|Implemented|analysis-conditional|
+|Data analysis|Excel and Google Sheets|SUMIFS and COUNTIFS|Implemented|analysis-criteria|
+|Data analysis|Excel and Google Sheets|Lookup joins with XLOOKUP|Implemented|analysis-lookup|
+|Data analysis|Excel and Google Sheets|Text date and time transformations|Implemented|analysis-date-text|
+|Data analysis|Excel and Google Sheets|Dynamic arrays and filtering|Implemented|analysis-arrays|
+|Data analysis|Excel and Google Sheets|Pivot tables and calculated fields|Implemented|analysis-pivot|
+|Data analysis|Excel and Google Sheets|Chart choice and misleading scales|Implemented|analysis-chart|
+|Data analysis|Excel and Google Sheets|Build a refreshable weekly KPI workbook|Implemented|analysis-workbook|
 |Data analysis|SQL for analysts|Query order and filtering|Pending||
 |Data analysis|SQL for analysts|Safe aggregation and distinct counts|Pending||
 |Data analysis|SQL for analysts|Joins without double counting|Pending||

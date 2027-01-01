@@ -95,6 +95,8 @@ Operations and reliability uses `python -m pip install opentelemetry-api==1.46.2
 
 For Data analysis read `course/examples/_shared/DICTIONARY.md`. Use Python 3.12 with `python -m pip install tzdata==2026.6` for portable time zone rules. For each lab copy the files named in `lesson.json` under `shared` from `course/examples/_shared` into a fresh copy of that lab and run `python check.py`. The chapter harness stages these automatically. To generate the seven synthetic study CSVs run `python activity.py` in the staged audit lab. Existing files with the same names there are overwritten. No accounts, network or real data required after dependency setup.
 
+For the spreadsheet lessons run `python tests/chapters.py --match "60??-analysis-*.md"` for the independent calculations. On Windows, `pwsh -File tests/excel.ps1` uses PowerShell 7.5+, Python 3.12 and desktop Excel for Microsoft 365. It reads formulas directly from the lessons, tests a pivot and refresh scenarios in a disposable Excel instance and closes it without saving. Use a locale supporting English date format tokens. The Google Sheets walkthroughs require separate verification.
+
 The complete-library test compares the reader with course/plan.txt and the generated checkpoint. It checks chapter IDs and order in every module at a 390 px viewport, including repeated titles across the two AI tracks. Use tests/locate.cjs for resolver checks during incremental editing.
 
 ### SDK examples

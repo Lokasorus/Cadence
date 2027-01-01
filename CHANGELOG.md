@@ -1,5 +1,8 @@
 # Changelog
 
+## Data analysis · Excel and Google Sheets
+- Added ten spreadsheet chapters from typed imports to a refreshable KPI workbook. The tests use the same formulas as the reader.
+
 ## Data analysis · Analytical thinking
 - Added ten Analytical thinking chapters with an event dictionary, synthetic study and business data, six learners and a reproducible seven-file audit.
 
