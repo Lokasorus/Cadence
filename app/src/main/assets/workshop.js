@@ -717,5 +717,5 @@ const workshop = (() => {
     if (s.tracker) return btn("All readings", back, "soft", "left") + studio();
     return s.u ? detail(s.u) : catalog();
   }
-  return { has, view, mount, back, map, paths };
+  return { has, view, mount, back, map, paths, byId(id){const u=library.find(t=>t.id===id);if(u)open(u);else notice("Chapter unavailable")} };
 })();

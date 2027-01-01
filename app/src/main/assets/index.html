@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; connect-src https://geocoding-api.open-meteo.com https://api.open-meteo.com; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'"
+      content="default-src 'none'; connect-src https://geocoding-api.open-meteo.com https://api.open-meteo.com; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'"
     />
     <title>Cadence</title>
     <link rel="stylesheet" href="style.css" />
@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="labs.css" />
     <link rel="stylesheet" href="workshop.css" />
     <link rel="stylesheet" href="rhythm.css" />
+    <link rel="stylesheet" href="practice.css" />
   </head>
   <body>
     <aside></aside>
@@ -36,6 +37,8 @@
     <script src="workshop.js"></script>
     <script src="fraz.js"></script>
     <script src="rhythm.js"></script>
+    <script src="practice-bank.js"></script>
+    <script src="interviews.js"></script>
     <script src="app.js"></script>
   </body>
 </html>

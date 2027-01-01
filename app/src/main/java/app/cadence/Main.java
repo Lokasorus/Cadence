@@ -14,6 +14,7 @@ import org.json.*;
 
 public final class Main extends Activity {
   WebView web;
+  final PracticeVoice voice=new PracticeVoice(this);
   String export;
   static final String HOME = "https://appassets.androidplatform.net/";
 
@@ -101,7 +102,15 @@ public final class Main extends Activity {
   }
 
   @Override
+  public void onStop() {
+    voice.stop();
+    if (web != null) web.evaluateJavascript("if(typeof interviewStudio!=='undefined')interviewStudio.silence()",null);
+    super.onStop();
+  }
+
+  @Override
   public void onDestroy() {
+    voice.close();
     web.destroy();
     super.onDestroy();
   }
@@ -211,10 +220,33 @@ public final class Main extends Activity {
 
   @Override public void onRequestPermissionsResult(int code,String[] permissions,int[] results){
     super.onRequestPermissionsResult(code,permissions,results);
+    if(code==83)voice.onPermission(results.length>0&&results[0]==0);
     if(code==99 && (results.length==0||results[0]!=0))notifyJS("Notifications are disabled. Enable them in Android settings.");
   }
 
   final class Device {
+    @JavascriptInterface public void practiceVoice(String action,String id,String value){
+      runOnUiThread(()->voice.action(action,id,value));
+    }
+    private File practiceFile(String key) throws IOException {
+      if (!key.matches("cadence-practice-v1-(guest|[0-9a-f]{64})-(active|history|company|loop)"))
+        throw new IOException();
+      return new File(getFilesDir(),key);
+    }
+
+    @JavascriptInterface public String practiceLoad(String key) {
+      try { return Profiles.read(practiceFile(key)).optString("value","null"); }
+      catch(Exception e){return "null";}
+    }
+
+    @JavascriptInterface public boolean practiceSave(String key,String text) {
+      try {
+        if(text.getBytes("UTF-8").length>12*Profiles.MB)return false;
+        Profiles.save(practiceFile(key),new JSONObject().put("value",text));
+        return true;
+      } catch(Exception e){return false;}
+    }
+
     @JavascriptInterface
     public boolean hasAiKey() {
       return Daily.prefs(Main.this).contains(Tutor.KEY);
@@ -434,7 +466,7 @@ public final class Main extends Activity {
 
     @JavascriptInterface
     public void choose(int type) {
-      if (type == 1 || type == 2 || type == 5)
+      if (type == 1 || type == 2 || type == 5 || type == 6)
         openFile(
             type,
             new Intent(Intent.ACTION_OPEN_DOCUMENT)

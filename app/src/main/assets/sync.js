@@ -252,6 +252,6 @@ const cloudUI = (() => {
           '<a class="btn primary" target="_top" href="'+login+'">Sign in or sign up</a>'))+
       '<small id="syncState" role="status">'+E(status)+'</small><small>Use a personal device. Back up before merging. When edits conflict, the cloud value wins and a local recovery copy is kept.</small></section>';
   }
-  return {start,prepare,queue,view,request,receive,valid,merge,origin,feeds:()=>feeds};
+  return {user:()=>me?.account||"",start,prepare,queue,view,request,receive,valid,merge,origin,feeds:()=>feeds};
 })();
 const browserSync=cloudUI;

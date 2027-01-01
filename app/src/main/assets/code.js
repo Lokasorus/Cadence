@@ -154,6 +154,7 @@ function historyHelp() {
 }
 function acceptFile(text, type) {
   try {
+    if(type===6)return interviewStudio.importBank(JSON.parse(text.replace(/^\uFEFF/,"")));
     let x = JSON.parse(text.replace(/^\uFEFF/, ""));
     if (type === 2) {
       if (

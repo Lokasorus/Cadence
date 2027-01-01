@@ -1,14 +1,36 @@
-# Cadence study library · model handoff
+# Cadence · 1.7 interview preview handoff
 
-## Paste this instruction into the next model
+## Resume here
+
+Use `Cadence-1.7-handoff.zip`. Extract the Android and web ZIPs side by side as `Cadence` and `Cadence-web`. Read [the specification](INTERVIEW_OA_MASTER_PROMPT.md), [coverage and gaps](docs/PRACTICE.md), [setup](SETUP.md) and [test record](VALIDATION_REPORT.md). The checkpoint JSON records the Android commit and APK digest. Web source is staged on the version 5 baseline `ee175c7be2e40cf468d53818291d1938b59e18c5`. Android branch `feature/study-library` was based on `ad8c0eb53e1bc436b1ca62357e66ae1aa2895d6b`. Preserve the existing sign-in, guest storage and journal.
+
+**Preview built, deployment pending.** Public web version 5 still serves the previous feature set. The current Sites connection lacked edit access on the owner's chosen original project. Reconnect the owner, compare the latest deployed revision, apply the staged web changes including `drizzle/0001_practice.sql` on the original project and recheck sign-in, schema persistence and existing accounts. Preserve the original URL and database. No alternate deployment. Until then use device timing and local History. Test the signed debug study APK on a real Android phone, especially mic denial, interruption, WebView workers, background timeout, import and backup.
+
+### Development checkpoints
+
+1. Added the shared Practice tab, text and voice interviews, guided drills and optional OpenRouter prompts and review. Added real JavaScript and SQL checks, 11 role tracks and 2,937 chapter prompts. Kept the existing chapter reader and DSA journal separate.
+2. Timed assessments now offer nine presets plus Chapter mix. Added two debugging tickets, analyst SQL, PM metrics and AI evaluation exercises. Built separate practice persistence, account-scoped deadline and receipt endpoints, optional summaries and retry on reconnect. Full drafts stay local.
+3. Added four editable hiring loops with independent reports, round ordering and reload. Added private company review, filtering, notes, bookmarks, attempted and due status. Reimport preserves reviewed corrections. See the test record for simulated versus live coverage.
+
+### Private appendix stays with the owner
+
+The original index covered 7,495 paths. Of 7,419 in scope, 6,153 were distinct. Windows OCR and document readers recovered text from 5,857 files, spanning 12,363 pages or images. The remaining 296 files are in manual review. After rotation retries, the local review tool contains 6,645 provisional segments. Of these, 5,392 map to 122 tentative labels and 1,253 lack an attribution. Another 6,985 fragments need separate inspection. **Zero human-approved questions at export.** Labels and candidate counts do not establish employer attribution or unique questions.
+
+Only the owner should open `Cadence-Company-Questions-PRIVATE.zip`. Its review page, original index, evidence and OCR checkpoint stay outside the source bundle, public services, AI and APK. Do not send them to a successor model. The review page resolves original links on the owner's drive. See [local processing](docs/PRACTICE.md) for commands.
+
+### Next engineering work
+
+Run the acceptance cases again on both packaged trees. Prioritize a disposable remote execution service with hidden fixtures, Python, Java and C++ and a separate locally testable provider adapter. Expand the AI Engineer lab to Python and multi-file development tasks to real repositories. Continue the voice and evaluation milestones in [NEXT_TASKS.md](NEXT_TASKS.md). This is a functional preview. Keep updating this brief after each milestone.
+
+## Study library maintenance
 
 Maintain the completed Cadence Android study library on [feature/study-library](https://github.com/Lokasorus/Cadence/tree/feature/study-library). All 300 requested additions are implemented. There is no unfinished module or chapter. Read this file, `SDE_EXPANSION_PROMPT.md`, `SETUP.md`, `VALIDATION_REPORT.md` and `NEXT_TASKS.md`. Compare the checkpoint commit with the branch and check for local edits before making changes. Preserve all 979 IDs, local journals, unrelated changes, 354 archive readings and production signing. Use the original site for sync. Keep the earlier Drive APK unless the user requests a replacement.
 
-## Current release · Cadence 1.6
+## Historical baseline · Cadence 1.6
 
 Use the [original Cadence site](https://cadence-study-labs.ceruleanray128.chatgpt.site). The owner selected it for sync. Its public version 5 serves 979 chapters, the new practice and planning tools and a private journal per signed-in user. The Sites project is `appgprj_6b357e557d4c819194a13e81c210e7b1` at web source `ee175c7be2e40cf468d53818291d1938b59e18c5`. Preserve the existing project and D1 data. The separate deployment at cadence-study.beigelamb16384.chatgpt.site is an earlier build with its own database and a failed weather check. The connected account could not update that copy. Avoid entering progress on both sites. No database migration took place.
 
-Give the next model `Cadence-1.6-handoff.zip`. Extract both source ZIPs side by side. The release JSON records both commits and file hashes. The Android source includes the course, VS Code and Google connector sources. The separate web ZIP includes the worker, schema, packaged extension, browser storage and web UI. Keep `public/device.js`, `start.js`, routing and the web-specific parts of `app.js`, `code.js`, `pulse.js`, `web.css` and `sync.js` when refreshing shared assets. Run the checks in SETUP.md against the packed web build. The public web app uses Sites identity. Never expose the worker directly with client-supplied identity headers.
+For historical comparison use `Cadence-1.6-handoff.zip`. Extract both source ZIPs side by side. The release JSON records both commits and file hashes. The Android source includes the course, VS Code and Google connector sources. The separate web ZIP includes the worker, schema, packaged extension, browser storage and web UI. Keep `public/device.js`, `start.js`, routing and the web-specific parts of `app.js`, `code.js`, `pulse.js`, `web.css` and `sync.js` when refreshing shared assets. Run the checks in SETUP.md against the packed web build. The public web app uses Sites identity. Never expose the worker directly with client-supplied identity headers.
 
 - `fraz.js` holds the LearnYard snapshot. See docs/FRAZ.md for duplicate IDs, non-LeetCode targets and link limitations. `rhythm.js` and `rhythm.css` implement the DSA section, contests, morning brief and session log. `Alerts.java` handles Android notifications. Calendar files require import on the web. Users finish registration on the contest site.
 - Web version 5 uses the existing ChatGPT OAuth identity and database. Guests can sign in directly from Today or Accounts. The return path opens Accounts once. Use **Link coding profile** only for external activity. Keep the web regression test `scripts/test-sign-in.py` in the web ZIP. The Android binary and pairing protocol are unchanged.
@@ -85,7 +107,7 @@ Verified through 6810-product-decision. MERN 120/120, DevOps 80/80, Data analysi
 - Web and frontend foundations in `course/chapters/39??-mern-*.md`. Chrome and Playwright checked `mern-page`, `mern-landmarks`, `mern-forms`, `mern-keyboard`, `mern-cascade`, `mern-box`, `mern-flex`, `mern-grid`, `mern-responsive` and `mern-reading-list`. See the first checkpoint in VALIDATION_REPORT.md for reader checks.
 <!-- expansion-checks:end -->
 
-See the current release above for web verification. Google Drive holds the original private Android preview from `c330c79` with 679 chapters. Do not treat it as the expanded version. The verified source ZIP and preview are refreshed together at release checkpoints. Between checkpoints a working copy of this brief can be newer than the previous ZIP. Compare the revision and hashes in `Cadence-checkpoint.json` before resuming.
+Refer to the current preview section for deployment status. Earlier Drive uploads and the original 679-chapter release are historical. The verified source ZIP and preview are refreshed together at release checkpoints. Between checkpoints a working copy of this brief can be newer than the previous ZIP. Compare the revision and hashes in `Cadence-checkpoint.json` before resuming.
 
 ## Using the bundle
 

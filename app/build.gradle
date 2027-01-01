@@ -7,8 +7,8 @@ android {
         minSdk 29
         targetSdk 35
         manifestPlaceholders = [cadenceLabel: 'Cadence Plus']
-        versionCode 7
-        versionName '1.6'
+        versionCode 8
+        versionName '1.7'
     }
     if (project.hasProperty("studyPreview")) {
         buildTypes {

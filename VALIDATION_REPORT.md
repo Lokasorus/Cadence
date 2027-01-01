@@ -1,5 +1,15 @@
 # Study preview validation
 
+## 1.7 study preview · local and simulated checks
+
+Both Android Gradle builds succeeded under JDK 17 and SDK 35. The preview identifies as `app.cadence.plus.study`, version 8, 1.7-study. Android Build Tools 34.0.0 verified the v2 APK signature. A physical phone, live voice recognition, paid model calls and production sign-in on this version have not been verified.
+
+- Ran `tests/serve_practice.py` against both asset trees with Chrome and a simulated Android bridge. Checked widths 320, 390, 768 and 1366, all 11 tracks, 2,937 library prompts, ten test choices, reordered Data Analyst loop, resume after reload, independent reports, text diagram, simulated expiry, company import and reimport, saved notes, bookmark and attempt filters, simulated AI follow-up and cited evaluation.
+- Nested loops triggered a 100,000-input probe. A hash map prompted a duplicate and memory probe. The repeated-event implementation passed 5/5. The wrong SQL join failed 0/4 and a grain-preserving fix passed 4/4. Tested second SQL task, sliding window, graph, PM numerical answer and AI split leakage. Order starter failed checks, fix passed 4/4, autocomplete fix passed 3/3.
+- Web pack, validation, worker and SQLite checks passed. `tests/paired.py` used the local worker with synthetic accounts. Verified paired DSA and chapter writes, optional summary visibility and deletion, identity isolation, immutable receipt, plus an offline last-minute timeout with a preserved draft and one summary on reconnect. Server and device clock differences still need physical-device testing.
+- Earlier in this preview cycle, rhythm, expansion, curriculum, interaction, chat and connector tests passed. Private review smoke checks used a disposable profile for filtering, editing, approval and export on phone and desktop layouts. No approvals were applied to the original collection.
+- See [setup](SETUP.md) for repeatable commands and [coverage](docs/PRACTICE.md) for limitations. No preview deployment, external OCR service or live inference charge was needed.
+
 ## Web version 5 · OAuth entry points
 
 Web source `ee175c7be2e40cf468d53818291d1938b59e18c5` adds direct sign-in to Today, moves Accounts beside Today and separates coding profile imports from OAuth. The public site redirected to auth.openai.com. Local browser checks exercised the one-time Accounts return and expired-session prompt using synthetic responses. Guest controls passed at 320, 390, 768 and 1366 pixels. Browser to simulated Android pairing and worker tests passed again. No personal account was used. Completing hosted login and transfer on a physical device remains unverified. Android 1.6-study is unchanged.

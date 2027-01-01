@@ -239,6 +239,7 @@ const rhythm=(()=>{
    const next=upcoming().slice(0,3);
    return head("Morning brief",new Date().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"}),btn("Refresh",()=>{loadBrief(true);refresh(true);cloudUI.queue()},"","sync")+btn("Personalize",settings,"primary"))+
    '<div class="cadenceTools briefGrid"><div class="stack">'+
+     (interviewStudio.due()?block("Practice",interviewStudio.due()):"")+
    block("Today’s tasks",taskRows("Day")+taskRows("Habit"),sq("plus",()=>taskForm("Day"),"Add task","soft"))+
    block("Yesterday’s unfinished work",pending.map(t=>line(t.title,"Move to today",()=>{db.checks[keyFor(t,today())]=checked(t,yesterday);delete db.checks[keyFor(t,yesterday)];t.start=today();commit()})).join("")||"<p>No unfinished tasks.</p>")+
    group(types[1],"Upcoming deadlines")+group(types[0],"Scheduled interviews")+group(types[2],"Important emails")+
@@ -252,7 +253,7 @@ const rhythm=(()=>{
  function todayPanel(){
    const s=latest(),late=tasks("Day",offset(today(),-1)).filter(t=>!done(t,t.start)).length;
    return '<div class="briefStrip">'+button(icon("brief")+'<span><strong>Morning brief</strong><small>'+late+" unfinished · "+revisions().length+" DSA reviews"+(s?" · "+E(s.project):"")+"</small></span>",()=>go("brief"),"briefLaunch")+
-    '<div class="actions">'+btn("DSA sheet",()=>go("dsa"),"soft")+btn("Contests",()=>go("contests"),"soft")+btn("Save session",()=>session())+"</div></div>";
+    '<div class="actions">'+interviewStudio.resume()+btn("DSA sheet",()=>go("dsa"),"soft")+btn("Contests",()=>go("contests"),"soft")+btn("Save session",()=>session())+"</div></div>";
  }
  let lastPage="";
  function mount(){

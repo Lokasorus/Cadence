@@ -6,6 +6,7 @@ import {pathToFileURL} from "node:url";
 const {default:app}=await import(pathToFileURL("dist/server/index.js"));
 const sqlite=new DatabaseSync(":memory:");
 sqlite.exec(readFileSync("drizzle/0000_cadence.sql","utf8"));
+sqlite.exec(readFileSync("drizzle/0001_practice.sql","utf8"));
 const DB={
   prepare(s){return {bind(...v){
     const q=sqlite.prepare(s),args=v.map(x=>x instanceof ArrayBuffer?new Uint8Array(x):x);

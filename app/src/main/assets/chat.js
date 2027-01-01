@@ -91,6 +91,7 @@ function requestTutor(kind, question, source = null) {
   else render();
 }
 function receiveAI(id, json) {
+  if (typeof interviewStudio !== "undefined" && interviewStudio.receive(id,json)) return;
   if (aiJob?.id !== id) return;
   const { kind, question, source } = aiJob;
   aiJob = null;

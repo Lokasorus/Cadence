@@ -1,0 +1,19 @@
+{
+  "name": "cadence-practice-runtime",
+  "version": "1.0.0",
+  "description": "Local QuickJS and SQLite worker build",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "commonjs",
+  "dependencies": {
+    "@jitl/quickjs-singlefile-browser-release-sync": "0.32.0",
+    "esbuild": "0.28.2",
+    "prettier": "3.10.3",
+    "sql.js": "1.17.0",
+    "quickjs-emscripten-core": "0.32.0"
+  },
+  "private": true
+}

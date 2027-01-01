@@ -44,3 +44,7 @@ pulse-*.png
 Cadence-*.json
 journal
 /course/node_modules/
+/practice/node_modules/
+*.private.json
+*.private.html
+*.sqlite*

@@ -22,7 +22,7 @@ try:
     global token
     headers={}
     if path=="pair":headers["X-Cadence-Key"]=json.loads(body)["code"]
-    elif path=="journal":headers["X-Cadence-Key"]=token
+    elif path in ("journal","practice"):headers["X-Cadence-Key"]=token
     if path=="contests":return {"code":200,"data":{"items":[]}}
     r=native.request.fetch(url+"api/"+path,method="POST" if body else "GET",headers=headers,data={} if path=="pair" else (json.loads(body) if body else None))
     data=r.json()
@@ -58,6 +58,42 @@ try:
   native.wait_for_timeout(2400)
   assert native.evaluate("db.learn['Chapter mern-page']")
   assert web.evaluate("db.learn['Chapter mern-page'] && db.dsa['lc:two-sum'].done")
+  web.evaluate("go('practice')")
+  web.get_by_role("button",name="Assessment",exact=True).click()
+  web.select_option("#px_preset","Aptitude")
+  web.check("#px_cloud")
+  web.get_by_role("button",name="Start assessment",exact=True).click()
+  web.get_by_text("Server time",exact=True).wait_for(timeout=6500)
+  web.get_by_role("button",name="Finish",exact=True).click()
+  web.get_by_role("button",name="Submit",exact=True).click()
+  web.get_by_text("Summary synced",exact=True).wait_for(timeout=6500)
+  native.evaluate("go('practice')")
+  native.get_by_role("button",name="History",exact=True).click()
+  native.get_by_text("Refresh summaries",exact=True).click()
+  native.locator("main strong").filter(has_text="Aptitude").wait_for(timeout=6500)
+  native.get_by_role("button",name="Remove",exact=True).click()
+  native.locator("#layer").get_by_role("button",name="Remove",exact=True).click()
+  native.wait_for_timeout(500)
+  assert web.request.get(url+"api/practice").json()["items"]==[]
+  print("Account-scoped attempt summary synced to simulated Android and removed")
+  web.get_by_role("button",name="Assessment",exact=True).click()
+  web.select_option("#px_preset","Product Manager")
+  web.check("#px_cloud")
+  web.get_by_role("button",name="Start assessment",exact=True).click()
+  web.get_by_text("Server time",exact=True).wait_for(timeout=6500)
+  web.fill("#pxAnswer","Draft kept on reconnection")
+  web.evaluate("()=>{window.realClock=Date.now; Date.now=()=>realClock()+74*60000+20000}")
+  web.context.set_offline(True)
+  web.evaluate("()=>{Date.now=()=>realClock()+76*60000}")
+  web.get_by_role("button",name="Retry summary",exact=True).wait_for()
+  assert "Draft kept on reconnection" in web.locator("main").inner_text()
+  web.evaluate("()=>{Date.now=realClock}")
+  web.context.set_offline(False)
+  web.get_by_text("Summary synced",exact=True).wait_for(timeout=8500)
+  web.evaluate("window.dispatchEvent(new Event('online'))")
+  web.wait_for_timeout(500)
+  assert len(web.request.get(url+"api/practice").json()["items"])==1
+  print("Offline timeout preserved the draft and reconnect produced a single summary")
   assert not errors,errors
   print("Browser and simulated Android paired, DSA and MERN progress synced in both directions")
   b.close()

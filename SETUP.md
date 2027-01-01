@@ -1,4 +1,20 @@
-# Cadence Plus 1.6 setup
+# Cadence 1.7 preview setup
+
+## Interview and assessment preview
+
+The worker and its licenses are bundled. To rebuild them run `npm ci` then `npm run build` inside `practice` with Node 26. Copy shared changes in `interviews.js`, `practice-bank.js`, `practice-worker.js`, `practice.css` and `Practice-Licenses.txt` from Android assets to the web `public` folder. Preserve platform-specific HTML, boot, account and bridge code.
+
+Build `./gradlew -PstudyPreview :app:assembleDebug` last to produce `app.cadence.plus.study` version 8 (1.7-study). Back up existing data first. A debug key from another machine may differ. Preserve older installations if Android refuses an update. Never uninstall to work around a certificate mismatch without a tested backup.
+
+Run the commands below from the Android source root with Python 3.12, Playwright, CHROME_BIN pointing to Chrome, Node 26 and the separate web folder beside it.
+
+```sh
+python tests/serve_practice.py
+python tests/serve_practice.py ../Cadence-web
+python tests/paired.py ../Cadence-web
+```
+
+From the web folder run `npm run build`, `npm run validate`, `node scripts/test.mjs`, `node scripts/check-sync.mjs` and `node scripts/dev.mjs --port 5296`. Local static preview supports guest practice. Hosted account checks need the original Sites project. See [Practice](docs/PRACTICE.md) for the private workflow.
 
 ## Android build
 

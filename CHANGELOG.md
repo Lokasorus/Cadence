@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.7 · study preview and staged web changes
+
+- Added Practice with adaptive interview prompts, spoken or typed answers, editable loops, timed tests, evidence review, retries and due drills.
+- Added 66 authored items including 12 executable tasks, JavaScript and SQL practice, two debugging projects and chapter question extraction.
+- Added local private OCR tools, reviewed company imports, search, marks and personal notes.
+- Added a separate migration for opt-in deadlines and summary receipts. No public deployment or private content distribution.
+
 ## Web version 5
 
 - Put Sign in with ChatGPT on Today and Accounts. Separated coding profile imports from sign-in and added a session renewal link. Preserved existing journals and Android pairing.

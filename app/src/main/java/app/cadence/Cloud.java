@@ -23,11 +23,11 @@ final class Cloud {
   static String exchange(Context c,String path,String body) {
     HttpsURLConnection conn=null;
     try{
-      if(!path.matches("(pair|journal|unlink|contests|weather\\?city=[%a-zA-Z0-9_.*!~()'-]{1,600}|activity\\?user=[a-zA-Z0-9_-]{1,39})"))
+      if(!path.matches("(pair|journal|practice|unlink|contests|weather\\?city=[%a-zA-Z0-9_.*!~()'-]{1,600}|activity\\?user=[a-zA-Z0-9_-]{1,39})"))
         throw new IOException();
       boolean pair=path.equals("pair");
       String token=pair?new JSONObject(body).getString("code"):
-        (path.equals("journal")||path.equals("unlink")?Daily.readKey(c,KEY):"");
+        (path.equals("journal")||path.equals("practice")||path.equals("unlink")?Daily.readKey(c,KEY):"");
       if(pair&&!token.matches("[a-f0-9]{32}"))throw new IOException();
       conn=(HttpsURLConnection)new URL(HOME+path).openConnection();
       conn.setInstanceFollowRedirects(false);

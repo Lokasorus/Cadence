@@ -2,6 +2,10 @@
 
 A tablet-first planner, coding revision library and study notebook for Android 10 or newer. Cadence runs locally, with a Java Android host and a bundled HTML, CSS and JavaScript interface. The APK contains no account identifiers, programming history, repository snapshots or API tokens. Use a current Android System WebView.
 
+## Cadence 1.7 study preview
+
+Open **Practice** for an interview, a multi-round hiring loop, a timed assessment, private question packs or recent reports. Start in text mode without a provider. Voice and OpenRouter are optional. See [Practice](docs/PRACTICE.md) for supported languages, privacy and limitations. The existing hosted website remains at version 5 pending owner access.
+
 ## Cadence Plus 1.6
 
 [Open Cadence in your browser](https://cadence-study-labs.ceruleanray128.chatgpt.site). Both editions include 979 chapters and optional cross-device progress.

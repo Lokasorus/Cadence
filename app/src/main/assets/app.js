@@ -14,6 +14,7 @@ const $ = (s) => document.querySelector(s),
         })[c],
     );
 const icons = {
+  practice:"M4 4H20V17H13L8 21V17H4ZM9 8L15 11L9 14Z",
   down: "M5 9L12 16L19 9",
   dsa:"M12 3L21 8L12 13L3 8ZM3 12L12 17L21 12M3 16L12 21L21 16",
   contests:"M6 3H18V8Q18 15 12 15Q6 15 6 8ZM6 5H2Q2 11 7 11M18 5H22Q22 11 17 11M12 15V21M7 21H17",
@@ -149,6 +150,7 @@ const empty = (s) => `<div class="empty">${E(s)}</div>`,
 const nav = {
   today: "Today",
   calendar: "Planner",
+  practice: "Practice",
   brief: "Morning brief",
   dsa: "DSA sheet",
   contests: "Contests",
@@ -260,6 +262,7 @@ function render() {
       .join("");
   $("main").innerHTML = {
     today: homeDesk,
+    practice: interviewStudio.view,
     dsa: rhythm.sheet,
     contests: rhythm.contests,
     brief: rhythm.brief,
@@ -277,6 +280,7 @@ function render() {
     account: connections,
   }[page]();
   rhythm.mount();
+  interviewStudio.mount();
   if (page === "shelf") shelfRows();
   if (page === "notes") noteRows();
   if (page === "code") problemRows();

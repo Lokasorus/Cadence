@@ -1,0 +1,136 @@
+"""Browser integration tests on a disposable profile. Use a locally served build only."""
+import json,os,sys
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+with sync_playwright() as pw:
+    b=pw.chromium.launch(executable_path=os.environ["CHROME_BIN"])
+    t=b.new_page(viewport={"width":1280,"height":840})
+    t.set_default_timeout(10000)
+    errors=[]
+    t.on("pageerror",lambda e:errors.append(str(e)))
+    def button(name):return t.get_by_role('button',name=name,exact=True).first
+    def click(name):button(name).click()
+    def finish():
+        click("Finish");click("Submit")
+        button("All history").wait_for()
+    def start(role):
+        click("Interview");t.select_option("#px_role",role);click("Start interview")
+    def run(code,expected):
+        t.fill("#pxEditor",code);click("Run checks")
+        t.locator("#pxOutput").filter(has_text=expected).wait_for()
+    if len(sys.argv)>2:
+        t.add_init_script("""window.Device={load:()=>localStorage.getItem('journal')||'{}',save:s=>{localStorage.setItem('journal',s);return true},index:()=>'[]',status:()=>'1|{}',shelf:()=>'[]',book:()=>'{}',alarms:()=>{}}""")
+    t.goto(sys.argv[1])
+    t.wait_for_selector("aside .nav")
+    t.evaluate("go('practice')")
+    assert t.locator("#px_role option").count()>=11
+    for width in [320,390,768,1366]:
+        t.set_viewport_size({"width":width,"height":820})
+        assert t.evaluate("document.documentElement.scrollWidth<=innerWidth"),width
+    t.select_option("#pxTrack","Data Analyst")
+    click("Plan rounds")
+    click("Move up")
+    click("Add round")
+    t.reload();t.wait_for_selector("aside .nav");t.evaluate("go('practice')")
+    assert "0 of 6 submitted" in t.locator("#pxLoop").inner_text()
+    click("Start round 1")
+    assert "Rank customers" in t.locator("main").inner_text()
+    finish();click("Return to loop")
+    assert "1 of 6 submitted" in t.locator("#pxLoop").inner_text()
+    click("Prepare round 2");click("Start round 2")
+    finish();click("Return to loop")
+    assert "2 of 6 submitted" in t.locator("#pxLoop").inner_text()
+    click("Close loop");click("Close plan")
+    print("Round reordering, reload and independent SQL and assessment reports passed",flush=True)
+    t.select_option("#px_role","Library drill")
+    print(t.locator("#pxCount").inner_text()[:38],flush=True)
+    assert "2937" in t.locator("#pxCount").inner_text()
+    t.select_option("#px_role","SDE")
+    click("Start interview")
+    run("function solve(ids){const s=new Set();for(const id of ids){if(s.has(id))return id;s.add(id)}return null}","5/5")
+    t.fill("#pxAnswer","I would use two nested loops.")
+    click("Send answer")
+    assert "100,000" in t.locator(".pxPrompt").inner_text()
+    click("Pause");t.reload();t.wait_for_selector("aside .nav");t.evaluate("go('practice')");click("Resume")
+    assert "nested" in t.locator(".pxTurn").inner_text()
+    click("Next topic");click("Next topic")
+    t.fill("#pxDiagram","Client -> Queue -> Worker")
+    assert "Queue" in t.locator("#pxFlow").inner_text()
+    finish()
+    start("DSA & CP")
+    t.fill("#pxAnswer","I will use a hash map.")
+    click("Send answer")
+    assert "duplicates" in t.locator(".pxPrompt").inner_text()
+    finish()
+    start("Data Analyst")
+    run("SELECT SUM(amount) FROM orders JOIN items ON orders.id=items.order_id","0/4")
+    run("SELECT COALESCE(SUM(amount),0) FROM orders WHERE EXISTS (SELECT 1 FROM items WHERE items.order_id=orders.id)","4/4")
+    finish()
+    print('Interpreter, data lab, pause and two distinct follow-ups passed',flush=True)
+    for role in ["Product Manager","AI Engineer","HR & behavioral","Mixed interview","CS core","System design","LLD & machine coding","Full stack & DevOps"]:
+        start(role)
+        t.fill("#pxAnswer","My example uses the smallest reproducible case.")
+        click("Send answer")
+        assert t.locator(".pxTurn").count()==1
+        finish()
+    click("Assessment")
+    for preset in ["Development","Developer sprint","Product Manager","AI Engineer","Data Analyst","DSA & CP","SDE","Mixed campus","Chapter mix","Aptitude"]:
+        t.select_option("#px_preset",preset);click("Start assessment")
+        if preset=="Product Manager":
+            click("Next");t.fill("#pxAnswer","10")
+        if preset=="Developer sprint":
+            click("Next")
+            t.fill("#pxCommand","ls");click("Execute")
+            assert "state.js" in t.locator("#pxLog").inner_text()
+            run("function reduce(s,[request,value]){return request>s.request?{request,value}:s}","3/3")
+        if preset=="Development":
+            click("Next");click("orders.js")
+            click("Run checks");t.locator("#pxOutput").filter(has_text="Checks").wait_for()
+            assert "4/4" not in t.locator("#pxOutput").inner_text()
+            run("function submit(db,u,k,n){const key=JSON.stringify([u,k]);if(!db.has(key))db.set(key,{id:db.size+1,n});const row=db.get(key);return row.n===n?row.id:'conflict'}","4/4")
+        if preset=="Data Analyst":
+            click("Next");run("SELECT id FROM orders WHERE NOT EXISTS(SELECT 1 FROM items WHERE items.order_id=id) ORDER BY id","3/3")
+        if preset=="AI Engineer":
+            click("Next");run("function solve(a,b){return [...new Set(a.filter(x=>b.includes(x)))].sort((x,y)=>x-y)}","4/4")
+        if preset=="DSA & CP":
+            click("Next");run("function solve(a,k){return Math.max(...a.slice(k-1).map((x,i)=>a.slice(i,i+k).reduce((a,b)=>a+b)))}","4/4")
+            click("Next");run("function solve(n,e){let d=[0],q=[0];for(const u of q)for(const [a,b] of e)if(a===u&&d[b]===undefined){d[b]=d[u]+1;q.push(b)}return d[n-1]??-1}","4/4")
+        if preset=="Aptitude":
+            click("2");click("Flag");t.evaluate("""()=>{const now=Date.now();Date.now=()=>now+3600000}""")
+            button("All history").wait_for()
+            assert "Time expired" in t.locator("main").inner_text()
+        else:finish()
+        if preset=="Product Manager":
+            assert "10 / 100" in t.locator("main").inner_text()
+        click("Assessment")
+    print("All role launches, timed tests, expiry, starter bug and working fix passed",flush=True)
+    click("Companies")
+    t.evaluate("""interviewStudio.importBank({format:'cadence-company-v1',items:[{id:'sample',company:'Demo',title:'Example',prompt:'Discuss this example.'}]})""")
+    click("Import");click("Mark reviewed");click("Bookmark")
+    click("Add note");t.fill("#pxNote","Keep my note");click("Save note")
+    t.evaluate("""interviewStudio.importBank({format:'cadence-company-v1',items:[{id:'sample',company:'Demo',title:'Example',prompt:'Conflicting raw OCR'}]})""")
+    click("Import");t.select_option("#pxState","Bookmarked");click("Filter")
+    click("View note");assert t.input_value("#pxNote")=="Keep my note";click("Save note")
+    click("Timed set · up to five reviewed")
+    assert 'Discuss this example.' in t.locator("main").inner_text()
+    t.fill("#pxAnswer","My sample answer")
+    finish()
+    click("Companies");t.select_option("#pxState","Attempted");click("Filter")
+    assert "1 matches" in t.locator("main").inner_text()
+    click("Interview")
+    t.evaluate("""()=>{Device.hasAiKey=()=>true;Device.askAI=(id,input)=>{
+      const evidence=JSON.parse(JSON.parse(input).context)
+      const reply=evidence.action==='probe'?{action:'probe',turnId:id,text:'What evidence supports your hypothesis?'}:
+      {action:'review',turnId:id,items:evidence.criteria.map(c=>({score:3,quote:'observed',feedback:'Add evidence for '+c}))}
+      setTimeout(()=>receiveAI(id,JSON.stringify({text:JSON.stringify(reply)})),20);return true
+    }}""")
+    t.check("#px_ai");start("Product Manager")
+    t.fill("#pxAnswer","I observed multiple failures.");click("Send answer")
+    t.locator('.pxPrompt').filter(has_text="your hypothesis").wait_for()
+    t.fill("#pxAnswer","I observed three delayed requests.");click("Send answer")
+    t.get_by_text("AI review recorded.",exact=False).wait_for()
+    finish()
+    assert "Add evidence" in t.locator("main").inner_text()
+    assert not errors,errors[:3]
+    print("Company review and simulated AI probe and cited evaluation passed")
+    b.close()
