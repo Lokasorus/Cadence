@@ -89,6 +89,8 @@ For Kubernetes essentials add kubeconform 0.8.0 on PATH with access to the Kuber
 
 Kubernetes operations adds Helm 4.3.3 and kubectl 1.35.0 (Kustomize 5.7.1) on PATH. Run `python tests/chapters.py --match "56??-devops-*.md"`. Both renderers run locally without applying resources. The rollout lab uses an actual local Node listener with two candidate probe paths. Live tests require an isolated cluster and, depending on the lab, a storage provisioner, network policy enforcement, metrics API or suitable multi-node capacity. Treat all claims and lab data as disposable only in that environment.
 
+Continuous delivery and infrastructure uses Terraform 1.14.3 on PATH, Git 2.46, actionlint 1.7.12, PyYAML 6.0.5, Node 26.7, the course npm install and MongoDB 8.3.16. Run `python tests/chapters.py --match "57??-devops-*.md"`. The drift test downloads hashicorp/local 2.9.1 and applies one local_file in its own fresh temporary directory, then inspects drift without applying the proposed repair. Terraform state, synthetic releases and Git history stay in temporary folders. There are no cloud resources or remote deployments.
+
 The complete-library test compares the reader with course/plan.txt and the generated checkpoint. It checks chapter IDs and order in every module at a 390 px viewport, including repeated titles across the two AI tracks. Use tests/locate.cjs for resolver checks during incremental editing.
 
 ### SDK examples

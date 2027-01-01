@@ -4,6 +4,12 @@
 
 These checks supplement the original release below. The existing examples have not all been re-executed for each incremental change.
 
+### Continuous delivery and infrastructure · 869 of 979
+
+- Added delivery and infrastructure through a release rehearsal with approval, backward compatibility, canary reversal and post-recovery verification. Terraform 1.14.3, hashicorp/local 2.9.1, actionlint 1.7.12, Git 2.46, Python 3.12, Node 26.7 and MongoDB 8.3.16. Updated SETUP.md. Confirmed actual local Terraform drift, database migration conflicts and blue-green HTTP switching. The registry, GitOps target, approval identities, canary metrics and promotion are synthetic. No cloud provisioning or hosted workflow execution.
+- All ten passed `python tests/chapters.py --match "57??-devops-*.md"`. Inspected diagrams at 330 px. Ran `node course/build.cjs`, `node tests/locate.cjs`, `python tests/curriculum.py --partial` and `python tests/expansion.py`. Verified 57 module filters, search, note reload, copy, interview view, map and four reader widths with the simulated bridge.
+- Standard and study preview debug builds passed. Preview identity and v2 signature verified. Reader data 17,338,753 bytes, preview APK 7,754,545 bytes. Device and live sync remain untested.
+
 ### Kubernetes operations · 859 of 979
 
 - Added Kubernetes operations including storage, scheduled jobs, access rules, HPA calculations, disruption budgets, chart comparison and rollout recovery. Kubeconform 0.8.0, Helm 4.3.3, kubectl 1.35.0 with Kustomize 5.7.1, Python 3.12 and Node.js 26.7. Updated SETUP.md. Verified equal Helm and Kustomize staging manifests, schema-valid broken and fixed templates, and actual local HTTP 404 then 200. Storage, identity, network enforcement, scheduling, autoscaling and rollback were checked with local fixtures or models only. No live cluster.

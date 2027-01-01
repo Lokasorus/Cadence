@@ -1,6 +1,6 @@
 # Chapter progress
 
-859 implemented out of 979. 120 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
+869 implemented out of 979. 110 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
 
 |Subject|Module|Topic|Status|Article ID|
 |---|---|---|---|---|
@@ -863,16 +863,16 @@
 |DevOps and testing|Kubernetes operations|Rolling updates and rollback|Implemented|devops-rollout|
 |DevOps and testing|Kubernetes operations|Helm and Kustomize trade-offs|Implemented|devops-rendering|
 |DevOps and testing|Kubernetes operations|Diagnose a failed rollout|Implemented|devops-rollout-failure|
-|DevOps and testing|Continuous delivery and infrastructure|Delivery versus deployment|Pending||
-|DevOps and testing|Continuous delivery and infrastructure|Environment promotion and gates|Pending||
-|DevOps and testing|Continuous delivery and infrastructure|Artifact registries and immutable versions|Pending||
-|DevOps and testing|Continuous delivery and infrastructure|Infrastructure as code with Terraform|Pending||
-|DevOps and testing|Continuous delivery and infrastructure|State review and drift detection|Pending||
-|DevOps and testing|Continuous delivery and infrastructure|GitOps reconciliation|Pending||
-|DevOps and testing|Continuous delivery and infrastructure|Compatible database changes|Pending||
-|DevOps and testing|Continuous delivery and infrastructure|Blue green deployments|Pending||
-|DevOps and testing|Continuous delivery and infrastructure|Canary analysis and rollback criteria|Pending||
-|DevOps and testing|Continuous delivery and infrastructure|Design a release pipeline with recovery|Pending||
+|DevOps and testing|Continuous delivery and infrastructure|Delivery versus deployment|Implemented|devops-delivery|
+|DevOps and testing|Continuous delivery and infrastructure|Environment promotion and gates|Implemented|devops-promotion|
+|DevOps and testing|Continuous delivery and infrastructure|Artifact registries and immutable versions|Implemented|devops-registry|
+|DevOps and testing|Continuous delivery and infrastructure|Infrastructure as code with Terraform|Implemented|devops-terraform|
+|DevOps and testing|Continuous delivery and infrastructure|State review and drift detection|Implemented|devops-drift|
+|DevOps and testing|Continuous delivery and infrastructure|GitOps reconciliation|Implemented|devops-gitops|
+|DevOps and testing|Continuous delivery and infrastructure|Compatible database changes|Implemented|devops-compatible-data|
+|DevOps and testing|Continuous delivery and infrastructure|Blue green deployments|Implemented|devops-blue-green|
+|DevOps and testing|Continuous delivery and infrastructure|Canary analysis and rollback criteria|Implemented|devops-canary|
+|DevOps and testing|Continuous delivery and infrastructure|Design a release pipeline with recovery|Implemented|devops-release-recovery|
 |DevOps and testing|Operations and reliability|Structured logs and correlation IDs|Pending||
 |DevOps and testing|Operations and reliability|Metrics and percentiles|Pending||
 |DevOps and testing|Operations and reliability|Distributed traces with OpenTelemetry|Pending||

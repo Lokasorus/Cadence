@@ -1,5 +1,8 @@
 # Changelog
 
+## DevOps and testing · Continuous delivery and infrastructure
+- Added delivery and infrastructure through a release rehearsal with approval, backward compatibility, canary reversal and post-recovery verification.
+
 ## DevOps and testing · Kubernetes operations
 - Added Kubernetes operations including storage, scheduled jobs, access rules, HPA calculations, disruption budgets, chart comparison and rollout recovery.
 

@@ -5078,4 +5078,75 @@
 - [Debug Running Pods | Kubernetes](https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/)
 - [Configure Liveness, Readiness and Startup Probes | Kubernetes](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/)
 
+## Delivery versus deployment
+
+- [Continuous Delivery](https://martinfowler.com/bliki/ContinuousDelivery.html)
+- [Google SRE: Role of Release Engineer and Best Practices](https://sre.google/sre-book/release-engineering/)
+- [Deployments and environments - GitHub Docs](https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments)
+
+## Environment promotion and gates
+
+- [Deployments and environments - GitHub Docs](https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments)
+- [Secure use reference - GitHub Docs](https://docs.github.com/en/actions/reference/security/secure-use)
+- [Using jobs in a workflow - GitHub Docs](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-jobs)
+- [Store and share data with workflow artifacts - GitHub Docs](https://docs.github.com/en/actions/how-tos/writing-workflows/choosing-what-your-workflow-does/storing-and-sharing-data-from-a-workflow)
+- [GitHub - rhysd/actionlint: :octocat: Static checker for GitHub Actions workflo](https://github.com/rhysd/actionlint)
+
+## Artifact registries and immutable versions
+
+- [image-spec/descriptor.md at main · opencontainers/image-spec · GitHub](https://github.com/opencontainers/image-spec/blob/main/descriptor.md)
+- [Image digests | Docker Docs](https://docs.docker.com/dhi/core-concepts/digests/)
+- [docker container run | Docker Docs](https://docs.docker.com/reference/cli/docker/container/run/)
+
+## Infrastructure as code with Terraform
+
+- [terraform_data resource reference | Terraform | HashiCorp Developer](https://developer.hashicorp.com/terraform/language/resources/terraform-data)
+- [terraform plan command reference | Terraform | HashiCorp Developer](https://developer.hashicorp.com/terraform/cli/commands/plan)
+- [terraform validate command reference | Terraform | HashiCorp Developer](https://developer.hashicorp.com/terraform/cli/commands/validate)
+- [variable block reference for the Terraform configuration language | Terraform ](https://developer.hashicorp.com/terraform/language/block/variable)
+- [terraform init command reference | Terraform | HashiCorp Developer](https://developer.hashicorp.com/terraform/cli/commands/init)
+- [terraform fmt command reference | Terraform | HashiCorp Developer](https://developer.hashicorp.com/terraform/cli/commands/fmt)
+
+## State review and drift detection
+
+- [State | Terraform | HashiCorp Developer](https://developer.hashicorp.com/terraform/language/state/purpose)
+- [Use refresh-only mode to sync Terraform state | Terraform | HashiCorp Develope](https://developer.hashicorp.com/terraform/tutorials/state/refresh)
+- [terraform plan command reference | Terraform | HashiCorp Developer](https://developer.hashicorp.com/terraform/cli/commands/plan)
+- [terraform show command reference | Terraform | HashiCorp Developer](https://developer.hashicorp.com/terraform/cli/commands/show)
+- [Terraform Registry](https://registry.terraform.io/providers/hashicorp/local/latest/docs/resources/file)
+- [terraform-provider-local/docs/resources/file.md at main · hashicorp/terraform-](https://github.com/hashicorp/terraform-provider-local/blob/main/docs/resources/file.md)
+
+## GitOps reconciliation
+
+- [Home | OpenGitOps](https://opengitops.dev/)
+- [Automated Sync Policy - Argo CD - Declarative GitOps CD for Kubernetes](https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/)
+- [Controllers | Kubernetes](https://kubernetes.io/docs/concepts/architecture/controller/)
+
+## Compatible database changes
+
+- [Parallel Change](https://martinfowler.com/bliki/ParallelChange.html)
+- [Maintain Different Schema Versions - Database Manual - MongoDB Docs](https://www.mongodb.com/docs/manual/data-modeling/design-patterns/data-versioning/schema-versioning/)
+- [Ensuring rollback safety during deployments | AWS Builder Center](https://aws.amazon.com/builders-library/ensuring-rollback-safety-during-deployments/)
+- [Databases and Collections - Node.js Driver - MongoDB Docs](https://www.mongodb.com/docs/drivers/node/current/databases-collections/)
+- [MongoMemoryServer | mongodb-memory-server](https://typegoose.github.io/mongodb-memory-server/docs/api/classes/mongo-memory-server/)
+
+## Blue green deployments
+
+- [Blue Green Deployment](https://martinfowler.com/bliki/BlueGreenDeployment.html)
+- [Ensuring rollback safety during deployments | AWS Builder Center](https://aws.amazon.com/builders-library/ensuring-rollback-safety-during-deployments/)
+- [http.client — HTTP protocol client — Python 3.12.16 documentation](https://docs.python.org/3.12/library/http.client.html)
+- [http.server — HTTP servers — Python 3.12.16 documentation](https://docs.python.org/3.12/library/http.server.html)
+
+## Canary analysis and rollback criteria
+
+- [Google SRE - Canary Release: Deployment Safety and Efficiency](https://sre.google/workbook/canarying-releases/)
+- [Google SRE: Role of Release Engineer and Best Practices](https://sre.google/sre-book/release-engineering/)
+
+## Design a release pipeline with recovery
+
+- [Ensuring rollback safety during deployments | AWS Builder Center](https://aws.amazon.com/builders-library/ensuring-rollback-safety-during-deployments/)
+- [Google SRE - Canary Release: Deployment Safety and Efficiency](https://sre.google/workbook/canarying-releases/)
+- [Google SRE: Role of Release Engineer and Best Practices](https://sre.google/sre-book/release-engineering/)
+- [Image digests | Docker Docs](https://docs.docker.com/dhi/core-concepts/digests/)
+
 Historical links are recorded separately in Reading-map.csv and README.md. They have not all been rechecked.

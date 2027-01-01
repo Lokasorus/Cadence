@@ -1,0 +1,9 @@
+{
+  "entry": "check.py",
+  "runtime": "python",
+  "files": {
+    "old.py": "python",
+    "new.py": "python",
+    "check.py": "python"
+  }
+}
