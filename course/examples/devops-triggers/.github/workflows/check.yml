@@ -1,0 +1,14 @@
+name: Planner events
+'on':
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+permissions: {}
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check planner page count
+        run: python3 -c 'assert (5 + 2 - 1) // 2 == 3'

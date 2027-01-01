@@ -60,11 +60,14 @@ def exercise(root, key):
         assert path.resolve().is_relative_to(root.resolve())
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes((base / name).read_bytes())
-    if key == "devops-planner":
+    if key in {"devops-planner", "devops-pipeline"}:
         planner = Path("course/examples/mern-planner")
         for f in ("package.json", "index.html", "main.jsx", "server.mjs", "check.py"):
             target = root / ("browser.py" if f == "check.py" else f)
             assert target.read_text("utf8") == (planner / f).read_text("utf8"), f
+    if key == "devops-pipeline":
+        for f in ("Dockerfile", "compose.yaml", ".dockerignore"):
+            assert (root / f).read_text("utf8") == (base.parent / "devops-planner" / f).read_text("utf8")
     if manifest["runtime"] == "python":
         return subprocess.check_output([sys.executable, entry], cwd=root,
                                        text=True, timeout=90).strip()

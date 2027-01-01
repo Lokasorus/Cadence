@@ -4,6 +4,12 @@
 
 These checks supplement the original release below. The existing examples have not all been re-executed for each incremental change.
 
+### Continuous integration · 839 of 979
+
+- Added ten CI projects ending with a planner workflow for the source build, Docker Compose acceptance, diagnostic artifacts and cleanup. Python 3.12, PyYAML 6.0.5, actionlint 1.7.12, Compose 5.8.1, Node.js 26.7.0 and an additional Windows path check using Node.js 24.14.0. Changed SETUP.md and tests/projects.py to compare the full capstone against the planner and its Docker packaging. Locally linted all ten workflows, checked the gate's sixteen outcomes, exercised failure reports and reproducibility and rejected the broken health route. Hosted jobs, branch rules, artifact transfer, Linux runners and Docker execution remain untested. Workflows are nested lab files only.
+- All ten passed `python tests/chapters.py --match "54??-devops-*.md"`. Inspected diagrams at 330 px. Ran `node course/build.cjs`, `node tests/locate.cjs`, `python tests/curriculum.py --partial` and `python tests/expansion.py`. Verified 54 module filters, search, note reload, copy, interview view, map and four reader widths with the simulated bridge.
+- Standard and study preview debug builds passed. Preview identity and v2 signature verified. Reader data 16,571,602 bytes, preview APK 7,563,525 bytes. Device and live sync remain untested.
+
 ### Integration testing · 829 of 979
 
 - Added integration testing through the planner recovery suite. A real MongoDB process stopped, liveness returned 200 and readiness 503. Restart restored Grid at revision two and cleanup removed four tasks. Node 26.7, npm 11.19, @testcontainers/mongodb 12.2.4, MongoDB 8.3.16, Python 3.12 and Playwright 1.66.1. Updated tests/projects.py, SETUP.md and course npm dependencies. npm retried several tarballs before success. The intentional browser failure generated a validated temporary trace. SQLite, Supertest, local HTTP, Chrome and actual MongoDB ran. The container variant with MongoDB 8.0.40 requires Docker and remains unrun.

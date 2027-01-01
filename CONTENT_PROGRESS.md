@@ -1,6 +1,6 @@
 # Chapter progress
 
-829 implemented out of 979. 150 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
+839 implemented out of 979. 140 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
 
 |Subject|Module|Topic|Status|Article ID|
 |---|---|---|---|---|
@@ -833,16 +833,16 @@
 |DevOps and testing|Integration testing|Browser tests in CI|Implemented|devops-browser-ci|
 |DevOps and testing|Integration testing|Flaky tests and parallel execution|Implemented|devops-parallel|
 |DevOps and testing|Integration testing|Build a repeatable integration suite|Implemented|devops-suite|
-|DevOps and testing|Continuous integration|CI events and workflow triggers|Pending||
-|DevOps and testing|Continuous integration|Jobs steps and dependencies|Pending||
-|DevOps and testing|Continuous integration|Build matrices and runtime versions|Pending||
-|DevOps and testing|Continuous integration|Caching and artifact retention|Pending||
-|DevOps and testing|Continuous integration|Protected configuration and minimal permissions|Pending||
-|DevOps and testing|Continuous integration|Pull request quality checks|Pending||
-|DevOps and testing|Continuous integration|Test reports and failure diagnostics|Pending||
-|DevOps and testing|Continuous integration|Reproducible builds and artifact identity|Pending||
-|DevOps and testing|Continuous integration|Build and check a container image|Pending||
-|DevOps and testing|Continuous integration|Create a GitHub Actions pipeline for MERN|Pending||
+|DevOps and testing|Continuous integration|CI events and workflow triggers|Implemented|devops-triggers|
+|DevOps and testing|Continuous integration|Jobs steps and dependencies|Implemented|devops-jobs|
+|DevOps and testing|Continuous integration|Build matrices and runtime versions|Implemented|devops-matrix|
+|DevOps and testing|Continuous integration|Caching and artifact retention|Implemented|devops-artifacts|
+|DevOps and testing|Continuous integration|Protected configuration and minimal permissions|Implemented|devops-ci-permissions|
+|DevOps and testing|Continuous integration|Pull request quality checks|Implemented|devops-pr-checks|
+|DevOps and testing|Continuous integration|Test reports and failure diagnostics|Implemented|devops-reports|
+|DevOps and testing|Continuous integration|Reproducible builds and artifact identity|Implemented|devops-reproducible|
+|DevOps and testing|Continuous integration|Build and check a container image|Implemented|devops-ci-image|
+|DevOps and testing|Continuous integration|Create a GitHub Actions pipeline for MERN|Implemented|devops-pipeline|
 |DevOps and testing|Kubernetes essentials|Cluster architecture and desired state|Pending||
 |DevOps and testing|Kubernetes essentials|Pods and container lifecycle|Pending||
 |DevOps and testing|Kubernetes essentials|Deployments and ReplicaSets|Pending||

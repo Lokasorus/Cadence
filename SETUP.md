@@ -83,6 +83,8 @@ For Docker use `python -m pip install dockerfile-parse==2.0.1 PyYAML==6.0.5`, No
 
 For integration testing refresh course dependencies with `npm ci --prefix course`. Use Python 3.12 with Playwright 1.66.1 and the same CHROME_BIN or Chromium setup as the browser projects. Run `python tests/chapters.py --match "53??-devops-*.md"`. The integration entry point builds the client and exercises a real temporary MongoDB 8.3.16 process, including stop, restart and record checks. The separate Testcontainers project uses @testcontainers/mongodb 12.2.4. Its default runs real MongoDB directly. Run `node main.mjs container` in an installed standalone copy only with a disposable local Docker environment. This optional run uses mongo:8.0.40.
 
+For Continuous integration use the Docker host-check tools plus actionlint 1.7.12 on PATH. Run `python tests/chapters.py --match "54??-devops-*.md"`. Use Node.js 26.7.0 exactly for the matrix fixture. The embedded workflow examples live under course/examples, outside the repository workflow directory. Checks lint their YAML, run local fixture code and validate intended behavior. ShellCheck and Pyflakes integrations are disabled for portable actionlint runs. No hosted jobs or deployments run in this test. Generate and include the lock file before using the full planner project in a disposable practice repository.
+
 The complete-library test compares the reader with course/plan.txt and the generated checkpoint. It checks chapter IDs and order in every module at a 390 px viewport, including repeated titles across the two AI tracks. Use tests/locate.cjs for resolver checks during incremental editing.
 
 ### SDK examples

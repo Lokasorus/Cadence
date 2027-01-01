@@ -1,0 +1,10 @@
+{
+  "entry": "check.py",
+  "runtime": "python",
+  "files": {
+    ".github/workflows/check.yml": "yaml",
+    "titles.json": "json",
+    "build.mjs": "javascript",
+    "check.py": "python"
+  }
+}

@@ -9,7 +9,9 @@ Continue the explicitly authorized implementation of all 300 chapters in `SDE_EX
 The plan now has 979 topics across 68 modules. All 300 additions are in curriculum order in `course/plan.txt`. Subtract 679 from implemented coverage below for the new article count. The reader shows an expansion route only when its first article is available. An implemented row is distinct from verification.
 
 <!-- expansion-checks:start -->
-Verified through 5310-devops-suite. MERN 120/120, DevOps 30/80, Data analysis 0/80 and Product management 0/20. See VALIDATION_REPORT.md for commands, scope and limitations. Cadence-checkpoint.json pins the packaged commit.
+Verified through 5410-devops-pipeline. MERN 120/120, DevOps 40/80, Data analysis 0/80 and Product management 0/20. See VALIDATION_REPORT.md for commands, scope and limitations. Cadence-checkpoint.json pins the packaged commit.
+
+- Continuous integration in `course/chapters/54??-devops-*.md`. Python 3.12, PyYAML 6.0.5, actionlint 1.7.12, Compose 5.8.1, Node.js 26.7.0 and an additional Windows path check using Node.js 24.14.0. Changed SETUP.md and tests/projects.py to compare the full capstone against the planner and its Docker packaging. Locally linted all ten workflows, checked the gate's sixteen outcomes, exercised failure reports and reproducibility and rejected the broken health route. Hosted jobs, branch rules, artifact transfer, Linux runners and Docker execution remain untested. Workflows are nested lab files only. IDs in order are `devops-triggers`, `devops-jobs`, `devops-matrix`, `devops-artifacts`, `devops-ci-permissions`, `devops-pr-checks`, `devops-reports`, `devops-reproducible`, `devops-ci-image`, `devops-pipeline`.
 
 - Integration testing in `course/chapters/53??-devops-*.md`. Node 26.7, npm 11.19, @testcontainers/mongodb 12.2.4, MongoDB 8.3.16, Python 3.12 and Playwright 1.66.1. Updated tests/projects.py, SETUP.md and course npm dependencies. npm retried several tarballs before success. The intentional browser failure generated a validated temporary trace. SQLite, Supertest, local HTTP, Chrome and actual MongoDB ran. The container variant with MongoDB 8.0.40 requires Docker and remains unrun. IDs in order are `devops-boundaries`, `devops-fixtures`, `devops-database-isolation`, `devops-testcontainers`, `devops-mock-server`, `devops-worker-tests`, `devops-migration-tests`, `devops-browser-ci`, `devops-parallel`, `devops-suite`.
 
@@ -52,7 +54,7 @@ The original library ends with Agent platform. New chapters start at MERN full s
 <!-- curriculum:start -->
 ## Current checkpoint
 
-**829 of 979 chapters implemented, 150 pending.** Archived readings are excluded.
+**839 of 979 chapters implemented, 140 pending.** Archived readings are excluded.
 
 |Track|Implemented|Pending|First unfinished topic|
 |---|---:|---:|---|
@@ -62,22 +64,22 @@ The original library ends with Agent platform. New chapters start at MERN full s
 |Generative AI|152|0|Complete|
 |Agentic AI|141|0|Complete|
 |MERN full stack|120|0|Complete|
-|DevOps and testing|30|50|Continuous integration → CI events and workflow triggers|
+|DevOps and testing|40|40|Kubernetes essentials → Cluster architecture and desired state|
 |Data analysis|0|80|Analytical thinking → From a business question to a decision|
 |Product management|0|20|Product discovery and prioritization → Product thinking for software engineers|
 
 ### Next ten in curriculum order
 
-1. DevOps and testing / Continuous integration / CI events and workflow triggers
-2. DevOps and testing / Continuous integration / Jobs steps and dependencies
-3. DevOps and testing / Continuous integration / Build matrices and runtime versions
-4. DevOps and testing / Continuous integration / Caching and artifact retention
-5. DevOps and testing / Continuous integration / Protected configuration and minimal permissions
-6. DevOps and testing / Continuous integration / Pull request quality checks
-7. DevOps and testing / Continuous integration / Test reports and failure diagnostics
-8. DevOps and testing / Continuous integration / Reproducible builds and artifact identity
-9. DevOps and testing / Continuous integration / Build and check a container image
-10. DevOps and testing / Continuous integration / Create a GitHub Actions pipeline for MERN
+1. DevOps and testing / Kubernetes essentials / Cluster architecture and desired state
+2. DevOps and testing / Kubernetes essentials / Pods and container lifecycle
+3. DevOps and testing / Kubernetes essentials / Deployments and ReplicaSets
+4. DevOps and testing / Kubernetes essentials / Labels selectors and namespaces
+5. DevOps and testing / Kubernetes essentials / Services and cluster DNS
+6. DevOps and testing / Kubernetes essentials / Ingress and Gateway concepts
+7. DevOps and testing / Kubernetes essentials / ConfigMaps and secret references
+8. DevOps and testing / Kubernetes essentials / Startup readiness and liveness probes
+9. DevOps and testing / Kubernetes essentials / Resource requests and limits
+10. DevOps and testing / Kubernetes essentials / Run a local cluster deployment
 
 Generated by `node course/build.cjs`. See CONTENT_PROGRESS.md for every row. Check VALIDATION_REPORT.md separately for tested coverage.
 <!-- curriculum:end -->

@@ -1,0 +1,21 @@
+name: Reproduce catalogue
+'on': [push]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '26.7.0'
+          package-manager-cache: false
+      - run: |
+          export SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)"
+          node build.mjs titles.json first.json
+          node build.mjs titles.json second.json
+          cmp first.json second.json
+          sha256sum first.json

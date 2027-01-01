@@ -1,0 +1,28 @@
+name: Planner dependencies
+'on': [push]
+permissions: {}
+jobs:
+  catalogue:
+    runs-on: ubuntu-24.04
+    outputs:
+      pages: ${{ steps.count.outputs.pages }}
+    steps:
+      - id: count
+        run: |
+          pages=$(( (5 + 2 - 1) / 2 ))
+          echo "pages=$pages" >> "$GITHUB_OUTPUT"
+  api:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: |
+          python3 - <<'PY'
+          row = {"id":"a","done":False}
+          assert isinstance(row["id"],str) and type(row["done"]) is bool
+          PY
+  gate:
+    needs: [catalogue, api]
+    runs-on: ubuntu-24.04
+    steps:
+      - env:
+          TOTAL: ${{ needs.catalogue.outputs.pages }}
+        run: test "$TOTAL" = "3"

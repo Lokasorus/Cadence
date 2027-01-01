@@ -1,5 +1,8 @@
 # Changelog
 
+## DevOps and testing · Continuous integration
+- Added ten CI projects ending with a planner workflow for the source build, Docker Compose acceptance, diagnostic artifacts and cleanup.
+
 ## DevOps and testing · Integration testing
 - Added integration testing through the planner recovery suite. A real MongoDB process stopped, liveness returned 200 and readiness 503. Restart restored Grid at revision two and cleanup removed four tasks.
 

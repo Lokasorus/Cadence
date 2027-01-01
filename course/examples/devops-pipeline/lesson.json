@@ -1,0 +1,16 @@
+{
+  "entry": "check.py",
+  "runtime": "python",
+  "files": {
+    ".github/workflows/check.yml": "yaml",
+    "package.json": "json",
+    "index.html": "html",
+    "main.jsx": "javascript",
+    "server.mjs": "javascript",
+    "browser.py": "python",
+    ".dockerignore": "plaintext",
+    "Dockerfile": "dockerfile",
+    "compose.yaml": "yaml",
+    "check.py": "python"
+  }
+}

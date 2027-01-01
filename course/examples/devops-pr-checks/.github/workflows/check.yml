@@ -1,0 +1,35 @@
+name: Planner review
+'on': [pull_request, merge_group]
+permissions:
+  contents: read
+jobs:
+  syntax:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: python3 -m py_compile pagination.py
+  behavior:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: python3 pagination.py
+  gate:
+    name: Planner quality
+    needs: [syntax, behavior]
+    if: always()
+    permissions: {}
+    runs-on: ubuntu-24.04
+    steps:
+      - env:
+          SYNTAX: ${{ needs.syntax.result }}
+          BEHAVIOR: ${{ needs.behavior.result }}
+        shell: python
+        run: |
+          import os
+          if os.environ["SYNTAX"] != "success" or os.environ["BEHAVIOR"] != "success":
+              raise SystemExit("required check failed")
+          print("quality passed")

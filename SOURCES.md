@@ -4867,4 +4867,85 @@
 - [Isolation | Playwright Python](https://playwright.dev/python/docs/browser-contexts)
 - [session middleware · Express.js](https://expressjs.com/en/resources/middleware/session.html)
 
+## CI events and workflow triggers
+
+- [Events that trigger workflows - GitHub Docs](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows)
+- [Workflow syntax for GitHub Actions - GitHub Docs](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
+- [About protected branches - GitHub Docs](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)
+- [GitHub - rhysd/actionlint: :octocat: Static checker for GitHub Actions workflo](https://github.com/rhysd/actionlint)
+
+## Jobs steps and dependencies
+
+- [Using jobs in a workflow - GitHub Docs](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-jobs)
+- [Workflow syntax for GitHub Actions - GitHub Docs](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
+- [Workflow commands for GitHub Actions - GitHub Docs](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands)
+- [Contexts reference - GitHub Docs](https://docs.github.com/en/actions/reference/workflows-and-actions/contexts)
+- [GitHub - rhysd/actionlint: :octocat: Static checker for GitHub Actions workflo](https://github.com/rhysd/actionlint)
+
+## Build matrices and runtime versions
+
+- [Running variations of jobs in a workflow - GitHub Docs](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/run-job-variations)
+- [GitHub - actions/setup-node: Set up your GitHub Actions workflow with a specif](https://github.com/actions/setup-node)
+- [Building and testing Node.js - GitHub Docs](https://docs.github.com/en/actions/tutorials/build-and-test-code/nodejs)
+- [GitHub - rhysd/actionlint: :octocat: Static checker for GitHub Actions workflo](https://github.com/rhysd/actionlint)
+
+## Caching and artifact retention
+
+- [Dependency caching reference - GitHub Docs](https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching)
+- [Store and share data with workflow artifacts - GitHub Docs](https://docs.github.com/en/actions/how-tos/writing-workflows/choosing-what-your-workflow-does/storing-and-sharing-data-from-a-workflow)
+- [GitHub - actions/upload-artifact · GitHub](https://github.com/actions/upload-artifact)
+- [GitHub - actions/setup-node: Set up your GitHub Actions workflow with a specif](https://github.com/actions/setup-node)
+- [GitHub - rhysd/actionlint: :octocat: Static checker for GitHub Actions workflo](https://github.com/rhysd/actionlint)
+
+## Protected configuration and minimal permissions
+
+- [Secure use reference - GitHub Docs](https://docs.github.com/en/actions/reference/security/secure-use)
+- [Use GITHUB_TOKEN for authentication in workflows - GitHub Docs](https://docs.github.com/en/actions/how-tos/security-for-github-actions/security-guides/automatic-token-authentication)
+- [Store information in variables - GitHub Docs](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-variables)
+- [GitHub - actions/checkout: Action for checking out a repo · GitHub](https://github.com/actions/checkout)
+- [GitHub - rhysd/actionlint: :octocat: Static checker for GitHub Actions workflo](https://github.com/rhysd/actionlint)
+
+## Pull request quality checks
+
+- [About protected branches - GitHub Docs](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)
+- [Evaluate expressions in workflows and actions - GitHub Docs](https://docs.github.com/en/actions/reference/workflows-and-actions/expressions)
+- [Events that trigger workflows - GitHub Docs](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows)
+- [Workflow syntax for GitHub Actions - GitHub Docs](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
+- [GitHub - rhysd/actionlint: :octocat: Static checker for GitHub Actions workflo](https://github.com/rhysd/actionlint)
+
+## Test reports and failure diagnostics
+
+- [Store and share data with workflow artifacts - GitHub Docs](https://docs.github.com/en/actions/how-tos/writing-workflows/choosing-what-your-workflow-does/storing-and-sharing-data-from-a-workflow)
+- [GitHub - actions/upload-artifact · GitHub](https://github.com/actions/upload-artifact)
+- [Evaluate expressions in workflows and actions - GitHub Docs](https://docs.github.com/en/actions/reference/workflows-and-actions/expressions)
+- [Workflow commands for GitHub Actions - GitHub Docs](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands)
+- [GitHub - rhysd/actionlint: :octocat: Static checker for GitHub Actions workflo](https://github.com/rhysd/actionlint)
+
+## Reproducible builds and artifact identity
+
+- [SOURCE_DATE_EPOCH — reproducible-builds.org](https://reproducible-builds.org/docs/source-date-epoch/)
+- [Workflow syntax for GitHub Actions - GitHub Docs](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
+- [GitHub - actions/setup-node: Set up your GitHub Actions workflow with a specif](https://github.com/actions/setup-node)
+- [GitHub - actions/checkout: Action for checking out a repo · GitHub](https://github.com/actions/checkout)
+- [GitHub - rhysd/actionlint: :octocat: Static checker for GitHub Actions workflo](https://github.com/rhysd/actionlint)
+
+## Build and check a container image
+
+- [Test before push with GitHub Actions | Docker Docs](https://docs.docker.com/build/ci/github-actions/test-before-push/)
+- [docker buildx build | Docker Docs](https://docs.docker.com/reference/cli/docker/buildx/build/)
+- [docker container run | Docker Docs](https://docs.docker.com/reference/cli/docker/container/run/)
+- [docker container inspect | Docker Docs](https://docs.docker.com/reference/cli/docker/container/inspect/)
+- [GitHub - rhysd/actionlint: :octocat: Static checker for GitHub Actions workflo](https://github.com/rhysd/actionlint)
+
+## Create a GitHub Actions pipeline for MERN
+
+- [Test before push with GitHub Actions | Docker Docs](https://docs.docker.com/build/ci/github-actions/test-before-push/)
+- [Workflow syntax for GitHub Actions - GitHub Docs](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
+- [Secure use reference - GitHub Docs](https://docs.github.com/en/actions/reference/security/secure-use)
+- [GitHub - actions/setup-node: Set up your GitHub Actions workflow with a specif](https://github.com/actions/setup-node)
+- [Store and share data with workflow artifacts - GitHub Docs](https://docs.github.com/en/actions/how-tos/writing-workflows/choosing-what-your-workflow-does/storing-and-sharing-data-from-a-workflow)
+- [Continuous Integration | Playwright Python](https://playwright.dev/python/docs/ci)
+- [Control startup and shutdown order in Compose | Docker Docs](https://docs.docker.com/compose/how-tos/startup-order/)
+- [GitHub - rhysd/actionlint: :octocat: Static checker for GitHub Actions workflo](https://github.com/rhysd/actionlint)
+
 Historical links are recorded separately in Reading-map.csv and README.md. They have not all been rechecked.
