@@ -3159,10 +3159,83 @@
 - [Yao et al. · ReAct](https://arxiv.org/abs/2210.03629)
 - [LangChain · Agents](https://docs.langchain.com/oss/python/langchain/agents)
 
+## Function calling
+
+- [OpenAI · Function calling](https://platform.openai.com/docs/guides/function-calling)
+- [OpenAI Agents SDK · Tools](https://openai.github.io/openai-agents-python/tools/)
+- [Schick et al. · Toolformer](https://arxiv.org/abs/2302.04761)
+
+## Tool definitions
+
+- [Anthropic · Writing effective tools for agents](https://www.anthropic.com/engineering/writing-tools-for-agents)
+- [LangChain · Tools](https://docs.langchain.com/oss/python/langchain/tools)
+- [Python · Inspecting signatures](https://docs.python.org/3/library/inspect.html)
+- [Pydantic · JSON Schema](https://docs.pydantic.dev/latest/concepts/json_schema/)
+
+## JSON Schema
+
+- [JSON Schema · Object constraints](https://json-schema.org/understanding-json-schema/reference/object)
+- [python-jsonschema · Schema validation](https://python-jsonschema.readthedocs.io/en/stable/validate/)
+- [OpenAI · Function calling](https://platform.openai.com/docs/guides/function-calling)
+
+## Selection
+
+- [Anthropic · Writing effective tools for agents](https://www.anthropic.com/engineering/writing-tools-for-agents)
+- [Anthropic · Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
+- [LangChain · Tools](https://docs.langchain.com/oss/python/langchain/tools)
+
+## Execution
+
+- [OpenAI Agents SDK · Tools](https://openai.github.io/openai-agents-python/tools/)
+- [LangChain · Tools](https://docs.langchain.com/oss/python/langchain/tools)
+- [OpenAI Agents SDK · Guardrails](https://openai.github.io/openai-agents-python/guardrails/)
+
 ## Parallel calls
 
 - [Python · Tasks and cancellation](https://docs.python.org/3/library/asyncio-task.html)
 - [LangGraph · Persistence](https://docs.langchain.com/oss/python/langgraph/persistence)
+
+## Sequential calls
+
+- [LangGraph · Workflows and agents](https://docs.langchain.com/oss/python/langgraph/workflows-agents)
+- [OpenAI · Function calling](https://platform.openai.com/docs/guides/function-calling)
+- [LangGraph · Graph API](https://docs.langchain.com/oss/python/langgraph/graph-api)
+
+## Errors
+
+- [LangGraph · Thinking in the Graph API](https://docs.langchain.com/oss/python/langgraph/thinking-in-langgraph)
+- [Model Context Protocol · Tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools)
+- [Temporal · Activity definition](https://docs.temporal.io/activity-definition)
+
+## Retries
+
+- [AWS · Timeouts, retries, and backoff with jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)
+- [Stripe · Idempotent requests](https://docs.stripe.com/api/idempotent_requests)
+- [LangGraph · Persistence and durable execution](https://docs.langchain.com/oss/python/langgraph/durable-execution)
+
+## Timeouts
+
+- [Python · Coroutines and tasks](https://docs.python.org/3/library/asyncio-task.html)
+- [AWS · Timeouts, retries, and backoff with jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)
+- [Python · Async synchronization primitives](https://docs.python.org/3/library/asyncio-sync.html)
+
+## Permissions
+
+- [OWASP · Authorization guidance](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html)
+- [OpenAI Agents SDK · Guardrails](https://openai.github.io/openai-agents-python/guardrails/)
+- [LangChain · Tools](https://docs.langchain.com/oss/python/langchain/tools)
+
+## Human approval
+
+- [LangChain · Human review](https://docs.langchain.com/oss/python/langchain/human-in-the-loop)
+- [LangGraph · Interrupts](https://docs.langchain.com/oss/python/langgraph/interrupts)
+- [LangGraph · Persistence and durable execution](https://docs.langchain.com/oss/python/langgraph/durable-execution)
+
+## Sandboxing
+
+- [Docker · Running containers](https://docs.docker.com/engine/containers/run/)
+- [SQLite · Query-only mode](https://www.sqlite.org/pragma.html#pragma_query_only)
+- [Python · SQLite progress handler](https://docs.python.org/3/library/sqlite3.html#sqlite3.Connection.set_progress_handler)
 
 ## Checkpoints, approval and safe resumption
 

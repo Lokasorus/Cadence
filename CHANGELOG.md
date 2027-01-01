@@ -1,5 +1,8 @@
 # Changelog
 
+## Agentic AI Tools
+- Completed Tools with twelve new chapters, preserving Parallel calls. Added 36 interview answers and tests for matching replies, contract drift, retries, cancellation, scope, review and reporting limits.
+
 ## Agentic AI Foundations
 - Added 13 chapters, 13 diagrams and 39 interview answers with reproducible tests for planning, decision quality, feedback and execution limits. Reran all 597 earlier examples with isolated Python working directories.
 

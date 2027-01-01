@@ -1,6 +1,6 @@
 # Chapter progress
 
-553 implemented out of 679. 126 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
+565 implemented out of 679. 114 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
 
 |Subject|Module|Topic|Status|Article ID|
 |---|---|---|---|---|
@@ -555,19 +555,19 @@
 |Agentic AI|Foundations|Observation|Implemented|agent-observation|
 |Agentic AI|Foundations|Feedback|Implemented|agent-feedback|
 |Agentic AI|Foundations|Execution loop|Implemented|agent-loop|
-|Agentic AI|Tools|Function calling|Pending||
-|Agentic AI|Tools|Tool definitions|Pending||
-|Agentic AI|Tools|JSON Schema|Pending||
-|Agentic AI|Tools|Selection|Pending||
-|Agentic AI|Tools|Execution|Pending||
+|Agentic AI|Tools|Function calling|Implemented|tool-calling|
+|Agentic AI|Tools|Tool definitions|Implemented|tool-definitions|
+|Agentic AI|Tools|JSON Schema|Implemented|tool-schema|
+|Agentic AI|Tools|Selection|Implemented|tool-selection|
+|Agentic AI|Tools|Execution|Implemented|tool-execution|
 |Agentic AI|Tools|Parallel calls|Implemented|parallel-tools|
-|Agentic AI|Tools|Sequential calls|Pending||
-|Agentic AI|Tools|Errors|Pending||
-|Agentic AI|Tools|Retries|Pending||
-|Agentic AI|Tools|Timeouts|Pending||
-|Agentic AI|Tools|Permissions|Pending||
-|Agentic AI|Tools|Human approval|Pending||
-|Agentic AI|Tools|Sandboxing|Pending||
+|Agentic AI|Tools|Sequential calls|Implemented|tool-sequential|
+|Agentic AI|Tools|Errors|Implemented|tool-errors|
+|Agentic AI|Tools|Retries|Implemented|tool-retries|
+|Agentic AI|Tools|Timeouts|Implemented|tool-timeouts|
+|Agentic AI|Tools|Permissions|Implemented|tool-permissions|
+|Agentic AI|Tools|Human approval|Implemented|tool-approval|
+|Agentic AI|Tools|Sandboxing|Implemented|tool-sandbox|
 |Agentic AI|Patterns|ReAct|Pending||
 |Agentic AI|Patterns|Plan and execute|Pending||
 |Agentic AI|Patterns|Reflection|Pending||
