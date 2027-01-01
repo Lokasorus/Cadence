@@ -5756,4 +5756,69 @@
 - [Built-in Aggregate Functions](https://www.sqlite.org/lang_aggfunc.html)
 - [csv — CSV File Reading and Writing — Python 3.12.16 documentation](https://docs.python.org/3.12/library/csv.html)
 
+## Product thinking for software engineers
+
+- [Learning about users and their needs - Service Manual - GOV.UK](https://www.gov.uk/service-manual/user-research/start-by-learning-user-needs)
+- [How to set performance metrics for your service - Service Manual - GOV.UK](https://www.gov.uk/service-manual/measuring-success/how-to-set-performance-metrics-for-your-service)
+- [Product Handbook | The GitLab Handbook](https://handbook.gitlab.com/handbook/product/)
+
+## User segments and jobs to be done
+
+- [Jobs to Be Done Theory - Christensen Institute](https://www.christenseninstitute.org/theory/jobs-to-be-done/)
+- [Learning about users and their needs - Service Manual - GOV.UK](https://www.gov.uk/service-manual/user-research/start-by-learning-user-needs)
+- [Using in-depth interviews - Service Manual - GOV.UK](https://www.gov.uk/service-manual/user-research/using-in-depth-interviews)
+
+## Interview guides and unbiased discovery
+
+- [Using in-depth interviews - Service Manual - GOV.UK](https://www.gov.uk/service-manual/user-research/using-in-depth-interviews)
+- [Getting informed consent for user research - Service Manual - GOV.UK](https://www.gov.uk/service-manual/user-research/getting-users-consent-for-research)
+- [Learning about users and their needs - Service Manual - GOV.UK](https://www.gov.uk/service-manual/user-research/start-by-learning-user-needs)
+- [Privacy Principles](https://www.w3.org/TR/privacy-principles/)
+
+## From observations to problem statements
+
+- [Analyse a research session - Service Manual - GOV.UK](https://www.gov.uk/service-manual/user-research/analyse-a-research-session)
+- [Learning about users and their needs - Service Manual - GOV.UK](https://www.gov.uk/service-manual/user-research/start-by-learning-user-needs)
+- [How the discovery phase works - Service Manual - GOV.UK](https://www.gov.uk/service-manual/agile-delivery/how-the-discovery-phase-works)
+
+## Competitor analysis and alternatives
+
+- [Add bookmarks, notes & highlights in an ebook - Android phone & tablet - Googl](https://support.google.com/googleplay/answer/3165868?hl=en)
+- [Page thumbnails and bookmarks in PDFs, Adobe Acrobat | Adobe Acrobat](https://helpx.adobe.com/acrobat/using/page-thumbnails-bookmarks-pdfs.html)
+- [Viewing PDFs and viewing preferences, Adobe Acrobat | Adobe Acrobat](https://helpx.adobe.com/acrobat/using/viewing-pdfs-viewing-preferences.html)
+- [Using moderated usability testing - Service Manual - GOV.UK](https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing)
+
+## Value propositions and product hypotheses
+
+- [Value Proposition Canvas – Download the Official Template](https://www.strategyzer.com/library/the-value-proposition-canvas)
+- [Making prototypes - Service Manual - GOV.UK](https://www.gov.uk/service-manual/design/making-prototypes)
+- [How to set performance metrics for your service - Service Manual - GOV.UK](https://www.gov.uk/service-manual/measuring-success/how-to-set-performance-metrics-for-your-service)
+- [Using moderated usability testing - Service Manual - GOV.UK](https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing)
+
+## Opportunity sizing with assumptions
+
+- [How to set performance metrics for your service - Service Manual - GOV.UK](https://www.gov.uk/service-manual/measuring-success/how-to-set-performance-metrics-for-your-service)
+- [Plan user research for your service - Service Manual - GOV.UK](https://www.gov.uk/service-manual/user-research/plan-user-research-for-your-service)
+- [RICE Prioritization Framework for Product Managers [+Examples]](https://www.intercom.com/blog/rice-simple-prioritization-for-product-managers/)
+
+## Prioritization with RICE and impact versus effort
+
+- [RICE Prioritization Framework for Product Managers [+Examples]](https://www.intercom.com/blog/rice-simple-prioritization-for-product-managers/)
+- [Product Handbook | The GitLab Handbook](https://handbook.gitlab.com/handbook/product/)
+- [How the alpha phase works - Service Manual - GOV.UK](https://www.gov.uk/service-manual/agile-delivery/how-the-alpha-phase-works)
+
+## MVP boundaries and explicit non-goals
+
+- [What is a Minimum Viable Product (MVP)? | Agile Alliance](https://www.agilealliance.org/glossary/mvp/)
+- [How the alpha phase works - Service Manual - GOV.UK](https://www.gov.uk/service-manual/agile-delivery/how-the-alpha-phase-works)
+- [Data and file storage overview  |  App data and files  |  Android Developers](https://developer.android.com/training/data-storage)
+- [Privacy Principles](https://www.w3.org/TR/privacy-principles/)
+
+## Write a one-page study feature proposal
+
+- [What is a Product Requirements Document (PRD)?](https://www.atlassian.com/agile/product-management/requirements)
+- [Product Handbook | The GitLab Handbook](https://handbook.gitlab.com/handbook/product/)
+- [How the alpha phase works - Service Manual - GOV.UK](https://www.gov.uk/service-manual/agile-delivery/how-the-alpha-phase-works)
+- [How to set performance metrics for your service - Service Manual - GOV.UK](https://www.gov.uk/service-manual/measuring-success/how-to-set-performance-metrics-for-your-service)
+
 Historical links are recorded separately in Reading-map.csv and README.md. They have not all been rechecked.

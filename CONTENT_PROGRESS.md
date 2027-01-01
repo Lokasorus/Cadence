@@ -1,6 +1,6 @@
 # Chapter progress
 
-959 implemented out of 979. 20 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
+969 implemented out of 979. 10 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
 
 |Subject|Module|Topic|Status|Article ID|
 |---|---|---|---|---|
@@ -963,16 +963,16 @@
 |Data analysis|Analytics portfolio|Present a dashboard to stakeholders|Implemented|analysis-present|
 |Data analysis|Analytics portfolio|Practice a timed SQL and insights interview|Implemented|analysis-timed-sql|
 |Data analysis|Analytics portfolio|Deliver a Cadence usage study with synthetic data|Implemented|analysis-usage-study|
-|Product management|Product discovery and prioritization|Product thinking for software engineers|Pending||
-|Product management|Product discovery and prioritization|User segments and jobs to be done|Pending||
-|Product management|Product discovery and prioritization|Interview guides and unbiased discovery|Pending||
-|Product management|Product discovery and prioritization|From observations to problem statements|Pending||
-|Product management|Product discovery and prioritization|Competitor analysis and alternatives|Pending||
-|Product management|Product discovery and prioritization|Value propositions and product hypotheses|Pending||
-|Product management|Product discovery and prioritization|Opportunity sizing with assumptions|Pending||
-|Product management|Product discovery and prioritization|Prioritization with RICE and impact versus effort|Pending||
-|Product management|Product discovery and prioritization|MVP boundaries and explicit non-goals|Pending||
-|Product management|Product discovery and prioritization|Write a one-page study feature proposal|Pending||
+|Product management|Product discovery and prioritization|Product thinking for software engineers|Implemented|product-thinking|
+|Product management|Product discovery and prioritization|User segments and jobs to be done|Implemented|product-jobs|
+|Product management|Product discovery and prioritization|Interview guides and unbiased discovery|Implemented|product-interviews|
+|Product management|Product discovery and prioritization|From observations to problem statements|Implemented|product-problem|
+|Product management|Product discovery and prioritization|Competitor analysis and alternatives|Implemented|product-alternatives|
+|Product management|Product discovery and prioritization|Value propositions and product hypotheses|Implemented|product-hypothesis|
+|Product management|Product discovery and prioritization|Opportunity sizing with assumptions|Implemented|product-sizing|
+|Product management|Product discovery and prioritization|Prioritization with RICE and impact versus effort|Implemented|product-rice|
+|Product management|Product discovery and prioritization|MVP boundaries and explicit non-goals|Implemented|product-scope|
+|Product management|Product discovery and prioritization|Write a one-page study feature proposal|Implemented|product-proposal|
 |Product management|Delivery and product decisions|Write a product requirements document|Pending||
 |Product management|Delivery and product decisions|User stories and acceptance criteria|Pending||
 |Product management|Delivery and product decisions|Roadmaps dependencies and engineering trade-offs|Pending||

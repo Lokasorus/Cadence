@@ -4,6 +4,12 @@
 
 These checks supplement the original release below. The existing examples have not all been re-executed for each incremental change.
 
+### Product discovery and prioritization · 969 of 979
+
+- Added ten discovery chapters about resuming a long lesson, including an interview guide, a reversible priority decision and a one-page prototype proposal. Python 3.12 with no external packages. Documented the fictional case in SETUP.md. Tested eight fabricated observations, timing boundaries, a RICE reversal at 2,560 possible continuers and stale-location fallback. No real interviews, tracking or changes to the reader's resume behavior. Reran all 120 MERN, 80 DevOps and 80 analysis examples successfully with the previously noted Vite and Jupyter warnings.
+- All ten passed `python tests/chapters.py --match "67??-product-*.md"`. Inspected diagrams at 330 px. Ran `node course/build.cjs`, `node tests/locate.cjs`, `python tests/curriculum.py --partial` and `python tests/expansion.py`. Verified 67 module filters, search, note reload, copy, interview view, map and four reader widths with the simulated bridge.
+- Standard and study preview debug builds passed. Preview identity and v2 signature verified. Reader data 20,540,412 bytes, preview APK 8,563,877 bytes. Device and live sync remain untested.
+
 ### Analytics portfolio · 959 of 979
 
 - Completed all 80 Data analysis chapters. The final ten include a versioned pipeline, reconciliation cases, a queue simulation, a timed SQL interview and an exportable study. Python 3.12, SQLite 3.45.3, NumPy 2.5.4 and SciPy 1.18.1. Updated SETUP.md and added pipeline.py. Verified weekly.csv and memo generation, the SQL and Python counts, a failed release preserving the last valid snapshot, both refund schedules, pending customer windows and synthetic staffing scenarios. No live sales or study data used.

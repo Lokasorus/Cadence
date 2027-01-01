@@ -9,7 +9,9 @@ Continue the explicitly authorized implementation of all 300 chapters in `SDE_EX
 The plan now has 979 topics across 68 modules. All 300 additions are in curriculum order in `course/plan.txt`. Subtract 679 from implemented coverage below for the new article count. The reader shows an expansion route only when its first article is available. An implemented row is distinct from verification.
 
 <!-- expansion-checks:start -->
-Verified through 6610-analysis-usage-study. MERN 120/120, DevOps 80/80, Data analysis 80/80 and Product management 0/20. See VALIDATION_REPORT.md for commands, scope and limitations. Cadence-checkpoint.json pins the packaged commit.
+Verified through 6710-product-proposal. MERN 120/120, DevOps 80/80, Data analysis 80/80 and Product management 10/20. See VALIDATION_REPORT.md for commands, scope and limitations. Cadence-checkpoint.json pins the packaged commit.
+
+- Product discovery and prioritization in `course/chapters/67??-product-*.md`. Python 3.12 with no external packages. Documented the fictional case in SETUP.md. Tested eight fabricated observations, timing boundaries, a RICE reversal at 2,560 possible continuers and stale-location fallback. No real interviews, tracking or changes to the reader's resume behavior. Reran all 120 MERN, 80 DevOps and 80 analysis examples successfully with the previously noted Vite and Jupyter warnings. IDs in order are `product-thinking`, `product-jobs`, `product-interviews`, `product-problem`, `product-alternatives`, `product-hypothesis`, `product-sizing`, `product-rice`, `product-scope`, `product-proposal`.
 
 - Analytics portfolio in `course/chapters/66??-analysis-*.md`. Python 3.12, SQLite 3.45.3, NumPy 2.5.4 and SciPy 1.18.1. Updated SETUP.md and added pipeline.py. Verified weekly.csv and memo generation, the SQL and Python counts, a failed release preserving the last valid snapshot, both refund schedules, pending customer windows and synthetic staffing scenarios. No live sales or study data used. IDs in order are `analysis-brief`, `analysis-pipeline`, `analysis-source-checks`, `analysis-returns`, `analysis-repeat`, `analysis-guardrails`, `analysis-queue`, `analysis-present`, `analysis-timed-sql`, `analysis-usage-study`.
 
@@ -78,7 +80,7 @@ The original library ends with Agent platform. New chapters start at MERN full s
 <!-- curriculum:start -->
 ## Current checkpoint
 
-**959 of 979 chapters implemented, 20 pending.** Archived readings are excluded.
+**969 of 979 chapters implemented, 10 pending.** Archived readings are excluded.
 
 |Track|Implemented|Pending|First unfinished topic|
 |---|---:|---:|---|
@@ -90,20 +92,20 @@ The original library ends with Agent platform. New chapters start at MERN full s
 |MERN full stack|120|0|Complete|
 |DevOps and testing|80|0|Complete|
 |Data analysis|80|0|Complete|
-|Product management|0|20|Product discovery and prioritization → Product thinking for software engineers|
+|Product management|10|10|Delivery and product decisions → Write a product requirements document|
 
 ### Next ten in curriculum order
 
-1. Product management / Product discovery and prioritization / Product thinking for software engineers
-2. Product management / Product discovery and prioritization / User segments and jobs to be done
-3. Product management / Product discovery and prioritization / Interview guides and unbiased discovery
-4. Product management / Product discovery and prioritization / From observations to problem statements
-5. Product management / Product discovery and prioritization / Competitor analysis and alternatives
-6. Product management / Product discovery and prioritization / Value propositions and product hypotheses
-7. Product management / Product discovery and prioritization / Opportunity sizing with assumptions
-8. Product management / Product discovery and prioritization / Prioritization with RICE and impact versus effort
-9. Product management / Product discovery and prioritization / MVP boundaries and explicit non-goals
-10. Product management / Product discovery and prioritization / Write a one-page study feature proposal
+1. Product management / Delivery and product decisions / Write a product requirements document
+2. Product management / Delivery and product decisions / User stories and acceptance criteria
+3. Product management / Delivery and product decisions / Roadmaps dependencies and engineering trade-offs
+4. Product management / Delivery and product decisions / North star metrics and guardrails
+5. Product management / Delivery and product decisions / Event instrumentation and measurement plans
+6. Product management / Delivery and product decisions / Experiment design and decision thresholds
+7. Product management / Delivery and product decisions / Launch readiness and staged rollout
+8. Product management / Delivery and product decisions / Investigate a metric regression
+9. Product management / Delivery and product decisions / Run a stakeholder review and product retrospective
+10. Product management / Delivery and product decisions / Defend a build revise or stop decision
 
 Generated by `node course/build.cjs`. See CONTENT_PROGRESS.md for every row. Check VALIDATION_REPORT.md separately for tested coverage.
 <!-- curriculum:end -->

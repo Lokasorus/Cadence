@@ -1,5 +1,8 @@
 # Changelog
 
+## Product management · Product discovery and prioritization
+- Added ten discovery chapters about resuming a long lesson, including an interview guide, a reversible priority decision and a one-page prototype proposal.
+
 ## Data analysis · Analytics portfolio
 - Completed all 80 Data analysis chapters. The final ten include a versioned pipeline, reconciliation cases, a queue simulation, a timed SQL interview and an exportable study.
 

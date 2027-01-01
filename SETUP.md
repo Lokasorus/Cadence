@@ -109,6 +109,8 @@ Product and business metrics uses Python 3.12 and SQLite 3.45.3. Sessionization 
 
 For Analytics portfolio use the data analysis environment and `python tests/chapters.py --match "66??-analysis-*.md"`. The experiment review uses NumPy 2.5.4 and SciPy 1.18.1. Other labs use Python 3.12 with bundled SQLite 3.45.3. In a fresh copy of the usage study with its shared files, `python check.py` writes `study/weekly.csv`, `study/memo.txt` and a versioned snapshot. The final malformed version is an intentional hold test.
 
+Product management begins with `python tests/chapters.py --match "67??-product-*.md"` using Python 3.12. The mock discovery records in resume.py and the policy in suggestion.py are local teaching fixtures. The lessons do not instrument the reader or modify real notes. Use the staged example files or copy the chapter examples into a fresh directory.
+
 The complete-library test compares the reader with course/plan.txt and the generated checkpoint. It checks chapter IDs and order in every module at a 390 px viewport, including repeated titles across the two AI tracks. Use tests/locate.cjs for resolver checks during incremental editing.
 
 ### SDK examples
