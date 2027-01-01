@@ -1,0 +1,13 @@
+{
+  "name": "devops-testcontainers",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node main.mjs"
+  },
+  "dependencies": {
+    "@testcontainers/mongodb": "12.2.4",
+    "mongodb": "8.0.0",
+    "mongodb-memory-server-core": "12.1.0"
+  }
+}

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planner catalogue</title>
+<p role="status">Loading</p>
+<button disabled>Retry</button>
+<script>
+const statusLine = document.querySelector("p");
+const retry = document.querySelector("button");
+async function load() {
+  retry.disabled = true;
+  statusLine.textContent = "Loading";
+  try {
+    const r = await fetch("/catalogue");
+    if (!r.ok) throw new Error("catalogue");
+    statusLine.textContent = (await r.json()).title;
+  } catch {
+    statusLine.textContent = "Unavailable";
+    retry.disabled = false;
+  }
+}
+retry.onclick = load;
+load();
+</script>
+</html>

@@ -4,6 +4,12 @@
 
 These checks supplement the original release below. The existing examples have not all been re-executed for each incremental change.
 
+### Integration testing · 829 of 979
+
+- Added integration testing through the planner recovery suite. A real MongoDB process stopped, liveness returned 200 and readiness 503. Restart restored Grid at revision two and cleanup removed four tasks. Node 26.7, npm 11.19, @testcontainers/mongodb 12.2.4, MongoDB 8.3.16, Python 3.12 and Playwright 1.66.1. Updated tests/projects.py, SETUP.md and course npm dependencies. npm retried several tarballs before success. The intentional browser failure generated a validated temporary trace. SQLite, Supertest, local HTTP, Chrome and actual MongoDB ran. The container variant with MongoDB 8.0.40 requires Docker and remains unrun.
+- All ten passed `python tests/chapters.py --match "53??-devops-*.md"`. Inspected diagrams at 330 px. Ran `node course/build.cjs`, `node tests/locate.cjs`, `python tests/curriculum.py --partial` and `python tests/expansion.py`. Verified 53 module filters, search, note reload, copy, interview view, map and four reader widths with the simulated bridge.
+- Standard and study preview debug builds passed. Preview identity and v2 signature verified. Reader data 16,249,464 bytes, preview APK 7,487,821 bytes. Device and live sync remain untested.
+
 ### Docker · 819 of 979
 
 - Added ten Docker projects with parsed Dockerfiles, Compose topology checks, probe tests and a two-service deployment and outage drill using the MERN planner. Node.js 26.7, npm 11.19, Python 3.12, dockerfile-parse 2.0.1, PyYAML 6.0.5 and standalone Compose 5.8.1. Extended tests/projects.py to run multi-file Python checks and compare the planner with its MERN original. Tests/expansion.py now revisits a Docker failure note and Local caching after reload. Verified image tags and digests against Docker Hub, executed host fixtures and Compose config, including negative cases. No running engine. Image builds, UID checks, container networking, volume recovery and container outage remain unverified.

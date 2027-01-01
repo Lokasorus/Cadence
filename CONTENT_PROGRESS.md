@@ -1,6 +1,6 @@
 # Chapter progress
 
-819 implemented out of 979. 160 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
+829 implemented out of 979. 150 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
 
 |Subject|Module|Topic|Status|Article ID|
 |---|---|---|---|---|
@@ -823,16 +823,16 @@
 |DevOps and testing|Docker|Health checks and shutdown|Implemented|devops-health|
 |DevOps and testing|Docker|Compose for frontend API and database|Implemented|devops-compose|
 |DevOps and testing|Docker|Package the MERN planner with Docker|Implemented|devops-planner|
-|DevOps and testing|Integration testing|Unit integration contract and end-to-end boundaries|Pending||
-|DevOps and testing|Integration testing|Test fixtures and deterministic clocks|Pending||
-|DevOps and testing|Integration testing|Database isolation and cleanup|Pending||
-|DevOps and testing|Integration testing|Containerized dependencies with Testcontainers|Pending||
-|DevOps and testing|Integration testing|HTTP integration and mock servers|Pending||
-|DevOps and testing|Integration testing|Queues workers and eventual consistency|Pending||
-|DevOps and testing|Integration testing|Schema migrations and compatibility tests|Pending||
-|DevOps and testing|Integration testing|Browser tests in CI|Pending||
-|DevOps and testing|Integration testing|Flaky tests and parallel execution|Pending||
-|DevOps and testing|Integration testing|Build a repeatable integration suite|Pending||
+|DevOps and testing|Integration testing|Unit integration contract and end-to-end boundaries|Implemented|devops-boundaries|
+|DevOps and testing|Integration testing|Test fixtures and deterministic clocks|Implemented|devops-fixtures|
+|DevOps and testing|Integration testing|Database isolation and cleanup|Implemented|devops-database-isolation|
+|DevOps and testing|Integration testing|Containerized dependencies with Testcontainers|Implemented|devops-testcontainers|
+|DevOps and testing|Integration testing|HTTP integration and mock servers|Implemented|devops-mock-server|
+|DevOps and testing|Integration testing|Queues workers and eventual consistency|Implemented|devops-worker-tests|
+|DevOps and testing|Integration testing|Schema migrations and compatibility tests|Implemented|devops-migration-tests|
+|DevOps and testing|Integration testing|Browser tests in CI|Implemented|devops-browser-ci|
+|DevOps and testing|Integration testing|Flaky tests and parallel execution|Implemented|devops-parallel|
+|DevOps and testing|Integration testing|Build a repeatable integration suite|Implemented|devops-suite|
 |DevOps and testing|Continuous integration|CI events and workflow triggers|Pending||
 |DevOps and testing|Continuous integration|Jobs steps and dependencies|Pending||
 |DevOps and testing|Continuous integration|Build matrices and runtime versions|Pending||

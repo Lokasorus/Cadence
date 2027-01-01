@@ -9,7 +9,9 @@ Continue the explicitly authorized implementation of all 300 chapters in `SDE_EX
 The plan now has 979 topics across 68 modules. All 300 additions are in curriculum order in `course/plan.txt`. Subtract 679 from implemented coverage below for the new article count. The reader shows an expansion route only when its first article is available. An implemented row is distinct from verification.
 
 <!-- expansion-checks:start -->
-Verified through 5210-devops-planner. MERN 120/120, DevOps 20/80, Data analysis 0/80 and Product management 0/20. See VALIDATION_REPORT.md for commands, scope and limitations. Cadence-checkpoint.json pins the packaged commit.
+Verified through 5310-devops-suite. MERN 120/120, DevOps 30/80, Data analysis 0/80 and Product management 0/20. See VALIDATION_REPORT.md for commands, scope and limitations. Cadence-checkpoint.json pins the packaged commit.
+
+- Integration testing in `course/chapters/53??-devops-*.md`. Node 26.7, npm 11.19, @testcontainers/mongodb 12.2.4, MongoDB 8.3.16, Python 3.12 and Playwright 1.66.1. Updated tests/projects.py, SETUP.md and course npm dependencies. npm retried several tarballs before success. The intentional browser failure generated a validated temporary trace. SQLite, Supertest, local HTTP, Chrome and actual MongoDB ran. The container variant with MongoDB 8.0.40 requires Docker and remains unrun. IDs in order are `devops-boundaries`, `devops-fixtures`, `devops-database-isolation`, `devops-testcontainers`, `devops-mock-server`, `devops-worker-tests`, `devops-migration-tests`, `devops-browser-ci`, `devops-parallel`, `devops-suite`.
 
 - Docker in `course/chapters/52??-devops-*.md`. Node.js 26.7, npm 11.19, Python 3.12, dockerfile-parse 2.0.1, PyYAML 6.0.5 and standalone Compose 5.8.1. Extended tests/projects.py to run multi-file Python checks and compare the planner with its MERN original. Tests/expansion.py now revisits a Docker failure note and Local caching after reload. Verified image tags and digests against Docker Hub, executed host fixtures and Compose config, including negative cases. No running engine. Image builds, UID checks, container networking, volume recovery and container outage remain unverified. IDs in order are `devops-images`, `devops-context`, `devops-build-cache`, `devops-stages`, `devops-nonroot`, `devops-networks`, `devops-volumes`, `devops-health`, `devops-compose`, `devops-planner`.
 
@@ -50,7 +52,7 @@ The original library ends with Agent platform. New chapters start at MERN full s
 <!-- curriculum:start -->
 ## Current checkpoint
 
-**819 of 979 chapters implemented, 160 pending.** Archived readings are excluded.
+**829 of 979 chapters implemented, 150 pending.** Archived readings are excluded.
 
 |Track|Implemented|Pending|First unfinished topic|
 |---|---:|---:|---|
@@ -60,22 +62,22 @@ The original library ends with Agent platform. New chapters start at MERN full s
 |Generative AI|152|0|Complete|
 |Agentic AI|141|0|Complete|
 |MERN full stack|120|0|Complete|
-|DevOps and testing|20|60|Integration testing → Unit integration contract and end-to-end boundaries|
+|DevOps and testing|30|50|Continuous integration → CI events and workflow triggers|
 |Data analysis|0|80|Analytical thinking → From a business question to a decision|
 |Product management|0|20|Product discovery and prioritization → Product thinking for software engineers|
 
 ### Next ten in curriculum order
 
-1. DevOps and testing / Integration testing / Unit integration contract and end-to-end boundaries
-2. DevOps and testing / Integration testing / Test fixtures and deterministic clocks
-3. DevOps and testing / Integration testing / Database isolation and cleanup
-4. DevOps and testing / Integration testing / Containerized dependencies with Testcontainers
-5. DevOps and testing / Integration testing / HTTP integration and mock servers
-6. DevOps and testing / Integration testing / Queues workers and eventual consistency
-7. DevOps and testing / Integration testing / Schema migrations and compatibility tests
-8. DevOps and testing / Integration testing / Browser tests in CI
-9. DevOps and testing / Integration testing / Flaky tests and parallel execution
-10. DevOps and testing / Integration testing / Build a repeatable integration suite
+1. DevOps and testing / Continuous integration / CI events and workflow triggers
+2. DevOps and testing / Continuous integration / Jobs steps and dependencies
+3. DevOps and testing / Continuous integration / Build matrices and runtime versions
+4. DevOps and testing / Continuous integration / Caching and artifact retention
+5. DevOps and testing / Continuous integration / Protected configuration and minimal permissions
+6. DevOps and testing / Continuous integration / Pull request quality checks
+7. DevOps and testing / Continuous integration / Test reports and failure diagnostics
+8. DevOps and testing / Continuous integration / Reproducible builds and artifact identity
+9. DevOps and testing / Continuous integration / Build and check a container image
+10. DevOps and testing / Continuous integration / Create a GitHub Actions pipeline for MERN
 
 Generated by `node course/build.cjs`. See CONTENT_PROGRESS.md for every row. Check VALIDATION_REPORT.md separately for tested coverage.
 <!-- curriculum:end -->

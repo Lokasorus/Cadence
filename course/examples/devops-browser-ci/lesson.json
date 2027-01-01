@@ -1,0 +1,8 @@
+{
+  "entry": "check.py",
+  "runtime": "python",
+  "files": {
+    "index.html": "html",
+    "check.py": "python"
+  }
+}

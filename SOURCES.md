@@ -4806,4 +4806,65 @@
 - [npm-ci | npm Docs](https://docs.npmjs.com/cli/v11/commands/npm-ci/)
 - [docker compose down | Docker Docs](https://docs.docker.com/reference/cli/docker/compose/down/)
 
+## Unit integration contract and end-to-end boundaries
+
+- [session middleware · Express.js](https://expressjs.com/en/resources/middleware/session.html)
+- [GitHub - forwardemail/supertest: 🕷 Super-agent driven library for testing nod](https://github.com/forwardemail/supertest)
+- [Assert | Node.js v26.15.1 Documentation](https://nodejs.org/api/assert.html)
+
+## Test fixtures and deterministic clocks
+
+- [datetime — Basic date and time types — Python 3.12.16 documentation](https://docs.python.org/3.12/library/datetime.html)
+- [unittest — Unit testing framework — Python 3.12.16 documentation](https://docs.python.org/3.12/library/unittest.html)
+- [How to use fixtures - pytest documentation](https://docs.pytest.org/en/stable/how-to/fixtures.html)
+
+## Database isolation and cleanup
+
+- [Databases and Collections - Node.js Driver - MongoDB Docs](https://www.mongodb.com/docs/drivers/node/current/databases-collections/)
+- [MongoMemoryServer | mongodb-memory-server](https://typegoose.github.io/mongodb-memory-server/docs/api/classes/mongo-memory-server/)
+- [Unique Indexes and Duplicate Values - Database Manual - MongoDB Docs](https://www.mongodb.com/docs/manual/core/index-unique/)
+
+## Containerized dependencies with Testcontainers
+
+- [MongoDB - Testcontainers for NodeJS](https://node.testcontainers.org/modules/mongodb/)
+- [Wait strategies - Testcontainers for NodeJS](https://node.testcontainers.org/features/wait-strategies/)
+- [MongoMemoryServer | mongodb-memory-server](https://typegoose.github.io/mongodb-memory-server/docs/api/classes/mongo-memory-server/)
+- [Unique Indexes and Duplicate Values - Database Manual - MongoDB Docs](https://www.mongodb.com/docs/manual/core/index-unique/)
+
+## HTTP integration and mock servers
+
+- [HTTP | Node.js v26.15.1 Documentation](https://nodejs.org/api/http.html#serverclosecallback)
+- [Assert | Node.js v26.15.1 Documentation](https://nodejs.org/api/assert.html)
+
+## Queues workers and eventual consistency
+
+- [queue — A synchronized queue class — Python 3.12.16 documentation](https://docs.python.org/3.12/library/queue.html)
+- [threading — Thread-based parallelism — Python 3.12.16 documentation](https://docs.python.org/3.12/library/threading.html)
+
+## Schema migrations and compatibility tests
+
+- [sqlite3 — DB-API 2.0 interface for SQLite databases — Python 3.12.16 documenta](https://docs.python.org/3.12/library/sqlite3.html)
+- [Transaction](https://sqlite.org/lang_transaction.html)
+- [ALTER TABLE](https://www.sqlite.org/lang_altertable.html)
+
+## Browser tests in CI
+
+- [Continuous Integration | Playwright Python](https://playwright.dev/python/docs/ci)
+- [Isolation | Playwright Python](https://playwright.dev/python/docs/browser-contexts)
+- [Network | Playwright Python](https://playwright.dev/python/docs/network)
+- [Trace viewer | Playwright Python](https://playwright.dev/python/docs/trace-viewer)
+
+## Flaky tests and parallel execution
+
+- [threading — Thread-based parallelism — Python 3.12.16 documentation](https://docs.python.org/3.12/library/threading.html)
+- [pathlib — Object-oriented filesystem paths — Python 3.12.16 documentation](https://docs.python.org/3.12/library/pathlib.html)
+
+## Build a repeatable integration suite
+
+- [MongoMemoryServer | mongodb-memory-server](https://typegoose.github.io/mongodb-memory-server/docs/api/classes/mongo-memory-server/)
+- [Databases and Collections - Node.js Driver - MongoDB Docs](https://www.mongodb.com/docs/drivers/node/current/databases-collections/)
+- [Continuous Integration | Playwright Python](https://playwright.dev/python/docs/ci)
+- [Isolation | Playwright Python](https://playwright.dev/python/docs/browser-contexts)
+- [session middleware · Express.js](https://expressjs.com/en/resources/middleware/session.html)
+
 Historical links are recorded separately in Reading-map.csv and README.md. They have not all been rechecked.

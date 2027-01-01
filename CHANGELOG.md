@@ -1,5 +1,8 @@
 # Changelog
 
+## DevOps and testing · Integration testing
+- Added integration testing through the planner recovery suite. A real MongoDB process stopped, liveness returned 200 and readiness 503. Restart restored Grid at revision two and cleanup removed four tasks.
+
 ## DevOps and testing · Docker
 - Added ten Docker projects with parsed Dockerfiles, Compose topology checks, probe tests and a two-service deployment and outage drill using the MERN planner.
 

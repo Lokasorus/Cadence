@@ -81,6 +81,8 @@ For Systems for developers use Python 3.12 with Bash 5.2 and its standard utilit
 
 For Docker use `python -m pip install dockerfile-parse==2.0.1 PyYAML==6.0.5`, Node 26.7, npm 11.19 and Docker Compose 5.8.1 (plugin or standalone on PATH). Run `python tests/chapters.py --match "52??-devops-*.md"`. The host suite stages the files from each lesson manifest in an isolated folder, checks the Dockerfiles and resolves Compose configuration. It runs no container daemon. The optional engine exercises in these chapters need a disposable Linux container environment. In a temporary copy of course/examples/devops-planner generate the npm lock before the build, use the separate browser.py test against fresh data and follow the chapter's scoped cleanup instructions.
 
+For integration testing refresh course dependencies with `npm ci --prefix course`. Use Python 3.12 with Playwright 1.66.1 and the same CHROME_BIN or Chromium setup as the browser projects. Run `python tests/chapters.py --match "53??-devops-*.md"`. The integration entry point builds the client and exercises a real temporary MongoDB 8.3.16 process, including stop, restart and record checks. The separate Testcontainers project uses @testcontainers/mongodb 12.2.4. Its default runs real MongoDB directly. Run `node main.mjs container` in an installed standalone copy only with a disposable local Docker environment. This optional run uses mongo:8.0.40.
+
 The complete-library test compares the reader with course/plan.txt and the generated checkpoint. It checks chapter IDs and order in every module at a 390 px viewport, including repeated titles across the two AI tracks. Use tests/locate.cjs for resolver checks during incremental editing.
 
 ### SDK examples
