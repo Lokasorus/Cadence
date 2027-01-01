@@ -1,6 +1,6 @@
 # Chapter progress
 
-666 implemented out of 679. 13 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
+679 implemented out of 679. 0 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
 
 |Subject|Module|Topic|Status|Article ID|
 |---|---|---|---|---|
@@ -670,16 +670,16 @@
 |Agentic AI|Production|Durable execution|Implemented|agentprod-durable|
 |Agentic AI|Production|Idempotency|Implemented|agentprod-idempotency|
 |Agentic AI|Production|Deployment and scaling|Implemented|agentprod-scaling|
-|Agentic AI|Projects|Personal productivity|Pending||
-|Agentic AI|Projects|Research assistant|Pending||
-|Agentic AI|Projects|Multi-agent research|Pending||
-|Agentic AI|Projects|Study planner|Pending||
-|Agentic AI|Projects|Customer support|Pending||
-|Agentic AI|Projects|Calendar assistant|Pending||
-|Agentic AI|Projects|Document processing|Pending||
-|Agentic AI|Projects|Read-only SQL|Pending||
-|Agentic AI|Projects|Code review|Pending||
-|Agentic AI|Projects|Agentic RAG|Pending||
-|Agentic AI|Projects|MCP assistant|Pending||
-|Agentic AI|Projects|Software development workflow|Pending||
-|Agentic AI|Projects|Agent platform|Pending||
+|Agentic AI|Projects|Personal productivity|Implemented|capstone-productivity|
+|Agentic AI|Projects|Research assistant|Implemented|capstone-research|
+|Agentic AI|Projects|Multi-agent research|Implemented|capstone-team|
+|Agentic AI|Projects|Study planner|Implemented|capstone-study|
+|Agentic AI|Projects|Customer support|Implemented|capstone-support|
+|Agentic AI|Projects|Calendar assistant|Implemented|capstone-calendar|
+|Agentic AI|Projects|Document processing|Implemented|capstone-documents|
+|Agentic AI|Projects|Read-only SQL|Implemented|capstone-sql|
+|Agentic AI|Projects|Code review|Implemented|capstone-review|
+|Agentic AI|Projects|Agentic RAG|Implemented|capstone-rag|
+|Agentic AI|Projects|MCP assistant|Implemented|capstone-mcp|
+|Agentic AI|Projects|Software development workflow|Implemented|capstone-workflow|
+|Agentic AI|Projects|Agent platform|Implemented|capstone-platform|

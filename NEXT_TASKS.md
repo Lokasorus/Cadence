@@ -1,7 +1,16 @@
-# Next batch
+# Study library follow-up
 
-1. Read MODEL_HANDOFF.md, HANDOFF.md, SETUP.md, IMPLEMENTATION_PLAN.md and CONTENT_PROGRESS.md. Start with the first pending row in the generated queue. Preserve all published IDs.
-2. Research individual topics from GeeksforGeeks, InterviewBit and primary references. Align LLD with the Coder Army repository and playlist linked in README. Check current official docs for AI frameworks. Write original explanations and examples. Record exact source links and limitations.
-3. Each complete chapter needs the problem, intuition, prerequisites, internals, a rendered figure, a worked dry run, tested implementation when meaningful, cost, trade-offs, gotchas, interview answers and revision. For machine coding include requirements, design decisions, object relationships, tests and extension points. For HLD include capacity, contracts, schemas, scaling, failure recovery and diagrams. For AI projects include dependencies, reproducible fixtures, evaluation and deployment considerations.
-4. Expand tests/chapters.py as needed for multi-file projects and new languages. Add files to course/chapters and run the build and tests in SETUP.md. Do not create empty articles or count archived summaries as completed chapters.
-5. Keep CONTENT_PROGRESS.md and CURRICULUM.md generated from course/plan.txt. Update VALIDATION_REPORT.md, README.md, CHANGELOG.md and HANDOFF.md after verified changes. Device checks remain open.
+All 679 planned chapters are implemented. There are no remaining article assignments. Start with [MODEL_HANDOFF.md](MODEL_HANDOFF.md) and check [VALIDATION_REPORT.md](VALIDATION_REPORT.md) for what has actually been tested.
+
+## Android checks still requiring a device
+
+1. Install the debug preview as `app.cadence.plus.study` on a test Android 10+ device. Verify it coexists with the standard package. Keep the learner's original installation and data intact.
+2. In airplane mode, open a long HLD design, a formula-heavy AI article and Agentic AI → Projects → Agent platform. Check pinch or tap behavior where supported, code scrolling, rotation, large fonts, navigation and TalkBack.
+3. Save a test note, pin a chapter, mark another complete, close the app and reopen it. Verify resume position and archive progress. Test printing and inspect the resulting PDF for page breaks, clipping and diagrams.
+4. For a separately authorized sync test, use isolated journals and a test Nextcloud account on two devices. Exercise concurrent edits, conflict recovery and an offline reconnect. Local merge tests cover only part of this flow.
+
+## Maintaining the library
+
+- Keep stable article IDs. Check the specific references in [SOURCES.md](SOURCES.md) when revising lessons. Use original explanations and self-contained examples. Preserve the Coder Army attribution, external notices and archive history.
+- Run the build, chapter harness and reader checks in [SETUP.md](SETUP.md). The complete-coverage test deliberately reports a missing topic if the plan is extended before its chapter is written.
+- Update the changelog, setup, validation record and model handoff together. Package from a clean commit with `course/handoff.py`. Production signing and hosted web publication are separate actions.

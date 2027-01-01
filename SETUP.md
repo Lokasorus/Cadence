@@ -11,7 +11,7 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 On Windows use `gradlew.bat`. Android 10+ and an up-to-date Android System WebView are required. The application ID is `app.cadence.plus`; the release signing key is excluded. Cadence Labs 1.4 has a different app ID/signing key. Follow the README backup and restore procedure to migrate, and keep the old installation until verified.
 
-## Curriculum and testing
+## Legacy archive and testing
 
 Bundled assets make offline use possible. To regenerate the reading notes and verify them, install Python 3 and Node.js, then:
 
@@ -39,21 +39,43 @@ Without the property the normal application ID stays unchanged. Avoid replacing 
 
 ### Editing chapters
 
+For a complete local run use Python 3.12 in a virtual environment with Playwright, a Chrome installation selected by CHROME_BIN, a C++17 compiler, Git Bash, JDK 17 and Node. Set PYTHONUTF8=1 on Windows. Keep JAVA_HOME and ANDROID_HOME pointed to the local JDK and Android SDK. Use separate virtual environments for the SDK examples via the setup script below.
+
 Use a recent Node release (tested with Node 26). Start a file in course/chapters with JSON metadata on one line followed by Markdown. Use a unique permanent ID, match the exact title from course/plan.txt and set g to the module or subject name. Use level-two headings. Declare prerequisites and related IDs in metadata. Use fenced dot for Graphviz and math for KaTeX. No raw HTML or external images. Rebuild from the root:
 
 ```sh
+python -m pip install playwright
 npm ci --prefix course --ignore-scripts
 node course/build.cjs
 node tests/locate.cjs
 python -m pip install -r course/requirements-communication.txt -r course/requirements-caching.txt -r course/requirements-messaging.txt -r course/requirements-production.txt -r course/requirements-ai.txt
 python course/setup_runtimes.py
 python tests/chapters.py
+python tests/curriculum.py
 python tests/workshop.py
 python tests/labs.py
 python tests/interaction.py
 python tests/chat.py
 ```
 
-LangGraph examples use langgraph-checkpoint-sqlite 3.2.0 for a temporary file-backed checkpoint. Streaming exercises select the pinned SDK format explicitly. MCP uses a subprocess and a loopback listener with JSON and SSE response modes. The framework examples run locally on Python 3.12. The setup script installs the pinned packages listed in course/requirements-agents.txt, course/requirements-adk.txt, course/requirements-crew.txt and course/requirements-mcp.txt into separate virtual environments under .study-envs. This avoids incompatible provider dependencies. Existing installations can be selected by setting CADENCE_PYTHON_AGENTS, CADENCE_PYTHON_ADK, CADENCE_PYTHON_CREW or CADENCE_PYTHON_MCP to absolute Python executable paths. Keep these variables set for the example harness. For one lesson alone, install its listed dependencies in a fresh virtual environment. No provider keys are needed.
+The complete-library test compares the reader with course/plan.txt and the generated checkpoint. It checks chapter IDs and order in every module at a 390 px viewport, including repeated titles across the two AI tracks. Use tests/locate.cjs for resolver checks during incremental editing.
 
-The example test runs trusted repository code. The Communication, Caching, Messaging and Production dependencies were tested on Python 3.12. The Redis exercise uses fakeredis. The Memcached example uses an in-process model of conditional writes. Kafka uses librdkafka’s temporary mock broker on loopback. RabbitMQ routing uses Kombu’s in-memory transport. No hosted cache or broker is required. Production examples use OAuthLib, PyJWT, cryptography, prometheus-client, OpenTelemetry SDK and PyYAML. Their checks use local fixtures, temporary keys and local HTTP. Docker and kubectl are optional for the additional deployment exercises. The harness does not build an image, apply a manifest or use real cloud services. Use SQLite with JSON functions for the HLD database examples. The test environment used sqlite3 with SQLite 3.45.3. HTTP, gRPC and WebSocket examples use temporary loopback ports. GraphQL runs a local query. These development dependencies are separate from the Android package. Use Python 3.12 for the pinned example environment with NumPy, PyTorch and jsonschema, g++ supporting C++17 and JDK 17 on PATH. Install Git 2.28+ and Bash with sort and uniq. On Windows put the Git for Windows bin folder before the WSL launcher on PATH. The ID-based Ragas exercise uses the pinned 0.4.4 API. Its compatibility imports emit deprecation warnings. The scores are computed locally without an API key. The Generative AI Production exercises use Pydantic, FastAPI and HTTPX for local contract tests. The Projects exercises also use ReportLab and pypdf for a generated two-page handbook, Pillow for PNG regions, SQLite with FTS5 and RETURNING, and PyTorch for training. The optional Ollama adapter is separate from the offline tests. Vector search examples run locally with FAISS, Chroma, Qdrant and PGlite with pgvector. Use npm ci as shown above to install the database and its extension. Pinecone and Weaviate examples use local API fixtures with no external account. Browser checks require Python Playwright and CHROME_BIN pointing to Chrome. Set PYTHONUTF8=1 on Windows. The build regenerates chapters.js, CURRICULUM.md, CONTENT_PROGRESS.md, SOURCES.md and the checkpoint in MODEL_HANDOFF.md. Historical notes use the separate course/notes.py pipeline above. The portable handoff procedure in MODEL_HANDOFF.md uses course/handoff.py with a clean commit, the signed debug preview, ANDROID_HOME and build tools 34.0.0. Set CADENCE_BUILD_TOOLS if the installed build tools have a different version.
+### SDK examples
+
+LangGraph examples use langgraph-checkpoint-sqlite 3.2.0 for a temporary file-backed checkpoint. Streaming exercises select the pinned SDK format explicitly. MCP uses a subprocess and a loopback listener with JSON and SSE response modes. The LangSmith exercise records traces locally without hosted export. The in-memory OpenTelemetry exercise needs its SDK enabled in the test process. The framework examples run locally on Python 3.12. The setup script installs the pinned packages listed in course/requirements-agents.txt, course/requirements-adk.txt, course/requirements-crew.txt and course/requirements-mcp.txt into separate virtual environments under .study-envs. This avoids incompatible provider dependencies. Existing installations can be selected by setting CADENCE_PYTHON_AGENTS, CADENCE_PYTHON_ADK, CADENCE_PYTHON_CREW or CADENCE_PYTHON_MCP to absolute Python executable paths. Keep these variables set for the example harness. For one lesson alone, install its listed dependencies in a fresh virtual environment. No provider keys are needed.
+
+### Services and fixtures
+
+The example test runs trusted repository code. The Communication, Caching, Messaging and Production dependencies were tested on Python 3.12. The Redis exercise uses fakeredis. The Memcached example uses an in-process model of conditional writes. Kafka uses librdkafka’s temporary mock broker on loopback. RabbitMQ routing uses Kombu’s in-memory transport. No hosted cache or broker is required.
+
+Production examples use OAuthLib, PyJWT, cryptography, prometheus-client, OpenTelemetry SDK and PyYAML. Their checks use local fixtures, temporary keys and local HTTP. Docker and kubectl are optional for the additional deployment exercises. The harness does not build an image, apply a manifest or use real cloud services. Use SQLite with JSON functions for the HLD database examples. The test environment used sqlite3 with SQLite 3.45.3. HTTP, gRPC and WebSocket examples use temporary loopback ports. GraphQL runs a local query. These development dependencies are separate from the Android package.
+
+### Runtimes and packaging
+
+Use Python 3.12 for the pinned example environment with NumPy, PyTorch and jsonschema, g++ supporting C++17 and JDK 17 on PATH. Install Git 2.28+ and Bash with sort and uniq. On Windows put the Git for Windows bin folder before the WSL launcher on PATH. The ID-based Ragas exercise uses the pinned 0.4.4 API. Its compatibility imports emit deprecation warnings. The scores are computed locally without an API key.
+
+The Generative AI Production exercises use Pydantic, FastAPI and HTTPX for local contract tests. The Projects exercises also use ReportLab and pypdf for a generated two-page handbook, Pillow for PNG regions, SQLite with FTS5 and RETURNING, and PyTorch for training. The optional Ollama adapter is separate from the offline tests. Vector search examples run locally with FAISS, Chroma, Qdrant and PGlite with pgvector. Use npm ci as shown above to install the database and its extension. Pinecone and Weaviate examples use local API fixtures with no external account. The 13 Agentic AI projects run on synthetic data, including a four-page document, read-only SQLite connections and an in-process MCP server.
+
+### Browser and bundle checks
+
+Browser checks require Python Playwright and CHROME_BIN pointing to Chrome. Set PYTHONUTF8=1 on Windows. The build regenerates chapters.js, CURRICULUM.md, CONTENT_PROGRESS.md, SOURCES.md and the checkpoint in MODEL_HANDOFF.md. Historical notes use the separate course/notes.py pipeline above. The portable handoff procedure in MODEL_HANDOFF.md uses course/handoff.py with a clean commit, the signed debug preview, ANDROID_HOME and build tools 34.0.0. Set CADENCE_BUILD_TOOLS if the installed build tools have a different version.

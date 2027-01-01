@@ -18,7 +18,17 @@ The original 1.4 signing key was unavailable. The 1.5 installer uses a different
 
 Open CS core, Low-level design, System design or AI studio to read the new chapters. Use the module selector to narrow a subject or change the scope to search all subjects. The chapter list, outline and reading controls collapse on small screens. Revision and Interview questions show selected sections without a quiz. Code runs in the development environment described in each chapter. The reader works offline.
 
-All 131 CS core and 94 low-level design topics have articles. The 30 machine coding cases include runnable C++17 programs, with Java 17 equivalents for 29 cases. The 18 High-level design Fundamentals, 16 Communication, 27 Databases, 13 Caching and 13 Messaging chapters each include two diagrams and a runnable Python example. See SETUP.md for the GraphQL, gRPC, WebSocket, Redis, Kafka and RabbitMQ example dependencies. Distributed systems includes all 20 topics, with separate coverage of database replication and distributed replica recovery. The 23 Production chapters use Python, with offline protocol and deployment examples. Install the additional dependencies from course/requirements-production.txt. All 31 high-level design case studies are present. Generative AI Mathematics and ML each include all 12 topics. NLP includes all 21 chapters and LLMs includes all 17. All 11 Prompting topics are available. Vector search includes all 17 topics. RAG includes all 21 topics. Optimization covers all 13 topics. All 18 Generative AI Production chapters are present. The ten projects complete all 152 Generative AI topics. All 13 Agentic AI Foundations chapters are available. Tools is complete, including the original Parallel calls chapter. The 14 Patterns chapters include routing, collaboration and evidence-driven retrieval. All 13 Memory chapters are present. All eight Frameworks chapters include runnable library examples. All 16 LangGraph lessons are included. All 19 MCP chapters include executable examples. All 14 Multi-agent chapters are available. The 18 Agentic AI production chapters are complete. Agentic AI is in progress. The [model handoff](MODEL_HANDOFF.md) lists the current counts and next ten topics. See [chapter progress](CONTENT_PROGRESS.md) for the full backlog. Use **Collection → Archive** for earlier readings and **Everything** to search both collections. Use **Saved** for bookmarks and **Recent** for reading history. Course tracker keeps the previous AI video checklist. Journal keys and archived completions are separate from new chapter IDs.
+The [study library](CURRICULUM.md) covers **679 of 679 planned chapters** across 38 modules. The 354 archived readings remain available separately.
+
+| Track | Chapters | Coverage |
+|---|---:|---|
+| CS core | 131 | Operating systems, DBMS, networks, OOP and architecture |
+| Low-level design | 94 | Object modeling, SOLID, UML, patterns and machine coding |
+| High-level design | 161 | Fundamentals, communications, databases, caching, messaging, distributed systems, production and case studies |
+| Generative AI | 152 | Math, ML, NLP, language models, prompting, vector search, RAG, optimization, production and ten projects |
+| Agentic AI | 141 | Tools, memory, patterns, frameworks, LangGraph, MCP, multi-agent systems, production and thirteen projects |
+
+Find a topic in the [chapter index](CONTENT_PROGRESS.md), check its [references](SOURCES.md), or inspect the [validation report](VALIDATION_REPORT.md). The [model handoff](MODEL_HANDOFF.md) explains how to maintain the content and produce the preview bundle. The code samples use offline fixtures or local services, including CPU training, SQLite, PostgreSQL via PGlite and local MCP transports.
 
 [Setup](SETUP.md) covers the optional side-by-side Android preview and how to rebuild the content. The hosted web edition is separate and has not been updated by this branch.
 
@@ -35,16 +45,16 @@ Sync is attempted after journal edits, on app resume and in a network-dependent 
 
 ### Curriculum and sources
 
-See [Coverage.csv](Coverage.csv) for the full topic inventory, activities and video links. This is an original set of study companions aligned to publicly listed topics. It is a fixed offline snapshot prepared on 31 December 2026. It does not include video transcripts or a mirror of the instructors’ notes. Topic coverage follows the available playlist entries and does not guarantee every spoken aside. Use the video and reference links for deeper discussion and future API changes.
+For the 679 chapters see [CURRICULUM.md](CURRICULUM.md) and [SOURCES.md](SOURCES.md). [Coverage.csv](Coverage.csv) documents the earlier activity and video archive. This is an original set of study companions aligned to publicly listed topics. It is a fixed offline snapshot prepared on 31 December 2026. It does not include video transcripts or a mirror of the instructors’ notes. Topic coverage follows the available playlist entries and does not guarantee every spoken aside. Use the video and reference links for deeper discussion and future API changes.
 
 - [Coder Army playlist](https://www.youtube.com/playlist?list=PLQEaRBV9gAFvzp6XhcNFpk1WdOcyVo9qT) and [LLD course repository](https://github.com/adityatandon15/Low-Level-Design-Course/tree/e9128270e1669ca45f4fe1c3b73fe46db92110fb)
 - [CampusX LangChain](https://www.youtube.com/playlist?list=PLKnIA16_RmvaTbihpo4MtzVm4XOQa0ER0), [DSwithBappy playlist](https://www.youtube.com/playlist?list=PLkz_y24mlSJZ9SFlc9O4Q4Grli5SQDbrB) and [course repository](https://github.com/entbappy/Complete-Agentic-AI-Course)
 - [LangChain agents](https://docs.langchain.com/oss/python/langchain/agents), [LangGraph persistence](https://docs.langchain.com/oss/python/langgraph/persistence), [MCP tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools), [Hugging Face LLM course](https://huggingface.co/learn/llm-course/chapter1/1), [PEFT](https://huggingface.co/docs/peft/main/en/conceptual_guides/lora) and [DPO](https://huggingface.co/docs/trl/main/en/dpo_trainer)
 - [Operating Systems Three Easy Pieces](https://pages.cs.wisc.edu/~remzi/OSTEP/), [SQLBolt](https://sqlbolt.com/), [Kurose and Ross interactive problems](https://gaia.cs.umass.edu/kurose_ross/interactive/), [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines) and [GeeksforGeeks computer architecture](https://www.geeksforgeeks.org/computer-organization-architecture/computer-organization-and-architecture-tutorials/)
 
-### Reproduce workshop checks
+### Reproduce archive and merge checks
 
-Generated assets are bundled. Run these commands from the source directory if changing the course. The C++ generator requires g++ and clang-format. The Python packer checks Python example syntax. Prettier formatting makes the displayed JavaScript easier to read. Browser tests require Playwright with a Chromium binary. The merge test uses a JDK and org.json. It exercises simulated local and remote snapshots. A real Nextcloud login and physical Android devices are still required to verify end-to-end sync.
+For the new chapter library follow [SETUP.md](SETUP.md). These commands apply to the legacy archive and journal tests. The C++ generator requires g++ and clang-format. The Python packer checks Python example syntax. Prettier formatting makes the displayed JavaScript easier to read. Browser tests require Playwright with a Chromium binary. The merge test uses a JDK and org.json. It exercises simulated local and remote snapshots. A real Nextcloud login and physical Android devices are still required to verify end-to-end sync.
 
 ```sh
 python3 course/compile.py
@@ -112,7 +122,7 @@ Use the pencil beside a book to rename it, mark it finished, move it back to Rea
 3. Add GitHub to index personal repositories and link matching LeetHub code. Your first refresh may transfer large archives. Use Wi-Fi for large projects.
 4. In **Problems**, use **Import** or **Accounts → Import history** to add older accepted submissions. Review a problem, reveal the explanation and save your own approach. The **Again**, **Good** and **Easy** ratings schedule the next review. New reviews start at 1, 3 or 7 days. Later intervals extend up to 120 days.
 5. In **Planner**, select a date, then Day, Month or Year. A target of 1 creates a checkbox. A larger target enables plus and minus controls. The check button completes or resets the whole target. Habit counts reset daily. **Stop repeating** preserves earlier dates. Deleting a goal removes its previous counts. The two editable starter habits have no prescribed quantities.
-6. **CS core** includes operating systems, DBMS, OOP and networking. **System design** combines a capacity experiment, worked examples and relevant GitHub stars. **AI studio** has GenAI and agentic AI tracks, editable course links and per-video notes. The CampusX track starts at 21 videos. The agentic AI track starts at 51 and opens a DS with Bappy search until you save the precise YouTube playlist. Progress is marked manually. No YouTube account access is needed.
+6. **CS core** includes operating systems, DBMS, OOP and networking. **System design** offers architecture chapters and worked cases. **Low-level design** covers object relationships, patterns and coding exercises. **AI studio** has GenAI and agentic AI tracks, editable course links and per-video notes. The CampusX track starts at 21 videos. The agentic AI track starts at 51 and opens a DS with Bappy search until you save the precise YouTube playlist. Progress is marked manually. No YouTube account access is needed.
 
 ## Sources and sync scope
 
@@ -194,4 +204,4 @@ DM Sans is bundled under the SIL Open Font License in app/src/main/assets/Font-L
 
 ## Developer documentation
 
-[Setup](SETUP.md) · [Handoff](HANDOFF.md) · [Changelog](CHANGELOG.md)
+[Setup](SETUP.md) · [Model handoff](MODEL_HANDOFF.md) · [Developer handoff](HANDOFF.md) · [Changelog](CHANGELOG.md)

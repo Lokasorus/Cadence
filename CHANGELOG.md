@@ -1,5 +1,10 @@
 # Changelog
 
+## Study library completion · 679 chapters
+- Completed Agentic AI Projects with 13 standalone programs from a personal planner to a durable multi-tenant execution service. The programs use local data, including an in-memory MCP service and a generated PDF.
+- Added tests/curriculum.py to compare every generated article with the independent plan, check all 38 module filters at phone width and verify cross-subject search from Local caching to Agent platform.
+- Updated the model handoff, build guide, validation scope and device checklist. Source IDs and the 354 archive readings remain separate.
+
 ## Agentic AI Production
 - Added 18 production lessons on reliability, guardrails, evaluation, tracing, budgets, durable effects and scaling. Pinned LangSmith for reproducible SDK exercises.
 

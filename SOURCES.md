@@ -3861,4 +3861,84 @@
 - [AWS · Timeouts, retries, and backoff with jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)
 - [Python · Async queues](https://docs.python.org/3/library/asyncio-queue.html)
 
+## Personal productivity
+
+- [LangChain · Personal assistant with subagents](https://docs.langchain.com/oss/python/langchain/multi-agent/subagents-personal-assistant)
+- [Python · Iterator building blocks](https://docs.python.org/3/library/itertools.html)
+- [Anthropic · Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
+
+## Research assistant
+
+- [Anthropic · Building a multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)
+- [LangGraph · Build a custom RAG agent](https://docs.langchain.com/oss/python/langgraph/agentic-rag)
+- [Anthropic · Writing effective tools for agents](https://www.anthropic.com/engineering/writing-tools-for-agents)
+
+## Multi-agent research
+
+- [Anthropic · Building a multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)
+- [Python · Coroutines and tasks](https://docs.python.org/3/library/asyncio-task.html)
+- [Cemri et al. · Why do multi-agent LLM systems fail?](https://arxiv.org/abs/2503.13657)
+
+## Study planner
+
+- [Python · Heap queues](https://docs.python.org/3/library/heapq.html)
+- [Anthropic · Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
+- [Python · Dates and times](https://docs.python.org/3/library/datetime.html)
+
+## Customer support
+
+- [OpenAI Agents SDK · Handoffs](https://openai.github.io/openai-agents-python/handoffs/)
+- [OpenAI · Safety for agent workflows](https://platform.openai.com/docs/guides/agent-builder-safety)
+- [OWASP · Authorization guidance](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html)
+
+## Calendar assistant
+
+- [Google Calendar · Freebusy query](https://developers.google.com/workspace/calendar/api/v3/reference/freebusy/query)
+- [Python · Dates and times](https://docs.python.org/3/library/datetime.html)
+- [LangChain · Personal assistant with subagents](https://docs.langchain.com/oss/python/langchain/multi-agent/subagents-personal-assistant)
+
+## Document processing
+
+- [pypdf · Extracting text from PDFs](https://pypdf.readthedocs.io/en/stable/user/extract-text.html)
+- [OpenAI · Safety for agent workflows](https://platform.openai.com/docs/guides/agent-builder-safety)
+- [Pydantic · JSON Schema](https://docs.pydantic.dev/latest/concepts/json_schema/)
+
+## Read-only SQL
+
+- [Python · SQLite interface](https://docs.python.org/3/library/sqlite3.html)
+- [SQLite · Query-only mode](https://www.sqlite.org/pragma.html#pragma_query_only)
+- [Python · SQLite progress handler](https://docs.python.org/3/library/sqlite3.html#sqlite3.Connection.set_progress_handler)
+
+## Code review
+
+- [Python · Abstract syntax trees](https://docs.python.org/3/library/ast.html)
+- [GitHub Docs · Pull request reviews](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews)
+- [Anthropic · Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
+
+## Agentic RAG
+
+- [LangGraph · Build a custom RAG agent](https://docs.langchain.com/oss/python/langgraph/agentic-rag)
+- [Anthropic · Effective context engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
+- [Anthropic · Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
+
+## MCP assistant
+
+- [MCP Python SDK · Servers and clients](https://modelcontextprotocol.github.io/python-sdk/)
+- [MCP Python SDK · Building a client](https://modelcontextprotocol.github.io/python-sdk/client/)
+- [MCP · Resources, July 2026](https://modelcontextprotocol.io/specification/2026-07-28/server/resources)
+- [MCP · Tools, July 2026](https://modelcontextprotocol.io/specification/2026-07-28/server/tools)
+
+## Software development workflow
+
+- [GitHub Docs · Pull request reviews](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews)
+- [LangGraph · Persistence and durable execution](https://docs.langchain.com/oss/python/langgraph/durable-execution)
+- [Temporal · Workflow definition](https://docs.temporal.io/workflow-definition)
+
+## Agent platform
+
+- [LangGraph · Persistence and durable execution](https://docs.langchain.com/oss/python/langgraph/durable-execution)
+- [AWS · Making retries safe with idempotent APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
+- [OWASP · Authorization guidance](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html)
+- [Kubernetes · Horizontal pod autoscaling](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/)
+
 Historical links are recorded separately in Reading-map.csv and README.md. They have not all been rechecked.
