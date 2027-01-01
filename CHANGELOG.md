@@ -1,5 +1,8 @@
 # Changelog
 
+## Agentic AI Production
+- Added 18 production lessons on reliability, guardrails, evaluation, tracing, budgets, durable effects and scaling. Pinned LangSmith for reproducible SDK exercises.
+
 ## Agentic AI Multi-agent
 - Added 14 multi-agent lessons including contract tests, scoped delegation, research, plan scheduling, A2A clarifications and paired evaluation.
 

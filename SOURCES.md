@@ -3754,4 +3754,111 @@
 - [Cemri et al. · Why do multi-agent LLM systems fail?](https://arxiv.org/abs/2503.13657)
 - [LangSmith · Trajectory evaluations](https://docs.langchain.com/langsmith/trajectory-evals)
 
+## Reliability
+
+- [Anthropic · Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
+- [AWS · Timeouts, retries, and backoff with jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)
+- [Anthropic · Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
+
+## Determinism
+
+- [Temporal · Workflow definition](https://docs.temporal.io/workflow-definition)
+- [LangGraph · Persistence and durable execution](https://docs.langchain.com/oss/python/langgraph/durable-execution)
+- [Temporal · Activity definition](https://docs.temporal.io/activity-definition)
+
+## Guardrails
+
+- [OpenAI Agents SDK · Guardrails](https://openai.github.io/openai-agents-python/guardrails/)
+- [OpenAI · Safety for agent workflows](https://platform.openai.com/docs/guides/agent-builder-safety)
+- [python-jsonschema · Schema validation](https://python-jsonschema.readthedocs.io/en/stable/validate/)
+
+## Permission boundaries
+
+- [OWASP · Authorization guidance](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html)
+- [OpenAI · Safety for agent workflows](https://platform.openai.com/docs/guides/agent-builder-safety)
+- [MCP · Security best practices, July 2026](https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices)
+
+## Approval gates
+
+- [LangChain · Human review](https://docs.langchain.com/oss/python/langchain/human-in-the-loop)
+- [LangGraph · Interrupts](https://docs.langchain.com/oss/python/langgraph/interrupts)
+- [OWASP · Authorization guidance](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html)
+
+## Defensive prompt injection mitigation
+
+- [OWASP · LLM prompt injection prevention](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html)
+- [OpenAI · Safety for agent workflows](https://platform.openai.com/docs/guides/agent-builder-safety)
+- [OpenAI Agents SDK · Guardrails](https://openai.github.io/openai-agents-python/guardrails/)
+
+## Evaluation
+
+- [Anthropic · Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
+- [LangSmith · Evaluation concepts](https://docs.langchain.com/langsmith/evaluation-concepts)
+- [LangSmith · Trajectory evaluations](https://docs.langchain.com/langsmith/trajectory-evals)
+
+## Tool call evaluation
+
+- [LangSmith · Trajectory evaluations](https://docs.langchain.com/langsmith/trajectory-evals)
+- [Anthropic · Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
+- [OpenAI · Function calling](https://platform.openai.com/docs/guides/function-calling)
+
+## Tracing
+
+- [OpenTelemetry · Python instrumentation](https://opentelemetry.io/docs/languages/python/instrumentation/)
+- [LangSmith · Custom instrumentation](https://docs.langchain.com/langsmith/annotate-code)
+- [Anthropic · Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
+
+## LangSmith
+
+- [LangSmith · Custom instrumentation](https://docs.langchain.com/langsmith/annotate-code)
+- [LangSmith · Programmatic tracing configuration](https://docs.langchain.com/langsmith/trace-without-env-vars)
+- [LangSmith · RunTree reference](https://reference.langchain.com/python/langsmith/run_trees/RunTree)
+
+## OpenTelemetry
+
+- [OpenTelemetry · Python instrumentation](https://opentelemetry.io/docs/languages/python/instrumentation/)
+- [Python · Coroutines and tasks](https://docs.python.org/3/library/asyncio-task.html)
+
+## Cost
+
+- [Anthropic · Writing effective tools for agents](https://www.anthropic.com/engineering/writing-tools-for-agents)
+- [Anthropic · Building a multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)
+- [Anthropic · Effective context engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
+
+## Iteration limits
+
+- [OpenAI Agents SDK · Running agents](https://openai.github.io/openai-agents-python/running_agents/)
+- [LangGraph · Graph recursion limits](https://docs.langchain.com/oss/python/langgraph/errors/GRAPH_RECURSION_LIMIT)
+- [Python · Coroutines and tasks](https://docs.python.org/3/library/asyncio-task.html)
+
+## Loop prevention
+
+- [LangGraph · Graph recursion limits](https://docs.langchain.com/oss/python/langgraph/errors/GRAPH_RECURSION_LIMIT)
+- [Cemri et al. · Why do multi-agent LLM systems fail?](https://arxiv.org/abs/2503.13657)
+- [Anthropic · Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
+
+## Failure recovery
+
+- [AWS · Making retries safe with idempotent APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
+- [AWS · Timeouts, retries, and backoff with jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)
+- [LangGraph · Thinking in the Graph API](https://docs.langchain.com/oss/python/langgraph/thinking-in-langgraph)
+
+## Durable execution
+
+- [LangGraph · Persistence and durable execution](https://docs.langchain.com/oss/python/langgraph/durable-execution)
+- [Temporal · Workflow definition](https://docs.temporal.io/workflow-definition)
+- [Microservices.io · Transactional outbox](https://microservices.io/patterns/data/transactional-outbox.html)
+
+## Idempotency
+
+- [AWS · Making retries safe with idempotent APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
+- [AWS · Timeouts, retries, and backoff with jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)
+- [Microservices.io · Transactional outbox](https://microservices.io/patterns/data/transactional-outbox.html)
+
+## Deployment and scaling
+
+- [Kubernetes · Horizontal pod autoscaling](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/)
+- [AWS · Timeouts, retries, and backoff with jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)
+- [Python · Async queues](https://docs.python.org/3/library/asyncio-queue.html)
+
 Historical links are recorded separately in Reading-map.csv and README.md. They have not all been rechecked.

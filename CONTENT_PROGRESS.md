@@ -1,6 +1,6 @@
 # Chapter progress
 
-648 implemented out of 679. 31 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
+666 implemented out of 679. 13 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
 
 |Subject|Module|Topic|Status|Article ID|
 |---|---|---|---|---|
@@ -652,24 +652,24 @@
 |Agentic AI|Multi-agent|Conflict resolution|Implemented|multi-conflict|
 |Agentic AI|Multi-agent|A2A|Implemented|multi-a2a|
 |Agentic AI|Multi-agent|Evaluation across agents|Implemented|multi-team-eval|
-|Agentic AI|Production|Reliability|Pending||
-|Agentic AI|Production|Determinism|Pending||
-|Agentic AI|Production|Guardrails|Pending||
-|Agentic AI|Production|Permission boundaries|Pending||
-|Agentic AI|Production|Approval gates|Pending||
-|Agentic AI|Production|Defensive prompt injection mitigation|Pending||
-|Agentic AI|Production|Evaluation|Pending||
-|Agentic AI|Production|Tool call evaluation|Pending||
-|Agentic AI|Production|Tracing|Pending||
-|Agentic AI|Production|LangSmith|Pending||
-|Agentic AI|Production|OpenTelemetry|Pending||
-|Agentic AI|Production|Cost|Pending||
-|Agentic AI|Production|Iteration limits|Pending||
-|Agentic AI|Production|Loop prevention|Pending||
-|Agentic AI|Production|Failure recovery|Pending||
-|Agentic AI|Production|Durable execution|Pending||
-|Agentic AI|Production|Idempotency|Pending||
-|Agentic AI|Production|Deployment and scaling|Pending||
+|Agentic AI|Production|Reliability|Implemented|agentprod-reliability|
+|Agentic AI|Production|Determinism|Implemented|agentprod-determinism|
+|Agentic AI|Production|Guardrails|Implemented|agentprod-guardrails|
+|Agentic AI|Production|Permission boundaries|Implemented|agentprod-permissions|
+|Agentic AI|Production|Approval gates|Implemented|agentprod-approval|
+|Agentic AI|Production|Defensive prompt injection mitigation|Implemented|agentprod-injection|
+|Agentic AI|Production|Evaluation|Implemented|agentprod-evaluation|
+|Agentic AI|Production|Tool call evaluation|Implemented|agentprod-tool-eval|
+|Agentic AI|Production|Tracing|Implemented|agentprod-tracing|
+|Agentic AI|Production|LangSmith|Implemented|agentprod-langsmith|
+|Agentic AI|Production|OpenTelemetry|Implemented|agentprod-otel|
+|Agentic AI|Production|Cost|Implemented|agentprod-cost|
+|Agentic AI|Production|Iteration limits|Implemented|agentprod-limits|
+|Agentic AI|Production|Loop prevention|Implemented|agentprod-loops|
+|Agentic AI|Production|Failure recovery|Implemented|agentprod-recovery|
+|Agentic AI|Production|Durable execution|Implemented|agentprod-durable|
+|Agentic AI|Production|Idempotency|Implemented|agentprod-idempotency|
+|Agentic AI|Production|Deployment and scaling|Implemented|agentprod-scaling|
 |Agentic AI|Projects|Personal productivity|Pending||
 |Agentic AI|Projects|Research assistant|Pending||
 |Agentic AI|Projects|Multi-agent research|Pending||
