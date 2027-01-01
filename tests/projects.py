@@ -72,6 +72,10 @@ def exercise(root, key):
             packaging.append("compose.yaml")
         for f in packaging:
             assert (root / f).read_text("utf8") == (base.parent / "devops-planner" / f).read_text("utf8")
+    for file in manifest["files"]:
+        if file.endswith(".pq"):
+            subprocess.run(["node", "course/check-powerquery.cjs", str(root / file)],
+                           check=True, timeout=30)
     if manifest["runtime"] == "python":
         return subprocess.check_output([sys.executable, entry], cwd=root,
                                        text=True, timeout=90).strip()

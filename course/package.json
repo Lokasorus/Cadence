@@ -14,6 +14,7 @@
     "@apidevtools/swagger-parser": "13.1.1",
     "@electric-sql/pglite": "0.6.4",
     "@electric-sql/pglite-pgvector": "0.2.0",
+    "@microsoft/powerquery-parser": "6.1.0",
     "@tanstack/react-query": "5.109.0",
     "@testcontainers/mongodb": "12.2.4",
     "argon2": "0.45.3",

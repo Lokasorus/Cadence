@@ -1,6 +1,6 @@
 # Chapter progress
 
-929 implemented out of 979. 50 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
+939 implemented out of 979. 40 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
 
 |Subject|Module|Topic|Status|Article ID|
 |---|---|---|---|---|
@@ -933,16 +933,16 @@
 |Data analysis|Statistics and experiments|Multiple testing and early stopping|Implemented|analysis-multiplicity|
 |Data analysis|Statistics and experiments|Correlation regression and confounding|Implemented|analysis-regression|
 |Data analysis|Statistics and experiments|Analyze a controlled onboarding experiment|Implemented|analysis-experiment|
-|Data analysis|Business intelligence|Facts dimensions and star schemas|Pending||
-|Data analysis|Business intelligence|Calendar tables and relationships|Pending||
-|Data analysis|Business intelligence|Power Query transformations|Pending||
-|Data analysis|Business intelligence|DAX measures and calculated columns|Pending||
-|Data analysis|Business intelligence|Filter context and evaluation context|Pending||
-|Data analysis|Business intelligence|Power BI drilldown and interactions|Pending||
-|Data analysis|Business intelligence|Tableau dimensions measures and filters|Pending||
-|Data analysis|Business intelligence|Dashboard layout accessibility and labels|Pending||
-|Data analysis|Business intelligence|Refresh checks and row-level visibility|Pending||
-|Data analysis|Business intelligence|Build an executive activity dashboard|Pending||
+|Data analysis|Business intelligence|Facts dimensions and star schemas|Implemented|analysis-star|
+|Data analysis|Business intelligence|Calendar tables and relationships|Implemented|analysis-calendar|
+|Data analysis|Business intelligence|Power Query transformations|Implemented|analysis-power-query|
+|Data analysis|Business intelligence|DAX measures and calculated columns|Implemented|analysis-measures|
+|Data analysis|Business intelligence|Filter context and evaluation context|Implemented|analysis-context|
+|Data analysis|Business intelligence|Power BI drilldown and interactions|Implemented|analysis-drill|
+|Data analysis|Business intelligence|Tableau dimensions measures and filters|Implemented|analysis-tableau|
+|Data analysis|Business intelligence|Dashboard layout accessibility and labels|Implemented|analysis-accessible|
+|Data analysis|Business intelligence|Refresh checks and row-level visibility|Implemented|analysis-visibility|
+|Data analysis|Business intelligence|Build an executive activity dashboard|Implemented|analysis-dashboard|
 |Data analysis|Product and business metrics|Active users and engagement|Pending||
 |Data analysis|Product and business metrics|Conversion funnels and drop-offs|Pending||
 |Data analysis|Product and business metrics|Cohort retention and churn|Pending||

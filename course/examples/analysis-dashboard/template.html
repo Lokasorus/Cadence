@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cadence weekly activity</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:48rem;padding:clamp(12px,4vw,36px);background:#f6f5ef;
+ color:#122f32;font:1rem/1.5 system-ui}
+h1{font:600 clamp(1.8rem,6vw,2.7rem)/1.1 Georgia;margin:12px 0}
+header{border-top:5px solid #12605b;padding-top:14px}
+small{letter-spacing:.08em;font-weight:700;color:#35585b}
+select{font:inherit;padding:.4rem;background:white;border:1px solid #506e73}
+output{display:block;font-size:1.2rem;font-weight:650;margin:20px 0}
+figure{background:white;margin:0;padding:16px}
+.bar{display:grid;grid-template-columns:4.2rem 1fr 1.2rem;gap:8px;align-items:center;margin:14px 0}
+.track{background:#ecf1ef}
+.fill{display:block;height:20px;background:#116861}
+table{width:100%;border-collapse:collapse;font-size:clamp(.83rem,3vw,1rem)}
+td,th{text-align:right;border-bottom:1px solid #baccc9;padding:9px 2px}
+th:first-child{text-align:left}
+caption,figcaption{text-align:left;font-weight:bold}
+caption{padding-top:18px}
+</style>
+<header><small>CADENCE / SYNTHETIC STUDY</small>
+<h1>Weekly active learners</h1>
+<p>May 4–24, 2026 UTC · At least one accepted event of five minutes or more in a Monday week.</p>
+<label>Signup device <select id="filter"><option value="">All devices</option>
+<option value="mobile">Mobile</option><option value="desktop">Desktop</option></select></label>
+</header>
+<output id="summary" aria-live="polite"></output>
+<figure><figcaption>Active learners by week · Scale 0–6</figcaption>
+<div id="plot"></div></figure>
+<table><caption>Weekly detail</caption>
+<thead><tr><th>Week</th><th>Events</th><th>Seconds</th><th>Active</th></tr></thead>
+<tbody></tbody></table>
+<p>Events and seconds include short activity. Five deliveries were excluded across the full extract. Review timer quality before changing the product.</p>
+<script>
+const records = __DATA__;
+const picker = document.querySelector("#filter");
+function render(){
+  const rows = records.filter(x=>!picker.value || x.device===picker.value);
+  const counts = [];
+  const body = document.querySelector("tbody"), plot = document.querySelector("#plot");
+  body.replaceChildren();
+  plot.replaceChildren();
+  for(const start of [4,11,18]){
+    const week = rows.filter(x=>x.start===start);
+    const n = new Set(week.filter(x=>x.seconds>=300).map(x=>x.uid)).size;
+    counts.push(n);
+    const tr = body.insertRow();
+    const title = document.createElement("th");
+    title.scope="row";
+    title.textContent="May "+start;
+    tr.append(title);
+    for(const v of [week.length,week.reduce((s,x)=>s+x.seconds,0),n]){
+      tr.insertCell().textContent=v;
+    }
+    const div = document.createElement("div");
+    div.className="bar";
+    div.innerHTML='<span>May '+start+'</span><div class="track"><i class="fill" style="width:'+
+      (100*n/6)+'%"></i></div><b>'+n+'</b>';
+    plot.append(div);
+  }
+  const change=counts[2]-counts[1];
+  const pct=counts[1] ? Math.round(100*change/counts[1])+"%" : "no percentage baseline";
+  document.querySelector("#summary").textContent="May 18 week · "+counts[2]+
+    " active · Change from May 11 · "+(change>0?"+":"")+change+" ("+pct+")";
+}
+picker.addEventListener("change",render);
+render();
+</script></html>

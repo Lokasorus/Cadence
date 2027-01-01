@@ -5548,4 +5548,82 @@
 - [Diagnosing Sample Ratio Mismatch in A/B Testing - Microsoft Research](https://www.microsoft.com/en-us/research/group/experimentation-platform-exp/articles/diagnosing-sample-ratio-mismatch-in-a-b-testing/)
 - [statsmodels.stats.proportion.confint_proportions_2indep — statsmodels 0.15.0](https://www.statsmodels.org/stable/generated/statsmodels.stats.proportion.confint_proportions_2indep.html)
 
+## Facts dimensions and star schemas
+
+- [Understand star schema and the importance for Power BI - Power BI | Microsoft ](https://learn.microsoft.com/en-us/power-bi/guidance/star-schema)
+- [Model relationships in Power BI Desktop - Power BI | Microsoft Learn](https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-relationships-understand)
+- [Measures in Power BI Desktop - Power BI | Microsoft Learn](https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-measures)
+
+## Calendar tables and relationships
+
+- [Design guidance for date tables in Power BI Desktop - Power BI | Microsoft Lea](https://learn.microsoft.com/en-us/power-bi/guidance/model-date-tables)
+- [CALENDAR function (DAX) - DAX | Microsoft Learn](https://learn.microsoft.com/en-us/dax/calendar-function-dax)
+- [Model relationships in Power BI Desktop - Power BI | Microsoft Learn](https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-relationships-understand)
+- [COUNTROWS function (DAX) - DAX | Microsoft Learn](https://learn.microsoft.com/en-us/dax/countrows-function-dax)
+
+## Power Query transformations
+
+- [Power Query Text/CSV connector - Power Query | Microsoft Learn](https://learn.microsoft.com/en-us/power-query/connectors/text-csv)
+- [Table.TransformColumnTypes - PowerQuery M | Microsoft Learn](https://learn.microsoft.com/en-us/powerquery-m/table-transformcolumntypes)
+- [Csv.Document - PowerQuery M | Microsoft Learn](https://learn.microsoft.com/en-us/powerquery-m/csv-document)
+- [Table.PromoteHeaders - PowerQuery M | Microsoft Learn](https://learn.microsoft.com/en-us/powerquery-m/table-promoteheaders)
+- [Parameters - Power Query | Microsoft Learn](https://learn.microsoft.com/en-us/power-query/power-query-query-parameters)
+- [GitHub - microsoft/powerquery-parser: Development moved to microsoft/powerquer](https://github.com/microsoft/powerquery-parser)
+
+## DAX measures and calculated columns
+
+- [Measures in Power BI Desktop - Power BI | Microsoft Learn](https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-measures)
+- [Using calculated columns in Power BI Desktop - Power BI | Microsoft Learn](https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-calculated-columns)
+- [DISTINCTCOUNT function (DAX) - DAX | Microsoft Learn](https://learn.microsoft.com/en-us/dax/distinctcount-function-dax)
+- [KEEPFILTERS function (DAX) - DAX | Microsoft Learn](https://learn.microsoft.com/en-us/dax/keepfilters-function-dax)
+- [COALESCE function (DAX) - DAX | Microsoft Learn](https://learn.microsoft.com/en-us/dax/coalesce-function-dax)
+- [COUNTROWS function (DAX) - DAX | Microsoft Learn](https://learn.microsoft.com/en-us/dax/countrows-function-dax)
+- [DIVIDE function (DAX) - DAX | Microsoft Learn](https://learn.microsoft.com/en-us/dax/divide-function-dax)
+
+## Filter context and evaluation context
+
+- [CALCULATE function (DAX) - DAX | Microsoft Learn](https://learn.microsoft.com/en-us/dax/calculate-function-dax)
+- [KEEPFILTERS function (DAX) - DAX | Microsoft Learn](https://learn.microsoft.com/en-us/dax/keepfilters-function-dax)
+- [REMOVEFILTERS function (DAX) - DAX | Microsoft Learn](https://learn.microsoft.com/en-us/dax/removefilters-function-dax)
+- [DIVIDE function (DAX) - DAX | Microsoft Learn](https://learn.microsoft.com/en-us/dax/divide-function-dax)
+- [DISTINCTCOUNT function (DAX) - DAX | Microsoft Learn](https://learn.microsoft.com/en-us/dax/distinctcount-function-dax)
+
+## Power BI drilldown and interactions
+
+- [Use Drill Mode to Explore Visuals in Power BI Service - Power BI | Microsoft L](https://learn.microsoft.com/en-us/power-bi/consumer/end-user-drill)
+- [Drillthrough in Power BI Reports: Navigate to Detailed Insights - Power BI | M](https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-drillthrough)
+- [Change How Visuals Interact in a Report - Power BI | Microsoft Learn](https://learn.microsoft.com/en-us/power-bi/create-reports/service-reports-visual-interactions)
+- [Measures in Power BI Desktop - Power BI | Microsoft Learn](https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-measures)
+
+## Tableau dimensions measures and filters
+
+- [Dimensions and Measures, Blue and Green - Tableau](https://help.tableau.com/current/pro/desktop/en-us/datafields_typesandroles.htm)
+- [Filter Data from Your Views - Tableau](https://help.tableau.com/current/pro/desktop/en-us/filtering.htm)
+- [Get Started with Calculations in Tableau - Tableau](https://help.tableau.com/current/pro/desktop/en-us/calculations_calculatedfields_create.htm)
+- [Tableau's Order of Operations - Tableau](https://help.tableau.com/current/pro/desktop/en-us/order_of_operations.htm)
+- [Relate Your Data - Tableau](https://help.tableau.com/current/pro/desktop/en-us/relate_tables.htm)
+- [Aggregate Functions in Tableau - Tableau](https://help.tableau.com/current/pro/desktop/en-us/calculations_calculatedfields_aggregate_create.htm)
+- [Date Functions - Tableau](https://help.tableau.com/current/pro/desktop/en-us/functions_functions_date.htm)
+
+## Dashboard layout accessibility and labels
+
+- [Design Power BI Reports for Accessibility - Power BI | Microsoft Learn](https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-accessibility-creating-reports)
+- [Build Dashboards for Accessibility - Tableau](https://help.tableau.com/current/pro/desktop/en-us/accessibility_dashboards.htm)
+- [Understanding Success Criterion 1.4.1: Use of Color | WAI | W3C](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html)
+- [Understanding Success Criterion 1.4.3: Contrast (Minimum) | WAI | W3C](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)
+
+## Refresh checks and row-level visibility
+
+- [Row-level security (RLS) with Power BI - Microsoft Fabric | Microsoft Learn](https://learn.microsoft.com/en-us/fabric/security/service-admin-row-level-security)
+- [Data refresh in Power BI - Power BI | Microsoft Learn](https://learn.microsoft.com/en-us/power-bi/connect-data/refresh-data)
+- [Model relationships in Power BI Desktop - Power BI | Microsoft Learn](https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-relationships-understand)
+
+## Build an executive activity dashboard
+
+- [Tips for Designing a Great Power BI Dashboard - Power BI | Microsoft Learn](https://learn.microsoft.com/en-us/power-bi/create-reports/service-dashboards-design-tips)
+- [Intro to dashboards for Power BI designers - Power BI | Microsoft Learn](https://learn.microsoft.com/en-us/power-bi/create-reports/service-dashboards)
+- [Change How Visuals Interact in a Report - Power BI | Microsoft Learn](https://learn.microsoft.com/en-us/power-bi/create-reports/service-reports-visual-interactions)
+- [Design Power BI Reports for Accessibility - Power BI | Microsoft Learn](https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-accessibility-creating-reports)
+- [Create a Dashboard - Tableau](https://help.tableau.com/current/pro/desktop/en-us/dashboards_create.htm)
+
 Historical links are recorded separately in Reading-map.csv and README.md. They have not all been rechecked.

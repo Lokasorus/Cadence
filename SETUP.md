@@ -103,6 +103,8 @@ For Python for analysts, use an isolated Python 3.12 environment with `python -m
 
 For Statistics and experiments add `python -m pip install scipy==1.18.1 numpy==2.5.4` in the analysis environment. Run `python tests/chapters.py --match "63??-analysis-*.md"`. The 4,000-account study in `trial.py` has fabricated, fixed margins, separate from the six learners in `study.py`. No study results describe real Cadence users.
 
+Business intelligence uses the shared `bi.py` fixture and the existing Playwright 1.66.1 browser setup. Run `npm ci` in course for @microsoft/powerquery-parser 6.1.0 and then `python tests/chapters.py --match "64??-analysis-*.md"` at the root. The parser checks .pq syntax only. Power BI Desktop and Tableau Desktop build instructions are in the lessons. Native DAX, M execution, visuals, refresh and permissions need their respective tools. The final dashboard lab also builds a standalone offline HTML demo from the synthetic input.
+
 The complete-library test compares the reader with course/plan.txt and the generated checkpoint. It checks chapter IDs and order in every module at a 390 px viewport, including repeated titles across the two AI tracks. Use tests/locate.cjs for resolver checks during incremental editing.
 
 ### SDK examples

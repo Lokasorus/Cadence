@@ -4,6 +4,12 @@
 
 These checks supplement the original release below. The existing examples have not all been re-executed for each incremental change.
 
+### Business intelligence · 939 of 979
+
+- Added ten BI chapters with Power BI and Tableau build steps, conditional measures, accessibility checks, row visibility and an offline browser dashboard. Python 3.12, Node 26.7, @microsoft/powerquery-parser 6.1.0 and Playwright 1.66.1. Updated the npm lock, tests/projects.py, course/check-powerquery.cjs and SETUP.md. Verified M syntax only, including a negative parser control. Checked underlying rows and aggregates independently. Tested dashboard.html offline at 360 and 900 px including every filter, table value, label and reset, and visually checked the mobile output. Native Power BI and Tableau were unavailable. DAX, connector refresh, role enforcement, native charts and desktop interactions remain unverified.
+- All ten passed `python tests/chapters.py --match "64??-analysis-*.md"`. Inspected diagrams at 330 px. Ran `node course/build.cjs`, `node tests/locate.cjs`, `python tests/curriculum.py --partial` and `python tests/expansion.py`. Verified 64 module filters, search, note reload, copy, interview view, map and four reader widths with the simulated bridge.
+- Standard and study preview debug builds passed. Preview identity and v2 signature verified. Reader data 19,696,453 bytes, preview APK 8,361,861 bytes. Device and live sync remain untested.
+
 ### Statistics and experiments · 929 of 979
 
 - Added ten statistics and experimentation labs with percentile definitions, sampling, intervals, power, allocation diagnostics, multiple testing, regression and a launch decision. Python 3.12, NumPy 2.5.4 and SciPy 1.18.1. The separate trial.py and effects.py fixtures use fixed synthetic counts. Tested a 50,000-run null simulation and a 4,000-account teaching example with activation up 4 points and errors up 1.5 points. The decision is to defer. No live study or inference about real users. See SETUP.md and the updated dictionary.

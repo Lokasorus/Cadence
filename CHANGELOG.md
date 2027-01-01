@@ -1,5 +1,8 @@
 # Changelog
 
+## Data analysis · Business intelligence
+- Added ten BI chapters with Power BI and Tableau build steps, conditional measures, accessibility checks, row visibility and an offline browser dashboard.
+
 ## Data analysis · Statistics and experiments
 - Added ten statistics and experimentation labs with percentile definitions, sampling, intervals, power, allocation diagnostics, multiple testing, regression and a launch decision.
 
