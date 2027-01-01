@@ -1,6 +1,7 @@
 """Rebuild each trusted lesson in a disposable folder using only listed files."""
 import json
 import subprocess
+import sys
 import tempfile
 import shutil
 import re
@@ -31,6 +32,10 @@ def serve_application(work, key):
     try:
         url = reader.submit(server.stdout.readline).result(timeout=30).strip()
         assert re.fullmatch(r"http://127\.0\.0\.1:\d+", url), key
+        check = work / "check.py"
+        if check.exists():
+            subprocess.run([sys.executable, "check.py", url], cwd=work,
+                           timeout=90, check=True, stdout=subprocess.PIPE)
         return render(work / "dist", None, key, url)
     finally:
         server.stdin.close()

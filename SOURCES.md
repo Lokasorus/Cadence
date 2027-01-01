@@ -4602,4 +4602,69 @@
 - [Using the Fetch API - Web APIs | MDN](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch)
 - [Synchronizing with Effects – React](https://react.dev/learn/synchronizing-with-effects)
 
+## Unit testing domain logic
+
+- [Assert | Node.js v26.15.1 Documentation](https://nodejs.org/api/assert.html)
+- [Test runner | Node.js v26.15.1 Documentation](https://nodejs.org/api/test.html)
+
+## React component and accessibility tests
+
+- [Locators | Playwright](https://playwright.dev/docs/locators)
+- [Assertions | Playwright](https://playwright.dev/docs/test-assertions)
+- [Labeling Controls | Web Accessibility Initiative (WAI) | W3C](https://www.w3.org/WAI/tutorials/forms/labels/)
+
+## API tests with Supertest
+
+- [GitHub - forwardemail/supertest: 🕷 Super-agent driven library for testing nod](https://github.com/forwardemail/supertest)
+- [5.x API Reference · Express.js 5.x](https://expressjs.com/en/5x/api.html)
+- [IETF · RFC9110](https://www.rfc-editor.org/rfc/rfc9110.html)
+
+## MongoDB integration tests
+
+- [Unique Indexes and Duplicate Values - Database Manual - MongoDB Docs](https://www.mongodb.com/docs/manual/core/index-unique/)
+- [Indexes for Query Optimization - Node.js Driver - MongoDB Docs](https://www.mongodb.com/docs/drivers/node/current/indexes/)
+- [Create a MongoClient - Node.js Driver - MongoDB Docs](https://www.mongodb.com/docs/drivers/node/current/connect/mongoclient/)
+- [MongoMemoryServer | mongodb-memory-server](https://typegoose.github.io/mongodb-memory-server/docs/api/classes/mongo-memory-server/)
+
+## Consumer and provider contract tests
+
+- [When to use Pact | Pact Docs](https://docs.pact.io/getting_started/what_is_pact_good_for)
+- [Basic usage | Zod](https://zod.dev/basics)
+- [GitHub - forwardemail/supertest: 🕷 Super-agent driven library for testing nod](https://github.com/forwardemail/supertest)
+
+## Playwright user journeys
+
+- [Installation | Playwright Python](https://playwright.dev/python/docs/intro)
+- [Locators | Playwright Python](https://playwright.dev/python/docs/locators)
+- [Network | Playwright Python](https://playwright.dev/python/docs/network)
+
+## Concurrency regression tests
+
+- [Atomicity and Transactions - Database Manual - MongoDB Docs](https://www.mongodb.com/docs/manual/core/write-operations-atomicity/)
+- [Assert | Node.js v26.15.1 Documentation](https://nodejs.org/api/assert.html)
+- [Using promises - JavaScript | MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises)
+- [MongoMemoryServer | mongodb-memory-server](https://typegoose.github.io/mongodb-memory-server/docs/api/classes/mongo-memory-server/)
+
+## Build a booking app with conflict handling
+
+- [Atomicity and Transactions - Database Manual - MongoDB Docs](https://www.mongodb.com/docs/manual/core/write-operations-atomicity/)
+- [GitHub - Psifi-Solutions/csrf-sync: A utility package to help implement statef](https://github.com/Psifi-Solutions/csrf-sync)
+- [session middleware · Express.js](https://expressjs.com/en/resources/middleware/session.html)
+
+## Build an inventory and orders app
+
+- [Transactions - Node.js Driver - MongoDB Docs](https://www.mongodb.com/docs/drivers/node/current/crud/transactions/)
+- [Transactions - Database Manual - MongoDB Docs](https://www.mongodb.com/docs/manual/core/transactions/)
+- [Unique Indexes and Duplicate Values - Database Manual - MongoDB Docs](https://www.mongodb.com/docs/manual/core/index-unique/)
+
+## Ship a local study planner from UI to database
+
+- [session middleware · Express.js](https://expressjs.com/en/resources/middleware/session.html)
+- [GitHub - Psifi-Solutions/csrf-sync: A utility package to help implement statef](https://github.com/Psifi-Solutions/csrf-sync)
+- [Atomicity and Transactions - Database Manual - MongoDB Docs](https://www.mongodb.com/docs/manual/core/write-operations-atomicity/)
+- [Compound Indexes - Database Manual - MongoDB Docs](https://www.mongodb.com/docs/manual/core/indexes/index-types/index-compound/)
+- [Installation | Playwright Python](https://playwright.dev/python/docs/intro)
+- [Sharing State Between Components – React](https://react.dev/learn/sharing-state-between-components)
+- [GitHub - ranisalt/node-argon2: Node.js bindings for Argon2 hashing algorithm ·](https://github.com/ranisalt/node-argon2)
+
 Historical links are recorded separately in Reading-map.csv and README.md. They have not all been rechecked.

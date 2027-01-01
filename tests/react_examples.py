@@ -285,5 +285,39 @@ def check(page, key):
             expect(other.locator("#report")).to_have_text("Grid claimed")
         finally:
             other.close()
+    elif key == "mern-component-test":
+        click("Complete Grid")
+        status("1 of 1 complete")
+        click("Undo Grid")
+        status("0 of 1 complete")
+    elif key == "mern-journey":
+        field = page.get_by_label("Find")
+        field.fill("sql")
+        status("No matches")
+        click("Clear")
+        status("2 lessons")
+    elif key == "mern-booking":
+        other = page.context.browser.new_page()
+        try:
+            other.goto(page.url)
+            expect(other.locator("#report")).to_have_text("1 seat available")
+            click("Reserve")
+            status("Confirmed")
+            other.get_by_role("button",name="Reserve").click()
+            expect(other.locator("#report")).to_have_text("No seat left")
+            page.reload()
+            status("Confirmed")
+            assert page.request.get(page.url + "api/seat").json()["remaining"] == 0
+        finally:
+            other.close()
+    elif key == "mern-orders":
+        click("Order two")
+        status("1 left, 1 order")
+        click("Order two")
+        status("Insufficient stock")
+        click("Refresh")
+        status("1 left, 1 order")
+    elif key == "mern-planner":
+        expect(page.get_by_role("button", name="Sign in")).to_be_visible()
     else:
         raise AssertionError("Missing React journey for " + key)

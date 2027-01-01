@@ -1,5 +1,8 @@
 # Changelog
 
+## MERN full stack · MERN testing and projects
+- Finished MERN with ten testing and project chapters covering component and API checks, MongoDB isolation, a forced booking race, transactional inventory and the private planner.
+
 ## MERN full stack · Full stack integration
 - Built ten full-stack labs with local React and Express integration checks. Two browser contexts verified stale claim recovery on MongoDB.
 

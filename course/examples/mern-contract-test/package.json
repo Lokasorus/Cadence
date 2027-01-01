@@ -1,0 +1,13 @@
+{
+  "name": "mern-contract-test",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node main.mjs"
+  },
+  "dependencies": {
+    "express": "5.3.0",
+    "supertest": "7.3.2",
+    "zod": "4.6.7"
+  }
+}

@@ -4,6 +4,12 @@
 
 These checks supplement the original release below. The existing examples have not all been re-executed for each incremental change.
 
+### MERN testing and projects · 799 of 979
+
+- Finished MERN with ten testing and project chapters covering component and API checks, MongoDB isolation, a forced booking race, transactional inventory and the private planner. Node.js 26.7.0, Express 5.3.0, React 19.3.1, MongoDB 8.3.16 and Python Playwright 1.66.1 with Chrome. Extended tests/projects.py and tests/react_examples.py. The initial planner locator failed on a filled textarea. Role-based lookup now passes. Distinct sort orders, pagination, stale edits, two-way note isolation and logout passed on loopback. Disposable demo accounts only. No external deployments.
+- All ten passed `python tests/chapters.py --match "50??-mern-*.md"`. Inspected diagrams at 330 px. Ran `node course/build.cjs`, `node tests/locate.cjs`, `python tests/curriculum.py --partial` and `python tests/expansion.py`. Verified 50 module filters, search, note reload, copy, interview view, map and four reader widths with the simulated bridge.
+- Standard and study preview debug builds passed. Preview identity and v2 signature verified. Reader data 15,477,060 bytes, preview APK 7,294,189 bytes. Device and live sync remain untested.
+
 ### Full stack integration · 789 of 979
 
 - Built ten full-stack labs with local React and Express integration checks. Two browser contexts verified stale claim recovery on MongoDB. Node.js 26.7.0, React 19.3.1, Express 5.3.0, Vite 8.4.6, MongoDB 8.3.16 and Chrome. Updated tests/projects.py, tests/browser_examples.py and tests/react_examples.py. The job queue uses timers and session restoration uses a demo account. Live browser tests covered SSE and a real loopback API. Vite emitted dependency-level use client warnings in the cache lab.

@@ -75,6 +75,8 @@ For identity and production backend labs run `python tests/chapters.py --match "
 
 Full-stack examples use runtime `full`. The harness stages the exact displayed files, builds the React client, starts Express on a loopback port chosen by the OS and checks interactions through Chrome. It closes the temporary service after each exercise. Run `python tests/chapters.py --match "49??-mern-*.md"`. These lab builds are separate from Cadence web publishing.
 
+Run `python tests/chapters.py --match "50??-mern-*.md"` for the final MERN projects. When a local full-stack project includes check.py, the harness also executes that learner-facing Playwright test against the newly built application. Python Playwright 1.66.1 uses CHROME_BIN when set. Keep these examples local. The planner uses generated synthetic study data, test accounts and a disposable database.
+
 The complete-library test compares the reader with course/plan.txt and the generated checkpoint. It checks chapter IDs and order in every module at a 390 px viewport, including repeated titles across the two AI tracks. Use tests/locate.cjs for resolver checks during incremental editing.
 
 ### SDK examples

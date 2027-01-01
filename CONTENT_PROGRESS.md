@@ -1,6 +1,6 @@
 # Chapter progress
 
-789 implemented out of 979. 190 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
+799 implemented out of 979. 180 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
 
 |Subject|Module|Topic|Status|Article ID|
 |---|---|---|---|---|
@@ -793,16 +793,16 @@
 |MERN full stack|Full stack integration|Background jobs and notifications|Implemented|mern-jobs|
 |MERN full stack|Full stack integration|Tracing requests across the stack|Implemented|mern-trace|
 |MERN full stack|Full stack integration|Build a collaborative task inbox|Implemented|mern-inbox|
-|MERN full stack|MERN testing and projects|Unit testing domain logic|Pending||
-|MERN full stack|MERN testing and projects|React component and accessibility tests|Pending||
-|MERN full stack|MERN testing and projects|API tests with Supertest|Pending||
-|MERN full stack|MERN testing and projects|MongoDB integration tests|Pending||
-|MERN full stack|MERN testing and projects|Consumer and provider contract tests|Pending||
-|MERN full stack|MERN testing and projects|Playwright user journeys|Pending||
-|MERN full stack|MERN testing and projects|Concurrency regression tests|Pending||
-|MERN full stack|MERN testing and projects|Build a booking app with conflict handling|Pending||
-|MERN full stack|MERN testing and projects|Build an inventory and orders app|Pending||
-|MERN full stack|MERN testing and projects|Ship a local study planner from UI to database|Pending||
+|MERN full stack|MERN testing and projects|Unit testing domain logic|Implemented|mern-unit|
+|MERN full stack|MERN testing and projects|React component and accessibility tests|Implemented|mern-component-test|
+|MERN full stack|MERN testing and projects|API tests with Supertest|Implemented|mern-api-tests|
+|MERN full stack|MERN testing and projects|MongoDB integration tests|Implemented|mern-db-tests|
+|MERN full stack|MERN testing and projects|Consumer and provider contract tests|Implemented|mern-contract-test|
+|MERN full stack|MERN testing and projects|Playwright user journeys|Implemented|mern-journey|
+|MERN full stack|MERN testing and projects|Concurrency regression tests|Implemented|mern-race-test|
+|MERN full stack|MERN testing and projects|Build a booking app with conflict handling|Implemented|mern-booking|
+|MERN full stack|MERN testing and projects|Build an inventory and orders app|Implemented|mern-orders|
+|MERN full stack|MERN testing and projects|Ship a local study planner from UI to database|Implemented|mern-planner|
 |DevOps and testing|Systems for developers|Processes signals and exit status|Pending||
 |DevOps and testing|Systems for developers|Files ownership and permissions|Pending||
 |DevOps and testing|Systems for developers|Environment configuration|Pending||
