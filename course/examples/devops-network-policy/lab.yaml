@@ -1,0 +1,78 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: allow-planner}
+spec:
+  podSelector:
+    matchLabels: {app: db}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels: {app: planner}
+      ports:
+        - {protocol: TCP, port: 27017}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: fixture-db}
+spec:
+  selector: {app: db}
+  ports: [{port: 27017, targetPort: 27017}]
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: fixture-db
+  labels: {app: db}
+spec:
+  automountServiceAccountToken: false
+  containers:
+    - name: responder
+      image: node:26.7.0-bookworm-slim@sha256:4db36457f406501e6f608802e5da617e5fbd0e80b75901b6a09de1ae5a667d32
+      command: ["node","-e","require('node:net').createServer(s=>s.end('ready')).listen(27017)"]
+      readinessProbe:
+        tcpSocket: {port: 27017}
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: planner-client
+  labels: {app: planner}
+spec:
+  automountServiceAccountToken: false
+  containers:
+    - name: client
+      image: node:26.7.0-bookworm-slim@sha256:4db36457f406501e6f608802e5da617e5fbd0e80b75901b6a09de1ae5a667d32
+      command: ["node","-e"]
+      args:
+        - |
+          const script = `
+          const s = require("node:net").connect(27017,"fixture-db");
+          s.setTimeout(3000,()=>s.destroy(new Error("timeout")));
+          s.on("data",b=>console.log(String(b)));
+          s.on("error",e=>{console.error(e.message);process.exitCode=1});
+          `;
+          require("node:fs").writeFileSync("/tmp/request.cjs",script);
+          setInterval(()=>{},60000);
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: reports-client
+  labels: {app: reports}
+spec:
+  automountServiceAccountToken: false
+  containers:
+    - name: client
+      image: node:26.7.0-bookworm-slim@sha256:4db36457f406501e6f608802e5da617e5fbd0e80b75901b6a09de1ae5a667d32
+      command: ["node","-e"]
+      args:
+        - |
+          const script = `
+          const s = require("node:net").connect(27017,"fixture-db");
+          s.setTimeout(3000,()=>s.destroy(new Error("timeout")));
+          s.on("data",b=>console.log(String(b)));
+          s.on("error",e=>{console.error(e.message);process.exitCode=1});
+          `;
+          require("node:fs").writeFileSync("/tmp/request.cjs",script);
+          setInterval(()=>{},60000);

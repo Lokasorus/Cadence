@@ -5018,4 +5018,64 @@
 - [mongo - Official Image | Docker Hub](https://hub.docker.com/_/mongo)
 - [GitHub - yannh/kubeconform: A FAST Kubernetes manifests validator, with suppor](https://github.com/yannh/kubeconform)
 
+## Persistent storage and claims
+
+- [Persistent Volumes | Kubernetes](https://kubernetes.io/docs/concepts/storage/persistent-volumes/)
+- [Storage Classes | Kubernetes](https://kubernetes.io/docs/concepts/storage/storage-classes/)
+- [Pods | Kubernetes](https://kubernetes.io/docs/concepts/workloads/pods/)
+
+## StatefulSets and stable identity
+
+- [StatefulSets | Kubernetes](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/)
+- [DNS for Services and Pods | Kubernetes](https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/)
+- [Persistent Volumes | Kubernetes](https://kubernetes.io/docs/concepts/storage/persistent-volumes/)
+
+## Jobs CronJobs and retry policies
+
+- [Jobs | Kubernetes](https://kubernetes.io/docs/concepts/workloads/controllers/job/)
+- [CronJob | Kubernetes](https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/)
+- [sqlite3 — DB-API 2.0 interface for SQLite databases — Python 3.12.16 documenta](https://docs.python.org/3.12/library/sqlite3.html)
+
+## Service accounts and scoped access
+
+- [Service Accounts | Kubernetes](https://kubernetes.io/docs/concepts/security/service-accounts/)
+- [Using RBAC Authorization | Kubernetes](https://kubernetes.io/docs/reference/access-authn-authz/rbac/)
+- [Namespaces | Kubernetes](https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/)
+
+## Network policies and service boundaries
+
+- [Network Policies | Kubernetes](https://kubernetes.io/docs/concepts/services-networking/network-policies/)
+- [Labels and Selectors | Kubernetes](https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/)
+- [Service | Kubernetes](https://kubernetes.io/docs/concepts/services-networking/service/)
+
+## Autoscaling and metrics
+
+- [Horizontal Pod Autoscaling | Kubernetes](https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/)
+- [Resource metrics pipeline | Kubernetes](https://kubernetes.io/docs/tasks/debug/debug-cluster/resource-metrics-pipeline/)
+- [Resource Management for Pods and Containers | Kubernetes](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/)
+
+## Scheduling affinity and disruption budgets
+
+- [Assigning Pods to Nodes | Kubernetes](https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/)
+- [Specifying a Disruption Budget for your Application | Kubernetes](https://kubernetes.io/docs/tasks/run-application/configure-pdb/)
+- [Disruptions | Kubernetes](https://kubernetes.io/docs/concepts/workloads/pods/disruptions/)
+
+## Rolling updates and rollback
+
+- [Deployments | Kubernetes](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#rolling-back-a-deployment)
+- [Configure Liveness, Readiness and Startup Probes | Kubernetes](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/)
+
+## Helm and Kustomize trade-offs
+
+- [Charts | Helm](https://helm.sh/docs/topics/charts/)
+- [helm template | Helm](https://helm.sh/docs/helm/helm_template/)
+- [Declarative Management of Kubernetes Objects Using Kustomize | Kubernetes](https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/)
+- [GitHub - yannh/kubeconform: A FAST Kubernetes manifests validator, with suppor](https://github.com/yannh/kubeconform)
+
+## Diagnose a failed rollout
+
+- [Deployments | Kubernetes](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#rolling-back-a-deployment)
+- [Debug Running Pods | Kubernetes](https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/)
+- [Configure Liveness, Readiness and Startup Probes | Kubernetes](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/)
+
 Historical links are recorded separately in Reading-map.csv and README.md. They have not all been rechecked.

@@ -1,0 +1,10 @@
+{
+  "entry": "check.py",
+  "runtime": "python",
+  "files": {
+    "lab.yaml": "yaml",
+    "broken.json": "json",
+    "fixed.json": "json",
+    "check.py": "python"
+  }
+}

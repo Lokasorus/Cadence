@@ -1,0 +1,14 @@
+{
+  "entry": "check.py",
+  "runtime": "python",
+  "files": {
+    "chart/Chart.yaml": "yaml",
+    "chart/values.yaml": "yaml",
+    "stage.yaml": "yaml",
+    "chart/templates/deployment.yaml": "yaml",
+    "base/deployment.yaml": "yaml",
+    "base/kustomization.yaml": "yaml",
+    "overlay/kustomization.yaml": "yaml",
+    "check.py": "python"
+  }
+}

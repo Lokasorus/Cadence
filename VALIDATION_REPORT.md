@@ -4,6 +4,12 @@
 
 These checks supplement the original release below. The existing examples have not all been re-executed for each incremental change.
 
+### Kubernetes operations · 859 of 979
+
+- Added Kubernetes operations including storage, scheduled jobs, access rules, HPA calculations, disruption budgets, chart comparison and rollout recovery. Kubeconform 0.8.0, Helm 4.3.3, kubectl 1.35.0 with Kustomize 5.7.1, Python 3.12 and Node.js 26.7. Updated SETUP.md. Verified equal Helm and Kustomize staging manifests, schema-valid broken and fixed templates, and actual local HTTP 404 then 200. Storage, identity, network enforcement, scheduling, autoscaling and rollback were checked with local fixtures or models only. No live cluster.
+- All ten passed `python tests/chapters.py --match "56??-devops-*.md"`. Inspected diagrams at 330 px. Ran `node course/build.cjs`, `node tests/locate.cjs`, `python tests/curriculum.py --partial` and `python tests/expansion.py`. Verified 56 module filters, search, note reload, copy, interview view, map and four reader widths with the simulated bridge.
+- Standard and study preview debug builds passed. Preview identity and v2 signature verified. Reader data 17,120,491 bytes, preview APK 7,694,405 bytes. Device and live sync remain untested.
+
 ### Kubernetes essentials · 849 of 979
 
 - Added Kubernetes essentials with runnable process fixtures, workload and routing checks and a disposable kind deployment guide for the complete MERN planner. Kubeconform 0.8.0, Kubernetes 1.35.0 schemas, kubectl 1.35.0, PyYAML 6.0.5, Node.js 26.7 and dockerfile-parse 2.0.1. Extended tests/projects.py and SETUP.md. Validated the built-in manifests, separately checked HTTPRoute using the Datree CRDs catalog and inspected diagrams. Host tests covered shared directories, configuration, probe traces, placement arithmetic and service contracts. No live cluster, controller, Secret access, image load or in-cluster browser test.

@@ -1,0 +1,51 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: indexers
+spec:
+  clusterIP: None
+  selector: {app: indexer}
+  ports: [{port: 8080, name: web}]
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: indexer
+spec:
+  serviceName: indexers
+  replicas: 2
+  selector:
+    matchLabels: {app: indexer}
+  template:
+    metadata:
+      labels: {app: indexer}
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: worker
+          image: node:26.7.0-bookworm-slim@sha256:4db36457f406501e6f608802e5da617e5fbd0e80b75901b6a09de1ae5a667d32
+          command: ["node","-e"]
+          args:
+            - |
+              const fs = require("node:fs");
+              const who = process.env.HOSTNAME;
+              const file = process.argv[1]+"/owner";
+              const found = fs.existsSync(file);
+              if (!found) fs.writeFileSync(file,who,{flag:"wx"});
+              if (fs.readFileSync(file,"utf8") !== who) throw Error("wrong partition");
+              console.log(found?"resumed":"created",who);
+              if (process.argv[2] !== "once")
+                require("node:http").createServer((q,r)=>r.end(who)).listen(8080);
+            - /data
+          readinessProbe:
+            httpGet: {path: /, port: 8080}
+          volumeMounts:
+            - {name: data, mountPath: /data}
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+      spec:
+        accessModes: [ReadWriteOnce]
+        resources:
+          requests:
+            storage: 1Gi

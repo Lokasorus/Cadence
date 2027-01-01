@@ -9,7 +9,9 @@ Continue the explicitly authorized implementation of all 300 chapters in `SDE_EX
 The plan now has 979 topics across 68 modules. All 300 additions are in curriculum order in `course/plan.txt`. Subtract 679 from implemented coverage below for the new article count. The reader shows an expansion route only when its first article is available. An implemented row is distinct from verification.
 
 <!-- expansion-checks:start -->
-Verified through 5510-devops-kind. MERN 120/120, DevOps 50/80, Data analysis 0/80 and Product management 0/20. See VALIDATION_REPORT.md for commands, scope and limitations. Cadence-checkpoint.json pins the packaged commit.
+Verified through 5610-devops-rollout-failure. MERN 120/120, DevOps 60/80, Data analysis 0/80 and Product management 0/20. See VALIDATION_REPORT.md for commands, scope and limitations. Cadence-checkpoint.json pins the packaged commit.
+
+- Kubernetes operations in `course/chapters/56??-devops-*.md`. Kubeconform 0.8.0, Helm 4.3.3, kubectl 1.35.0 with Kustomize 5.7.1, Python 3.12 and Node.js 26.7. Updated SETUP.md. Verified equal Helm and Kustomize staging manifests, schema-valid broken and fixed templates, and actual local HTTP 404 then 200. Storage, identity, network enforcement, scheduling, autoscaling and rollback were checked with local fixtures or models only. No live cluster. IDs in order are `devops-claims`, `devops-statefulsets`, `devops-cron`, `devops-rbac`, `devops-network-policy`, `devops-hpa`, `devops-disruptions`, `devops-rollout`, `devops-rendering`, `devops-rollout-failure`.
 
 - Kubernetes essentials in `course/chapters/55??-devops-*.md`. Kubeconform 0.8.0, Kubernetes 1.35.0 schemas, kubectl 1.35.0, PyYAML 6.0.5, Node.js 26.7 and dockerfile-parse 2.0.1. Extended tests/projects.py and SETUP.md. Validated the built-in manifests, separately checked HTTPRoute using the Datree CRDs catalog and inspected diagrams. Host tests covered shared directories, configuration, probe traces, placement arithmetic and service contracts. No live cluster, controller, Secret access, image load or in-cluster browser test. IDs in order are `devops-desired-state`, `devops-pods`, `devops-replicasets`, `devops-selectors`, `devops-service-dns`, `devops-gateway`, `devops-configuration`, `devops-probes`, `devops-resource-limits`, `devops-kind`.
 
@@ -56,7 +58,7 @@ The original library ends with Agent platform. New chapters start at MERN full s
 <!-- curriculum:start -->
 ## Current checkpoint
 
-**849 of 979 chapters implemented, 130 pending.** Archived readings are excluded.
+**859 of 979 chapters implemented, 120 pending.** Archived readings are excluded.
 
 |Track|Implemented|Pending|First unfinished topic|
 |---|---:|---:|---|
@@ -66,22 +68,22 @@ The original library ends with Agent platform. New chapters start at MERN full s
 |Generative AI|152|0|Complete|
 |Agentic AI|141|0|Complete|
 |MERN full stack|120|0|Complete|
-|DevOps and testing|50|30|Kubernetes operations → Persistent storage and claims|
+|DevOps and testing|60|20|Continuous delivery and infrastructure → Delivery versus deployment|
 |Data analysis|0|80|Analytical thinking → From a business question to a decision|
 |Product management|0|20|Product discovery and prioritization → Product thinking for software engineers|
 
 ### Next ten in curriculum order
 
-1. DevOps and testing / Kubernetes operations / Persistent storage and claims
-2. DevOps and testing / Kubernetes operations / StatefulSets and stable identity
-3. DevOps and testing / Kubernetes operations / Jobs CronJobs and retry policies
-4. DevOps and testing / Kubernetes operations / Service accounts and scoped access
-5. DevOps and testing / Kubernetes operations / Network policies and service boundaries
-6. DevOps and testing / Kubernetes operations / Autoscaling and metrics
-7. DevOps and testing / Kubernetes operations / Scheduling affinity and disruption budgets
-8. DevOps and testing / Kubernetes operations / Rolling updates and rollback
-9. DevOps and testing / Kubernetes operations / Helm and Kustomize trade-offs
-10. DevOps and testing / Kubernetes operations / Diagnose a failed rollout
+1. DevOps and testing / Continuous delivery and infrastructure / Delivery versus deployment
+2. DevOps and testing / Continuous delivery and infrastructure / Environment promotion and gates
+3. DevOps and testing / Continuous delivery and infrastructure / Artifact registries and immutable versions
+4. DevOps and testing / Continuous delivery and infrastructure / Infrastructure as code with Terraform
+5. DevOps and testing / Continuous delivery and infrastructure / State review and drift detection
+6. DevOps and testing / Continuous delivery and infrastructure / GitOps reconciliation
+7. DevOps and testing / Continuous delivery and infrastructure / Compatible database changes
+8. DevOps and testing / Continuous delivery and infrastructure / Blue green deployments
+9. DevOps and testing / Continuous delivery and infrastructure / Canary analysis and rollback criteria
+10. DevOps and testing / Continuous delivery and infrastructure / Design a release pipeline with recovery
 
 Generated by `node course/build.cjs`. See CONTENT_PROGRESS.md for every row. Check VALIDATION_REPORT.md separately for tested coverage.
 <!-- curriculum:end -->

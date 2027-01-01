@@ -87,6 +87,8 @@ For Continuous integration use the Docker host-check tools plus actionlint 1.7.1
 
 For Kubernetes essentials add kubeconform 0.8.0 on PATH with access to the Kubernetes 1.35.0 schemas. Optionally point CADENCE_SCHEMA_CACHE to a writable schema cache outside the checkout. Use PyYAML 6.0.5, dockerfile-parse 2.0.1 and Node 26.7. Run `python tests/chapters.py --match "55??-devops-*.md"`. The checks validate built-in schemas, parse HTTPRoute separately and run local examples. For the independent cluster exercises use an isolated Linux container engine with kind 0.31.0 and kubectl 1.35.0. Create a fresh lab with `kind create cluster --name cadence-lab`, verify the context and remove only that lab afterward with `kind delete cluster --name cadence-lab`. The complete planner lab has a separate name and its own teardown. Live ingress and Gateway routing also need a suitable controller.
 
+Kubernetes operations adds Helm 4.3.3 and kubectl 1.35.0 (Kustomize 5.7.1) on PATH. Run `python tests/chapters.py --match "56??-devops-*.md"`. Both renderers run locally without applying resources. The rollout lab uses an actual local Node listener with two candidate probe paths. Live tests require an isolated cluster and, depending on the lab, a storage provisioner, network policy enforcement, metrics API or suitable multi-node capacity. Treat all claims and lab data as disposable only in that environment.
+
 The complete-library test compares the reader with course/plan.txt and the generated checkpoint. It checks chapter IDs and order in every module at a 390 px viewport, including repeated titles across the two AI tracks. Use tests/locate.cjs for resolver checks during incremental editing.
 
 ### SDK examples

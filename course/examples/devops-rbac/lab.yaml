@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: observer, namespace: default}
+automountServiceAccountToken: false
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {name: read-planner, namespace: default}
+rules:
+  - apiGroups: [apps]
+    resources: [deployments]
+    resourceNames: [planner]
+    verbs: [get]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: observer-planner, namespace: default}
+subjects:
+  - kind: ServiceAccount
+    name: observer
+    namespace: default
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: read-planner

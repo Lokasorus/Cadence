@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: planner}
+spec:
+  replicas: 2
+  progressDeadlineSeconds: 60
+  minReadySeconds: 3
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxSurge: 1, maxUnavailable: 0}
+  selector:
+    matchLabels: {app: planner}
+  template:
+    metadata:
+      labels: {app: planner}
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: api
+          image: node:26.7.0-bookworm-slim@sha256:4db36457f406501e6f608802e5da617e5fbd0e80b75901b6a09de1ae5a667d32
+          env: [{name: RELEASE, value: first}]
+          command: ["node","-e"]
+          args:
+            - |
+              const server = require("node:http").createServer((q,r)=>{
+                const ok = ["/ready","/live"].includes(q.url);
+                r.writeHead(ok ? 200 : 404);
+                r.end(ok ? process.env.RELEASE : "unknown");
+              });
+              const local = process.argv[1] === "local";
+              server.listen(local?0:8080,local?"127.0.0.1":"0.0.0.0",
+                            ()=>console.log(server.address().port));
+          readinessProbe:
+            httpGet: {path: /ready, port: 8080}
+            periodSeconds: 3
+          livenessProbe:
+            httpGet: {path: /live, port: 8080}
+            periodSeconds: 5

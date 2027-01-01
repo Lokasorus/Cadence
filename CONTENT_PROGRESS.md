@@ -1,6 +1,6 @@
 # Chapter progress
 
-849 implemented out of 979. 130 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
+859 implemented out of 979. 120 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
 
 |Subject|Module|Topic|Status|Article ID|
 |---|---|---|---|---|
@@ -853,16 +853,16 @@
 |DevOps and testing|Kubernetes essentials|Startup readiness and liveness probes|Implemented|devops-probes|
 |DevOps and testing|Kubernetes essentials|Resource requests and limits|Implemented|devops-resource-limits|
 |DevOps and testing|Kubernetes essentials|Run a local cluster deployment|Implemented|devops-kind|
-|DevOps and testing|Kubernetes operations|Persistent storage and claims|Pending||
-|DevOps and testing|Kubernetes operations|StatefulSets and stable identity|Pending||
-|DevOps and testing|Kubernetes operations|Jobs CronJobs and retry policies|Pending||
-|DevOps and testing|Kubernetes operations|Service accounts and scoped access|Pending||
-|DevOps and testing|Kubernetes operations|Network policies and service boundaries|Pending||
-|DevOps and testing|Kubernetes operations|Autoscaling and metrics|Pending||
-|DevOps and testing|Kubernetes operations|Scheduling affinity and disruption budgets|Pending||
-|DevOps and testing|Kubernetes operations|Rolling updates and rollback|Pending||
-|DevOps and testing|Kubernetes operations|Helm and Kustomize trade-offs|Pending||
-|DevOps and testing|Kubernetes operations|Diagnose a failed rollout|Pending||
+|DevOps and testing|Kubernetes operations|Persistent storage and claims|Implemented|devops-claims|
+|DevOps and testing|Kubernetes operations|StatefulSets and stable identity|Implemented|devops-statefulsets|
+|DevOps and testing|Kubernetes operations|Jobs CronJobs and retry policies|Implemented|devops-cron|
+|DevOps and testing|Kubernetes operations|Service accounts and scoped access|Implemented|devops-rbac|
+|DevOps and testing|Kubernetes operations|Network policies and service boundaries|Implemented|devops-network-policy|
+|DevOps and testing|Kubernetes operations|Autoscaling and metrics|Implemented|devops-hpa|
+|DevOps and testing|Kubernetes operations|Scheduling affinity and disruption budgets|Implemented|devops-disruptions|
+|DevOps and testing|Kubernetes operations|Rolling updates and rollback|Implemented|devops-rollout|
+|DevOps and testing|Kubernetes operations|Helm and Kustomize trade-offs|Implemented|devops-rendering|
+|DevOps and testing|Kubernetes operations|Diagnose a failed rollout|Implemented|devops-rollout-failure|
 |DevOps and testing|Continuous delivery and infrastructure|Delivery versus deployment|Pending||
 |DevOps and testing|Continuous delivery and infrastructure|Environment promotion and gates|Pending||
 |DevOps and testing|Continuous delivery and infrastructure|Artifact registries and immutable versions|Pending||

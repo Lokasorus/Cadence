@@ -1,5 +1,8 @@
 # Changelog
 
+## DevOps and testing · Kubernetes operations
+- Added Kubernetes operations including storage, scheduled jobs, access rules, HPA calculations, disruption budgets, chart comparison and rollout recovery.
+
 ## DevOps and testing · Kubernetes essentials
 - Added Kubernetes essentials with runnable process fixtures, workload and routing checks and a disposable kind deployment guide for the complete MERN planner.
 
