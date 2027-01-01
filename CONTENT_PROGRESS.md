@@ -1,6 +1,6 @@
 # Chapter progress
 
-540 implemented out of 679. 139 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
+553 implemented out of 679. 126 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
 
 |Subject|Module|Topic|Status|Article ID|
 |---|---|---|---|---|
@@ -542,19 +542,19 @@
 |Generative AI|Projects|Multimodal documents|Implemented|project-multimodal|
 |Generative AI|Projects|Production RAG|Implemented|project-production-rag|
 |Generative AI|Projects|Fine-tuned assistant|Implemented|project-finetuned|
-|Agentic AI|Foundations|Agents|Pending||
-|Agentic AI|Foundations|LLMs versus agents|Pending||
-|Agentic AI|Foundations|Generative versus agentic|Pending||
-|Agentic AI|Foundations|Workflows|Pending||
-|Agentic AI|Foundations|Autonomy|Pending||
-|Agentic AI|Foundations|Architecture|Pending||
-|Agentic AI|Foundations|Perception|Pending||
-|Agentic AI|Foundations|Planning|Pending||
-|Agentic AI|Foundations|Decision making|Pending||
-|Agentic AI|Foundations|Action|Pending||
-|Agentic AI|Foundations|Observation|Pending||
-|Agentic AI|Foundations|Feedback|Pending||
-|Agentic AI|Foundations|Execution loop|Pending||
+|Agentic AI|Foundations|Agents|Implemented|agent-intro|
+|Agentic AI|Foundations|LLMs versus agents|Implemented|agent-vs-llm|
+|Agentic AI|Foundations|Generative versus agentic|Implemented|agent-vs-gen|
+|Agentic AI|Foundations|Workflows|Implemented|agent-workflows|
+|Agentic AI|Foundations|Autonomy|Implemented|agent-autonomy|
+|Agentic AI|Foundations|Architecture|Implemented|agent-architecture|
+|Agentic AI|Foundations|Perception|Implemented|agent-perception|
+|Agentic AI|Foundations|Planning|Implemented|agent-planning|
+|Agentic AI|Foundations|Decision making|Implemented|agent-decisions|
+|Agentic AI|Foundations|Action|Implemented|agent-action|
+|Agentic AI|Foundations|Observation|Implemented|agent-observation|
+|Agentic AI|Foundations|Feedback|Implemented|agent-feedback|
+|Agentic AI|Foundations|Execution loop|Implemented|agent-loop|
 |Agentic AI|Tools|Function calling|Pending||
 |Agentic AI|Tools|Tool definitions|Pending||
 |Agentic AI|Tools|JSON Schema|Pending||

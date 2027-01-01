@@ -1,5 +1,8 @@
 # Changelog
 
+## Agentic AI Foundations
+- Added 13 chapters, 13 diagrams and 39 interview answers with reproducible tests for planning, decision quality, feedback and execution limits. Reran all 597 earlier examples with isolated Python working directories.
+
 ## Generative AI projects
 - Completed the ten projects and the full 152-chapter track. Exercises include a bounded tutor, real PDF extraction, a revisioned index, learned retrieval, evidence review, source documentation, chart measurements, RAG consistency and CPU fine-tuning.
 - Allowed ampersands in approved chapter titles and escaped them in figure alternative text.

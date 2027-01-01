@@ -3081,6 +3081,84 @@
 - [PyTorch · GRU](https://docs.pytorch.org/docs/2.16/generated/torch.nn.GRU.html)
 - [Hugging Face · Fine-tuning](https://huggingface.co/docs/transformers/en/training)
 
+## Agents
+
+- [Russell and Norvig · Artificial Intelligence, A Modern Approach](https://aima.cs.berkeley.edu/)
+- [Anthropic · Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
+- [Wang et al. · Survey on LLM-based autonomous agents](https://arxiv.org/abs/2308.11432)
+
+## LLMs versus agents
+
+- [Anthropic · Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
+- [LangChain · Agents](https://docs.langchain.com/oss/python/langchain/agents)
+- [OpenAI Agents SDK · Running agents](https://openai.github.io/openai-agents-python/running_agents/)
+
+## Generative versus agentic
+
+- [Anthropic · Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
+- [LangGraph · Workflows and agents](https://docs.langchain.com/oss/python/langgraph/workflows-agents)
+- [Russell and Norvig · Artificial Intelligence, A Modern Approach](https://aima.cs.berkeley.edu/)
+
+## Workflows
+
+- [Python · Topological sorting with graphlib](https://docs.python.org/3/library/graphlib.html)
+- [LangGraph · Workflows and agents](https://docs.langchain.com/oss/python/langgraph/workflows-agents)
+- [Anthropic · Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
+
+## Autonomy
+
+- [Anthropic · Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
+- [LangGraph · Interrupts](https://docs.langchain.com/oss/python/langgraph/interrupts)
+- [NIST · Risk management framework](https://www.nist.gov/itl/ai-risk-management-framework)
+
+## Architecture
+
+- [LangChain · Agents](https://docs.langchain.com/oss/python/langchain/agents)
+- [LangGraph · Graph API](https://docs.langchain.com/oss/python/langgraph/graph-api)
+- [Wang et al. · Survey on LLM-based autonomous agents](https://arxiv.org/abs/2308.11432)
+
+## Perception
+
+- [Russell and Norvig · Artificial Intelligence, A Modern Approach](https://aima.cs.berkeley.edu/)
+- [Gymnasium · Environment API](https://gymnasium.farama.org/api/env/)
+- [Anthropic · Effective context engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
+
+## Planning
+
+- [Russell and Norvig · Artificial Intelligence, A Modern Approach](https://aima.cs.berkeley.edu/)
+- [Wang et al. · Plan-and-Solve prompting](https://arxiv.org/abs/2305.04091)
+- [Poole and Mackworth · Planning with uncertainty](https://artint.info/3e/html/ArtInt3e.Ch12.html)
+
+## Decision making
+
+- [Poole and Mackworth · Planning with uncertainty](https://artint.info/3e/html/ArtInt3e.Ch12.html)
+- [Russell and Norvig · Artificial Intelligence, A Modern Approach](https://aima.cs.berkeley.edu/)
+- [NIST · Risk management framework](https://www.nist.gov/itl/ai-risk-management-framework)
+
+## Action
+
+- [Temporal · Activity definition](https://docs.temporal.io/activity-definition)
+- [Stripe · Idempotent requests](https://docs.stripe.com/api/idempotent_requests)
+- [LangGraph · Persistence and durable execution](https://docs.langchain.com/oss/python/langgraph/durable-execution)
+
+## Observation
+
+- [Yao et al. · ReAct](https://arxiv.org/abs/2210.03629)
+- [Gymnasium · Environment API](https://gymnasium.farama.org/api/env/)
+- [OpenAI Agents SDK · Results](https://openai.github.io/openai-agents-python/results/)
+
+## Feedback
+
+- [Anthropic · Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
+- [Shinn et al. · Reflexion](https://arxiv.org/abs/2303.11366)
+- [Gymnasium · Environment API](https://gymnasium.farama.org/api/env/)
+
+## Execution loop
+
+- [OpenAI Agents SDK · Running agents](https://openai.github.io/openai-agents-python/running_agents/)
+- [Yao et al. · ReAct](https://arxiv.org/abs/2210.03629)
+- [LangChain · Agents](https://docs.langchain.com/oss/python/langchain/agents)
+
 ## Parallel calls
 
 - [Python · Tasks and cancellation](https://docs.python.org/3/library/asyncio-task.html)
