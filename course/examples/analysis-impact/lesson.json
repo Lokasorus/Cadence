@@ -1,0 +1,13 @@
+{
+  "entry": "check.py",
+  "runtime": "python",
+  "files": {
+    "trial.py": "python",
+    "effects.py": "python",
+    "check.py": "python"
+  },
+  "shared": [
+    "trial.py",
+    "effects.py"
+  ]
+}

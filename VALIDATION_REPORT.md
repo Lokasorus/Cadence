@@ -4,6 +4,12 @@
 
 These checks supplement the original release below. The existing examples have not all been re-executed for each incremental change.
 
+### Statistics and experiments · 929 of 979
+
+- Added ten statistics and experimentation labs with percentile definitions, sampling, intervals, power, allocation diagnostics, multiple testing, regression and a launch decision. Python 3.12, NumPy 2.5.4 and SciPy 1.18.1. The separate trial.py and effects.py fixtures use fixed synthetic counts. Tested a 50,000-run null simulation and a 4,000-account teaching example with activation up 4 points and errors up 1.5 points. The decision is to defer. No live study or inference about real users. See SETUP.md and the updated dictionary.
+- All ten passed `python tests/chapters.py --match "63??-analysis-*.md"`. Inspected diagrams at 330 px. Ran `node course/build.cjs`, `node tests/locate.cjs`, `python tests/curriculum.py --partial` and `python tests/expansion.py`. Verified 63 module filters, search, note reload, copy, interview view, map and four reader widths with the simulated bridge.
+- Standard and study preview debug builds passed. Preview identity and v2 signature verified. Reader data 19,293,262 bytes, preview APK 8,260,677 bytes. Device and live sync remain untested.
+
 ### Python for analysts · 919 of 979
 
 - Added Python for analysts, ten labs from fresh Jupyter execution through an automated report and exception ledger. Python 3.12, nbformat 5.11.1, nbclient 0.11.0, ipykernel 7.4.0, NumPy 2.5.4, pandas 3.1.2, PyArrow 27, Matplotlib 3.11.2, Seaborn 0.13.2. Added local project PNG embedding to course/build.cjs and inspected the rendered weekly chart and ten diagrams. Matched Excel and SQLite weekly counts. SETUP.md records isolated dependencies. Notebook runs emitted a Windows selector fallback and a warning about unencrypted kernel TCP on local synthetic runs. No external kernel used. Installation into isolated target directories warned about unrelated existing sherlock-project, google-genai and Streamlit version constraints.

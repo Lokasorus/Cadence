@@ -9,7 +9,9 @@ Continue the explicitly authorized implementation of all 300 chapters in `SDE_EX
 The plan now has 979 topics across 68 modules. All 300 additions are in curriculum order in `course/plan.txt`. Subtract 679 from implemented coverage below for the new article count. The reader shows an expansion route only when its first article is available. An implemented row is distinct from verification.
 
 <!-- expansion-checks:start -->
-Verified through 6210-analysis-clean-report. MERN 120/120, DevOps 80/80, Data analysis 40/80 and Product management 0/20. See VALIDATION_REPORT.md for commands, scope and limitations. Cadence-checkpoint.json pins the packaged commit.
+Verified through 6310-analysis-experiment. MERN 120/120, DevOps 80/80, Data analysis 50/80 and Product management 0/20. See VALIDATION_REPORT.md for commands, scope and limitations. Cadence-checkpoint.json pins the packaged commit.
+
+- Statistics and experiments in `course/chapters/63??-analysis-*.md`. Python 3.12, NumPy 2.5.4 and SciPy 1.18.1. The separate trial.py and effects.py fixtures use fixed synthetic counts. Tested a 50,000-run null simulation and a 4,000-account teaching example with activation up 4 points and errors up 1.5 points. The decision is to defer. No live study or inference about real users. See SETUP.md and the updated dictionary. IDs in order are `analysis-spread`, `analysis-probability`, `analysis-interval`, `analysis-hypothesis`, `analysis-impact`, `analysis-power`, `analysis-allocation`, `analysis-multiplicity`, `analysis-regression`, `analysis-experiment`.
 
 - Python for analysts in `course/chapters/62??-analysis-*.md`. Python 3.12, nbformat 5.11.1, nbclient 0.11.0, ipykernel 7.4.0, NumPy 2.5.4, pandas 3.1.2, PyArrow 27, Matplotlib 3.11.2, Seaborn 0.13.2. Added local project PNG embedding to course/build.cjs and inspected the rendered weekly chart and ten diagrams. Matched Excel and SQLite weekly counts. SETUP.md records isolated dependencies. Notebook runs emitted a Windows selector fallback and a warning about unencrypted kernel TCP on local synthetic runs. No external kernel used. Installation into isolated target directories warned about unrelated existing sherlock-project, google-genai and Streamlit version constraints. IDs in order are `analysis-notebook`, `analysis-numpy`, `analysis-files`, `analysis-indexing`, `analysis-nullable`, `analysis-merge`, `analysis-reshape`, `analysis-resample`, `analysis-plot`, `analysis-clean-report`.
 
@@ -70,7 +72,7 @@ The original library ends with Agent platform. New chapters start at MERN full s
 <!-- curriculum:start -->
 ## Current checkpoint
 
-**919 of 979 chapters implemented, 60 pending.** Archived readings are excluded.
+**929 of 979 chapters implemented, 50 pending.** Archived readings are excluded.
 
 |Track|Implemented|Pending|First unfinished topic|
 |---|---:|---:|---|
@@ -81,21 +83,21 @@ The original library ends with Agent platform. New chapters start at MERN full s
 |Agentic AI|141|0|Complete|
 |MERN full stack|120|0|Complete|
 |DevOps and testing|80|0|Complete|
-|Data analysis|40|40|Statistics and experiments → Mean median spread and percentiles|
+|Data analysis|50|30|Business intelligence → Facts dimensions and star schemas|
 |Product management|0|20|Product discovery and prioritization → Product thinking for software engineers|
 
 ### Next ten in curriculum order
 
-1. Data analysis / Statistics and experiments / Mean median spread and percentiles
-2. Data analysis / Statistics and experiments / Probability distributions and sampling
-3. Data analysis / Statistics and experiments / Standard error and confidence intervals
-4. Data analysis / Statistics and experiments / Hypothesis tests and interpretation
-5. Data analysis / Statistics and experiments / Effect sizes and practical significance
-6. Data analysis / Statistics and experiments / Power and minimum detectable effects
-7. Data analysis / Statistics and experiments / Randomization and sample ratio checks
-8. Data analysis / Statistics and experiments / Multiple testing and early stopping
-9. Data analysis / Statistics and experiments / Correlation regression and confounding
-10. Data analysis / Statistics and experiments / Analyze a controlled onboarding experiment
+1. Data analysis / Business intelligence / Facts dimensions and star schemas
+2. Data analysis / Business intelligence / Calendar tables and relationships
+3. Data analysis / Business intelligence / Power Query transformations
+4. Data analysis / Business intelligence / DAX measures and calculated columns
+5. Data analysis / Business intelligence / Filter context and evaluation context
+6. Data analysis / Business intelligence / Power BI drilldown and interactions
+7. Data analysis / Business intelligence / Tableau dimensions measures and filters
+8. Data analysis / Business intelligence / Dashboard layout accessibility and labels
+9. Data analysis / Business intelligence / Refresh checks and row-level visibility
+10. Data analysis / Business intelligence / Build an executive activity dashboard
 
 Generated by `node course/build.cjs`. See CONTENT_PROGRESS.md for every row. Check VALIDATION_REPORT.md separately for tested coverage.
 <!-- curriculum:end -->

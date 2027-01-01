@@ -1,6 +1,6 @@
 # Chapter progress
 
-919 implemented out of 979. 60 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
+929 implemented out of 979. 50 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
 
 |Subject|Module|Topic|Status|Article ID|
 |---|---|---|---|---|
@@ -923,16 +923,16 @@
 |Data analysis|Python for analysts|Time series and resampling|Implemented|analysis-resample|
 |Data analysis|Python for analysts|Plotting with Matplotlib and Seaborn|Implemented|analysis-plot|
 |Data analysis|Python for analysts|Build an automated data cleaning report|Implemented|analysis-clean-report|
-|Data analysis|Statistics and experiments|Mean median spread and percentiles|Pending||
-|Data analysis|Statistics and experiments|Probability distributions and sampling|Pending||
-|Data analysis|Statistics and experiments|Standard error and confidence intervals|Pending||
-|Data analysis|Statistics and experiments|Hypothesis tests and interpretation|Pending||
-|Data analysis|Statistics and experiments|Effect sizes and practical significance|Pending||
-|Data analysis|Statistics and experiments|Power and minimum detectable effects|Pending||
-|Data analysis|Statistics and experiments|Randomization and sample ratio checks|Pending||
-|Data analysis|Statistics and experiments|Multiple testing and early stopping|Pending||
-|Data analysis|Statistics and experiments|Correlation regression and confounding|Pending||
-|Data analysis|Statistics and experiments|Analyze a controlled onboarding experiment|Pending||
+|Data analysis|Statistics and experiments|Mean median spread and percentiles|Implemented|analysis-spread|
+|Data analysis|Statistics and experiments|Probability distributions and sampling|Implemented|analysis-probability|
+|Data analysis|Statistics and experiments|Standard error and confidence intervals|Implemented|analysis-interval|
+|Data analysis|Statistics and experiments|Hypothesis tests and interpretation|Implemented|analysis-hypothesis|
+|Data analysis|Statistics and experiments|Effect sizes and practical significance|Implemented|analysis-impact|
+|Data analysis|Statistics and experiments|Power and minimum detectable effects|Implemented|analysis-power|
+|Data analysis|Statistics and experiments|Randomization and sample ratio checks|Implemented|analysis-allocation|
+|Data analysis|Statistics and experiments|Multiple testing and early stopping|Implemented|analysis-multiplicity|
+|Data analysis|Statistics and experiments|Correlation regression and confounding|Implemented|analysis-regression|
+|Data analysis|Statistics and experiments|Analyze a controlled onboarding experiment|Implemented|analysis-experiment|
 |Data analysis|Business intelligence|Facts dimensions and star schemas|Pending||
 |Data analysis|Business intelligence|Calendar tables and relationships|Pending||
 |Data analysis|Business intelligence|Power Query transformations|Pending||

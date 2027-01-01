@@ -15,6 +15,10 @@ Run study.extract() for learning data and business.business() for operations. No
 
 All currency amounts are integer USD cents. Customer and learner namespaces are unrelated. Refund dates support cash timing, order dates support restated sales as of extraction. Costs omit overhead. Ticket minutes are elapsed, with no overlap information.
 
+## Independent onboarding pilot
+
+`trial.trial(seed=42)` builds 4,000 fictional, distinct account IDs (uid). Arm A is a checklist and B a guided experience. Both arms have seven complete days of observation from assignment, measured in UTC. Binary activated means at least one accepted five-minute study event. Binary error means at least one onboarding error. Outcomes can overlap. Group sizes and success counts are deliberately fixed. No row-level links to the learning or operations extracts exist.
+
 ## Rules for weekly active learners
 
 Count distinct uid each Monday UTC week with at least one accepted study event lasting 300–7200 seconds. Allocate the entire event to session start. Collapse identical retries by eid, halt on conflicting payload. Separate other kinds, orphans, missing and range exceptions. Preserve 0–299 seconds for duration summaries. Weeks 1–3 have 3, 4 and 2 observed actives. Absence of a record cannot establish inactivity without a coverage check.

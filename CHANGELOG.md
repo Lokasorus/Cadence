@@ -1,5 +1,8 @@
 # Changelog
 
+## Data analysis · Statistics and experiments
+- Added ten statistics and experimentation labs with percentile definitions, sampling, intervals, power, allocation diagnostics, multiple testing, regression and a launch decision.
+
 ## Data analysis · Python for analysts
 - Added Python for analysts, ten labs from fresh Jupyter execution through an automated report and exception ledger.
 

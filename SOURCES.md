@@ -5477,4 +5477,75 @@
 - [pandas.testing.assert_frame_equal — pandas 3.1.2 documentation](https://pandas.pydata.org/docs/reference/api/pandas.testing.assert_frame_equal.html)
 - [Working with missing data — pandas 3.1.2 documentation](https://pandas.pydata.org/docs/user_guide/missing_data.html)
 
+## Mean median spread and percentiles
+
+- [numpy.percentile — NumPy v2.5 Manual](https://numpy.org/doc/stable/reference/generated/numpy.percentile.html)
+- [numpy.std — NumPy v2.5 Manual](https://numpy.org/doc/stable/reference/generated/numpy.std.html)
+- [statistics — Mathematical statistics functions — Python 3.12.16 documentation](https://docs.python.org/3.12/library/statistics.html)
+
+## Probability distributions and sampling
+
+- [scipy.stats.binom — SciPy v1.18.0 Manual](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.binom.html)
+- [Random Generator — NumPy v2.5 Manual](https://numpy.org/doc/stable/reference/random/generator.html)
+- [3.2.2 Probability sampling](https://www150.statcan.gc.ca/n1/edu/power-pouvoir/ch13/prob/5214899-eng.htm)
+
+## Standard error and confidence intervals
+
+- [binomtest — SciPy v1.18.0 Manual](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.binomtest.html)
+- [7.2.4.1. Confidence intervals](https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm)
+- [1.3.5.2. Confidence Limits for the Mean](https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm)
+- [scipy.stats.norm — SciPy v1.18.0 Manual](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.norm.html)
+
+## Hypothesis tests and interpretation
+
+- [7.3.3. How can we determine whether two processes produce the same proportion ](https://www.itl.nist.gov/div898/handbook/prc/section3/prc33.htm)
+- [scipy.stats.norm — SciPy v1.18.0 Manual](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.norm.html)
+- [binomtest — SciPy v1.18.0 Manual](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.binomtest.html)
+- [Patterns of Trustworthy Experimentation: Pre-Experiment Stage - Microsoft Rese](https://www.microsoft.com/en-us/research/group/experimentation-platform-exp/articles/patterns-of-trustworthy-experimentation-pre-experiment-stage/)
+- [statsmodels.stats.proportion.proportions_ztest — statsmodels 0.15.0](https://www.statsmodels.org/stable/generated/statsmodels.stats.proportion.proportions_ztest.html)
+
+## Effect sizes and practical significance
+
+- [7.3.3. How can we determine whether two processes produce the same proportion ](https://www.itl.nist.gov/div898/handbook/prc/section3/prc33.htm)
+- [scipy.stats.norm — SciPy v1.18.0 Manual](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.norm.html)
+- [Patterns of Trustworthy Experimentation: Pre-Experiment Stage - Microsoft Rese](https://www.microsoft.com/en-us/research/group/experimentation-platform-exp/articles/patterns-of-trustworthy-experimentation-pre-experiment-stage/)
+- [7.2.4.1. Confidence intervals](https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm)
+- [statsmodels.stats.proportion.confint_proportions_2indep — statsmodels 0.15.0](https://www.statsmodels.org/stable/generated/statsmodels.stats.proportion.confint_proportions_2indep.html)
+
+## Power and minimum detectable effects
+
+- [scipy.stats.norm — SciPy v1.18.0 Manual](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.norm.html)
+- [7.2.2.2. Sample sizes required](https://www.itl.nist.gov/div898/handbook/prc/section2/prc222.htm)
+- [power — SciPy v1.18.0 Manual](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.power.html)
+- [Patterns of Trustworthy Experimentation: Pre-Experiment Stage - Microsoft Rese](https://www.microsoft.com/en-us/research/group/experimentation-platform-exp/articles/patterns-of-trustworthy-experimentation-pre-experiment-stage/)
+- [statsmodels.stats.proportion.samplesize_proportions_2indep_onetail — statsmode](https://www.statsmodels.org/stable/generated/statsmodels.stats.proportion.samplesize_proportions_2indep_onetail.html)
+- [statsmodels.stats.proportion.power_proportions_2indep — statsmodels 0.15.0](https://www.statsmodels.org/stable/generated/statsmodels.stats.proportion.power_proportions_2indep.html)
+
+## Randomization and sample ratio checks
+
+- [Diagnosing Sample Ratio Mismatch in A/B Testing - Microsoft Research](https://www.microsoft.com/en-us/research/group/experimentation-platform-exp/articles/diagnosing-sample-ratio-mismatch-in-a-b-testing/)
+- [chisquare — SciPy v1.18.0 Manual](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.chisquare.html)
+- [Patterns of Trustworthy Experimentation: Pre-Experiment Stage - Microsoft Rese](https://www.microsoft.com/en-us/research/group/experimentation-platform-exp/articles/patterns-of-trustworthy-experimentation-pre-experiment-stage/)
+
+## Multiple testing and early stopping
+
+- [7.4.7.3. Bonferroni's method](https://www.itl.nist.gov/div898/handbook/prc/section4/prc473.htm)
+- [7.4.7. How can we make multiple comparisons?](https://www.itl.nist.gov/div898/handbook/prc/section4/prc47.htm)
+- [false_discovery_control — SciPy v1.18.0 Manual](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.false_discovery_control.html)
+- [Patterns of Trustworthy Experimentation: During-Experiment Stage - Microsoft R](https://www.microsoft.com/en-us/research/group/experimentation-platform-exp/articles/patterns-of-trustworthy-experimentation-during-experiment-stage/)
+
+## Correlation regression and confounding
+
+- [linregress — SciPy v1.18.0 Manual](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.linregress.html)
+- [pearsonr — SciPy v1.18.0 Manual](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.pearsonr.html)
+- [1.3.3.26. Scatter Plot](https://www.itl.nist.gov/div898/handbook/eda/section3/eda33q.htm)
+
+## Analyze a controlled onboarding experiment
+
+- [Patterns of Trustworthy Experimentation: Pre-Experiment Stage - Microsoft Rese](https://www.microsoft.com/en-us/research/group/experimentation-platform-exp/articles/patterns-of-trustworthy-experimentation-pre-experiment-stage/)
+- [Patterns of Trustworthy Experimentation: During-Experiment Stage - Microsoft R](https://www.microsoft.com/en-us/research/group/experimentation-platform-exp/articles/patterns-of-trustworthy-experimentation-during-experiment-stage/)
+- [Patterns of Trustworthy Experimentation: Post-Experiment Stage - Microsoft Res](https://www.microsoft.com/en-us/research/group/experimentation-platform-exp/articles/patterns-of-trustworthy-experimentation-post-experiment-stage/)
+- [Diagnosing Sample Ratio Mismatch in A/B Testing - Microsoft Research](https://www.microsoft.com/en-us/research/group/experimentation-platform-exp/articles/diagnosing-sample-ratio-mismatch-in-a-b-testing/)
+- [statsmodels.stats.proportion.confint_proportions_2indep — statsmodels 0.15.0](https://www.statsmodels.org/stable/generated/statsmodels.stats.proportion.confint_proportions_2indep.html)
+
 Historical links are recorded separately in Reading-map.csv and README.md. They have not all been rechecked.
