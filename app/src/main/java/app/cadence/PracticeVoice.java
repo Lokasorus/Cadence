@@ -3,29 +3,20 @@ package app.cadence;
 import android.content.Intent;
 import android.os.Bundle;
 import android.speech.*;
-import android.speech.tts.TextToSpeech;
 import java.util.ArrayList;
 import org.json.JSONObject;
 
 // Activity-scoped. A transcription can only update the turn that started it.
 final class PracticeVoice {
   final Main host;
-  TextToSpeech speaker;
   SpeechRecognizer mic;
-  String turn="", queued="";
-  boolean ready=false;
+  String turn="";
   PracticeVoice(Main host){this.host=host;}
   void stop(){
-    turn="";queued="";
-    if(speaker!=null)speaker.stop();
+    turn="";
     if(mic!=null){SpeechRecognizer old=mic;mic=null;old.cancel();old.destroy();}
   }
-  void close(){stop();if(speaker!=null)speaker.shutdown();}
-  void speak(){
-    if(!queued.isEmpty()&&ready&&speaker!=null){
-      speaker.speak(queued, TextToSpeech.QUEUE_FLUSH,null,"cadence");queued="";
-    }
-  }
+  void close(){stop();}
   void onPermission(boolean granted){
     if(turn.isEmpty())return;
     if(granted)start(turn);else emit(turn,"",true,true);
@@ -33,14 +24,7 @@ final class PracticeVoice {
   void action(String name,String id,String text){
     if(host.isDestroyed())return;
     stop();
-    if("speak".equals(name)){
-      queued=text;
-      if(speaker==null)speaker=new TextToSpeech(host,status->{
-        ready=status==TextToSpeech.SUCCESS;
-        if(ready)speak();else host.notifyJS("Speech playback unavailable");
-      });
-      else speak();
-    }else if("listen".equals(name)&&id.matches("[a-z0-9]{1,64}")){
+    if("listen".equals(name)&&id.matches("[a-z0-9]{1,64}")){
       turn=id;
       if(host.checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)!=0)
         host.requestPermissions(new String[]{android.Manifest.permission.RECORD_AUDIO},83);

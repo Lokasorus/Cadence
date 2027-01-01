@@ -48,3 +48,5 @@ journal
 *.private.json
 *.private.html
 *.sqlite*
+
+/runner/.cache/

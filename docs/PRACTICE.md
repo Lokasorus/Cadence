@@ -1,9 +1,17 @@
-# Practice in Cadence 1.7
+# Practice in Cadence 1.8
 
-## First session
+## Live AI interview
+
+Open **Practice → Interview**, choose the role and round, then select **Start live AI interview**. Mira listens continuously during the call and speaks using Gemini Live audio. The room supports automatic speech detection, interrupting the interviewer, typed clarifications and a final candidate-question phase. You can share a checkpoint containing editor files, run output, diagram or worksheet. No editor content is automatically sent to the live interviewer on every keystroke. Leave context empty for a blind round or paste notes and select specific résumé lines. Check the selected context before joining. No PDF parsing is provided here.
+
+Supply a Gemini key only in the join dialog. Cadence requests a single-use token, then connects directly to Google. Audio is not written to disk by the call client. Text is retained with the local attempt. Provider processing and any charges depend on the account. A disconnected session can be rejoined with recent transcript excerpts or continued as text. The room is unavailable for imported company prompts. Review uses a separate explicit action and OpenRouter settings. Do not enter restricted content. The local profile controls report export and deletion.
+
+Protocol references include [Gemini Live WebSockets](https://ai.google.dev/gemini-api/docs/live-api/get-started-websocket), [audio controls](https://ai.google.dev/gemini-api/docs/live-guide), [tool calls](https://ai.google.dev/gemini-api/docs/live-tools) and [single-use tokens](https://ai.google.dev/gemini-api/docs/live-api/ephemeral-tokens).
+
+## Text interviews
 
 1. Open **Practice → Interview**. Pick a role or describe a round, for example “45 minutes, DSA and project, intern”. Check the proposed plan. The parser recognizes a limited vocabulary. Add only project details you want to discuss. Leave context empty for a blind drill.
-2. Choose **Practice** for pauses and hints or **Simulation** for a continuous timer. Test speech or stay in text. Read-aloud uses the device voice. Speech recognition may use a device provider. Cadence stores the transcript, with no audio recording feature.
+2. Choose **Practice** for pauses and hints or **Simulation** for a continuous timer. Type or use optional dictation. Recognition may use the device speech provider.
 3. Optional **Set up AI** opens Cadence's OpenRouter settings. Enable AI explicitly. Provider usage can incur charges. Context, question, reply and selected work go to the configured provider. The default guided drill uses local rules and a follow-up per objective. AI probes and evaluator output are validated separately. Invalid output falls back to the guided drill or self-review.
 4. Run an example, explain it, send your answer, then address the follow-up. Finish to see tests, explanations, cited evaluations when available, self-rating, retry, applicable variants and chapter links. Export the report before clearing local storage. Reports can contain personal text and code. Review dates follow days 1, 3, 7 and 14.
 5. For a longer session choose **Plan rounds**. Arrange the loop, then start its indicated round. Assessments and interviews use their respective settings. Return to the loop from the report. Reports survive closing the plan. Each profile has one current loop and one active attempt per device.
@@ -12,19 +20,19 @@
 
 | Track | Practical evidence in this preview | Important gap |
 |---|---|---|
-| SDE | JavaScript, project discussion, design, database behavior, ownership | No résumé upload or automated claim extraction |
-| DSA and CP | Repeated events, sliding windows, graph traversal, alternate tasks and custom arguments | No stdin, C++, Java, Python or broad contest checker set |
+| SDE | JavaScript, project discussion, design, database behavior, ownership | Pasted excerpts only, no file parser |
+| DSA and CP | Repeated events, sliding windows, graph traversal, alternate tasks and custom arguments | Desktop companion supports stdin, Python, C++ and Java on selected tasks. Contest coverage is partial. |
 | CS core | Transaction races, network latency, bounded queues, 10 objective items | More incident variants and graded traces needed |
-| System design | Notification service, feeds, booking model and text-to-flow preview | No movable diagram canvas |
+| System design | Notification service, feeds, booking model and text-to-flow preview | Draggable nodes and labeled paths. Separate state and sequence editors pending. |
 | LLD and machine coding | Booking state and order retry exercise | No multi-language class runner |
 | Full stack and DevOps | Two editable debugging projects, UI state and migration discussion | Bounded project commands, no live application server or CI |
-| Data Analyst | SQL result fixtures, cleaning, conversion comparison and decision memo | No spreadsheet engine or pandas |
+| Data Analyst | SQL result fixtures, cleaning, conversion comparison and decision memo | Limited cell formulas and charts. No general workbook or pandas. |
 | Product Manager | Activation lift, guardrails, prioritization, launch and stakeholder response | Written reasoning needs self-review or optional interview feedback |
-| AI Engineer | JavaScript split leakage exercise, ML evaluation, RAG, agent and deployment questions | Python and production model lab pending |
+| AI Engineer | JavaScript split leakage exercise, ML evaluation, RAG, agent and deployment questions | Python leakage project available. Production model lab pending. |
 | HR and behavioral | Ownership, disagreement and learning with follow-ups | No hiring prediction or automated personality score |
 | Mixed interview | Engineering, analytics, product, AI and behavioral topics | No weighted cross-round calibration |
 
-The authoring bank has 66 items, including 20 multiple choice and 12 executable tasks. Variants and reused items do not increase coverage. Library drill and Chapter mix parse 2,937 Q&A pairs from 979 chapters. Some prompts require their linked chapter for context. The 354 archived readings remain separate. Text-only evaluations without enough observed evidence stay pending. The preview uses item weights and reviewed points. The full dimension model in the master prompt remains future work.
+The authoring bank has 70 items, including 20 multiple choice and 16 executable tasks. Variants and reused items do not increase coverage. Library drill and Chapter mix parse 2,937 Q&A pairs from 979 chapters. Some prompts require their linked chapter for context. The 354 archived readings remain separate. Text-only evaluations without enough observed evidence stay pending. The preview uses item weights and reviewed points. The full dimension model in the master prompt remains future work.
 
 | Assessment | Standard minutes | Items |
 |---|---:|---:|
@@ -37,8 +45,10 @@ The authoring bank has 66 items, including 20 multiple choice and 12 executable 
 | Mixed campus | 100 | 22 |
 | Developer sprint | 60 | 2 |
 | Aptitude | 15 | 10 |
+| CP lab | 75 | 3 |
+| AI pipeline | 75 | 3 |
 
-Chapter mix adds a configurable tenth option. Section allocations are guidance under one deadline. Presets total 100 points. Optional negative marks deduct a quarter of an incorrect MCQ's weight. Open responses have explicit review status. The worker runs JavaScript in QuickJS and SQL in a fresh SQLite database with an outer timeout. Tests are bundled and inspectable. Treat results as personal practice. Only the limited project console commands are supported. No host shell is exposed.
+Chapter mix adds a configurable twelfth option. Timed presets can lock sections automatically. The default uses a shared deadline. Presets total 100 points. Optional negative marks deduct a quarter of an incorrect MCQ's weight. Open responses have explicit review status. The worker runs JavaScript in QuickJS and SQL in a fresh SQLite database with an outer timeout. The [desktop companion](../runner/README.md) adds independent checks and isolated compiler runs. Client-side tests remain inspectable. Treat results as personal practice. Only the limited project console commands are supported. No host shell is exposed.
 
 ## Data and recovery
 

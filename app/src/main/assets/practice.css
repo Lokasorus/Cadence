@@ -237,3 +237,138 @@
     padding: 10px;
   }
 }
+.lvIntro,
+.lvCall {
+  padding: 20px;
+  border-radius: 19px;
+  background: linear-gradient(115deg, #212346, #403584);
+  color: #fff;
+  display: grid;
+  gap: 12px;
+}
+.pxPage .lvIntro p,
+.pxPage .lvCall p {
+  margin: 0;
+  color: #e4e4ff;
+  font-size: 15px;
+}
+.lvIntro .btn.primary {
+  background: #e1dcff;
+  color: #251d50;
+  justify-content: center;
+}
+.lvCall {
+  grid-template-columns: auto 1fr;
+  align-items: center;
+}
+.lvCall strong,
+.lvIntro strong {
+  font-size: 21px;
+  color: #fff;
+}
+.lvCall progress {
+  grid-column: 1/-1;
+  height: 5px;
+  accent-color: #80eed0;
+}
+.lvPulse {
+  border-radius: 50%;
+  width: 68px;
+  height: 68px;
+  background: #ffffff15;
+  border: 1px solid #ffffff25;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  justify-content: center;
+}
+.lvPulse i {
+  display: block;
+  width: 4px;
+  height: 11px;
+  background: #b7adff;
+  border-radius: 8px;
+}
+.lvPulse i:nth-child(2n) {
+  height: 22px;
+  animation-delay: -0.34s !important;
+}
+.lvPulse i:nth-child(3) {
+  height: 31px;
+  animation-delay: -0.15s !important;
+}
+.lvCall[data-state="speaking"] i {
+  animation: lvVoice 0.54s ease-in-out alternate infinite;
+  background: #8affe2;
+}
+@keyframes lvVoice {
+  to {
+    transform: scaleY(0.36);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lvPulse i {
+    animation: none !important;
+  }
+}
+.lvCaptions {
+  height: clamp(180px, 32vh, 415px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.lvLine {
+  border-left: 3px solid #9284ec;
+  padding: 4px 14px;
+  margin: 0 0 14px;
+  white-space: pre-wrap;
+}
+.lvLine.mine {
+  border-left-color: #28ac96;
+}
+.lvLine small {
+  font-weight: 700;
+}
+.lvLine p {
+  margin: 0.25em 0;
+}
+.lvHint {
+  font-size: 14px;
+  color: var(--sub);
+}
+.pxRoom .lvCall + .actions {
+  flex-wrap: wrap;
+}
+
+.pxCanvas {
+  width: 100%;
+  display: block;
+  background: radial-gradient(#958ac959 1px, transparent 1px);
+  background-size: 15px 15px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+#pxFlow {
+  touch-action: none;
+  user-select: none;
+}
+#pxFlow g {
+  cursor: grab;
+}
+#pxFlow g:active {
+  cursor: grabbing;
+}
+.pxData {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 14px;
+  text-align: left;
+}
+.pxData th,
+.pxData td {
+  padding: 8px 4px;
+  border-bottom: 1px solid var(--line);
+}
+.pxPlan output {
+  font-weight: 700;
+  min-width: 3.5rem;
+}

@@ -1,10 +1,24 @@
-# Cadence · 1.7 interview preview handoff
+# Cadence · 1.8 live interview handoff
 
-## Resume here
+## Start here
 
-Use `Cadence-1.7-handoff.zip`. Extract the Android and web ZIPs side by side as `Cadence` and `Cadence-web`. Read [the specification](INTERVIEW_OA_MASTER_PROMPT.md), [coverage and gaps](docs/PRACTICE.md), [setup](SETUP.md) and [test record](VALIDATION_REPORT.md). The checkpoint JSON records the Android commit and APK digest. Web source is staged on the version 5 baseline `ee175c7be2e40cf468d53818291d1938b59e18c5`. Android branch `feature/study-library` was based on `ad8c0eb53e1bc436b1ca62357e66ae1aa2895d6b`. Preserve the existing sign-in, guest storage and journal.
+The owner explicitly requested an AI interviewer who listens and reacts naturally. Preserve the live call as the primary interview option. Do not revert to read-aloud or require the candidate to press Send between spoken turns. The older text interview remains a separate option.
 
-**Preview built, deployment pending.** Public web version 5 still serves the previous feature set. The current Sites connection lacked edit access on the owner's chosen original project. Reconnect the owner, compare the latest deployed revision, apply the staged web changes including `drizzle/0001_practice.sql` on the original project and recheck sign-in, schema persistence and existing accounts. Preserve the original URL and database. No alternate deployment. Until then use device timing and local History. Test the signed debug study APK on a real Android phone, especially mic denial, interruption, WebView workers, background timeout, import and backup.
+Use `Cadence-1.8-handoff.zip`. Extract the source ZIPs as `Cadence` and `Cadence-web` side by side. The Android commit is in `Cadence-checkpoint.json` and the outer checksums are in `RELEASE.json`. The previous local checkpoint was `9fa9291305efc6825d764fd17f2589ec72648a2c` on `feature/study-library`. Web source is staged on original version 5, `ee175c7be2e40cf468d53818291d1938b59e18c5`. The connected Sites account still lacks write access. Keep the original project, URL, database and audience. No 1.8 deployment or hosted migration has occurred.
+
+1. Read [the detailed assignment](INTERVIEW_OA_MASTER_PROMPT.md), [coverage](docs/PRACTICE.md), [test evidence](VALIDATION_REPORT.md), [companion setup](runner/README.md) and [remaining work](NEXT_TASKS.md).
+2. The local guest preview uses `http://127.0.0.1:8769/#practice` while the desktop companion runs. The Android study preview is version 9, 1.8-study. User data from the private question archive has never been bundled.
+3. The live session is in `live-room.js` and `live-input.js`. `interviews.js` handles UI and task state. `computer-lab.js` adds languages, new exercises and the companion protocol. `workbench.js` renders the architecture and worksheet. Keep the nine shared practice assets in sync. Preserve platform-specific HTML and bridge changes.
+4. Gemini Live uses a personal key entered at join to obtain a single-use token. Only the token is used in the WebSocket URL. Microphone capture requires explicit consent. Audio is streamed directly to Google. A rejoin creates a new call with recent transcript excerpts. OpenRouter review is separate and optional. Do not put secrets into the handoff, logs or fixtures.
+5. Confirm a real Gemini call and Android microphone permissions next. No live key was supplied. The tests use a real browser audio pipeline with synthetic capture and a simulated provider. Phone and hosted tests are still required. No claim of provider voice quality or actual hiring results.
+
+## 1.8 checkpoints
+
+- Live conversational interview, captions, interruption, candidate questions, model-driven topic changes, selected résumé lines, pause and rejoin, English/Hindi/Hinglish preferences, optional evidence-based review.
+- Disposable desktop VM execution for Python, Java and C++, preserved per-language drafts, stdin, 50 fixture groups across ten tasks, the multi-file leakage project, CP lab and AI pipeline presets. JavaScript and SQL remain in local practice interpreters.
+- Section locks, draggable diagram boxes with labeled edges and a constrained experiment worksheet. Signed debug APK, desktop VM tests, mobile-width browser checks and local pairing checks passed. See validation for boundaries.
+
+## Previous 1.7 development record
 
 ### Development checkpoints
 
@@ -20,7 +34,7 @@ Only the owner should open `Cadence-Company-Questions-PRIVATE.zip`. Its review p
 
 ### Next engineering work
 
-Run the acceptance cases again on both packaged trees. Prioritize a disposable remote execution service with hidden fixtures, Python, Java and C++ and a separate locally testable provider adapter. Expand the AI Engineer lab to Python and multi-file development tasks to real repositories. Continue the voice and evaluation milestones in [NEXT_TASKS.md](NEXT_TASKS.md). This is a functional preview. Keep updating this brief after each milestone.
+Run the acceptance cases again on both packaged trees. The 1.8 companion now covers desktop VMs. Production remote execution and full repositories are still outstanding. Continue the voice and evaluation milestones in [NEXT_TASKS.md](NEXT_TASKS.md). This is a functional preview. Keep updating this brief after each milestone.
 
 ## Study library maintenance
 

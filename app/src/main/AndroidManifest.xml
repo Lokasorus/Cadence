@@ -8,7 +8,7 @@
   <intent><action android:name="android.speech.RecognitionService"/></intent>
   <intent><action android:name="android.intent.action.TTS_SERVICE"/></intent>
  </queries>
- <application android:theme="@style/App" android:icon="@mipmap/icon" android:label="${cadenceLabel}" android:allowBackup="false" android:usesCleartextTraffic="false" android:resizeableActivity="true">
+ <application android:theme="@style/App" android:icon="@mipmap/icon" android:label="${cadenceLabel}" android:allowBackup="false" android:usesCleartextTraffic="false" android:networkSecurityConfig="@xml/network_security_config" android:resizeableActivity="true">
   <activity android:name="app.cadence.Main" android:exported="true" android:windowSoftInputMode="adjustResize" android:configChanges="orientation|keyboardHidden|screenSize|smallestScreenSize">
    <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
   </activity>

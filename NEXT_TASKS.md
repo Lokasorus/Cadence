@@ -1,12 +1,12 @@
-# Study library follow-up
+# Cadence follow-up
 
-## Phase 2 · 1.7 preview implemented
+## Phase 2 · after 1.8
 
-- Use [the coverage matrix](docs/PRACTICE.md) against [the master prompt](INTERVIEW_OA_MASTER_PROMPT.md). Start from this preview. Recheck Android speech, WebView code runs, device restart and the real model provider with deliberate user consent and disposable data.
-- Reconnect the original Sites owner before updating version 5. Verify migration on an existing journal, two independent real accounts and older-client reads. Never wipe or replace the live database.
-- Add isolated remote grading and versioned protected test fixtures. Add Python, Java, C++, stdin and stress tests. Keep the practice worker available for local JavaScript and SQL. Extend the limited project console with disposable repository instances. Add section locks and richer item types.
-- Add full conversational action routing, source consent and résumé review, calibrated dimension weights, candidate questions, design canvas, spreadsheet and Python workspaces. Test interruptions, uncertainty, provider failures, accessibility and the remaining role-specific acceptance criteria.
-- For the owner's private work, inspect missing pages, diagrams, labels, near duplicates and formulas. Track exclusions, verification and rights separately. Do not publish OCR drafts.
+- First exercise a complete spoken call with owner consent on real hardware. Check token creation, low latency, interruptions, transcript accuracy, tool calling, long-session recovery, speech overlap, bilingual support and provider errors. Use a disposable statement and no personal material. Do not put a key in chat. Test the Android microphone, authenticated pairing, USB-forwarded VM and phone lock.
+- Reconnect the owner of the original Sites project. Compare against version 5, merge staged web code and test the additive practice migration on an existing journal. Keep all earlier account and journal behavior intact.
+- Move from personal desktop VMs to a separately administered service with a queue, authentication, server-only fixture versions and authoritative grading. Add real repository exercises in React, Node, Python, SQL and CI with app previews, concurrency tests, grading calibration and richer assessment item types. Add variant-specific test groups.
+- Complete weighted interview rubric calibration, per-source document import, résumé file support, more complex spreadsheet and dashboard work, Python data science libraries, additional diagrams and comparisons. Full cross-device attempt drafts and approved private sync remain pending.
+- Continue human review of the private OCR appendix. Check near duplicates, missing screenshots, attribution, labels and formulas. Maintain separate private/public rights decisions. No OCR drafts in public assets or provider calls.
 
 All 979 planned chapters are implemented. Start with [MODEL_HANDOFF.md](MODEL_HANDOFF.md) and check [VALIDATION_REPORT.md](VALIDATION_REPORT.md) for what has actually been tested.
 

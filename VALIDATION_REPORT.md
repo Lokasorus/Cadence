@@ -1,5 +1,14 @@
 # Study preview validation
 
+## 1.8 · conversational interview and execution
+
+Both Gradle variants passed with JDK 17 and SDK 35. Android Build Tools verified the v2 signature for `app.cadence.plus.study`, version 9, 1.8-study.
+
+- Chrome on both asset trees passed `tests/live_voice.py` using a synthetic microphone, intercepted token request and simulated provider socket. Checked consent, chosen context only, language and pacing, 16-kHz packets, scheduled audio, barge-in event, mute, topic changes, duplicate call suppression, typed input, rejoin, transcript, denial fallback and evidence review. Widths 320, 390, 768 and 1366. Live provider audio, native Android permission prompts and actual voice quality remain untested.
+- Both `tests/serve_practice.py` runs passed including the previous interview and assessment flows, dragging a diagram node and calculating a four-point experiment difference. Browser and simulated Android pairing, summary deletion, loss of connectivity at timeout, immutable receipt and journal compatibility passed. Web build, artifact checks, worker and SQLite tests passed.
+- `runner/check.py` executed Python 3.12, C++17 and Java 17 references in real networkless virtual machines. Each reference passed five groups. A constant-zero Python pipeline failed three groups and the corrected implementation passed all five. The desktop integration test used the actual project starter, reproduced the failing regression, confirmed removing the visible test still failed an independent check (4/5) and verified the repair (5/5). Language draft restoration, section lock across reload and time jumps passed.
+- Reviewed the local desktop layout. No paid inference, live user microphone, real device, hosted release or private source upload was used. Review all remaining limits in [the next tasks](NEXT_TASKS.md).
+
 ## 1.7 study preview · local and simulated checks
 
 Both Android Gradle builds succeeded under JDK 17 and SDK 35. The preview identifies as `app.cadence.plus.study`, version 8, 1.7-study. Android Build Tools 34.0.0 verified the v2 APK signature. A physical phone, live voice recognition, paid model calls and production sign-in on this version have not been verified.

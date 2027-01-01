@@ -14,7 +14,7 @@ with sync_playwright() as pw:
         click("Finish");click("Submit")
         button("All history").wait_for()
     def start(role):
-        click("Interview");t.select_option("#px_role",role);click("Start interview")
+        click("Interview");t.select_option("#px_role",role);click("Start text interview")
     def run(code,expected):
         t.fill("#pxEditor",code);click("Run checks")
         t.locator("#pxOutput").filter(has_text=expected).wait_for()
@@ -46,7 +46,7 @@ with sync_playwright() as pw:
     print(t.locator("#pxCount").inner_text()[:38],flush=True)
     assert "2937" in t.locator("#pxCount").inner_text()
     t.select_option("#px_role","SDE")
-    click("Start interview")
+    click("Start text interview")
     run("function solve(ids){const s=new Set();for(const id of ids){if(s.has(id))return id;s.add(id)}return null}","5/5")
     t.fill("#pxAnswer","I would use two nested loops.")
     click("Send answer")
@@ -56,6 +56,11 @@ with sync_playwright() as pw:
     click("Next topic");click("Next topic")
     t.fill("#pxDiagram","Client -> Queue -> Worker")
     assert "Queue" in t.locator("#pxFlow").inner_text()
+    assert t.locator("#pxFlow svg g").count()==3
+    box=t.locator("#pxFlow svg g").first.bounding_box()
+    t.mouse.move(box["x"]+5,box["y"]+5);t.mouse.down()
+    t.mouse.move(box["x"]+20,box["y"]+85);t.mouse.up()
+    assert t.locator("#pxFlow svg g").first.get_attribute("transform")!="translate(76 60)"
     finish()
     start("DSA & CP")
     t.fill("#pxAnswer","I will use a hash map.")
@@ -90,6 +95,9 @@ with sync_playwright() as pw:
             run("function submit(db,u,k,n){const key=JSON.stringify([u,k]);if(!db.has(key))db.set(key,{id:db.size+1,n});const row=db.get(key);return row.n===n?row.id:'conflict'}","4/4")
         if preset=="Data Analyst":
             click("Next");run("SELECT id FROM orders WHERE NOT EXISTS(SELECT 1 FROM items WHERE items.order_id=id) ORDER BY id","3/3")
+            click("Next");click("Next")
+            t.fill("#pxCalc0","=C2/B2*100");t.fill("#pxCalc1","=C3/B3*100")
+            assert "4 points" in t.inner_text("#pxDelta")
         if preset=="AI Engineer":
             click("Next");run("function solve(a,b){return [...new Set(a.filter(x=>b.includes(x)))].sort((x,y)=>x-y)}","4/4")
         if preset=="DSA & CP":
@@ -124,7 +132,7 @@ with sync_playwright() as pw:
       {action:'review',turnId:id,items:evidence.criteria.map(c=>({score:3,quote:'observed',feedback:'Add evidence for '+c}))}
       setTimeout(()=>receiveAI(id,JSON.stringify({text:JSON.stringify(reply)})),20);return true
     }}""")
-    t.check("#px_ai");start("Product Manager")
+    start_setup=t.get_by_text("Text interview settings",exact=True);start_setup.click();t.check("#px_ai");start("Product Manager")
     t.fill("#pxAnswer","I observed multiple failures.");click("Send answer")
     t.locator('.pxPrompt').filter(has_text="your hypothesis").wait_for()
     t.fill("#pxAnswer","I observed three delayed requests.");click("Send answer")

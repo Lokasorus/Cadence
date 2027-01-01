@@ -16,6 +16,15 @@ public final class Main extends Activity {
   WebView web;
   final PracticeVoice voice=new PracticeVoice(this);
   String export;
+  PermissionRequest audioRequest;
+  private void settleAudio(boolean ok){
+    PermissionRequest req=audioRequest;
+    audioRequest=null;
+    if(req==null)return;
+    if(ok && !isDestroyed() && (HOME+"index.html").equals(web.getUrl()))
+      req.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE});
+    else req.deny();
+  }
   static final String HOME = "https://appassets.androidplatform.net/";
 
   @Override
@@ -44,6 +53,19 @@ public final class Main extends Activity {
     s.setAllowFileAccess(false);
     s.setAllowContentAccess(false);
     s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
+    web.setWebChromeClient(new WebChromeClient(){
+      @Override public void onPermissionRequest(PermissionRequest request){
+        String[] resources=request.getResources();
+        if(!("https".equals(request.getOrigin().getScheme()) && "appassets.androidplatform.net".equals(request.getOrigin().getAuthority())) || resources.length!=1 ||
+           !PermissionRequest.RESOURCE_AUDIO_CAPTURE.equals(resources[0]) || audioRequest!=null){
+          request.deny();return;
+        }
+        audioRequest=request;
+        if(checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)==0)settleAudio(true);
+        else requestPermissions(new String[]{android.Manifest.permission.RECORD_AUDIO},84);
+      }
+      @Override public void onPermissionRequestCanceled(PermissionRequest req){if(req==audioRequest)audioRequest=null;}
+    });
     web.setWebViewClient(
         new WebViewClient() {
           @Override
@@ -54,6 +76,8 @@ public final class Main extends Activity {
           @Override
           public WebResourceResponse shouldInterceptRequest(WebView w, WebResourceRequest r) {
             String path = r.getUrl().toString();
+            if((path.equals("https://generativelanguage.googleapis.com/v1beta/auth_tokens") || path.equals("http://127.0.0.1:8769/v1/run")) &&
+              ("POST".equals(r.getMethod()) || "OPTIONS".equals(r.getMethod())))return null;
             if ("GET".equals(r.getMethod()) &&
                 (path.startsWith("https://geocoding-api.open-meteo.com/v1/search?") ||
                  path.startsWith("https://api.open-meteo.com/v1/forecast?"))) return null;
@@ -220,6 +244,7 @@ public final class Main extends Activity {
 
   @Override public void onRequestPermissionsResult(int code,String[] permissions,int[] results){
     super.onRequestPermissionsResult(code,permissions,results);
+    if(code==84)settleAudio(results.length>0 && results[0]==0);
     if(code==83)voice.onPermission(results.length>0&&results[0]==0);
     if(code==99 && (results.length==0||results[0]!=0))notifyJS("Notifications are disabled. Enable them in Android settings.");
   }

@@ -20,11 +20,13 @@ const interviewStudio = (() => {
     level: "Graduate",
     mode: "Practice",
     minutes: "30",
+    language: "JavaScript",
+    locked: false,
     preset: "SDE",
     context: "",
     round: "Full round",
     company: "",
-    voice: false,
+
     ai: false,
     time: "Standard",
     topic: "All modules",
@@ -234,7 +236,7 @@ const interviewStudio = (() => {
       stop();
       job = null;
       cfg.context = cfg.company = cfg.search = "";
-      cfg.ai = cfg.voice = false;
+      cfg.ai = false;
       tab = "Interview";
       focus = null;
       companyFilter = "";
@@ -247,6 +249,7 @@ const interviewStudio = (() => {
     loop = read("loop") || null;
     company = read("company") || [];
     active = read("active") || null;
+    for (const t of active?.items || []) delete t.pending;
     if (active && history.some((h) => h.id === active.id)) active = null;
     if (active) {
       tab = active.kind;
@@ -504,6 +507,13 @@ const interviewStudio = (() => {
                             "primary",
                           )
                       : "") +
+                      (r === pending && !oa && tab === "Interview"
+                        ? btn(
+                            "Live round " + (i + 1),
+                            () => callSetup(false, r),
+                            "soft",
+                          )
+                        : "") +
                       (i && !completed(rounds[i - 1])
                         ? btn("Move up", () => change(i, "up"))
                         : "") +
@@ -548,12 +558,19 @@ const interviewStudio = (() => {
     const primary = interview ? "Start interview" : "Start assessment";
     return (
       '<div class="pxColumns"><div class="stack">' +
+      (interview
+        ? '<div class="lvIntro"><strong>Talk with Mira · ' +
+          E(cfg.role) +
+          "</strong><p>Two-way voice with follow-up questions. Choose your round below, then join with a Gemini key.</p>" +
+          btn("Start live AI interview", () => callSetup(), "primary", "play") +
+          "</div>"
+        : "") +
       card(
         title(
           interview ? "Design your interview" : "Choose your test",
           interview
             ? "Choose a role and rehearse a full round or a single skill."
-            : "Sections share one deadline. Use a device timer or opt into a connected timer when signed in.",
+            : "Choose a shared deadline or lock timed sections. Your answers save on this device.",
         ) +
           (interview
             ? '<div class="pxPlan"><input aria-label="Describe the round" id="pxPlan" placeholder="45 min · DSA and project · intern">' +
@@ -594,38 +611,45 @@ const interviewStudio = (() => {
                 "Untimed",
               ])) +
           "</div>" +
-          (isLib ? bankSetup() : "") +
+          (isLib
+            ? bankSetup()
+            : selectField("Coding language", "language", [
+                "JavaScript",
+                "Python 3",
+                "C++17",
+                "Java 17",
+              ]) +
+              (cfg.language !== "JavaScript" ||
+              (!interview && ["CP lab", "AI pipeline"].includes(cfg.preset))
+                ? "<small>Python, C++ and Java use the separate desktop companion. SQL and JavaScript run locally. A task may specify its own language.</small>"
+                : "")) +
           (interview
-            ? '<label>Optional project or job description<textarea id="px_context" maxlength="1600" placeholder="Only include details you want to discuss.">' +
+            ? '<label>Optional project, résumé highlights or job description<textarea id="px_context" maxlength="1600" placeholder="Only include details you want to discuss.">' +
               E(cfg.context) +
-              "</textarea></label>"
+              "</textarea></label>" +
+              actions(btn("Select résumé highlights", reviewSource, "soft"))
             : toggle(
                 "negative",
                 "Deduct 25% of item points for incorrect multiple choice answers",
-              )),
+              ) +
+              (!isLib && cfg.time !== "Untimed"
+                ? toggle(
+                    "locked",
+                    "Lock sections when their time ends. You cannot go back or skip ahead.",
+                  )
+                : "")),
       ) +
       (interview
-        ? card(
-            title(
-              "Voice and AI",
-              "I’m Cadence, your practice interviewer. Speak or type. You can interrupt or edit a transcript before sending.",
-            ) +
-              toggle("voice", "Read questions aloud") +
-              actions(
-                btn("Test speaker", () =>
-                  speak("Welcome to your Cadence interview."),
-                ) + btn("Test microphone", () => listen("pxTest")),
-              ) +
-              '<input id="pxTest" aria-label="Microphone check" readonly placeholder="Your mic test appears here"><small>Speech recognition may use your device’s speech provider. Cadence saves text only. Use headphones to avoid feedback.</small>' +
-              toggle(
-                "ai",
-                "Use OpenRouter for adaptive questions and feedback",
-              ) +
-              "<small>Enabling AI sends your selected context, current question, answers and submitted work to OpenRouter and its model provider. Without a key, this is a guided local drill.</small>" +
-              actions(
-                btn(aiReady() ? "AI settings" : "Set up AI", aiSetup, "soft"),
-              ),
-          )
+        ? '<details class="card pxCard"><summary>Text interview settings</summary>' +
+          toggle(
+            "ai",
+            "Use OpenRouter for follow-ups and evaluation in text mode",
+          ) +
+          "<small>Text AI sends your context, answers and selected work to OpenRouter. Leave off for a guided drill.</small>" +
+          actions(
+            btn(aiReady() ? "AI settings" : "Set up AI", aiSetup, "soft"),
+          ) +
+          "</details>"
         : "") +
       "</div>" +
       '<div class="stack">' +
@@ -655,7 +679,12 @@ const interviewStudio = (() => {
                 "Use a server deadline and sync the final summary for timed attempts",
               )
             : "") +
-          btn(primary, () => start(), "primary", "play"),
+          btn(
+            interview ? "Start text interview" : primary,
+            () => start(),
+            interview ? "soft" : "primary",
+            "play",
+          ),
       ) +
       '<div id="pxLoop">' +
       loopCard() +
@@ -663,12 +692,14 @@ const interviewStudio = (() => {
       "</div></div>"
     );
   }
-  function start(custom = null, round = null) {
+  function start(custom = null, round = null, realtime = false) {
     if (active) return notice("Finish your current attempt first.");
     const iv = tab === "Interview",
       isLib = iv ? cfg.role === "Library drill" : cfg.preset === "Chapter mix";
     const privateRound = custom?.some((t) => t.company);
-    if (iv && cfg.ai && !privateRound && !aiReady()) return aiSetup();
+    if (realtime && (!iv || privateRound)) return;
+    if (!realtime && iv && cfg.ai && !privateRound && !aiReady())
+      return aiSetup();
     let minutes = 0,
       items = [];
     const add = (task, section, weight) =>
@@ -707,6 +738,14 @@ const interviewStudio = (() => {
         minutes += m;
         for (const id of ids) add(tasks[id], name, w / ids.length);
       }
+    for (const t of items)
+      if (cadenceVM.specs[t.id] && !t.company) {
+        if (
+          !t.remoteOnly ||
+          (cfg.language !== "JavaScript" && t.id !== "pipeline")
+        )
+          cadenceVM.selectLang(t, cfg.language);
+      }
     if (!iv)
       minutes *=
         cfg.time === "Untimed" ? 0 : cfg.time === "Extra 50%" ? 1.5 : 1;
@@ -725,21 +764,32 @@ const interviewStudio = (() => {
       items,
       index: 0,
       started: now,
-      deadline: minutes ? now + minutes * 60000 : 0,
+      deadline: !realtime && minutes ? now + minutes * 60000 : 0,
       negative: !iv && cfg.negative,
-      voice: iv && cfg.voice && !privateRound,
-      ai: iv && cfg.ai && !privateRound,
+      realtime,
+      callMinutes: minutes,
+      callCloud: cfg.cloud && owner !== "guest" && cfg.mode === "Simulation",
+      ai: !realtime && iv && cfg.ai && !privateRound,
       context: iv && !privateRound ? cfg.context : "",
       level: cfg.level,
       target: iv && !privateRound ? cfg.company : "",
       mode: iv ? cfg.mode : "Simulation",
-      version: 1,
+      version: 2,
     };
+    if (!iv && cfg.locked && !custom && !isLib && minutes) {
+      let until = now;
+      active.locks = presets[cfg.preset].map(([section, m]) => ({
+        section,
+        end: (until += m * 60000 * (cfg.time === "Extra 50%" ? 1.5 : 1)),
+      }));
+      active.sectionIndex = 0;
+    }
     if (!persist()) {
       active = null;
       return;
     }
     if (
+      !realtime &&
       (!custom || round) &&
       owner !== "guest" &&
       cfg.cloud &&
@@ -751,7 +801,6 @@ const interviewStudio = (() => {
     stop();
     render();
     window.scrollTo(0, 0);
-    readOut();
   }
   const current = () => active?.items[active.index];
   const prompt = (t) =>
@@ -762,27 +811,20 @@ const interviewStudio = (() => {
       : t.prompt);
   const answered = (t) =>
     !!(
+      t.dialog?.some((l) => l.who === "You" && l.text.trim()) ||
       t.turns.length ||
       t.draft.trim() ||
       t.choice ||
       t.run ||
       t.notes ||
       t.diagram ||
+      t.points ||
+      t.sheet?.some(Boolean) ||
       t.rate0 ||
       t.rate1 ||
       JSON.stringify(t.edits) !== JSON.stringify(t.files || {})
     );
-  function readOut() {
-    if (
-      active?.voice &&
-      !active.paused &&
-      page === "practice" &&
-      tab === active.kind
-    )
-      speak(prompt(current()));
-  }
   function halt() {
-    if (window.speechSynthesis) speechSynthesis.cancel();
     if (Device.practiceVoice) Device.practiceVoice("stop", "", "");
     if (rec) {
       rec.onend = rec.onresult = rec.onerror = null;
@@ -794,18 +836,11 @@ const interviewStudio = (() => {
     if (m) m.textContent = "Speak";
   }
   function stop() {
+    if (cadenceRoom.open()) cadenceRoom.disconnect();
     halt();
     runId++;
     worker?.terminate();
     worker = null;
-  }
-  function speak(s) {
-    halt();
-    if (Device.practiceVoice)
-      return Device.practiceVoice("speak", "", s.slice(0, 2000));
-    if (!window.speechSynthesis)
-      return notice("Speech playback is unavailable. Use the transcript.");
-    speechSynthesis.speak(new SpeechSynthesisUtterance(s));
   }
   let voiceField = "";
   function transcript(id, s, final, error) {
@@ -851,6 +886,7 @@ const interviewStudio = (() => {
     }
   }
   function invoke(t, full = false, custom = null) {
+    if (cadenceVM.is(t)) return cadenceVM.run(t, full, custom);
     const code = keys(t.edits)
       .map((f) => t.edits[f])
       .join("\n");
@@ -882,11 +918,14 @@ const interviewStudio = (() => {
       }
     });
   }
+  const vmRuns = new WeakMap();
   async function execute(full = false, custom = false) {
     const t = current();
-    if (!t?.lang || worker || active.paused || active.finishing) return;
+    if (!t?.lang || worker || active.paused || active.finishing || t.pending)
+      return;
     let args = null;
-    if (custom) {
+    if (custom && cadenceVM.is(t)) args = custom;
+    else if (custom) {
       try {
         args = JSON.parse(t.custom || "");
         if (!Array.isArray(args)) throw Error();
@@ -898,7 +937,12 @@ const interviewStudio = (() => {
       revision = JSON.stringify(t.edits);
     const el = $("#pxOutput");
     if (el) el.textContent = "Running…";
-    const r = await invoke(t, full, args);
+    t.pending = true;
+    const execution = invoke(t, full, args);
+    if (cadenceVM.is(t)) vmRuns.set(t, execution);
+    const r = await execution;
+    vmRuns.delete(t);
+    delete t.pending;
     if (
       id !== runId ||
       !active ||
@@ -913,7 +957,20 @@ const interviewStudio = (() => {
   function recordRun(t, r, full, custom) {
     if (r.error) {
       t.run = r.error;
+      t.unavailable = true;
       t.grade = null;
+      return;
+    }
+    t.unavailable = false;
+    if (r.remote) {
+      t.run = r.output;
+      if (full) {
+        t.grade = r.grade;
+        t.checkedRevision = JSON.stringify(t.edits);
+      } else {
+        t.grade = null;
+        delete t.checkedRevision;
+      }
       return;
     }
     const passes = custom
@@ -1101,8 +1158,12 @@ const interviewStudio = (() => {
       out += card(
         '<div class="between">' +
           title(t.lang + " lab") +
-          tag("Local interpreter", "mint") +
+          tag(
+            cadenceVM.is(t) ? "Disposable Linux VM" : "Local interpreter",
+            "mint",
+          ) +
           "</div>" +
+          cadenceVM.picker(t) +
           actions(
             keys(t.files)
               .map((f) =>
@@ -1124,6 +1185,9 @@ const interviewStudio = (() => {
           actions(
             btn("Run sample", () => execute(), "primary", "play") +
               btn("Run checks", () => execute(true), "soft") +
+              (t.id === "pipeline"
+                ? btn("Run check.py", () => execute(false, "project"))
+                : "") +
               btn("Reset file", () =>
                 ask(
                   "Reset this file?",
@@ -1143,16 +1207,22 @@ const interviewStudio = (() => {
           '<pre class="pxOutput" id="pxOutput" aria-live="polite">' +
           E(t.run || "Run the sample to see output.") +
           "</pre>" +
-          (t.lang === "JavaScript"
-            ? "<details><summary>Custom input</summary>" +
-              field(
-                "JSON arguments",
-                "pxCustom",
-                t.custom || JSON.stringify(t.cases[0][0]),
-              ) +
+          (cadenceVM.is(t)
+            ? '<details><summary>Custom stdin</summary><textarea id="pxCustom" aria-label="Custom stdin" maxlength="5000">' +
+              E(t.custom ?? cadenceVM.specs[t.id][1]) +
+              "</textarea>" +
               btn("Run custom", () => execute(false, true)) +
               "</details>"
-            : "") +
+            : t.lang === "JavaScript"
+              ? "<details><summary>Custom input</summary>" +
+                field(
+                  "JSON arguments",
+                  "pxCustom",
+                  t.custom || JSON.stringify(t.cases[0][0]),
+                ) +
+                btn("Run custom", () => execute(false, true)) +
+                "</details>"
+              : "") +
           ticketConsole(t) +
           '<details><summary>Changes from starter</summary><pre class="pxOutput">' +
           E(diff || "No edits yet") +
@@ -1160,21 +1230,30 @@ const interviewStudio = (() => {
       );
     }
     if (t.design) {
-      const steps = (t.diagram || "Client → API → Storage")
-        .split(/→|->/)
-        .map((v) => v.trim())
-        .filter(Boolean);
       out += card(
         title(
           "Architecture",
-          "Separate components with → or ->. Add contracts and estimates in your response.",
+          "One path per line. Write Client -> API | POST -> Queue. Drag boxes to arrange them. Up to twelve components.",
         ) +
-          field("Flow", "pxDiagram", t.diagram || "") +
-          '<div class="pxFlow" id="pxFlow">' +
-          steps.map((s) => "<span>" + E(s) + "</span>").join(" → ") +
-          "</div>",
+          '<label>Flow<textarea id="pxDiagram" maxlength="1200" placeholder="Client -> API -> Storage">' +
+          E(t.diagram || "") +
+          "</textarea></label>" +
+          '<div id="pxFlow">' +
+          practiceBench.canvas(t) +
+          "</div>" +
+          btn(
+            "Reset layout",
+            () => {
+              delete t.points;
+              persist();
+              refresh();
+            },
+            "soft",
+          ),
       );
     }
+    if (t.chart || ["experiment", "launch"].includes(t.id))
+      out += card(practiceBench.grid(t));
     if (t.chart) {
       out += card(
         title(
@@ -1226,22 +1305,27 @@ const interviewStudio = (() => {
   function refresh() {
     if (page === "practice") render();
   }
-  function askModel(t, kind) {
-    if (!active.ai || !aiReady() || job || aiJob || t.company) return false;
+  function askModel(t, kind, saved = null) {
+    const attempt = saved || active;
+    if ((!saved && !attempt.ai) || !aiReady() || job || aiJob || t.company)
+      return false;
     const id = uid();
     const input = {
       action: kind,
-      role: active.label,
-      level: active.level,
-      remaining: remaining(),
-      target: active.target,
+      role: attempt.label,
+      level: attempt.level,
+      remaining: saved ? 0 : remaining(),
+      target: attempt.target,
       objective: t.title,
       question: t.prompt,
-      context: active.context,
+      context: attempt.context,
       turns: t.turns.slice(-3),
+      conversation: saved ? t.dialog?.slice(-20) : undefined,
+      submission: saved ? t.draft : undefined,
       run: t.run,
       code: t.edits,
       diagram: t.diagram,
+      worksheet: t.sheet,
       turnId: id,
       criteria: t.criteria,
     };
@@ -1251,7 +1335,14 @@ const interviewStudio = (() => {
         : "Review against each supplied criterion separately, without inferring unseen facts. Return only JSON {turnId,action:'review',items:[{score:0..4,quote:'exact substring of answer',feedback:'specific next step'}]}. Exactly one item per criterion, -1 and empty quote when unobserved. Do not judge voice or identity.";
     const text = JSON.stringify(input);
     if (text.length > 15500) return false;
-    job = { id, t, kind, session: active.id, deadline: Date.now() + 35000 };
+    job = {
+      id,
+      t,
+      kind,
+      saved,
+      session: attempt.id,
+      deadline: Date.now() + 35000,
+    };
     const sent = Device.askAI(
       id,
       JSON.stringify({
@@ -1270,9 +1361,10 @@ const interviewStudio = (() => {
   function receive(id, json) {
     load();
     if (!job || job.id !== id) return false;
-    const { t, kind, session } = job;
+    const { t, kind, session, saved } = job;
     job = null;
-    if (!active || session !== active.id) return true;
+    if (saved ? !history.includes(saved) : !active || session !== active.id)
+      return true;
     try {
       const response = JSON.parse(json);
       if (response.error) throw Error();
@@ -1304,18 +1396,27 @@ const interviewStudio = (() => {
               typeof v.quote === "string" &&
               (v.score === -1 ||
                 (v.quote.trim().length >= 3 &&
-                  t.turns.some((r) => r.reply.includes(v.quote)))),
+                  (t.turns.some((r) => r.reply.includes(v.quote)) ||
+                    (saved &&
+                      (t.dialog?.some(
+                        (l) => l.who === "You" && l.text.includes(v.quote),
+                      ) ||
+                        t.draft?.includes(v.quote)))))),
           )
         )
           throw Error();
         t.feedback = data.items;
+        t.fallback = false;
       }
     } catch {
       t.fallback = true;
     }
-    persist();
+    if (saved) {
+      write("history", history);
+      if (t.fallback)
+        notice("Feedback could not be verified. No new score applied.");
+    } else persist();
     refresh();
-    if (kind === "probe" && current() === t) readOut();
     return true;
   }
   function send() {
@@ -1342,16 +1443,51 @@ const interviewStudio = (() => {
     if (active.ai && !waiting) t.fallback = true;
     persist();
     refresh();
-    if (more && !waiting) readOut();
+  }
+  function tickSections() {
+    const a = active;
+    if (!a?.locks || a.finishing) return;
+    const start = a.sectionIndex;
+    while (
+      a.sectionIndex + 1 < a.locks.length &&
+      Date.now() >= a.locks[a.sectionIndex].end
+    )
+      a.sectionIndex++;
+    const slot = a.locks[a.sectionIndex];
+    if (start !== a.sectionIndex) {
+      stop();
+      a.index = a.items.findIndex((t) => t.section === slot.section);
+      persist();
+      if (page === "practice") {
+        closeSheet();
+        refresh();
+        notice(slot.section + " has started.");
+      }
+    }
+    const el = $("#pxSectionTime");
+    if (el) {
+      const seconds = Math.max(0, Math.ceil((slot.end - Date.now()) / 1000));
+      el.textContent =
+        slot.section +
+        " · " +
+        Math.floor(seconds / 60) +
+        ":" +
+        String(seconds % 60).padStart(2, "0");
+    }
   }
   function move(i) {
+    tickSections();
+    if (
+      active.locks &&
+      active.items[i]?.section !== active.locks[active.sectionIndex].section
+    )
+      return notice("This section is locked.");
     if (job || active.finishing) return;
     stop();
     active.index = i;
     persist();
     refresh();
     window.scrollTo(0, 0);
-    readOut();
   }
   function finishAsk() {
     if (!active || active.finishing) return;
@@ -1379,7 +1515,19 @@ const interviewStudio = (() => {
     persist();
     refresh();
     for (const t of a.items) {
+      if (t.pending) delete t.pending;
       if (t.lang && answered(t)) {
+        if (vmRuns.has(t)) await vmRuns.get(t);
+        if (active !== a) {
+          runningFinish = false;
+          return;
+        }
+        if (
+          t.grade != null &&
+          cadenceVM.is(t) &&
+          t.checkedRevision === JSON.stringify(t.edits)
+        )
+          continue;
         const r = await invoke(t, true);
         if (active !== a) {
           runningFinish = false;
@@ -1437,6 +1585,352 @@ const interviewStudio = (() => {
     persist();
     refresh();
   }
+  function reviewSource() {
+    modal(
+      "Choose interview context",
+      () =>
+        '<div class="stack"><p>Paste a résumé, job description or project notes. Only the lines you choose are added to your interview. Leave out names, phone numbers and confidential details.</p><textarea id="sourceMaterial" maxlength="30000" aria-label="Source text"></textarea>' +
+        btn("Find relevant lines", () => {
+          const clean = val("sourceMaterial").replace(
+            /https?:\/\/\S+|[\w.+-]+@[\w.-]+|\+?[0-9][0-9 -]{8,}[0-9]/g,
+            "[removed]",
+          );
+          const lines = [
+            ...new Set(
+              clean
+                .split(/\n|[•▪]/)
+                .map((l) => l.trim())
+                .filter((l) => l.length >= 12),
+            ),
+          ].slice(0, 60);
+          const match =
+            /built|shipped|designed|implemented|improved|developed|project|experience|skill|engineer|product|analyst|team|led |python|java|data|api|sql|react|model/i;
+          lines.sort((x, y) => Number(match.test(y)) - Number(match.test(x)));
+          $("#sourceChoices").innerHTML = lines.length
+            ? lines
+                .map(
+                  (l, i) =>
+                    '<label class="pxOption"><input type="checkbox" name="chosenLine" value="' +
+                    E(l) +
+                    '">' +
+                    E(l) +
+                    "</label>",
+                )
+                .join("")
+            : "<small>No usable lines yet.</small>";
+        }) +
+        '<div id="sourceChoices" class="stack"></div>' +
+        btn(
+          "Use selected lines",
+          () => {
+            const text = [
+              cfg.context,
+              ...Array.from(
+                document.querySelectorAll("input[name=chosenLine]:checked"),
+                (e) => e.value,
+              ),
+            ]
+              .filter(Boolean)
+              .join("\n");
+            if (text.length > 1600)
+              return notice(
+                "Choose fewer details. Context is limited to 1,600 characters.",
+              );
+            cfg.context = text;
+            closeSheet();
+            refresh();
+          },
+          "primary",
+        ) +
+        "</div>",
+    );
+  }
+  function callSetup(resume = false, round = null) {
+    if (resume && !active?.realtime) return;
+    const role = resume ? active.label : round ? loopName(round.key) : cfg.role;
+    const ctx = resume ? active.context : cfg.context;
+    modal(
+      resume ? "Rejoin Mira" : "Live AI interview",
+      () =>
+        '<div class="stack">' +
+        title(
+          role,
+          "Mira is an AI interviewer. Speak normally, pause to think or interrupt. Use headphones if possible.",
+        ) +
+        '<label>Gemini API key<input type="password" id="lvKey" autocomplete="off" spellcheck="false" placeholder="Used for this connection only"></label>' +
+        actions(
+          btn(
+            "Get a Gemini key",
+            () => Device.browse("https://aistudio.google.com/apikey"),
+            "soft",
+          ),
+        ) +
+        '<div class="pxGrid">' +
+        select(
+          "Voice",
+          "lvVoice",
+          ["Kore", "Puck", "Aoede", "Charon"],
+          "Kore",
+        ) +
+        select(
+          "Model",
+          "lvModel",
+          ["gemini-3.8-live", "gemini-3.1-flash-live-preview"],
+          "gemini-3.8-live",
+        ) +
+        "</div>" +
+        '<div class="pxGrid">' +
+        select(
+          "Conversation",
+          "lvStyle",
+          ["Balanced", "Supportive", "Challenging"],
+          active?.style || "Balanced",
+        ) +
+        select(
+          "Language",
+          "lvLang",
+          ["English", "Hindi", "Hinglish", "Follow my language"],
+          active?.spoken || "English",
+        ) +
+        select(
+          "Thinking time",
+          "lvPace",
+          ["Normal", "Longer pauses"],
+          active?.pace || "Normal",
+        ) +
+        "</div>" +
+        (ctx
+          ? '<details open><summary>Context you selected</summary><p class="pxPre">' +
+            E(ctx) +
+            "</p></details>"
+          : "") +
+        "<small>Google receives your live microphone audio, interview plan, selected context, messages and any work you choose to share. Rejoining sends recent transcript excerpts. Provider charges may apply. Cadence keeps the transcript locally and discards the key after requesting a single-use token. No audio file is saved. The clock starts when the call connects.</small>" +
+        '<label class="pxOption"><input id="lvConsent" type="checkbox">I agree to start this live audio session.</label>' +
+        '<small id="lvGate" role="alert"></small>' +
+        btn(
+          resume ? "Reconnect" : "Join interview",
+          () => {
+            const field = $("#lvKey"),
+              key = field.value.trim();
+            if (!key || !$("#lvConsent").checked) {
+              $("#lvGate").textContent =
+                "Enter a Gemini key and confirm audio sharing first.";
+              return;
+            }
+            const voice = val("lvVoice"),
+              model = val("lvModel"),
+              style = val("lvStyle"),
+              spoken = val("lvLang"),
+              pace = val("lvPace");
+            field.value = "";
+            closeSheet();
+            if (!resume) {
+              if (round) {
+                tab = "Interview";
+                cfg.role = roles[round.key] ? round.key : loop.role;
+                cfg.round = "Full round";
+              }
+              start(
+                round && tasks[round.key] ? [tasks[round.key]] : null,
+                round,
+                true,
+              );
+            }
+            if (
+              !active?.realtime ||
+              active.finishing ||
+              active.items.some((t) => t.company)
+            )
+              return;
+            const a = active;
+            Object.assign(a, { style, spoken, pace });
+            cadenceRoom.join(key, voice, model, {
+              attempt: a,
+              current: () => a.items[a.index],
+              save: () => {
+                if (active === a) persist();
+              },
+              changed: refresh,
+              ready: () => {
+                if (
+                  active !== a ||
+                  a.finishing ||
+                  page !== "practice" ||
+                  tab !== "Interview"
+                ) {
+                  cadenceRoom.disconnect();
+                  return;
+                }
+                if (!a.liveStarted) {
+                  a.started = Date.now();
+                  a.liveStarted = true;
+                  a.deadline = a.callMinutes
+                    ? a.started + a.callMinutes * 60000
+                    : 0;
+                  if (a.callCloud && a.deadline) startClock(a, a.callMinutes);
+                }
+                if (a.paused) {
+                  if (a.deadline) a.deadline += Date.now() - a.paused;
+                  a.paused = 0;
+                }
+                persist();
+                refresh();
+              },
+              next: () => {
+                if (active !== a || a.index + 1 >= a.items.length) return false;
+                a.index++;
+                persist();
+                refresh();
+                return true;
+              },
+            });
+          },
+          "primary",
+        ) +
+        "</div>",
+    );
+  }
+  function leaveCall() {
+    if (!active?.realtime) return;
+    if (active.mode === "Practice" && active.liveStarted && !active.paused)
+      active.paused = Date.now();
+    cadenceRoom.disconnect();
+    persist();
+    refresh();
+  }
+  function livePane(a, t) {
+    const joined = cadenceRoom.connected(),
+      opening = cadenceRoom.open();
+    const sendText = () => {
+      const input = $("#lvTyped");
+      if (input.value.trim()) {
+        cadenceRoom.text(input.value.trim(), true);
+        input.value = "";
+      }
+    };
+    const voiceControls = joined
+      ? '<button type="button" class="btn soft" id="lvMute" data-act="' +
+        bind(cadenceRoom.toggle) +
+        '">Mute</button>' +
+        btn("Interrupt", () => {
+          cadenceRoom.cut();
+          cadenceRoom.text("Pause and listen. I want to add something.");
+        }) +
+        (a.mode === "Practice"
+          ? btn("Pause call", leaveCall)
+          : btn("Disconnect", leaveCall))
+      : opening
+        ? btn("Cancel connection", leaveCall)
+        : btn("Rejoin call", () => callSetup(true), "primary") +
+          btn("Continue in text", () => {
+            if (!a.liveStarted) {
+              a.started = Date.now();
+              a.deadline = a.callMinutes
+                ? a.started + a.callMinutes * 60000
+                : 0;
+            }
+            if (a.paused && a.deadline) a.deadline += Date.now() - a.paused;
+            a.paused = 0;
+            a.realtime = false;
+            a.ai = false;
+            persist();
+            refresh();
+          });
+    const controls = actions(
+      voiceControls +
+        btn(
+          "End interview",
+          () => {
+            leaveCall();
+            finishAsk();
+          },
+          "danger",
+        ),
+    );
+    return (
+      '<div class="pxTop"><strong>' +
+      E(a.label) +
+      "</strong>" +
+      tag("Live AI interview", "iris") +
+      '<strong id="pxClock">' +
+      clockText() +
+      "</strong></div>" +
+      '<div class="pxRoom"><div class="stack">' +
+      card(
+        '<div class="lvCall" data-state="wait"><div class="lvPulse" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div><strong>Mira</strong><p id="lvStatus" role="status">' +
+          E(cadenceRoom.info() || "Microphone off. Rejoin when ready.") +
+          '</p></div><progress value="0" max="100" id="lvMeter" aria-label="Live audio level"></progress></div>' +
+          controls +
+          '<div class="lvCaptions" id="lvCaptions" role="log" aria-label="Live transcript">' +
+          cadenceRoom.captions(t) +
+          "</div>" +
+          (joined
+            ? '<div class="pxPlan"><input id="lvTyped" maxlength="2000" aria-label="Type to Mira" placeholder="Or type a reply">' +
+              btn("Send text", sendText) +
+              "</div>" +
+              "<small>Speak freely. The microphone stays on during replies. Correct a transcription by saying it again or typing the correction.</small>"
+            : ""),
+      ) +
+      '</div><div class="stack">' +
+      card(
+        tag("Topic " + (a.index + 1) + " of " + a.items.length) +
+          title(t.title) +
+          (t.lang ||
+          t.chart ||
+          t.design ||
+          ["experiment", "launch"].includes(t.id)
+            ? '<p class="pxPre">' + E(t.prompt) + "</p>"
+            : "<p>Follow the conversation. Mira will ask for examples and move to the next topic.</p>") +
+          (joined
+            ? actions(
+                (t.lang ||
+                t.design ||
+                t.chart ||
+                ["experiment", "launch"].includes(t.id)
+                  ? btn(
+                      "Share work with Mira",
+                      () =>
+                        cadenceRoom.text(
+                          JSON.stringify({
+                            checkpoint:
+                              "Review the following candidate work and ask one grounded question.",
+                            files: t.edits,
+                            run: t.run,
+                            diagram: t.diagram,
+                            sheet: t.sheet,
+                            rates: [t.rate0, t.rate1],
+                          }).slice(0, 11000),
+                        ),
+                      "primary",
+                    )
+                  : "") +
+                  btn("Move on", () =>
+                    cadenceRoom.text(
+                      "Please move on to the next topic, or invite my questions if this is the last topic.",
+                      true,
+                    ),
+                  ) +
+                  btn("Ask my questions", () =>
+                    cadenceRoom.text(
+                      "I would like to ask my questions and wrap up the interview.",
+                      true,
+                    ),
+                  ),
+              )
+            : ""),
+      ) +
+      lab(t) +
+      "</div></div>"
+    );
+  }
+  function liveTranscript(t) {
+    return t.dialog?.length
+      ? "<details open><summary>Interview transcript</summary>" +
+          cadenceRoom.captions(t) +
+          "</details>"
+      : "";
+  }
+
   function live() {
     const a = active,
       t = current(),
@@ -1448,11 +1942,13 @@ const interviewStudio = (() => {
           "Your answers are locked while final tests run.",
         ),
       );
+    if (a.realtime) return livePane(a, t);
     const tools =
       '<strong id="pxClock">' +
       clockText() +
       "</strong>" +
       (a.mode === "Practice" ? btn(a.paused ? "Resume" : "Pause", pause) : "") +
+      (a.locks ? '<span id="pxSectionTime"></span>' : "") +
       btn("Finish", finishAsk, "soft");
     if (a.paused)
       return card(
@@ -1513,15 +2009,7 @@ const interviewStudio = (() => {
           ? ""
           : (iv
               ? actions(
-                  btn("Read aloud", () => speak(prompt(t))) +
-                    btn(a.voice ? "Mute" : "Voice on", () => {
-                      a.voice = !a.voice;
-                      halt();
-                      persist();
-                      refresh();
-                      readOut();
-                    }) +
-                    '<button class="btn soft" id="pxMic" data-act="' +
+                  '<button class="btn soft" id="pxMic" data-act="' +
                     bind(() => listen("pxAnswer")) +
                     '">Speak</button>',
                 )
@@ -1588,7 +2076,10 @@ const interviewStudio = (() => {
       a.items
         .map((x, i) =>
           button(
-            i + 1 + (x.flags ? " ★" : answered(x) ? " ✓" : ""),
+            i +
+              1 +
+              (a.locks && x.section !== t.section ? " · Locked" : "") +
+              (x.flags ? " ★" : answered(x) ? " ✓" : ""),
             () => move(i),
             "btn " + (i === a.index ? "primary" : answered(x) ? "soft" : ""),
             x.title,
@@ -1596,7 +2087,9 @@ const interviewStudio = (() => {
         )
         .join("") +
       '</div><div class="' +
-      (t.lang || t.design || t.chart ? "pxRoom" : "stack") +
+      (t.lang || t.design || t.chart || ["experiment", "launch"].includes(t.id)
+        ? "pxRoom"
+        : "stack") +
       '">' +
       body +
       '<div class="stack">' +
@@ -1606,6 +2099,7 @@ const interviewStudio = (() => {
   }
   function result(t) {
     if (typeof t.grade === "number") return t.grade;
+    if (t.unavailable) return null;
     if (typeof t.self === "number") return t.self / 4;
     if (t.feedback) {
       const scored = t.feedback.filter((v) => v.score >= 0);
@@ -1630,6 +2124,20 @@ const interviewStudio = (() => {
           +possible.toFixed(1) +
           " reviewed points"
         : "Review pending") + (possible < 99.9 ? " · partial" : "")
+    );
+  }
+  function reviewTopic(a, t) {
+    if (!aiReady()) return aiSetup();
+    ask(
+      "Review this topic with AI?",
+      "OpenRouter receives this topic’s transcript, notes, context and submitted work. Only scores with matching candidate quotations count.",
+      "Review topic",
+      () => {
+        closeSheet();
+        if (!askModel(t, "review", a))
+          notice("Review busy or input too long. Try another topic.");
+        refresh();
+      },
     );
   }
   function report(a) {
@@ -1728,6 +2236,7 @@ const interviewStudio = (() => {
               "<p>" +
               E(t.prompt) +
               "</p>" +
+              liveTranscript(t) +
               t.turns
                 .map(
                   (r) =>
@@ -1762,7 +2271,13 @@ const interviewStudio = (() => {
                   E(t.run || "No run") +
                   "</pre>"
                 : "") +
-              (t.diagram ? "<p>" + E(t.diagram) + "</p>" : "") +
+              (t.diagram || t.points
+                ? '<div class="pxPre">' +
+                  E(t.diagram || "Client → API → Storage") +
+                  "</div>" +
+                  practiceBench.canvas(t)
+                : "") +
+              (t.sheet ? practiceBench.grid(t, true) : "") +
               (t.chart
                 ? "<p>Control " +
                   E(t.rate0) +
@@ -1797,7 +2312,15 @@ const interviewStudio = (() => {
                 )
                 .join("") +
               "</ul>" +
-              (t.grade == null
+              (!t.company &&
+              (t.dialog?.some((l) => l.who === "You") || t.draft?.trim()) &&
+              !t.number &&
+              !t.options
+                ? job?.t === t
+                  ? tag("Reviewing…")
+                  : btn("Get AI feedback", () => reviewTopic(a, t), "soft")
+                : "") +
+              (t.grade == null && !t.unavailable
                 ? "<small>Self-rating · 0 incorrect, 2 partial, 4 independently correct</small>" +
                   actions(
                     [0, 1, 2, 3, 4]
@@ -2166,6 +2689,7 @@ const interviewStudio = (() => {
           btn(
             t,
             () => {
+              if (cadenceRoom.open()) leaveCall();
               stop();
               tab = t;
               focus = null;
@@ -2201,9 +2725,16 @@ const interviewStudio = (() => {
   function mount() {
     load();
     if (page !== "practice") {
-      if (voiceId || active?.voice || window.speechSynthesis?.speaking) halt();
+      if (cadenceRoom.open()) leaveCall();
+      if (voiceId) halt();
       return;
     }
+    cadenceRoom.display();
+    if ($("#lvTyped"))
+      $("#lvTyped").onkeydown = (e) => {
+        if (e.key === "Enter") $("#lvTyped").nextElementSibling.click();
+      };
+    if (active?.locks) tickSections();
     if (active && active.finishing && !runningFinish) {
       return;
     }
@@ -2226,6 +2757,17 @@ const interviewStudio = (() => {
       };
     const t = current();
     if (!t) return;
+    practiceBench.bindLab(t, persist);
+    if ($("#pxLanguage"))
+      $("#pxLanguage").onchange = (e) => {
+        if (t.pending) {
+          e.target.value = t.lang;
+          return notice("Wait for the current run.");
+        }
+        cadenceVM.selectLang(t, e.target.value);
+        persist();
+        refresh();
+      };
     if ($("#pxCommand"))
       $("#pxCommand").onkeydown = (e) => {
         if (e.key === "Enter") command(t);
@@ -2244,10 +2786,14 @@ const interviewStudio = (() => {
         if (k === "code") {
           t.edits[t.file] = e.value;
           t.grade = null;
+          t.unavailable = false;
           t.run = "";
           $("#pxOutput").textContent = "Edited · run again";
         } else t[k] = e.value;
-        if (k === "diagram") $("#pxFlow").textContent = e.value;
+        if (k === "diagram") {
+          delete t.points;
+          $("#pxFlow").innerHTML = practiceBench.canvas(t);
+        }
         if (k.startsWith("rate")) $("#pxBar" + k.slice(-1)).value = +e.value;
         persist();
       };
@@ -2283,13 +2829,14 @@ const interviewStudio = (() => {
       : due();
   }
   setInterval(() => {
-    if (!active) return;
     if (job && job.deadline < Date.now()) receive(job.id, "{}");
+    if (!active) return;
     if (active.finishing && !runningFinish) {
       active.finishing = false;
       finish(!!active.expired);
       return;
     }
+    tickSections();
     if (remaining() === 0 && !active.finishing) {
       finish(true);
       return;
@@ -2301,7 +2848,10 @@ const interviewStudio = (() => {
     }
   }, 500);
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden) halt();
+    if (document.hidden) {
+      if (cadenceRoom.open()) leaveCall();
+      halt();
+    }
   });
   return {
     view,
@@ -2311,6 +2861,9 @@ const interviewStudio = (() => {
     importBank,
     due,
     resume,
-    silence: halt,
+    silence: () => {
+      if (cadenceRoom.open()) leaveCall();
+      halt();
+    },
   };
 })();

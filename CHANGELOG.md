@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.8 · live interviews and desktop execution
+
+- Replaced question playback with a separate speech-to-speech AI interview room. Added live captions, interruption, microphone controls, transcript recovery, selected résumé highlights, optional post-call review and a text fallback.
+- Added an isolated desktop compiler service. Added Python project debugging, competitive programming, section timers, per-language drafts and custom stdin. Added a movable design diagram and calculation worksheet.
+- The new study build uses version code 9. No changes to published identity, database, archive or chapter IDs.
+
 ## 1.7 · study preview and staged web changes
 
 - Added Practice with adaptive interview prompts, spoken or typed answers, editable loops, timed tests, evidence review, retries and due drills.
