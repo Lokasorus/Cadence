@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.9 · interview controls and evidence review
+
+- Added microphone and speaker preflight, push-to-talk, correction, role-specific probing and interrupted-session recovery. Phone tabs and a resizable desktop split retain drafts.
+- Added a blind option, local PDF or text import, explicit work checkpoints and a separate Q&A phase. Removed navigation and unrun starter files from grading.
+- Added opt-in interview review with evidence inspection, citation checks, coverage thresholds, transcript removal and editable retry dates. Updated desktop PDF module serving.
+
+- Added 12 unscored assessment samples, marking rules, timing warnings, flag navigation, live counts and post-submit section breakdowns.
+
 ## 1.8 · live interviews and desktop execution
 
 - Replaced question playback with a separate speech-to-speech AI interview room. Added live captions, interruption, microphone controls, transcript recovery, selected résumé highlights, optional post-call review and a text fallback.

@@ -18,11 +18,14 @@ const interviewStudio = (() => {
   const cfg = {
     role: "SDE",
     level: "Graduate",
+    depth: "Adaptive",
+    specialization: "",
     mode: "Practice",
     minutes: "30",
     language: "JavaScript",
     locked: false,
     preset: "SDE",
+    blind: false,
     context: "",
     round: "Full round",
     company: "",
@@ -235,7 +238,7 @@ const interviewStudio = (() => {
     if (owner) {
       stop();
       job = null;
-      cfg.context = cfg.company = cfg.search = "";
+      cfg.specialization = cfg.context = cfg.company = cfg.search = "";
       cfg.ai = false;
       tab = "Interview";
       focus = null;
@@ -377,6 +380,14 @@ const interviewStudio = (() => {
         ? "SDE II"
         : "Graduate";
     cfg.minutes = s.match(/\b(10|15|30|45|60|90)\b/)?.[1] || "30";
+    if (/c\+\+|cpp/.test(s)) cfg.language = "C++17";
+    else if (/python/.test(s)) cfg.language = "Python 3";
+    else if (/\bjava\b/.test(s)) cfg.language = "Java 17";
+    else if (/javascript|node\.js/.test(s)) cfg.language = "JavaScript";
+    cfg.specialization =
+      s.match(
+        /\b(backend|frontend|platform|sre|devops|full.?stack|data engineering|analytics|machine learning|retrieval|nlp|mobile)\b/,
+      )?.[1] || "";
     if (/project/.test(s) && /dsa|code|coding/.test(s)) {
       cfg.role = "SDE";
       cfg.round = "Coding + project";
@@ -543,6 +554,192 @@ const interviewStudio = (() => {
     );
   }
 
+  const rehearsals = {
+    SDE: [
+      "An initially empty FIFO queue receives A then B. Remove one item and add C. Which item leaves next?",
+      ["B", "A", "C"],
+      "FIFO removes A first. B was added before C.",
+    ],
+    "DSA & CP": [
+      "For a sorted array of 1,024 distinct values, which worst-case comparison count is sufficient for ordinary binary search, including unsuccessful searches?",
+      ["11", "5", "10"],
+      "Each comparison removes roughly half. With 1,024 values the longest branch still has one candidate after ten comparisons.",
+    ],
+    Development: [
+      "A checkout retry sometimes creates a second order. What should the first regression test do?",
+      [
+        "Replay the same request ID and assert one persisted order",
+        "Use two distinct customers",
+        "Skip one of the writes",
+      ],
+      "The reproduction needs the same logical operation twice and a check on the stored effect.",
+    ],
+    "Developer sprint": [
+      "An older search response replaces newer results. Which test reproduces the bug deterministically?",
+      [
+        "Resolve the second request before the first",
+        "Wait a fixed 500 ms",
+        "Return both responses in send order",
+      ],
+      "Control completion order and verify that the newest query remains visible.",
+    ],
+    "Data Analyst": [
+      "Two orders have three line items each. After joining on order ID, what does COUNT(DISTINCT order_id) return?",
+      ["2", "3", "6"],
+      "There are six joined rows but only two distinct order IDs.",
+    ],
+    "Product Manager": [
+      "Activation rises from 30% to 33%. What is the relative lift?",
+      ["10%", "3%", "33%"],
+      "Divide the three percentage point gain by the original 30%.",
+    ],
+    "AI Engineer": [
+      "A fraud model faces a strict limit on daily investigations. Which metric tells you the share of confirmed fraud among the top 100 alerts?",
+      ["Precision at 100", "Overall accuracy", "Recall at 100"],
+      "The denominator is the 100 selected alerts. Recall uses all actual fraud cases.",
+    ],
+    "Mixed campus": [
+      "Four workers finish a batch in six hours. How long would eight take at equal rates with perfectly divisible work?",
+      ["3 hours", "6 hours", "12 hours"],
+      "The batch takes 24 worker-hours. Divide by eight.",
+    ],
+    Aptitude: [
+      "A price rises 20%, then falls 20%. What is the net change?",
+      ["4% decrease", "No change", "4% increase"],
+      "Starting at 100 gives 120 and then 96. The second percentage applies to a larger base.",
+    ],
+    "CP lab": [
+      "A loop visits every edge from each adjacency list of an undirected graph with 17 edges and no self-loops. How many edge entries does it visit?",
+      ["34", "17", "289"],
+      "Each undirected edge has an entry at both endpoints.",
+    ],
+    "AI pipeline": [
+      "Where should a scaler be fitted when evaluating on a held-out test set?",
+      ["Training records only", "Test records only", "The combined dataset"],
+      "Learn the transform on the training split and apply it unchanged to the held-out rows.",
+    ],
+    "Chapter mix": [
+      "Which database property means a transaction either commits all its changes or none?",
+      ["Atomicity", "Durability", "Isolation"],
+      "Atomicity prevents a partially committed transaction.",
+    ],
+  };
+  function rehearsal() {
+    const [question, answers, why] = rehearsals[cfg.preset];
+    const penalties = cfg.negative;
+    modal(
+      "Unscored rehearsal",
+      () =>
+        '<div class="stack"><small>This example is separate from the test. No timer or saved result.</small><p>' +
+        E(question) +
+        "</p>" +
+        shuffled(answers)
+          .map(
+            (x, i) =>
+              '<label class="pxOption"><input type="radio" name="pxTry" value="' +
+              answers.indexOf(x) +
+              '">' +
+              E(x) +
+              "</label>",
+          )
+          .join("") +
+        '<p id="pxTryResult" role="status"></p>' +
+        actions(
+          btn(
+            "Check sample",
+            () => {
+              const answer = document.querySelector(
+                "input[name=pxTry]:checked",
+              );
+              $("#pxTryResult").textContent = !answer
+                ? "Select an option. A blank answer earns zero."
+                : (answer.value === "0"
+                    ? "Correct. Full credit. "
+                    : penalties
+                      ? "Incorrect. A quarter of this item’s points would be deducted. "
+                      : "Incorrect. Zero points. ") + why;
+            },
+            "primary",
+          ) + btn("Back to setup", closeSheet),
+        ) +
+        "</div>",
+    );
+  }
+  function outlineRules() {
+    return (
+      "<details><summary>Scoring and timing rules</summary><p>Each section splits its points equally among its questions. A blank earns zero. A correct choice or exact numeric answer earns full credit. " +
+      (cfg.negative
+        ? "An incorrect choice costs 25% of the item. The total cannot fall below zero."
+        : "Wrong answers earn zero.") +
+      "</p><p>Code earns partial credit for passed checks. The latest saved work is locked at submission and graded even if the run finishes later. Unavailable checks and unrated written responses stay pending. Only reviewed points count.</p><p>Local timing uses this device’s clock. The test keeps running if the app closes. Server timing applies only after a connection is confirmed. " +
+      (cfg.locked && cfg.time !== "Untimed" && cfg.preset !== "Chapter mix"
+        ? "Only the current section is open. Expired sections cannot be revisited."
+        : "Move freely between questions until submission.") +
+      "</p></details>" +
+      btn("Try a sample question", rehearsal, "soft")
+    );
+  }
+  function progressLabel(a) {
+    const done = a.items.filter(answered).length;
+    return (
+      done +
+      " answered · " +
+      (a.items.length - done) +
+      " unanswered · " +
+      a.items.filter((x) => x.flags).length +
+      " flagged"
+    );
+  }
+  function jumpReview(a, flagged) {
+    const open = (x) =>
+      !a.locks || x.section === a.locks[a.sectionIndex].section;
+    for (let step = 1; step <= a.items.length; step++) {
+      const i = (a.index + step) % a.items.length,
+        t = a.items[i];
+      if (open(t) && (flagged ? t.flags : !answered(t))) return move(i);
+    }
+    notice(
+      flagged
+        ? "No flagged questions in the open section."
+        : "All open questions have an answer.",
+    );
+  }
+  function oaReport(a) {
+    if (a.kind !== "Assessment") return "";
+    const sections = [...new Set(a.items.map((t) => t.section))];
+    return (
+      "<h3>Section results</h3>" +
+      sections
+        .map((name) => {
+          const items = a.items.filter((t) => t.section === name);
+          const points = items.reduce(
+            (v, t) => v + (result(t) ?? 0) * t.weight,
+            0,
+          );
+          const possible = items.reduce(
+            (v, t) => v + (result(t) == null ? 0 : t.weight),
+            0,
+          );
+          const pending = items.filter((t) => result(t) == null).length;
+          return (
+            '<div class="pxTurn"><strong>' +
+            E(name) +
+            "</strong><p>" +
+            E(progressLabel({ items })) +
+            "</p><small>" +
+            (possible
+              ? +points.toFixed(2) +
+                " / " +
+                +possible.toFixed(2) +
+                " reviewed points"
+              : "Awaiting review") +
+            (pending ? " · " + pending + " pending" : "") +
+            "</small></div>"
+          );
+        })
+        .join("")
+    );
+  }
   function setup() {
     const interview = tab === "Interview",
       isLib = interview
@@ -553,7 +750,19 @@ const interviewStudio = (() => {
       : isLib
         ? []
         : presets[cfg.preset].map(
-            ([s, m, w]) => s + " · " + m + " min · " + w + " pts",
+            ([s, m, w, ...ids]) =>
+              s +
+              " · " +
+              ids.length +
+              " question" +
+              (ids.length === 1 ? "" : "s") +
+              " · " +
+              (cfg.time === "Untimed"
+                ? "untimed"
+                : m * (cfg.time === "Extra 50%" ? 1.5 : 1) + " min") +
+              " · " +
+              w +
+              " pts",
           );
     const primary = interview ? "Start interview" : "Start assessment";
     return (
@@ -586,6 +795,17 @@ const interviewStudio = (() => {
                 "SDE I",
                 "SDE II",
               ]) +
+              selectField("Question depth", "depth", [
+                "Adaptive",
+                "Foundations",
+                "Intermediate",
+                "Advanced",
+              ]) +
+              field(
+                "Specialization (optional)",
+                "px_specialization",
+                cfg.specialization,
+              ) +
               (!isLib
                 ? selectField("Round", "round", [
                     "Full round",
@@ -603,7 +823,9 @@ const interviewStudio = (() => {
                 "Untimed",
               ]) +
               selectField("Format", "mode", ["Practice", "Simulation"]) +
-              field("Target company (optional)", "px_company", cfg.company)
+              (cfg.blind
+                ? ""
+                : field("Target company (optional)", "px_company", cfg.company))
             : selectField("Test", "preset", [...keys(presets), "Chapter mix"]) +
               selectField("Timing", "time", [
                 "Standard",
@@ -624,10 +846,18 @@ const interviewStudio = (() => {
                 ? "<small>Python, C++ and Java use the separate desktop companion. SQL and JavaScript run locally. A task may specify its own language.</small>"
                 : "")) +
           (interview
-            ? '<label>Optional project, résumé highlights or job description<textarea id="px_context" maxlength="1600" placeholder="Only include details you want to discuss.">' +
-              E(cfg.context) +
-              "</textarea></label>" +
-              actions(btn("Select résumé highlights", reviewSource, "soft"))
+            ? toggle(
+                "blind",
+                "Blind mock · leave out my résumé, project notes and target company",
+              ) +
+              (cfg.blind
+                ? ""
+                : '<label>Optional project, résumé highlights or job description<textarea id="px_context" maxlength="1600" placeholder="Only include details you want to discuss.">' +
+                  E(cfg.context) +
+                  "</textarea></label>" +
+                  actions(
+                    btn("Select résumé highlights", reviewSource, "soft"),
+                  ))
             : toggle(
                 "negative",
                 "Deduct 25% of item points for incorrect multiple choice answers",
@@ -666,6 +896,7 @@ const interviewStudio = (() => {
                 : presets[cfg.preset].reduce((n, r) => n + r[1], 0) +
                   " standard minutes · 100 points",
           ) +
+          (interview ? rubricLabel(cfg.role) : "") +
           '<ol class="pxSteps">' +
           rows.map((x) => "<li>" + E(x) + "</li>").join("") +
           "</ol><small>" +
@@ -673,6 +904,7 @@ const interviewStudio = (() => {
             ? "This is a role simulation. A company name sets context only."
             : "Your answers save locally. Code and multiple choice have automatic checks. Written work uses an explicit rubric. Timer starts on launch.") +
           "</small>" +
+          (interview ? "" : outlineRules()) +
           (owner !== "guest" && (!interview || cfg.mode === "Simulation")
             ? toggle(
                 "cloud",
@@ -770,9 +1002,14 @@ const interviewStudio = (() => {
       callMinutes: minutes,
       callCloud: cfg.cloud && owner !== "guest" && cfg.mode === "Simulation",
       ai: !realtime && iv && cfg.ai && !privateRound,
-      context: iv && !privateRound ? cfg.context : "",
+      blind: iv && cfg.blind,
+      context: iv && !privateRound && !cfg.blind ? cfg.context : "",
+      role: cfg.role,
+      depth: cfg.depth,
+      specialization:
+        iv && !privateRound ? cfg.specialization.slice(0, 120) : "",
       level: cfg.level,
-      target: iv && !privateRound ? cfg.company : "",
+      target: iv && !privateRound && !cfg.blind ? cfg.company : "",
       mode: iv ? cfg.mode : "Simulation",
       version: 2,
     };
@@ -811,7 +1048,7 @@ const interviewStudio = (() => {
       : t.prompt);
   const answered = (t) =>
     !!(
-      t.dialog?.some((l) => l.who === "You" && l.text.trim()) ||
+      t.dialog?.some(interviewReview.candidate) ||
       t.turns.length ||
       t.draft.trim() ||
       t.choice ||
@@ -1320,7 +1557,15 @@ const interviewStudio = (() => {
       question: t.prompt,
       context: attempt.context,
       turns: t.turns.slice(-3),
-      conversation: saved ? t.dialog?.slice(-20) : undefined,
+      conversation: saved
+        ? t.dialog
+            ?.filter(
+              (l) =>
+                l.phase !== "questions" &&
+                (l.who !== "You" || interviewReview.candidate(l)),
+            )
+            .slice(-20)
+        : undefined,
       submission: saved ? t.draft : undefined,
       run: t.run,
       code: t.edits,
@@ -1361,7 +1606,7 @@ const interviewStudio = (() => {
   function receive(id, json) {
     load();
     if (!job || job.id !== id) return false;
-    const { t, kind, session, saved } = job;
+    const { t, kind, session, saved, input } = job;
     job = null;
     if (saved ? !history.includes(saved) : !active || session !== active.id)
       return true;
@@ -1372,6 +1617,14 @@ const interviewStudio = (() => {
         response.text.replace(/^```(?:json)?\s*|\s*```$/g, ""),
       );
       if (data.turnId !== id || data.action !== kind) throw Error();
+      if (kind === "round") {
+        const evaluation = interviewReview.parse(input, data);
+        const old = saved.evaluation;
+        saved.evaluation = evaluation;
+        if (!write("history", history)) saved.evaluation = old;
+        refresh();
+        return true;
+      }
       if (kind === "probe") {
         if (
           typeof data.text !== "string" ||
@@ -1399,7 +1652,9 @@ const interviewStudio = (() => {
                   (t.turns.some((r) => r.reply.includes(v.quote)) ||
                     (saved &&
                       (t.dialog?.some(
-                        (l) => l.who === "You" && l.text.includes(v.quote),
+                        (l) =>
+                          interviewReview.candidate(l) &&
+                          l.text.includes(v.quote),
                       ) ||
                         t.draft?.includes(v.quote)))))),
           )
@@ -1409,6 +1664,13 @@ const interviewStudio = (() => {
         t.fallback = false;
       }
     } catch {
+      if (kind === "round") {
+        refresh();
+        notice(
+          "Could not verify the interview review. Existing results are unchanged.",
+        );
+        return true;
+      }
       t.fallback = true;
     }
     if (saved) {
@@ -1496,7 +1758,9 @@ const interviewStudio = (() => {
     ask(
       "Submit this attempt?",
       n +
-        " unanswered. Current drafts will be included. Code checks will run on your latest edits.",
+        " unanswered and " +
+        active.items.filter((t) => t.flags).length +
+        " flagged. Current drafts will be included. Code checks will run on your latest edits.",
       "Submit",
       () => finish(false),
     );
@@ -1515,8 +1779,12 @@ const interviewStudio = (() => {
     persist();
     refresh();
     for (const t of a.items) {
+      delete t.unsent;
       if (t.pending) delete t.pending;
-      if (t.lang && answered(t)) {
+      if (
+        t.lang &&
+        (t.run || JSON.stringify(t.edits) !== JSON.stringify(t.files || {}))
+      ) {
         if (vmRuns.has(t)) await vmRuns.get(t);
         if (active !== a) {
           runningFinish = false;
@@ -1590,6 +1858,8 @@ const interviewStudio = (() => {
       "Choose interview context",
       () =>
         '<div class="stack"><p>Paste a résumé, job description or project notes. Only the lines you choose are added to your interview. Leave out names, phone numbers and confidential details.</p><textarea id="sourceMaterial" maxlength="30000" aria-label="Source text"></textarea>' +
+        actions(btn("Open PDF or text file", interviewTools.pick, "soft")) +
+        '<small id="sourceStatus" role="status">Files are read on this device. Choose only the lines you want to use.</small>' +
         btn("Find relevant lines", () => {
           const clean = val("sourceMaterial").replace(
             /https?:\/\/\S+|[\w.+-]+@[\w.-]+|\+?[0-9][0-9 -]{8,}[0-9]/g,
@@ -1648,7 +1918,7 @@ const interviewStudio = (() => {
   function callSetup(resume = false, round = null) {
     if (resume && !active?.realtime) return;
     const role = resume ? active.label : round ? loopName(round.key) : cfg.role;
-    const ctx = resume ? active.context : cfg.context;
+    const ctx = resume ? active.context : cfg.blind ? "" : cfg.context;
     modal(
       resume ? "Rejoin Mira" : "Live AI interview",
       () =>
@@ -1657,6 +1927,26 @@ const interviewStudio = (() => {
           role,
           "Mira is an AI interviewer. Speak normally, pause to think or interrupt. Use headphones if possible.",
         ) +
+        "<small>" +
+        E(
+          (resume ? active.callMinutes : Number(cfg.minutes))
+            ? (resume ? active.callMinutes : cfg.minutes) + " minutes"
+            : "Untimed",
+        ) +
+        " · " +
+        E(resume ? active.mode : cfg.mode) +
+        "</small>" +
+        rubricLabel(
+          resume
+            ? active.role
+            : round && roles[round.key]
+              ? round.key
+              : cfg.role,
+        ) +
+        actions(
+          btn("Check mic and speaker", interviewTools.testAudio, "soft"),
+        ) +
+        '<progress id="lvCheckMeter" max="100" value="0" aria-label="Microphone test"></progress><small id="lvCheckStatus" role="status">Local test only. Your audio will not leave the device during this check.</small>' +
         '<label>Gemini API key<input type="password" id="lvKey" autocomplete="off" spellcheck="false" placeholder="Used for this connection only"></label>' +
         actions(
           btn(
@@ -1699,6 +1989,12 @@ const interviewStudio = (() => {
           active?.pace || "Normal",
         ) +
         "</div>" +
+        select(
+          "Microphone",
+          "lvInput",
+          ["Hands-free", "Push to talk"],
+          active?.inputMode || "Hands-free",
+        ) +
         (ctx
           ? '<details open><summary>Context you selected</summary><p class="pxPre">' +
             E(ctx) +
@@ -1721,7 +2017,9 @@ const interviewStudio = (() => {
               model = val("lvModel"),
               style = val("lvStyle"),
               spoken = val("lvLang"),
-              pace = val("lvPace");
+              pace = val("lvPace"),
+              inputMode = val("lvInput");
+            interviewTools.stopCheck();
             field.value = "";
             closeSheet();
             if (!resume) {
@@ -1743,7 +2041,7 @@ const interviewStudio = (() => {
             )
               return;
             const a = active;
-            Object.assign(a, { style, spoken, pace });
+            Object.assign(a, { style, spoken, pace, inputMode });
             cadenceRoom.join(key, voice, model, {
               attempt: a,
               current: () => a.items[a.index],
@@ -1798,6 +2096,33 @@ const interviewStudio = (() => {
     persist();
     refresh();
   }
+  function correctLast(t) {
+    const l = t.dialog?.findLast(
+      (x) =>
+        x.who === "You" && (x.phase || "round") === (active.phase || "round"),
+    );
+    if (!l) return notice("There is no answer to correct yet.");
+    if (t !== current() || !cadenceRoom.connected()) return;
+    const wasMuted = $("#lvMute")?.getAttribute("aria-pressed") === "true";
+    if (!wasMuted && $("#lvMute")) cadenceRoom.toggle();
+    cadenceRoom.interrupt();
+    modal(
+      "Correct your last answer",
+      () =>
+        area("Transcript", "lvReplacement", l.text) +
+        "<small>Save to send the correction to Mira. If you use hands-free audio, unmute when ready.</small>" +
+        btn(
+          "Send correction",
+          () => {
+            const value = val("lvReplacement");
+            if (!value.trim()) return;
+            closeSheet();
+            cadenceRoom.correct(l, value);
+          },
+          "primary",
+        ),
+    );
+  }
   function livePane(a, t) {
     const joined = cadenceRoom.connected(),
       opening = cadenceRoom.open();
@@ -1806,16 +2131,19 @@ const interviewStudio = (() => {
       if (input.value.trim()) {
         cadenceRoom.text(input.value.trim(), true);
         input.value = "";
+        t.unsent = "";
+        persist();
       }
     };
+    const manual = a.inputMode === "Push to talk";
     const voiceControls = joined
-      ? '<button type="button" class="btn soft" id="lvMute" data-act="' +
-        bind(cadenceRoom.toggle) +
-        '">Mute</button>' +
-        btn("Interrupt", () => {
-          cadenceRoom.cut();
-          cadenceRoom.text("Pause and listen. I want to add something.");
-        }) +
+      ? (manual
+          ? '<button class="btn primary" id="lvHold">Hold to talk</button>'
+          : '<button type="button" class="btn soft" id="lvMute" data-act="' +
+            bind(cadenceRoom.toggle) +
+            '">Mute</button>' +
+            btn("Done answering", cadenceRoom.done)) +
+        btn("Interrupt", cadenceRoom.interrupt) +
         (a.mode === "Practice"
           ? btn("Pause call", leaveCall)
           : btn("Disconnect", leaveCall))
@@ -1848,19 +2176,22 @@ const interviewStudio = (() => {
         ),
     );
     return (
-      '<div class="pxTop"><strong>' +
+      '<div class="lvToolbar"><div class="pxTop"><strong>' +
       E(a.label) +
       "</strong>" +
       tag("Live AI interview", "iris") +
       '<strong id="pxClock">' +
       clockText() +
       "</strong></div>" +
-      '<div class="pxRoom"><div class="stack">' +
+      controls +
+      "</div>" +
+      '<div class="lvSwitch" id="lvTabs"><button class="btn" data-screen="call" aria-pressed="true">Conversation</button><button class="btn" data-screen="task" aria-pressed="false">Workspace</button></div>' +
+      '<label class="lvDivider">Conversation width<input type="range" id="lvSplit" min="30" max="68" value="49"></label>' +
+      '<div class="pxRoom" id="lvLayout" data-screen="call"><div class="stack">' +
       card(
         '<div class="lvCall" data-state="wait"><div class="lvPulse" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div><strong>Mira</strong><p id="lvStatus" role="status">' +
           E(cadenceRoom.info() || "Microphone off. Rejoin when ready.") +
           '</p></div><progress value="0" max="100" id="lvMeter" aria-label="Live audio level"></progress></div>' +
-          controls +
           '<div class="lvCaptions" id="lvCaptions" role="log" aria-label="Live transcript">' +
           cadenceRoom.captions(t) +
           "</div>" +
@@ -1868,7 +2199,26 @@ const interviewStudio = (() => {
             ? '<div class="pxPlan"><input id="lvTyped" maxlength="2000" aria-label="Type to Mira" placeholder="Or type a reply">' +
               btn("Send text", sendText) +
               "</div>" +
-              "<small>Speak freely. The microphone stays on during replies. Correct a transcription by saying it again or typing the correction.</small>"
+              actions(
+                btn("Repeat question", () =>
+                  cadenceRoom.text(
+                    "Please repeat the current question more slowly. Do not change the topic or provide a hint.",
+                  ),
+                ) +
+                  btn("Correct transcript", () => correctLast(t)) +
+                  (a.mode === "Practice" && a.phase !== "questions"
+                    ? btn("Request hint", () => {
+                        t.hint = true;
+                        persist();
+                        cadenceRoom.text(
+                          "I request a small hint. Give one guiding question without the solution.",
+                        );
+                      })
+                    : ""),
+              ) +
+              (manual
+                ? "<small>Hold to talk, then release to send. You can also hold Space while the button is focused.</small>"
+                : "<small>Speak naturally or type. Interrupt to stop playback. Mute before discussing anything private.</small>")
             : ""),
       ) +
       '</div><div class="stack">' +
@@ -1883,39 +2233,28 @@ const interviewStudio = (() => {
             : "<p>Follow the conversation. Mira will ask for examples and move to the next topic.</p>") +
           (joined
             ? actions(
+                (a.phase !== "questions" &&
                 (t.lang ||
-                t.design ||
-                t.chart ||
-                ["experiment", "launch"].includes(t.id)
+                  t.design ||
+                  t.chart ||
+                  ["experiment", "launch"].includes(t.id))
                   ? btn(
                       "Share work with Mira",
-                      () =>
-                        cadenceRoom.text(
-                          JSON.stringify({
-                            checkpoint:
-                              "Review the following candidate work and ask one grounded question.",
-                            files: t.edits,
-                            run: t.run,
-                            diagram: t.diagram,
-                            sheet: t.sheet,
-                            rates: [t.rate0, t.rate1],
-                          }).slice(0, 11000),
-                        ),
+                      cadenceRoom.checkpoint,
                       "primary",
                     )
                   : "") +
-                  btn("Move on", () =>
-                    cadenceRoom.text(
-                      "Please move on to the next topic, or invite my questions if this is the last topic.",
-                      true,
-                    ),
-                  ) +
-                  btn("Ask my questions", () =>
-                    cadenceRoom.text(
-                      "I would like to ask my questions and wrap up the interview.",
-                      true,
-                    ),
-                  ),
+                  (a.phase === "questions"
+                    ? tag("Your questions")
+                    : btn("Move on", () => {
+                        t.skipped = !answered(t);
+                        if (a.index === a.items.length - 1)
+                          return cadenceRoom.questions();
+                        a.index++;
+                        persist();
+                        refresh();
+                        cadenceRoom.advance();
+                      }) + btn("Ask my questions", cadenceRoom.questions)),
               )
             : ""),
       ) +
@@ -1924,9 +2263,17 @@ const interviewStudio = (() => {
     );
   }
   function liveTranscript(t) {
+    const last = t.dialog?.findLast(
+      (l) => l.phase !== "questions" && l.text.trim(),
+    );
     return t.dialog?.length
-      ? "<details open><summary>Interview transcript</summary>" +
-          cadenceRoom.captions(t) +
+      ? (last?.who === "Mira" && /[?？]\s*$/.test(last.text)
+          ? '<div class="pxTurn"><strong>Question to revisit</strong><p>' +
+            E(last.text) +
+            "</p></div>"
+          : "") +
+          "<details open><summary>Interview transcript</summary>" +
+          cadenceRoom.captions(t, true) +
           "</details>"
       : "";
   }
@@ -2072,7 +2419,18 @@ const interviewStudio = (() => {
       ) +
       tag(a.clock ? "Server time" : "Device time") +
       actions(tools) +
-      '</div><div class="pxPalette">' +
+      "</div>" +
+      (iv
+        ? ""
+        : '<div class="between"><small id="pxCounts" role="status">' +
+          E(progressLabel(a)) +
+          "</small>" +
+          actions(
+            btn("Next unanswered", () => jumpReview(a, false), "soft") +
+              btn("Next flagged", () => jumpReview(a, true), "soft"),
+          ) +
+          "</div>") +
+      '<div class="pxPalette">' +
       a.items
         .map((x, i) =>
           button(
@@ -2138,6 +2496,212 @@ const interviewStudio = (() => {
           notice("Review busy or input too long. Try another topic.");
         refresh();
       },
+    );
+  }
+
+  function editDates(a) {
+    modal(
+      "Retry plan",
+      () =>
+        "<p>Days after this attempt. Choose four increasing intervals. Completed reviews stay complete.</p>" +
+        (a.days || [1, 3, 7, 14])
+          .map((d, i) => field("Review " + (i + 1), "pxDay" + i, String(d)))
+          .join("") +
+        '<p id="pxDateError" role="status"></p>' +
+        btn(
+          "Save dates",
+          () => {
+            const days = [0, 1, 2, 3].map((i) => Number(val("pxDay" + i)));
+            if (
+              days.some(
+                (d, i) =>
+                  !Number.isInteger(d) ||
+                  d < 1 ||
+                  d > 365 ||
+                  (i && d <= days[i - 1]),
+              )
+            ) {
+              $("#pxDateError").textContent =
+                "Enter increasing whole days from 1 to 365.";
+              return;
+            }
+            a.days = days;
+            if (a.interval < 4)
+              a.due = a.finished + days[a.interval] * 86400000;
+            write("history", history);
+            closeSheet();
+            refresh();
+          },
+          "primary",
+        ),
+    );
+  }
+  function rubricLabel(role) {
+    return (
+      "<p><strong>Interview review weights</strong><br>" +
+      interviewReview
+        .rubric(role)
+        .map((x) => E(x.name) + " " + x.weight + "%")
+        .join(" · ") +
+      "</p>"
+    );
+  }
+  function sendRound(a) {
+    if (!aiReady()) return aiSetup();
+    const id = uid(),
+      input = interviewReview.build(a, id);
+    if (!input) return notice("No reviewable evidence for this interview.");
+    modal(
+      "Review the whole interview?",
+      () =>
+        "<p>OpenRouter and your selected model receive only the request below. Check for personal details before sending. It may include excerpts of prompts, your answers, edits, diagrams and test summaries. Long responses are sampled. Provider charges may apply.</p>" +
+        '<details><summary>Inspect exact evidence</summary><pre class="pxPre" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:35vh;overflow:auto">' +
+        E(JSON.stringify(input, null, 2)) +
+        "</pre></details>" +
+        btn(
+          "Send for review",
+          () => {
+            closeSheet();
+            load();
+            if (
+              job ||
+              aiJob ||
+              !history.includes(a) ||
+              !aiReady() ||
+              JSON.stringify(interviewReview.build(a, id)) !==
+                JSON.stringify(input)
+            )
+              return notice(
+                "Review unavailable. Reopen the attempt and try again.",
+              );
+            job = {
+              id,
+              kind: "round",
+              saved: a,
+              input,
+              deadline: Date.now() + 60000,
+            };
+            let sent = false;
+            try {
+              sent = Device.askAI(
+                id,
+                JSON.stringify({
+                  model: modelIndex(),
+                  turns: [interviewReview.instruction],
+                  context: JSON.stringify(input),
+                  practice: true,
+                }),
+              );
+            } catch {}
+            if (!sent) {
+              job = null;
+              notice("Could not send review. Check AI settings.");
+            }
+            refresh();
+          },
+          "primary",
+        ),
+    );
+  }
+  function eraseEvidence(a, transcript) {
+    ask(
+      transcript ? "Delete live transcript?" : "Remove interview review?",
+      transcript
+        ? "Remove live captions, corrections and AI reviews derived from them on this device. Your code, written answers, practice history and separate provider records remain."
+        : "Remove the whole-interview review from this device. Keep the underlying answers and test results.",
+      "Remove",
+      () => {
+        if (job?.saved === a) job = null;
+        const next = { ...a };
+        delete next.evaluation;
+        if (transcript)
+          next.items = a.items.map((t) => {
+            if (!t.dialog?.length) return t;
+            const copy = { ...t };
+            delete copy.dialog;
+            delete copy.feedback;
+            delete copy.fallback;
+            return copy;
+          });
+        const updated = history.map((item) => (item === a ? next : item));
+        if (write("history", updated)) history = updated;
+        closeSheet();
+        refresh();
+      },
+    );
+  }
+  function roundReview(a) {
+    if (a.kind !== "Interview" || a.items.some((t) => t.company)) return "";
+    const review = a.evaluation;
+    const canSend = !!interviewReview.build(a, "preview");
+    return (
+      '<section class="pxTurn" aria-label="Interview feedback"><h3>Interview feedback</h3>' +
+      (review
+        ? "<strong>" +
+          (review.score == null
+            ? "Overall score withheld"
+            : review.score + " / 100") +
+          " · " +
+          review.coverage +
+          "% evidence coverage</strong>"
+        : "<p>Optional AI review across the round. Each rating must cite your own words or work.</p>") +
+      "<p>Practice estimate, separate from test points. The average uses observed skills only. An overall score needs 60% of the weight, three skills and two different responses or artifacts. Review the excerpts before relying on the ratings.</p>" +
+      (review
+        ? review.rows
+            .map(
+              (r) =>
+                '<details class="pxTurn"><summary>' +
+                E(r.name) +
+                " · " +
+                r.weight +
+                "% · " +
+                (r.score === -1 ? "Unobserved" : r.score + " / 4") +
+                "</summary>" +
+                (r.score === -1
+                  ? r.rejected
+                    ? "The citation could not be verified."
+                    : "Insufficient evidence."
+                  : "<small>" +
+                    E(r.topic) +
+                    " · " +
+                    E(r.type) +
+                    (r.seconds == null
+                      ? ""
+                      : " · +" +
+                        Math.floor(r.seconds / 60) +
+                        ":" +
+                        String(r.seconds % 60).padStart(2, "0")) +
+                    "</small><p>“" +
+                    E(r.quote) +
+                    "”</p><p>" +
+                    E(r.feedback) +
+                    "</p><p><strong>Try next</strong> " +
+                    E(r.improve) +
+                    "</p>") +
+                "</details>",
+            )
+            .join("")
+        : "") +
+      actions(
+        (job?.saved === a && job.kind === "round"
+          ? tag("Reviewing interview…")
+          : canSend
+            ? btn(
+                review ? "Review again" : "Review whole interview",
+                () => sendRound(a),
+                "primary",
+              )
+            : "") +
+          (review ? btn("Remove review", () => eraseEvidence(a, false)) : "") +
+          (a.items.some((t) => t.dialog?.length)
+            ? btn(
+                "Delete live transcript",
+                () => eraseEvidence(a, true),
+                "danger",
+              )
+            : ""),
+      ) +
+      "</section>"
     );
   }
   function report(a) {
@@ -2206,15 +2770,18 @@ const interviewStudio = (() => {
                 "soft",
               )
             : "") +
+          oaReport(a) +
+          roundReview(a) +
           practicePriorities(a) +
           "<small>Next review · " +
           (a.due ? new Date(a.due).toLocaleDateString() : "Complete") +
           "</small>" +
+          btn("Edit retry dates", () => editDates(a), "soft") +
           btn("Mark reviewed", () => {
             a.interval++;
             a.due =
               a.interval < 4
-                ? a.finished + [1, 3, 7, 14][a.interval] * 86400000
+                ? a.finished + (a.days || [1, 3, 7, 14])[a.interval] * 86400000
                 : 0;
             write("history", history);
             refresh();
@@ -2313,7 +2880,7 @@ const interviewStudio = (() => {
                 .join("") +
               "</ul>" +
               (!t.company &&
-              (t.dialog?.some((l) => l.who === "You") || t.draft?.trim()) &&
+              (t.dialog?.some(interviewReview.candidate) || t.draft?.trim()) &&
               !t.number &&
               !t.options
                 ? job?.t === t
@@ -2358,6 +2925,18 @@ const interviewStudio = (() => {
   }
   function retry(a, list) {
     if (active) return notice("Finish your open attempt first.");
+    if (
+      a.kind === "Interview" &&
+      a.role &&
+      (roles[a.role] || a.role === "Library drill")
+    ) {
+      cfg.role = a.role;
+      cfg.round = "Full round";
+      cfg.level = a.level || cfg.level;
+      cfg.depth = a.depth || "Adaptive";
+      cfg.specialization = a.specialization || "";
+      cfg.blind = !!a.blind;
+    }
     const weak = a.items.filter((t) => result(t) == null || result(t) < 0.75);
     tab = a.kind;
     focus = null;
@@ -2730,10 +3309,10 @@ const interviewStudio = (() => {
       return;
     }
     cadenceRoom.display();
-    if ($("#lvTyped"))
-      $("#lvTyped").onkeydown = (e) => {
-        if (e.key === "Enter") $("#lvTyped").nextElementSibling.click();
-      };
+    if (active?.realtime) {
+      cadenceRoom.press(false);
+      interviewTools.mountRoom(current(), persist);
+    }
     if (active?.locks) tickSections();
     if (active && active.finishing && !runningFinish) {
       return;
@@ -2744,7 +3323,11 @@ const interviewStudio = (() => {
       e.oninput = () => {
         cfg[k] = e.type === "checkbox" ? e.checked : e.value;
         if (k === "role") cfg.round = "Full round";
-        if (e.tagName === "SELECT") refresh();
+        if (
+          e.tagName === "SELECT" ||
+          ["negative", "locked", "blind"].includes(k)
+        )
+          refresh();
         if (k === "search")
           $("#pxCount").textContent = library().length + " matching prompts";
       };
@@ -2841,14 +3424,33 @@ const interviewStudio = (() => {
       finish(true);
       return;
     }
+    const counts = $("#pxCounts");
+    if (counts && active.kind === "Assessment") {
+      const label = progressLabel(active);
+      if (counts.textContent !== label) counts.textContent = label;
+    }
     const el = $("#pxClock");
     if (el) {
       el.textContent = clockText();
+      if (
+        active.kind === "Assessment" &&
+        remaining() != null &&
+        remaining() <= 60 &&
+        !active.warned &&
+        remaining() > 0
+      ) {
+        active.warned = true;
+        persist();
+        notice(
+          "One minute or less remains. Your saved work will submit automatically.",
+        );
+      }
       el.classList.toggle("pxWarn", remaining() != null && remaining() < 60);
     }
   }, 500);
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) {
+      interviewTools.stopCheck();
       if (cadenceRoom.open()) leaveCall();
       halt();
     }

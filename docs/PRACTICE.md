@@ -1,10 +1,20 @@
-# Practice in Cadence 1.8
+# Practice in Cadence 1.9
 
 ## Live AI interview
 
-Open **Practice → Interview**, choose the role and round, then select **Start live AI interview**. Mira listens continuously during the call and speaks using Gemini Live audio. The room supports automatic speech detection, interrupting the interviewer, typed clarifications and a final candidate-question phase. You can share a checkpoint containing editor files, run output, diagram or worksheet. No editor content is automatically sent to the live interviewer on every keystroke. Leave context empty for a blind round or paste notes and select specific résumé lines. Check the selected context before joining. No PDF parsing is provided here.
+Open **Practice → Interview**, choose the role and round, then select **Start live AI interview**. Mira uses Gemini Live for a two-way audio conversation. Use the local tone and input meter before joining. Choose hands-free speech or hold the talk control with a pointer, Space or Enter. Release to send in push-to-talk mode. The room supports automatic speech detection, interrupting the interviewer, typed clarifications and a final candidate-question phase. You can share a checkpoint containing editor files, run output, diagram or worksheet. No editor content is automatically sent to the live interviewer on every keystroke. Blind mock excludes the target company and selected background. To personalize the interview, paste text or select an unlocked text PDF, Markdown or UTF-8 file of up to 4 MB. The device extracts up to eight pages and shows up to 30,000 characters. Select and edit up to 1,600 characters before joining. Scanned images require separate transcription.
+
+Choose Correct transcript to replace your last response in the current phase. Hands-free input stays muted until you unmute. Google receives the correction, and the earlier transmission cannot be undone. Use Ask my questions for closing Q&A. A dropped connection can retry twice with a provider resumption handle in memory. Switching away disconnects audio. Practice allows pausing. Simulation time continues.
 
 Supply a Gemini key only in the join dialog. Cadence requests a single-use token, then connects directly to Google. Audio is not written to disk by the call client. Text is retained with the local attempt. Provider processing and any charges depend on the account. A disconnected session can be rejoined with recent transcript excerpts or continued as text. The room is unavailable for imported company prompts. Review uses a separate explicit action and OpenRouter settings. Do not enter restricted content. The local profile controls report export and deletion.
+
+### Optional interview feedback
+
+The setup shows weights before starting. After submission choose Review whole interview to inspect the evidence before sending it to the configured OpenRouter model. The report samples up to five recent records per topic within a 15,500-character request. Questions, submitted answers, changed lines, worksheet or diagram text and available test fractions may be sent. Long material can be truncated. Closing Q&A, unsent live drafts and imported company tasks are excluded. Check for personal information in any excerpt.
+
+The evaluator uses 0 for demonstrably wrong, 1 for a major gap, 2 for partial, 3 for correct and 4 for independent transferable reasoning. An unobserved skill has no effect. A citation must match a candidate record. The preview shows a weighted score only with at least 60% of the original weights, three observed dimensions and two distinct records with different text. Divide weighted points by four times the observed weight, then convert to a percentage. This is a practice estimate. The model can misinterpret genuine quotes. Objective test scores remain separate.
+
+Remove review keeps answers. Delete live transcript clears local captions, corrections and related AI feedback. It leaves written answers, tests, exports and any data already shared with providers intact. Review dates default to 1, 3, 7 and 14 days after submission. Edit retry dates accepts four increasing whole days up to 365.
 
 Protocol references include [Gemini Live WebSockets](https://ai.google.dev/gemini-api/docs/live-api/get-started-websocket), [audio controls](https://ai.google.dev/gemini-api/docs/live-guide), [tool calls](https://ai.google.dev/gemini-api/docs/live-tools) and [single-use tokens](https://ai.google.dev/gemini-api/docs/live-api/ephemeral-tokens).
 
@@ -32,7 +42,7 @@ Protocol references include [Gemini Live WebSockets](https://ai.google.dev/gemin
 | HR and behavioral | Ownership, disagreement and learning with follow-ups | No hiring prediction or automated personality score |
 | Mixed interview | Engineering, analytics, product, AI and behavioral topics | No weighted cross-round calibration |
 
-The authoring bank has 70 items, including 20 multiple choice and 16 executable tasks. Variants and reused items do not increase coverage. Library drill and Chapter mix parse 2,937 Q&A pairs from 979 chapters. Some prompts require their linked chapter for context. The 354 archived readings remain separate. Text-only evaluations without enough observed evidence stay pending. The preview uses item weights and reviewed points. The full dimension model in the master prompt remains future work.
+The authoring bank has 70 items, including 20 multiple choice and 16 executable tasks. Variants and reused items do not increase coverage. Library drill and Chapter mix parse 2,937 Q&A pairs from 979 chapters. Some prompts require their linked chapter for context. The 354 archived readings remain separate. Text-only evaluations without enough observed evidence stay pending. The preview uses item weights and reviewed points. Whole-interview weights and evidence rules are described above. Calibration against real interviews is still pending.
 
 | Assessment | Standard minutes | Items |
 |---|---:|---:|
@@ -48,7 +58,7 @@ The authoring bank has 70 items, including 20 multiple choice and 16 executable 
 | CP lab | 75 | 3 |
 | AI pipeline | 75 | 3 |
 
-Chapter mix adds a configurable twelfth option. Timed presets can lock sections automatically. The default uses a shared deadline. Presets total 100 points. Optional negative marks deduct a quarter of an incorrect MCQ's weight. Open responses have explicit review status. The worker runs JavaScript in QuickJS and SQL in a fresh SQLite database with an outer timeout. The [desktop companion](../runner/README.md) adds independent checks and isolated compiler runs. Client-side tests remain inspectable. Treat results as personal practice. Only the limited project console commands are supported. No host shell is exposed.
+Chapter mix adds a configurable twelfth option. Each option has a separate, unscored practice question. Select Try a sample question to check a response without creating an attempt, starting a timer or sending data. These 12 examples are excluded from the authored bank counts. Scoring and timing rules reflect the selected negative marking and section settings. During a test use Next unanswered and Next flagged within the open sections. The report shows reviewed points and pending responses by section. A negative section contribution reduces the overall score, which is floored at zero. Timed presets can lock sections automatically. The default uses a shared deadline. Presets total 100 points. Optional negative marks deduct a quarter of an incorrect MCQ's weight. Open responses have explicit review status. The worker runs JavaScript in QuickJS and SQL in a fresh SQLite database with an outer timeout. The [desktop companion](../runner/README.md) adds independent checks and isolated compiler runs. Client-side tests remain inspectable. Treat results as personal practice. Only the limited project console commands are supported. No host shell is exposed.
 
 ## Data and recovery
 

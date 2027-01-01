@@ -83,12 +83,12 @@ public final class Main extends Activity {
                  path.startsWith("https://api.open-meteo.com/v1/forecast?"))) return null;
             if (path.startsWith(HOME)) {
               String f = path.substring(HOME.length());
-              if (f.matches("[A-Za-z0-9_-]+\\.(js|css|html|woff2|webp)"))
+              if (f.equals("pdf.min.mjs") || f.equals("pdf.worker.min.mjs") || f.matches("[A-Za-z0-9_-]+\\.(js|css|html|woff2|webp)"))
                 try {
                   return new WebResourceResponse(
                       f.endsWith(".webp")
                           ? "image/webp"
-                          : f.endsWith(".js")
+                          : (f.endsWith(".js") || f.endsWith(".mjs"))
                               ? "application/javascript"
                               : f.endsWith(".css")
                                   ? "text/css"
@@ -189,6 +189,11 @@ public final class Main extends Activity {
                   return;
                 }
                 try (InputStream in = getContentResolver().openInputStream(uri)) {
+                  if(req==7){
+                    String encoded=android.util.Base64.encodeToString(Profiles.bytes(in,4*Profiles.MB),android.util.Base64.NO_WRAP);
+                    runOnUiThread(()->{if(!isDestroyed())web.evaluateJavascript("interviewTools.imported("+JSONObject.quote(encoded)+")",null);});
+                    return;
+                  }
                   String text = Profiles.text(in, req == 5 ? 256 * 1024 : 12 * Profiles.MB);
                   if (req == 5) {
                     runOnUiThread(
@@ -206,7 +211,7 @@ public final class Main extends Activity {
                 }
               } catch (Exception e) {
                 notifyJS(
-                    req == 5
+                    req == 7 ? "Choose a text file or PDF under 4 MB." : req == 5
                         ? "Use a source file under 256 KB."
                         : "Couldn’t access file. Use JSON under 12 MB.");
               }
@@ -487,6 +492,12 @@ public final class Main extends Activity {
           if(!isDestroyed())web.evaluateJavascript("cloudUI.receive("+JSONObject.quote(id)+","+JSONObject.quote(result)+")",null);
         });
       });
+    }
+
+    @JavascriptInterface
+    public void chooseContext(){
+      openFile(7,new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
+        .setType("*/*").putExtra(Intent.EXTRA_MIME_TYPES,new String[]{"application/pdf","text/plain","text/markdown"}));
     }
 
     @JavascriptInterface

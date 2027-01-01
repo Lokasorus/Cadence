@@ -1,16 +1,16 @@
-# Cadence 1.8 preview setup
+# Cadence 1.9 preview setup
 
 ## Live audio and guest practice
 
-Follow [the companion guide](runner/README.md) for the desktop app and language runtimes. Open [local Practice](http://127.0.0.1:8769/#practice) in Chrome. Use **Start live AI interview**, enter your own key from [Google AI Studio](https://aistudio.google.com/apikey) in the app and approve microphone use. A Gemini model with Live access and quota is required. Costs depend on your account and session. The optional OpenRouter text feedback uses separate settings. Rejoin asks for the key again.
+Follow [the companion guide](runner/README.md) for the desktop app and language runtimes. Open [local Practice](http://127.0.0.1:8769/#practice) in Chrome. Use **Start live AI interview**, enter your own key from [Google AI Studio](https://aistudio.google.com/apikey) in the app and approve microphone use. A Gemini model with Live access and quota is required. Costs depend on your account and session. The optional OpenRouter text feedback uses separate settings. Manual rejoin asks for the key again. For a practice run, select Blind mock, try Check mic and speaker, and pick Hands-free or Push to talk. Use a modern WebView. Text-only interviews are available separately.
 
-Run `python tests/live_voice.py` and `python tests/live_voice.py ../Cadence-web` with Chrome and Python Playwright. These tests use a synthetic microphone and local fixtures. With the companion serving the web assets run `python tests/companion.py`. Do not point browser tests at a production account.
+Run `node tests/round-review.cjs` for local scoring contracts. Run `python tests/live_voice.py` and `python tests/live_voice.py ../Cadence-web` with Chrome and Python Playwright. These tests use a synthetic microphone and local fixtures. With the companion serving the web assets run `python tests/companion.py`. Do not point browser tests at a production account.
 
 ## Interview and assessment preview
 
-The worker and its licenses are bundled. To rebuild them run `npm ci` then `npm run build` inside `practice` with Node 26. Copy shared changes in `live-input.js`, `live-room.js`, `computer-lab.js`, `workbench.js`, `interviews.js`, `practice-bank.js`, `practice-worker.js`, `practice.css` and `Practice-Licenses.txt` from Android assets to the web `public` folder. Preserve platform-specific HTML, boot, account and bridge code.
+The worker and its licenses are bundled. To rebuild them run `npm ci` then `npm run build` inside `practice` with Node 26. Copy shared changes in `live-input.js`, `live-room.js`, `interview-tools.js`, `interview-review.js`, `pdf.min.mjs`, `pdf.worker.min.mjs`, `PDFjs-LICENSE.txt`, `computer-lab.js`, `workbench.js`, `interviews.js`, `practice-bank.js`, `practice-worker.js`, `practice.css` and `Practice-Licenses.txt` from Android assets to the web `public` folder. Preserve platform-specific HTML, boot, account and bridge code.
 
-Build `./gradlew -PstudyPreview :app:assembleDebug` last to produce `app.cadence.plus.study` version 9 (1.8-study). Back up existing data first. A debug key from another machine may differ. Preserve older installations if Android refuses an update. Never uninstall to work around a certificate mismatch without a tested backup.
+Build `./gradlew -PstudyPreview :app:assembleDebug` last to produce `app.cadence.plus.study` version 10 (1.9-study). Back up existing data first. A debug key from another machine may differ. Preserve older installations if Android refuses an update. Never uninstall to work around a certificate mismatch without a tested backup.
 
 Run the commands below from the Android source root with Python 3.12, Playwright, CHROME_BIN pointing to Chrome, Node 26 and the separate web folder beside it.
 

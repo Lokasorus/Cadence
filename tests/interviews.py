@@ -79,8 +79,17 @@ with sync_playwright() as pw:
         assert t.locator(".pxTurn").count()==1
         finish()
     click("Assessment")
-    for preset in ["Development","Developer sprint","Product Manager","AI Engineer","Data Analyst","DSA & CP","SDE","Mixed campus","Chapter mix","Aptitude"]:
-        t.select_option("#px_preset",preset);click("Start assessment")
+    for preset in ["Development","Developer sprint","Product Manager","AI Engineer","Data Analyst","DSA & CP","SDE","Mixed campus","Chapter mix","CP lab","AI pipeline","Aptitude"]:
+        t.select_option("#px_preset",preset)
+        click("Try a sample question")
+        click("Check sample")
+        assert "Select an option" in t.inner_text("#pxTryResult")
+        t.locator("input[name=pxTry][value='0']").check()
+        click("Check sample")
+        assert "Full credit" in t.inner_text("#pxTryResult")
+        click("Back to setup")
+        click("Start assessment")
+        assert "0 answered" in t.inner_text("#pxCounts")
         if preset=="Product Manager":
             click("Next");t.fill("#pxAnswer","10")
         if preset=="Developer sprint":
@@ -104,10 +113,15 @@ with sync_playwright() as pw:
             click("Next");run("function solve(a,k){return Math.max(...a.slice(k-1).map((x,i)=>a.slice(i,i+k).reduce((a,b)=>a+b)))}","4/4")
             click("Next");run("function solve(n,e){let d=[0],q=[0];for(const u of q)for(const [a,b] of e)if(a===u&&d[b]===undefined){d[b]=d[u]+1;q.push(b)}return d[n-1]??-1}","4/4")
         if preset=="Aptitude":
-            click("2");click("Flag");t.evaluate("""()=>{const now=Date.now();Date.now=()=>now+3600000}""")
+            click("2");click("Flag")
+            assert "1 flagged" in t.inner_text("#pxCounts")
+            click("Next unanswered");click("Next flagged")
+            assert button("Unflag").is_visible()
+            t.evaluate("""()=>{const now=Date.now();Date.now=()=>now+3600000}""")
             button("All history").wait_for()
             assert "Time expired" in t.locator("main").inner_text()
         else:finish()
+        assert "Section results" in t.inner_text("main")
         if preset=="Product Manager":
             assert "10 / 100" in t.locator("main").inner_text()
         click("Assessment")

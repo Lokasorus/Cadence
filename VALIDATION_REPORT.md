@@ -1,5 +1,16 @@
 # Study preview validation
 
+## 1.9 · adaptive interview and assessment preview
+
+The standard and study debug builds passed with JDK 17 and SDK 35. Android Build Tools confirmed the v2 signature, package `app.cadence.plus.study`, version 10 and name `1.9-study`.
+
+- `node tests/round-review.cjs` checked all 11 role selections and Library drill. Tests cover arithmetic for 0 through 4, missing evidence, quoted source IDs, invented quotes, duplicate dimensions, mismatched responses, hidden drafts, coverage, caps and private import exclusion. The fixtures exercise scoring logic. Real evaluator accuracy and consistency remain unmeasured.
+- `tests/live_voice.py` passed twice, once for each asset tree, in Chrome with synthetic audio, a simulated token and socket, and mocked OpenRouter responses. Verified a generated text PDF, selected lines, blind mode, audio preflight, microphone consent, capture and playback, interruption, stale audio suppression, transcript correction, turn and topic guards, pause, rejoin, push-to-talk frame ordering, reconnection handle, Q&A exclusion, score review, transcript removal, retry dates, permission refusal and text fallback. Widths tested were 320, 390, 768 and 1366 pixels.
+- Both `tests/serve_practice.py` runs passed. The two suites exercised 12 unscored samples, OA starts, section results, flag navigation, timing expiry, code repairs, interpreter checks, SQL, worksheet, interview tracks, loops, simulated prompts and private import review with dummy material.
+- The web builder, artifact validator, journal and deadline checks, SQLite fixtures and `tests/paired.py` passed. The local desktop companion served both PDF modules as JavaScript. Its browser test exercised language drafts, a five-group VM run, section locks and the AI pipeline. No hosted deployment or migration was performed.
+- Real Gemini and OpenRouter calls, model quality, end-to-end provider latency and reconnection behavior, physical Android microphone and file picker, and hosted accounts still need verification. A browser exercising Android assets uses a simulated bridge. Never use interview credentials or real candidate data in fixtures.
+
+
 ## 1.8 · conversational interview and execution
 
 Both Gradle variants passed with JDK 17 and SDK 35. Android Build Tools verified the v2 signature for `app.cadence.plus.study`, version 9, 1.8-study.

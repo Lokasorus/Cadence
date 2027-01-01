@@ -1,8 +1,8 @@
 # Cadence for Android and web
 
-## Cadence 1.8 live interview preview
+## Cadence 1.9 live interview preview
 
-Choose **Practice → Interview → Start live AI interview**. Allow audio and supply a Gemini key inside the join dialog. Try the [desktop companion](runner/README.md) for Python 3, Java 17 and C++17. [Coverage](docs/PRACTICE.md) and [validation](VALIDATION_REPORT.md) distinguish local, simulated and outstanding tests. Public web version 5 has not changed.
+Choose **Practice → Interview → Start live AI interview**. Try the local microphone check and choose hands-free or push-to-talk. Allow audio and supply a Gemini key inside the join dialog. Try the [desktop companion](runner/README.md) for Python 3, Java 17 and C++17. [Coverage](docs/PRACTICE.md) and [validation](VALIDATION_REPORT.md) distinguish local, simulated and outstanding tests. Public web version 5 has not changed.
 
 A tablet-first planner, coding revision library and study notebook for Android 10 or newer. Cadence runs locally, with a Java Android host and a bundled HTML, CSS and JavaScript interface. The APK contains no account identifiers, programming history, repository snapshots or API tokens. Use a current Android System WebView.
 

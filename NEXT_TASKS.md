@@ -1,11 +1,11 @@
 # Cadence follow-up
 
-## Phase 2 · after 1.8
+## Phase 2 · after 1.9
 
 - First exercise a complete spoken call with owner consent on real hardware. Check token creation, low latency, interruptions, transcript accuracy, tool calling, long-session recovery, speech overlap, bilingual support and provider errors. Use a disposable statement and no personal material. Do not put a key in chat. Test the Android microphone, authenticated pairing, USB-forwarded VM and phone lock.
 - Reconnect the owner of the original Sites project. Compare against version 5, merge staged web code and test the additive practice migration on an existing journal. Keep all earlier account and journal behavior intact.
 - Move from personal desktop VMs to a separately administered service with a queue, authentication, server-only fixture versions and authoritative grading. Add real repository exercises in React, Node, Python, SQL and CI with app previews, concurrency tests, grading calibration and richer assessment item types. Add variant-specific test groups.
-- Complete weighted interview rubric calibration, per-source document import, résumé file support, more complex spreadsheet and dashboard work, Python data science libraries, additional diagrams and comparisons. Full cross-device attempt drafts and approved private sync remain pending.
+- Calibrate weighted ratings with strong, partial, incorrect and alternative-correct answers for every role. Existing contract tests check arithmetic and quotation matching only. Verify on-device PDF import, add per-source consent history and extend spreadsheets, dashboards, data science libraries, diagrams and comparisons. Full cross-device attempt drafts and approved private sync remain pending.
 - Continue human review of the private OCR appendix. Check near duplicates, missing screenshots, attribution, labels and formulas. Maintain separate private/public rights decisions. No OCR drafts in public assets or provider calls.
 
 All 979 planned chapters are implemented. Start with [MODEL_HANDOFF.md](MODEL_HANDOFF.md) and check [VALIDATION_REPORT.md](VALIDATION_REPORT.md) for what has actually been tested.

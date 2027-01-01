@@ -6,3 +6,5 @@ gradlew text eol=lf
 *.woff2 binary
 *.webp binary
 app/src/main/assets/practice-worker.js binary
+
+app/src/main/assets/pdf*.mjs binary

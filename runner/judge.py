@@ -62,11 +62,11 @@ class Handler(BaseHTTPRequestHandler):
         if self.headers.get("Host")!="127.0.0.1:8769":return self.reply(403,{})
         name=self.path.split('?')[0].lstrip('/') or 'index.html'
         if name.startswith("api/"):return self.reply(200,{"account":None,"items":[]})
-        if not self.server.web or not re.fullmatch(r"[\w.-]+\.(js|css|html|woff2|webp|svg|webmanifest|txt)",name):return self.reply(404,{})
+        if not self.server.web or not re.fullmatch(r"[\w.-]+\.(js|mjs|css|html|woff2|webp|svg|webmanifest|txt)",name):return self.reply(404,{})
         f=self.server.web/name
         if not f.is_file() or f.is_symlink():return self.reply(404,{})
         self.send_response(200)
-        self.send_header("Content-Type","application/javascript" if f.suffix=='.js' else mimetypes.guess_type(name)[0] or "application/octet-stream")
+        self.send_header("Content-Type","application/javascript" if f.suffix in ('.js','.mjs') else mimetypes.guess_type(name)[0] or "application/octet-stream")
         self.send_header("Cache-Control","no-store")
         self.end_headers()
         self.wfile.write(f.read_bytes())
