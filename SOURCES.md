@@ -5212,4 +5212,68 @@
 - [Continuous Integration | Playwright Python](https://playwright.dev/python/docs/ci)
 - [Google SRE - Root Cause Analysis for Probing Incident](https://sre.google/workbook/incident-response/)
 
+## From a business question to a decision
+
+- [How to set performance metrics for your service - Service Manual - GOV.UK](https://www.gov.uk/service-manual/measuring-success/how-to-set-performance-metrics-for-your-service)
+- [Measuring the success of your service - Service Manual - GOV.UK](https://www.gov.uk/service-manual/measuring-success/measuring-the-success-of-your-service)
+- [The Government Data Quality Framework - GOV.UK](https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework)
+- [The AQuA Book - GOV.UK](https://www.gov.uk/government/publications/the-aqua-book-guidance-on-producing-quality-analysis-for-government)
+
+## Metric definitions and denominators
+
+- [How to set performance metrics for your service - Service Manual - GOV.UK](https://www.gov.uk/service-manual/measuring-success/how-to-set-performance-metrics-for-your-service)
+- [[GA4] Understand user metrics - Analytics Help](https://support.google.com/analytics/answer/12253918?hl=en)
+- [The Government Data Quality Framework - GOV.UK](https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework)
+
+## Table grain and primary keys
+
+- [CREATE TABLE](https://www.sqlite.org/lang_createtable.html)
+- [SQLite Foreign Key Support](https://www.sqlite.org/foreignkeys.html)
+- [SELECT](https://www.sqlite.org/lang_select.html)
+- [Model for Tabular Data and Metadata on the Web](https://www.w3.org/TR/tabular-data-model/)
+
+## Event schemas and data dictionaries
+
+- [JSON Schema - object](https://json-schema.org/understanding-json-schema/reference/object)
+- [Model for Tabular Data and Metadata on the Web](https://www.w3.org/TR/tabular-data-model/)
+- [The Government Data Quality Framework - GOV.UK](https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework)
+- [json — JSON encoder and decoder — Python 3.12.16 documentation](https://docs.python.org/3.12/library/json.html)
+
+## Sampling and selection bias
+
+- [3.2.2 Probability sampling](https://www150.statcan.gc.ca/n1/edu/power-pouvoir/ch13/prob/5214899-eng.htm)
+- [3.2.3 Non-probability sampling](https://www150.statcan.gc.ca/n1/edu/power-pouvoir/ch13/nonprob/5214898-eng.htm)
+- [How to set performance metrics for your service - Service Manual - GOV.UK](https://www.gov.uk/service-manual/measuring-success/how-to-set-performance-metrics-for-your-service)
+
+## Missing values and duplicates
+
+- [The Government Data Quality Framework - GOV.UK](https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework)
+- [Working with missing data — pandas 3.1.2 documentation](https://pandas.pydata.org/docs/user_guide/missing_data.html)
+- [pandas.DataFrame.drop_duplicates — pandas 3.1.2 documentation](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.drop_duplicates.html)
+
+## Outliers and measurement errors
+
+- [1.3.5.17. Detection of Outliers](https://www.itl.nist.gov/div898/handbook/eda/section3/eda35h.htm)
+- [statistics — Mathematical statistics functions — Python 3.12.16 documentation](https://docs.python.org/3.12/library/statistics.html)
+- [The Government Data Quality Framework - GOV.UK](https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework)
+
+## Time zones and reporting windows
+
+- [zoneinfo — IANA time zone support — Python 3.12.16 documentation](https://docs.python.org/3.12/library/zoneinfo.html)
+- [Date And Time Functions](https://www.sqlite.org/lang_datefunc.html)
+- [The Government Data Quality Framework - GOV.UK](https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework)
+
+## Data quality checks and reconciliation
+
+- [The Government Data Quality Framework - GOV.UK](https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework)
+- [The AQuA Book - GOV.UK](https://www.gov.uk/government/publications/the-aqua-book-guidance-on-producing-quality-analysis-for-government)
+- [Model for Tabular Data and Metadata on the Web](https://www.w3.org/TR/tabular-data-model/)
+
+## Audit a synthetic study activity dataset
+
+- [csv — CSV File Reading and Writing — Python 3.12.16 documentation](https://docs.python.org/3.12/library/csv.html)
+- [The Government Data Quality Framework - GOV.UK](https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework)
+- [The AQuA Book - GOV.UK](https://www.gov.uk/government/publications/the-aqua-book-guidance-on-producing-quality-analysis-for-government)
+- [How to set performance metrics for your service - Service Manual - GOV.UK](https://www.gov.uk/service-manual/measuring-success/how-to-set-performance-metrics-for-your-service)
+
 Historical links are recorded separately in Reading-map.csv and README.md. They have not all been rechecked.

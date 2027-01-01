@@ -24,7 +24,8 @@ function projectSource(id) {
   return Object.entries(manifest.files).map(([name, lang]) => {
     assert(/^[a-zA-Z0-9_.-]+(\/[a-zA-Z0-9_.-]+)*$/.test(name) && !name.split("/").includes(".."), name);
     assert(/^[a-z0-9]+$/.test(lang) && hl.getLanguage(lang), lang);
-    const source = fs.readFileSync(path.join(dir, name), "utf8").replaceAll("\r\n", "\n").trimEnd();
+    const base = manifest.shared?.includes(name) ? path.join(__dirname, "examples", "_shared") : dir;
+    const source = fs.readFileSync(path.join(base, name), "utf8").replaceAll("\r\n", "\n").trimEnd();
     assert(source && !/^(```|## )/m.test(source), name);
     return "### `" + name + "`\n\n```" + lang + "\n" + source + "\n```";
   }).join("\n\n");

@@ -1,5 +1,8 @@
 # Changelog
 
+## Data analysis · Analytical thinking
+- Added ten Analytical thinking chapters with an event dictionary, synthetic study and business data, six learners and a reproducible seven-file audit.
+
 ## DevOps and testing · Operations and reliability
 - Finished all 80 DevOps chapters with telemetry, capacity, incident analysis and a full browser-to-MongoDB disaster recovery rehearsal.
 

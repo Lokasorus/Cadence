@@ -1,6 +1,6 @@
 # Chapter progress
 
-879 implemented out of 979. 100 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
+889 implemented out of 979. 90 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
 
 |Subject|Module|Topic|Status|Article ID|
 |---|---|---|---|---|
@@ -883,16 +883,16 @@
 |DevOps and testing|Operations and reliability|Incident response and postmortems|Implemented|devops-incident|
 |DevOps and testing|Operations and reliability|Capacity planning and cloud cost|Implemented|devops-capacity|
 |DevOps and testing|Operations and reliability|Rehearse a planner outage and recovery|Implemented|devops-outage|
-|Data analysis|Analytical thinking|From a business question to a decision|Pending||
-|Data analysis|Analytical thinking|Metric definitions and denominators|Pending||
-|Data analysis|Analytical thinking|Table grain and primary keys|Pending||
-|Data analysis|Analytical thinking|Event schemas and data dictionaries|Pending||
-|Data analysis|Analytical thinking|Sampling and selection bias|Pending||
-|Data analysis|Analytical thinking|Missing values and duplicates|Pending||
-|Data analysis|Analytical thinking|Outliers and measurement errors|Pending||
-|Data analysis|Analytical thinking|Time zones and reporting windows|Pending||
-|Data analysis|Analytical thinking|Data quality checks and reconciliation|Pending||
-|Data analysis|Analytical thinking|Audit a synthetic study activity dataset|Pending||
+|Data analysis|Analytical thinking|From a business question to a decision|Implemented|analysis-decision|
+|Data analysis|Analytical thinking|Metric definitions and denominators|Implemented|analysis-denominators|
+|Data analysis|Analytical thinking|Table grain and primary keys|Implemented|analysis-grain|
+|Data analysis|Analytical thinking|Event schemas and data dictionaries|Implemented|analysis-schema|
+|Data analysis|Analytical thinking|Sampling and selection bias|Implemented|analysis-sampling|
+|Data analysis|Analytical thinking|Missing values and duplicates|Implemented|analysis-missing|
+|Data analysis|Analytical thinking|Outliers and measurement errors|Implemented|analysis-outliers|
+|Data analysis|Analytical thinking|Time zones and reporting windows|Implemented|analysis-windows|
+|Data analysis|Analytical thinking|Data quality checks and reconciliation|Implemented|analysis-reconcile|
+|Data analysis|Analytical thinking|Audit a synthetic study activity dataset|Implemented|analysis-audit|
 |Data analysis|Excel and Google Sheets|Clean imports and explicit data types|Pending||
 |Data analysis|Excel and Google Sheets|Relative absolute and mixed references|Pending||
 |Data analysis|Excel and Google Sheets|Conditional formulas and error handling|Pending||

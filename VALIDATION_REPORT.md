@@ -4,6 +4,12 @@
 
 These checks supplement the original release below. The existing examples have not all been re-executed for each incremental change.
 
+### Analytical thinking · 889 of 979
+
+- Added ten Analytical thinking chapters with an event dictionary, synthetic study and business data, six learners and a reproducible seven-file audit. Python 3.12, SQLite 3.45.3 and tzdata 2026.6. Updated course/build.cjs and tests/projects.py to render and stage shared source files from course/examples/_shared. SETUP.md describes standalone use. Verified the 21 deliveries, 16 accepted measurements, 6,790 seconds, weekly active counts of 3, 4 and 2 and a corrupted export with unchanged totals. No real learner data.
+- All ten passed `python tests/chapters.py --match "59??-analysis-*.md"`. Inspected diagrams at 330 px. Ran `node course/build.cjs`, `node tests/locate.cjs`, `python tests/curriculum.py --partial` and `python tests/expansion.py`. Verified 59 module filters, search, note reload, copy, interview view, map and four reader widths with the simulated bridge.
+- Standard and study preview debug builds passed. Preview identity and v2 signature verified. Reader data 17,957,992 bytes, preview APK 7,901,549 bytes. Device and live sync remain untested.
+
 ### Operations and reliability · 879 of 979
 
 - Finished all 80 DevOps chapters with telemetry, capacity, incident analysis and a full browser-to-MongoDB disaster recovery rehearsal. Node 26.7, Python 3.12, Playwright 1.66.1, OpenTelemetry API and SDK 1.46.2, MongoDB 8.3.16 and Database Tools 100.20.1. Updated SETUP.md. Verified tracing with and without propagated headers, a controlled local overload and actual mongodump/mongorestore. The replacement was healthy with zero records. Restoring all four tasks, authorizing two accounts and committing revision three passed in two local runs (5,725 and 5,910 ms from stop request to final check). No external telemetry or production recovery tested.

@@ -59,7 +59,8 @@ def exercise(root, key):
         path = root / name
         assert path.resolve().is_relative_to(root.resolve())
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_bytes((base / name).read_bytes())
+        source = base.parent / "_shared" if name in manifest.get("shared", []) else base
+        path.write_bytes((source / name).read_bytes())
     if key in {"devops-planner", "devops-pipeline", "devops-kind"}:
         planner = Path("course/examples/mern-planner")
         for f in ("package.json", "index.html", "main.jsx", "server.mjs", "check.py"):

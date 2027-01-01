@@ -93,6 +93,8 @@ Continuous delivery and infrastructure uses Terraform 1.14.3 on PATH, Git 2.46, 
 
 Operations and reliability uses `python -m pip install opentelemetry-api==1.46.2 opentelemetry-sdk==1.46.2 playwright==1.66.1` with Python 3.12, the course npm install and Chrome as above. Put MongoDB Database Tools 100.20.1 (mongodump and mongorestore) on PATH. Run `python tests/chapters.py --match "58??-devops-*.md"`. The drills use temporary archives and disposable loopback MongoDB processes. The outage test starts an independent replacement, restores its tasks, checks two accounts and reports measured drill duration on standard error. No external telemetry backend is required.
 
+For Data analysis read `course/examples/_shared/DICTIONARY.md`. Use Python 3.12 with `python -m pip install tzdata==2026.6` for portable time zone rules. For each lab copy the files named in `lesson.json` under `shared` from `course/examples/_shared` into a fresh copy of that lab and run `python check.py`. The chapter harness stages these automatically. To generate the seven synthetic study CSVs run `python activity.py` in the staged audit lab. Existing files with the same names there are overwritten. No accounts, network or real data required after dependency setup.
+
 The complete-library test compares the reader with course/plan.txt and the generated checkpoint. It checks chapter IDs and order in every module at a 390 px viewport, including repeated titles across the two AI tracks. Use tests/locate.cjs for resolver checks during incremental editing.
 
 ### SDK examples
