@@ -97,6 +97,8 @@ For Data analysis read `course/examples/_shared/DICTIONARY.md`. Use Python 3.12 
 
 For the spreadsheet lessons run `python tests/chapters.py --match "60??-analysis-*.md"` for the independent calculations. On Windows, `pwsh -File tests/excel.ps1` uses PowerShell 7.5+, Python 3.12 and desktop Excel for Microsoft 365. It reads formulas directly from the lessons, tests a pivot and refresh scenarios in a disposable Excel instance and closes it without saving. Use a locale supporting English date format tokens. The Google Sheets walkthroughs require separate verification.
 
+SQL for analysts uses SQLite 3.45.3 in Python 3.12 and in-memory STRICT tables. Run `python tests/chapters.py --match "61??-analysis-*.md"`. For individual lessons stage the manifest including `warehouse.py` and `report.sql`. SQLite 3.37+ supports the required syntax. The captured EXPLAIN QUERY PLAN output can differ on other versions even when the rows match.
+
 The complete-library test compares the reader with course/plan.txt and the generated checkpoint. It checks chapter IDs and order in every module at a 390 px viewport, including repeated titles across the two AI tracks. Use tests/locate.cjs for resolver checks during incremental editing.
 
 ### SDK examples

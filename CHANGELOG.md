@@ -1,5 +1,8 @@
 # Changelog
 
+## Data analysis · SQL for analysts
+- Added ten executable SQLite chapters covering aggregation, join errors, missing dates, ranking and a reusable weekly query.
+
 ## Data analysis · Excel and Google Sheets
 - Added ten spreadsheet chapters from typed imports to a refreshable KPI workbook. The tests use the same formulas as the reader.
 

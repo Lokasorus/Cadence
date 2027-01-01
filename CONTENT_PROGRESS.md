@@ -1,6 +1,6 @@
 # Chapter progress
 
-899 implemented out of 979. 80 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
+909 implemented out of 979. 70 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
 
 |Subject|Module|Topic|Status|Article ID|
 |---|---|---|---|---|
@@ -903,16 +903,16 @@
 |Data analysis|Excel and Google Sheets|Pivot tables and calculated fields|Implemented|analysis-pivot|
 |Data analysis|Excel and Google Sheets|Chart choice and misleading scales|Implemented|analysis-chart|
 |Data analysis|Excel and Google Sheets|Build a refreshable weekly KPI workbook|Implemented|analysis-workbook|
-|Data analysis|SQL for analysts|Query order and filtering|Pending||
-|Data analysis|SQL for analysts|Safe aggregation and distinct counts|Pending||
-|Data analysis|SQL for analysts|Joins without double counting|Pending||
-|Data analysis|SQL for analysts|Anti joins and missing activity|Pending||
-|Data analysis|SQL for analysts|CTEs and staged transformations|Pending||
-|Data analysis|SQL for analysts|Window partitions and ranking|Pending||
-|Data analysis|SQL for analysts|LAG LEAD and rolling windows|Pending||
-|Data analysis|SQL for analysts|Date spines and zero activity days|Pending||
-|Data analysis|SQL for analysts|Query plans for analytical workloads|Pending||
-|Data analysis|SQL for analysts|Build a reusable weekly reporting query|Pending||
+|Data analysis|SQL for analysts|Query order and filtering|Implemented|analysis-query|
+|Data analysis|SQL for analysts|Safe aggregation and distinct counts|Implemented|analysis-aggregate|
+|Data analysis|SQL for analysts|Joins without double counting|Implemented|analysis-joins|
+|Data analysis|SQL for analysts|Anti joins and missing activity|Implemented|analysis-anti|
+|Data analysis|SQL for analysts|CTEs and staged transformations|Implemented|analysis-cte|
+|Data analysis|SQL for analysts|Window partitions and ranking|Implemented|analysis-ranking|
+|Data analysis|SQL for analysts|LAG LEAD and rolling windows|Implemented|analysis-rolling|
+|Data analysis|SQL for analysts|Date spines and zero activity days|Implemented|analysis-spine|
+|Data analysis|SQL for analysts|Query plans for analytical workloads|Implemented|analysis-plan|
+|Data analysis|SQL for analysts|Build a reusable weekly reporting query|Implemented|analysis-weekly-query|
 |Data analysis|Python for analysts|Notebooks scripts and reproducibility|Pending||
 |Data analysis|Python for analysts|NumPy arrays and vectorization|Pending||
 |Data analysis|Python for analysts|Loading CSV JSON and Parquet|Pending||

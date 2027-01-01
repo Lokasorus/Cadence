@@ -4,6 +4,12 @@
 
 These checks supplement the original release below. The existing examples have not all been re-executed for each incremental change.
 
+### SQL for analysts · 909 of 979
+
+- Added ten executable SQLite chapters covering aggregation, join errors, missing dates, ranking and a reusable weekly query. Python 3.12 with SQLite 3.45.3. Ran each report.sql through the in-memory warehouse.py fixture. Verified counts 3, 4 and 2 against spreadsheet controls, duplicate rejection, eight empty dates and zero qualifying rows. A 16,000-row history changed from a scan with a temporary sort to a covering index search with identical rows. Plan text is version-specific. See SETUP.md.
+- All ten passed `python tests/chapters.py --match "61??-analysis-*.md"`. Inspected diagrams at 330 px. Ran `node course/build.cjs`, `node tests/locate.cjs`, `python tests/curriculum.py --partial` and `python tests/expansion.py`. Verified 61 module filters, search, note reload, copy, interview view, map and four reader widths with the simulated bridge.
+- Standard and study preview debug builds passed. Preview identity and v2 signature verified. Reader data 18,679,868 bytes, preview APK 8,091,489 bytes. Device and live sync remain untested.
+
 ### Excel and Google Sheets · 899 of 979
 
 - Added ten spreadsheet chapters from typed imports to a refreshable KPI workbook. The tests use the same formulas as the reader. Python 3.12, PowerShell 7.7.0 and desktop Excel 16.0 build 20625. Ran pwsh -File tests/excel.ps1 on a temporary workbook. Verified formulas, duplicate and missing IDs, timestamp round trips, spilled arrays, PivotTable calculated minutes, chart inputs and refresh controls. Counts 3, 4 and 2 matched Python. Changing a duplicate to a valid extension and updating independent controls changed the final week to three. Documented setup in SETUP.md. Google Sheets, import dialogs and chart formatting were not exercised.

@@ -5345,4 +5345,70 @@
 - [Refresh PivotTable data | Microsoft Support](https://support.microsoft.com/en-us/office/refresh-pivottable-data-6d24cece-a038-468a-8176-8b6568ca9be2)
 - [COUNTIFS function | Microsoft Support](https://support.microsoft.com/en-us/office/countifs-function-dda3dc6e-f74e-4aee-88bc-aa8c2a866842)
 
+## Query order and filtering
+
+- [SELECT](https://www.sqlite.org/lang_select.html)
+- [SQL Language Expressions](https://www.sqlite.org/lang_expr.html)
+- [sqlite3 — DB-API 2.0 interface for SQLite databases — Python 3.12.16 documenta](https://docs.python.org/3.12/library/sqlite3.html)
+- [STRICT Tables](https://www.sqlite.org/stricttables.html)
+
+## Safe aggregation and distinct counts
+
+- [Built-in Aggregate Functions](https://www.sqlite.org/lang_aggfunc.html)
+- [SELECT](https://www.sqlite.org/lang_select.html)
+- [SQL Language Expressions](https://www.sqlite.org/lang_expr.html)
+
+## Joins without double counting
+
+- [SELECT](https://www.sqlite.org/lang_select.html)
+- [Built-in Aggregate Functions](https://www.sqlite.org/lang_aggfunc.html)
+- [The WITH Clause](https://www.sqlite.org/lang_with.html)
+- [SQLite Foreign Key Support](https://www.sqlite.org/foreignkeys.html)
+
+## Anti joins and missing activity
+
+- [SQL Language Expressions](https://www.sqlite.org/lang_expr.html)
+- [SELECT](https://www.sqlite.org/lang_select.html)
+- [Built-in Aggregate Functions](https://www.sqlite.org/lang_aggfunc.html)
+
+## CTEs and staged transformations
+
+- [The WITH Clause](https://www.sqlite.org/lang_with.html)
+- [SELECT](https://www.sqlite.org/lang_select.html)
+- [Built-in Aggregate Functions](https://www.sqlite.org/lang_aggfunc.html)
+
+## Window partitions and ranking
+
+- [Window Functions](https://www.sqlite.org/windowfunctions.html)
+- [SELECT](https://www.sqlite.org/lang_select.html)
+- [The WITH Clause](https://www.sqlite.org/lang_with.html)
+
+## LAG LEAD and rolling windows
+
+- [Window Functions](https://www.sqlite.org/windowfunctions.html)
+- [The WITH Clause](https://www.sqlite.org/lang_with.html)
+- [Date And Time Functions](https://www.sqlite.org/lang_datefunc.html)
+
+## Date spines and zero activity days
+
+- [The WITH Clause](https://www.sqlite.org/lang_with.html)
+- [Date And Time Functions](https://www.sqlite.org/lang_datefunc.html)
+- [SELECT](https://www.sqlite.org/lang_select.html)
+- [Window Functions](https://www.sqlite.org/windowfunctions.html)
+
+## Query plans for analytical workloads
+
+- [EXPLAIN QUERY PLAN](https://www.sqlite.org/eqp.html)
+- [Query Planning](https://www.sqlite.org/queryplanner.html)
+- [CREATE INDEX](https://www.sqlite.org/lang_createindex.html)
+- [sqlite3 — DB-API 2.0 interface for SQLite databases — Python 3.12.16 documenta](https://docs.python.org/3.12/library/sqlite3.html)
+
+## Build a reusable weekly reporting query
+
+- [Built-in Aggregate Functions](https://www.sqlite.org/lang_aggfunc.html)
+- [The WITH Clause](https://www.sqlite.org/lang_with.html)
+- [sqlite3 — DB-API 2.0 interface for SQLite databases — Python 3.12.16 documenta](https://docs.python.org/3.12/library/sqlite3.html)
+- [Date And Time Functions](https://www.sqlite.org/lang_datefunc.html)
+- [SELECT](https://www.sqlite.org/lang_select.html)
+
 Historical links are recorded separately in Reading-map.csv and README.md. They have not all been rechecked.
