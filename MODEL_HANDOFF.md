@@ -2,7 +2,18 @@
 
 ## Paste this instruction into the next model
 
-Maintain the completed Cadence Android study library on [feature/study-library](https://github.com/Lokasorus/Cadence/tree/feature/study-library). All 300 requested additions are implemented. There is no unfinished module or chapter. Read this file, `SDE_EXPANSION_PROMPT.md`, `SETUP.md`, `VALIDATION_REPORT.md` and `NEXT_TASKS.md`. Compare the checkpoint commit with the branch and check for local edits before making changes. Preserve all 979 IDs, local journals, unrelated changes, 354 archive readings and production signing. Keep hosted web work paused and leave the earlier Drive APK alone unless the user requests a replacement.
+Maintain the completed Cadence Android study library on [feature/study-library](https://github.com/Lokasorus/Cadence/tree/feature/study-library). All 300 requested additions are implemented. There is no unfinished module or chapter. Read this file, `SDE_EXPANSION_PROMPT.md`, `SETUP.md`, `VALIDATION_REPORT.md` and `NEXT_TASKS.md`. Compare the checkpoint commit with the branch and check for local edits before making changes. Preserve all 979 IDs, local journals, unrelated changes, 354 archive readings and production signing. Use the original site for sync. Keep the earlier Drive APK unless the user requests a replacement.
+
+## Current release · Cadence 1.6
+
+Use the [original Cadence site](https://cadence-study-labs.ceruleanray128.chatgpt.site). The owner selected it for sync. Its public version 4 serves 979 chapters, the new practice and planning tools and a private journal per signed-in user. The Sites project is `appgprj_6b357e557d4c819194a13e81c210e7b1` at web source `10684fd301baeed27314f0c0a4c99c155b32ca77`. Preserve the existing project and D1 data. The separate deployment at cadence-study.beigelamb16384.chatgpt.site is an earlier build with its own database and a failed weather check. The connected account could not update that copy. Avoid entering progress on both sites. No database migration took place.
+
+Give the next model `Cadence-1.6-handoff.zip`. Extract both source ZIPs side by side. The release JSON records both commits and file hashes. The Android source includes the course, VS Code and Google connector sources. The separate web ZIP includes the worker, schema, packaged extension, browser storage and web UI. Keep `public/device.js`, `start.js`, routing and the web-specific parts of `app.js` and `code.js` when refreshing shared assets. Run the checks in SETUP.md against the packed web build. The public web app uses Sites identity. Never expose the worker directly with client-supplied identity headers.
+
+- `fraz.js` holds the LearnYard snapshot. See docs/FRAZ.md for duplicate IDs, non-LeetCode targets and link limitations. `rhythm.js` and `rhythm.css` implement the DSA section, contests, morning brief and session log. `Alerts.java` handles Android notifications. Calendar files require import on the web. Users finish registration on the contest site.
+- `sync.js` manages shared progress with conditional writes. Preserve the independent snapshot in `keep`. Sharing a reference with the live journal previously lost a web edit after a native update. The regression test `tests/paired.py` covers that sequence. `Cloud.java` restricts the Android bridge to the original site and keeps the token out of JavaScript. `worker/service.js` owns identity, journal storage and tool grants.
+- [Connection instructions](https://cadence-study-labs.ceruleanray128.chatgpt.site/connections.html) cover the Android link, Google Apps Script and VS Code. Connections are opt-in. No personal inbox or workspace has been connected. Do not include personal feeds, access keys or debug signing material in handoffs.
+- Next checks are authenticated sync on a physical phone, notification timing after restart, actual editor shutdown and Google trigger delivery. Test with disposable data. The simulated bridge, synthetic feeds and live guest checks are documented in VALIDATION_REPORT.md. Preserve user backups and the earlier Drive artifact.
 
 ## Completed expansion
 
@@ -73,7 +84,7 @@ Verified through 6810-product-decision. MERN 120/120, DevOps 80/80, Data analysi
 - Web and frontend foundations in `course/chapters/39??-mern-*.md`. Chrome and Playwright checked `mern-page`, `mern-landmarks`, `mern-forms`, `mern-keyboard`, `mern-cascade`, `mern-box`, `mern-flex`, `mern-grid`, `mern-responsive` and `mern-reading-list`. See the first checkpoint in VALIDATION_REPORT.md for reader checks.
 <!-- expansion-checks:end -->
 
-The hosted site was last verified at version 2. The web update remains paused. Google Drive holds the original private Android preview from `c330c79` with 679 chapters. Do not treat it as the expanded version. The verified source ZIP and preview are refreshed together at release checkpoints. Between checkpoints a working copy of this brief can be newer than the previous ZIP. Compare the revision and hashes in `Cadence-checkpoint.json` before resuming.
+See the current release above for web verification. Google Drive holds the original private Android preview from `c330c79` with 679 chapters. Do not treat it as the expanded version. The verified source ZIP and preview are refreshed together at release checkpoints. Between checkpoints a working copy of this brief can be newer than the previous ZIP. Compare the revision and hashes in `Cadence-checkpoint.json` before resuming.
 
 ## Using the bundle
 
@@ -130,7 +141,7 @@ Clone with `git clone --branch feature/study-library https://github.com/Lokasoru
 - **Agentic AI** includes 141 chapters from Foundations to Projects. Preserve `parallel-tools`, `checkpoint` and `fw-langgraph`. The MCP lessons exercise SDK 2.4.1 with local clients, subprocesses and loopback HTTP. A2A uses JSON snapshots. LangSmith and OpenTelemetry collect locally. Use the four isolated environments described in SETUP.md.
 - **Final projects** are editable files `3801-capstone-productivity.md` through `3813-capstone-platform.md`. They cover personal productivity, research, team research, study planning, support, calendar scheduling, PDF processing, read-only SQL, code review, agentic retrieval, MCP, a development workflow and a durable agent platform. These are standalone teaching projects. They never use the learner's actual schedule, journal, credentials or hosted accounts.
 
-The preview was built with a debug key. Device installation, printing, live Nextcloud synchronization and hosted web changes are outside the completed local checks. Refer to VALIDATION_REPORT.md for the exact tested scope.
+The preview was built with a debug key. Device installation, printing, real signed-in device synchronization and external tool delivery are outside the completed local checks. Refer to VALIDATION_REPORT.md for the exact tested scope.
 
 Shared reader navigation now includes available MERN, DevOps, Data analysis and Product management paths on the dashboard, in the sidebar and on the Study map. Track name goes in `g` and module name in `module` for each new route. Run `python tests/curriculum.py` without flags to check the complete curriculum. The compiler checks for at least one diagram, an executable block with expected output, and three questions with answers per article. It does not certify that explanations are correct. Extend both course/build.cjs and tests/chapters.py before introducing more runnable languages. Use the generated checkpoint above in preference to historical release notes.
 
@@ -178,6 +189,6 @@ node tests/intuition.test.cjs
 git diff --check
 ```
 
-Use `.\gradlew.bat` on Windows. The second build overwrites the first debug artifact at `app/build/outputs/apk/debug/app-debug.apk`. Confirm package `app.cadence.plus.study` and the signature before sharing a preview. It has independent local storage. Keep test sync accounts separate. Do not publish or sign a production release. Browser tests use a simulated Android bridge. Real Android printing, physical installs and cross-device Nextcloud verification remain separate.
+Use `.\gradlew.bat` on Windows. The second build overwrites the first debug artifact at `app/build/outputs/apk/debug/app-debug.apk`. Confirm package `app.cadence.plus.study` and the signature before sharing a preview. It has independent local storage. Keep test sync accounts separate. Do not publish or sign a production release. Browser tests use a simulated Android bridge. Real Android printing, physical installs and signed-in cross-device verification remain separate.
 
 Run only reviewed repository examples. PostgreSQL examples execute in an ephemeral PGlite database via course/check-postgres.cjs. Other SQL examples use a fresh SQLite database per block. If a test fails, fix the implementation or explain the genuine limitation. Run builds after the final content change. Update actual counts, source caveats, any new follow-up work and validation evidence before handing off again.

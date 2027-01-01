@@ -4,7 +4,7 @@ All 979 planned chapters are implemented. Start with [MODEL_HANDOFF.md](MODEL_HA
 
 ## Completed SDE expansion
 
-There are no remaining chapter assignments in [the approved curriculum](SDE_EXPANSION_PROMPT.md). Keep `python tests/curriculum.py` strict. Check example logs with `tests/study_audit.py` after changes. Keep web publication paused and the previous Drive upload separate from this local preview.
+There are no remaining chapter assignments in [the approved curriculum](SDE_EXPANSION_PROMPT.md). Keep `python tests/curriculum.py` strict. Check example logs with `tests/study_audit.py` after changes. Keep the previous Drive upload separate. Web version 4 is deployed to the original site.
 
 Additional third-party checks need suitable environments. Exercise Docker and Testcontainers on a disposable engine, use a temporary Kubernetes cluster and validate CI/CD on an isolated runner if authorized. Repeat the spreadsheet work in Google Sheets and check native Power Query, DAX, refresh, filters and access behavior in Power BI and Tableau. The product study uses synthetic inputs only.
 
@@ -13,7 +13,8 @@ Additional third-party checks need suitable environments. Exercise Docker and Te
 1. Install the debug preview as `app.cadence.plus.study` on a test Android 10+ device. Verify it coexists with the standard package. Keep the learner's original installation and data intact.
 2. In airplane mode, open a long HLD design, a formula-heavy AI article and Agentic AI → Projects → Agent platform. Repeat the four journeys in `tests/expansion.py` with a test Local caching note, including the final product decision. Check pinch or tap behavior where supported, code scrolling, rotation, large fonts, navigation and TalkBack.
 3. Save a test note, pin a chapter, mark another complete, close the app and reopen it. Verify resume position and archive progress. Test printing and inspect the resulting PDF for page breaks, clipping and diagrams.
-4. For a separately authorized sync test, use isolated journals and a test Nextcloud account on two devices. Exercise concurrent edits, conflict recovery and an offline reconnect. Local merge tests cover only part of this flow.
+4. Use isolated journals, a test ChatGPT login and the original site on two devices. Exercise concurrent edits, conflict recovery and an offline reconnect. The pairing test simulates the Android bridge.
+5. Check Android reminder permissions, timezone changes and reboot. Check calendar import and actual notification delivery. Verify a Google trigger, scoped key revocation and editor shutdown with test data.
 
 ## Maintaining the library
 

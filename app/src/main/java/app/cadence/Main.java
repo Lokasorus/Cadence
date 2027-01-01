@@ -53,6 +53,9 @@ public final class Main extends Activity {
           @Override
           public WebResourceResponse shouldInterceptRequest(WebView w, WebResourceRequest r) {
             String path = r.getUrl().toString();
+            if ("GET".equals(r.getMethod()) &&
+                (path.startsWith("https://geocoding-api.open-meteo.com/v1/search?") ||
+                 path.startsWith("https://api.open-meteo.com/v1/forecast?"))) return null;
             if (path.startsWith(HOME)) {
               String f = path.substring(HOME.length());
               if (f.matches("[A-Za-z0-9_-]+\\.(js|css|html|woff2|webp)"))
@@ -189,9 +192,26 @@ public final class Main extends Activity {
   @Override
   protected void onResume() {
     super.onResume();
-    Cloud.schedule(this);
-    Cloud.kick(this, 800);
+    getSystemService(android.app.job.JobScheduler.class).cancel(72);
+    Daily.prefs(this).edit().remove("sync.nextcloud.v1").apply();
     if (web != null) web.evaluateJavascript("window.refreshShelf && refreshShelf()", null);
+  }
+
+  private String destination(Intent intent) {
+    String route=intent.getStringExtra("route");
+    return "brief".equals(route)||"contests".equals(route)?route:"";
+  }
+
+  @Override protected void onNewIntent(Intent intent) {
+    super.onNewIntent(intent);
+    setIntent(intent);
+    String route=destination(intent);
+    if(!route.isEmpty()) web.evaluateJavascript("window.go && go("+JSONObject.quote(route)+")",null);
+  }
+
+  @Override public void onRequestPermissionsResult(int code,String[] permissions,int[] results){
+    super.onRequestPermissionsResult(code,permissions,results);
+    if(code==99 && (results.length==0||results[0]!=0))notifyJS("Notifications are disabled. Enable them in Android settings.");
   }
 
   final class Device {
@@ -375,12 +395,10 @@ public final class Main extends Activity {
           if (loaded != null && loaded.length() > 0 && !JournalMerge.equal(loaded, now)) {
             JournalMerge m = new JournalMerge();
             toWrite = m.merge(loaded, input, now);
-            if (m.conflicts > 0) Cloud.saveConflict(Main.this, input);
-            Cloud.version++;
+            if (m.conflicts > 0) Profiles.save(new File(getFilesDir(),"sync-conflict"),input);
           }
           Profiles.save(new File(getFilesDir(), "journal"), toWrite);
           loaded = input;
-          Cloud.kick(Main.this, 3500);
           return true;
         } catch (Exception e) {
           return false;
@@ -389,53 +407,29 @@ public final class Main extends Activity {
     }
 
     @JavascriptInterface
-    public String cloudStatus() {
-      return Cloud.status(Main.this);
+    public String destination() { return Main.this.destination(getIntent()); }
+
+    @JavascriptInterface
+    public void alarms(String data,String time,boolean ask) {
+      if(ask && Build.VERSION.SDK_INT>=33 && checkSelfPermission("android.permission.POST_NOTIFICATIONS")!=0)
+        runOnUiThread(()->requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"},99));
+      Alerts.schedule(Main.this,data,time);
     }
 
     @JavascriptInterface
-    public void cloudSync() {
-      Cloud.kick(Main.this, 0);
-    }
+    public String linkedAccount(){ return Cloud.linked(Main.this); }
 
     @JavascriptInterface
-    public void cloudLogin() {
-      runOnUiThread(
-          () -> {
-            EditText server = new EditText(Main.this);
-            server.setHint("https://cloud.example.com");
-            server.setSingleLine(true);
-            server.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
-            new AlertDialog.Builder(Main.this)
-                .setTitle("Connect Nextcloud")
-                .setMessage(
-                    "Enter your trusted Nextcloud server URL. Approve the login in your browser."
-                        + " Nextcloud grants file access through a device app password. Cadence"
-                        + " uses only its sync file.")
-                .setView(server)
-                .setPositiveButton(
-                    "Open browser", (d, w) -> Cloud.begin(Main.this, server.getText().toString()))
-                .setNegativeButton("Cancel", null)
-                .show();
-          });
-    }
+    public void clearLink(){ Cloud.clear(Main.this); }
 
     @JavascriptInterface
-    public void cloudLogout() {
-      runOnUiThread(() -> Cloud.cancel(Main.this));
-    }
-
-    @JavascriptInterface
-    public void recovery() {
-      try {
-        backup(
-            new JSONObject()
-                .put("cadence", 1)
-                .put("journal", Profiles.read(Cloud.file(Main.this, "sync-conflict")))
-                .toString());
-      } catch (Exception e) {
-        notifyJS("Recovery copy unavailable");
-      }
+    public void exchange(String id,String path,String body){
+      Cloud.network.execute(()->{
+        String result=Cloud.exchange(getApplicationContext(),path,body);
+        runOnUiThread(()->{
+          if(!isDestroyed())web.evaluateJavascript("cloudUI.receive("+JSONObject.quote(id)+","+JSONObject.quote(result)+")",null);
+        });
+      });
     }
 
     @JavascriptInterface

@@ -1,5 +1,14 @@
 # Study preview validation
 
+## Cadence 1.6 · web version 4 and Android preview
+
+The [primary site](https://cadence-study-labs.ceruleanray128.chatgpt.site) deployed web commit `10684fd301baeed27314f0c0a4c99c155b32ca77`. Live responses for chapters.js, sync.js and Cadence-Session.vsix matched the build byte for byte. Both Gradle debug builds passed. The preview has package `app.cadence.plus.study`, code 7, version 1.6-study and a verified v2 debug signature.
+
+- Playwright exercised DSA review, reload, interview and session saving, weather for Dhanbad, contest reminders and layouts at 360, 800, 1160 and 1500 pixels. The local bridge recorded a simulated alarm. The hosted guest run downloaded an iCalendar event with a 15-minute alarm. A primary-site feed check returned 15 upcoming events across all four organizers. Counts vary. Anonymous journal reads returned 401 and sign-in redirected to the identity provider.
+- The paired browser test ran the actual web worker with an in-memory SQLite adapter, synthetic account and simulated Android bridge. It sent a Two Sum mark from Android to web and MERN progress back to Android after that merge. The regression originally lost the web edit because the baseline shared a live object reference. The worker checks exercised account isolation, one-time pairing, stale revisions, scoped writes and revocation. Connector tests used synthetic Google and editor APIs.
+- Reader expansion, strict curriculum and planner interaction tests passed. The earlier chapter examples are unchanged. Their historical results follow below. See SETUP.md for commands and docs/FRAZ.md for index scope.
+- No physical phone, real signed-in account pair, live Google trigger, personal inbox, installed editor extension, calendar delivery or contest registration was tested. Check device permissions, timing and reconnect before relying on notifications. External providers and redirect targets can change.
+
 ## Final verification · 979 chapters in 68 modules
 
 All 300 additions are implemented. The 354 archive records remain independent. See `Cadence-checkpoint.json` for the commit packaged with the source ZIP, standalone brief and side-by-side debug APK.

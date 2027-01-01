@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.6 · Android study preview and hosted web version 4
+
+- Published the full 979-chapter library on the original site with ChatGPT sign-in, private progress, Android pairing and revocable tool access. Replaced Nextcloud setup.
+- Added the Fraz index, shared problem marks, review dates, practice links, four contest sources, organizer links and reminders.
+- Added a morning brief, coding session checkpoints, a VS Code extension and an optional Google Apps Script.
+- Repaired the hosted weather feed and isolated the sync baseline from subsequent web edits. Added a two-way pairing regression test.
+
 ## Completed Android study library
 
 - Finished all 300 additional chapters. The 979-chapter reader keeps 354 archive readings and the original journal keys.

@@ -86,7 +86,7 @@ function connections() {
   return (
     head(
       "Accounts",
-      "Connect a handle to start daily sync.",
+      "Link your account for progress sync or connect coding profiles.",
       (accounts.length
         ? btn(
             "Sync all",

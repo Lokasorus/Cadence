@@ -438,6 +438,7 @@ function homeDesk() {
         sq("paint", personalize, "Appearance", "palbtn") +
         btn("Add task", () => taskForm("Day"), "primary", "plus"),
     ) +
+    rhythm.todayPanel() +
     `<div class="board">
  <div class="mission">${companion()}<div class="missiontext">
  ${button(icon("star") + " Level " + r.level + " <span>·</span> " + r.total + " XP", profileSheet, "xp", "Your progress")}

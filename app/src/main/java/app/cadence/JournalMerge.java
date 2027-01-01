@@ -21,6 +21,7 @@ final class JournalMerge {
     "webNotes",
     "designStats",
     "workshop",
+    "dsa", "reminders", "briefItems", "briefSettings", "sessions",
     "reading"
   };
 

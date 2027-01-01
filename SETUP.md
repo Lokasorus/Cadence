@@ -1,4 +1,4 @@
-# Cadence Plus 1.5 setup
+# Cadence Plus 1.6 setup
 
 ## Android build
 
@@ -25,7 +25,7 @@ See the README's workshop checks for C++ generation (g++, clang-format), optiona
 
 ## Optional integrations
 
-Configure your own Nextcloud HTTPS server, OpenRouter key, or read-only GitHub token through Accounts and AI setup in-app. Do not put secrets or backups into Git. Use a test account for sync and confirm restoration before relying on it.
+Use [Accounts](https://cadence-study-labs.ceruleanray128.chatgpt.site/#account) for ChatGPT sign-in and Link Android. See the [connection guide](https://cadence-study-labs.ceruleanray128.chatgpt.site/connections.html) for opt-in integrations. Configure an optional OpenRouter key or read-only GitHub token locally. Do not put secrets or backups into Git. Use a test account for sync and confirm restoration before relying on it.
 
 ## Study library branch
 
@@ -35,7 +35,26 @@ The committed chapters.js allows an Android build without npm. Use JDK 17, platf
 ./gradlew -PstudyPreview :app:assembleDebug
 ```
 
-Without the property the normal application ID stays unchanged. Avoid replacing a signed install with a debug package. Use test data in the preview. Connecting both packages to the same Nextcloud account can still merge the two journals.
+Without the property the normal application ID stays unchanged. Avoid replacing a signed install with a debug package. Use test data in the preview. Connecting both packages to the same Cadence account can still merge the two journals.
+
+### Practice, reminders and sync tests
+
+Use Node 26 and Python with Playwright. Set `CHROME_BIN` to a Chromium executable. Set `CHECK_WEATHER=1` to include a network weather check. From the Android checkout with the unpacked `Cadence-web` source alongside it, run the following commands.
+
+```sh
+node tests/connectors.cjs
+python tests/rhythm.py
+python tests/rhythm.py https://cadence-study-labs.ceruleanray128.chatgpt.site
+cd ../Cadence-web
+node scripts/pack.mjs
+node scripts/validate-artifact.mjs
+node scripts/test.mjs
+node scripts/check-sync.mjs
+cd ../Cadence
+python tests/paired.py ../Cadence-web
+```
+
+The pairing test binds a loopback server on an ephemeral port and uses synthetic identity and in-memory SQLite. Run it against a fresh web build. Preserve the Sites project and schema for deployment. Static previews do not provide hosted authentication. `connectors/vscode` and `connectors/google` contain source for optional capture. Refresh the packaged VSIX and Apps Script downloads in the web tree if those sources change.
 
 ### Editing chapters
 

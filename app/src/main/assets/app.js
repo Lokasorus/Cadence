@@ -14,6 +14,10 @@ const $ = (s) => document.querySelector(s),
         })[c],
     );
 const icons = {
+  down: "M5 9L12 16L19 9",
+  dsa:"M12 3L21 8L12 13L3 8ZM3 12L12 17L21 12M3 16L12 21L21 16",
+  contests:"M6 3H18V8Q18 15 12 15Q6 15 6 8ZM6 5H2Q2 11 7 11M18 5H22Q22 11 17 11M12 15V21M7 21H17",
+  brief:"M4 4H20V20H4ZM8 9H16M8 13H15M8 17H12",
   atlas:
     "M4 4h5v5H4ZM16 14h5v5h-5ZM3 17h4v4H3ZM9 7l8 8M6 9l-1 8M7 19l9-2M16 4a2 2 0 1 0 4 0a2 2 0 1 0-4 0M18 6v8M9 6l7-2",
   fire: "M13 2C14 9 6 9 8 14Q4 12 5 9C-1 18 8 23 13 22C23 21 23 10 17 7L16 11Q16 5 13 2Z",
@@ -145,6 +149,9 @@ const empty = (s) => `<div class="empty">${E(s)}</div>`,
 const nav = {
   today: "Today",
   calendar: "Planner",
+  brief: "Morning brief",
+  dsa: "DSA sheet",
+  contests: "Contests",
   code: "Problems",
   repo: "Repositories",
   shelf: "Bookshelf",
@@ -199,6 +206,7 @@ function save() {
     notice("Could not save. Export your data and check storage.");
     return false;
   }
+  cloudUI.queue();
   return true;
 }
 function commit() {
@@ -209,7 +217,7 @@ function commit() {
 function go(p) {
   page = p;
   closeSheet();
-  if (page === "today") day = today();
+  if (page === "today" || page === "brief") day = today();
   render();
   window.scrollTo(0, 0);
 }
@@ -235,9 +243,9 @@ function render() {
     Object.keys(nav)
       .map(
         (k, i) =>
-          (i === 2
+          (k === "dsa"
             ? '<div class="caption">Library</div>'
-            : i === 6
+            : k === "atlas"
               ? '<div class="caption">Learn</div>'
               : k === "account"
                 ? '<div class="grow"></div>'
@@ -252,6 +260,9 @@ function render() {
       .join("");
   $("main").innerHTML = {
     today: homeDesk,
+    dsa: rhythm.sheet,
+    contests: rhythm.contests,
+    brief: rhythm.brief,
     atlas: atlas,
     shelf: bookshelf,
     notes: notebook,
@@ -265,6 +276,7 @@ function render() {
     ...Object.fromEntries(Object.keys(workshop.paths).map(k => [k, workshop.view])),
     account: connections,
   }[page]();
+  rhythm.mount();
   if (page === "shelf") shelfRows();
   if (page === "notes") noteRows();
   if (page === "code") problemRows();
@@ -502,3 +514,5 @@ getVolumes();
 pull();
 render();
 setInterval(pull, 1800);
+cloudUI.start();
+rhythm.start();

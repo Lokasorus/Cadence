@@ -1,0 +1,39 @@
+{
+  "name": "cadence-session",
+  "displayName": "Cadence Session",
+  "description": "Save session context from an opted-in trusted workspace to your Cadence dashboard.",
+  "version": "1.0.0",
+  "publisher": "cadence-local",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Lokasorus/Cadence.git"
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "cadence.connect",
+        "title": "Cadence: Connect workspace"
+      },
+      {
+        "command": "cadence.finish",
+        "title": "Cadence: Finish session"
+      },
+      {
+        "command": "cadence.disconnect",
+        "title": "Cadence: Disconnect workspace"
+      }
+    ]
+  }
+}

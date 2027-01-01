@@ -1,12 +1,12 @@
-# Cadence for Android
+# Cadence for Android and web
 
 A tablet-first planner, coding revision library and study notebook for Android 10 or newer. Cadence runs locally, with a Java Android host and a bundled HTML, CSS and JavaScript interface. The APK contains no account identifiers, programming history, repository snapshots or API tokens. Use a current Android System WebView.
 
-## Cadence Plus 1.5
+## Cadence Plus 1.6
 
-[Open Cadence in your browser](https://cadence-study-labs.ceruleanray128.chatgpt.site). This link opens the separately hosted edition. The 979-chapter study preview is an Android build. The browser edition has its own storage and account options.
+[Open Cadence in your browser](https://cadence-study-labs.ceruleanray128.chatgpt.site). Both editions include 979 chapters and optional cross-device progress.
 
-### Move from Cadence Labs
+### Historical migration from Cadence Labs to 1.5
 
 The original 1.4 signing key was unavailable. The 1.5 installer uses a different application ID and signing certificate so the two apps can stay installed together. Keep 1.4 installed.
 
@@ -34,18 +34,22 @@ The [study library](CURRICULUM.md) now has **979 of 979 chapters**. All 679 orig
 
 Find a topic in the [chapter index](CONTENT_PROGRESS.md), check its [references](SOURCES.md), or inspect the [validation report](VALIDATION_REPORT.md). The [model handoff](MODEL_HANDOFF.md) explains how to maintain the content and produce the preview bundle. The code samples use offline fixtures or local services, including CPU training, SQLite, PostgreSQL via PGlite and local MCP transports.
 
-[Setup](SETUP.md) covers the optional side-by-side Android preview and how to rebuild the content. The hosted web edition is separate and has not been updated by this branch.
+[Setup](SETUP.md) covers the optional side-by-side Android preview and how to rebuild the content. The web source is packaged separately in the 1.6 handoff.
 
 ### Device sync
 
-1. Back up both devices. Use a trusted personal [Nextcloud](https://nextcloud.com/) account that supports [Login Flow v2](https://docs.nextcloud.com/server/latest/developer_manual/client_apis/LoginFlow/index.html), the user profile API and WebDAV conditional writes. Cadence has no hosted registration service. You can keep using it offline.
-2. Go to **Accounts → Sign in with Nextcloud**. Enter the HTTPS server base address, including its installation path if any. Approve in your browser, return to Cadence and check the account shown before choosing **Merge and sync**.
-3. Wait for **Up to date**. Repeat with the same account on the second device. Create a test goal on one device, choose **Sync now** on both in order and check the other planner. For a reading test import the identical PDF on both, close the reader and sync. Android may defer periodic work.
-4. To disconnect, choose **Sign out**. The local journal remains available and bound to the original account. Revoke the device session separately in Nextcloud security settings. Do not clear storage without backing up first.
+1. Back up your journal before linking devices. Open [Accounts](https://cadence-study-labs.ceruleanray128.chatgpt.site/#account) in a personal browser and choose **Sign in or sign up** with ChatGPT. You can use the planner locally as a guest. After signing in, choose **Merge guest progress** to bring in that browser's previous local journal.
+2. In web Accounts choose **Link Android**. On the phone open Accounts, paste the single-use code within five minutes and tap **Link and sync**. This merges your local progress. A linked Android journal stays bound to its first account, including after sign-out. Use **Devices and connected tools** on the web to revoke access.
+3. Change a problem mark on one device and check it on the other with **Sync now**. Sync also runs after changes, on return and periodically while open. Keep both devices online for the first merge. On a simultaneous edit to one field the server value wins. **Export recovery** saves the pre-conflict local copy. Keep private backups before switching versions. Old Nextcloud files are untouched and are not imported automatically.
 
-The journal file Cadence-Labs-v1.json is stored at the account root. Its contents include tasks, check-ins, learning and revision progress, imported problems, notes, saved code, selected settings, PDF position and bookmarks. Account credentials, programming profile connections, downloaded repository caches, API keys, active timers and PDF bytes are local. Import the same file on both machines for reading progress. Deleting a local PDF does not erase its remote position. A login grants a device-specific app password with file access. The implementation uses the one sync file and keeps the credential encrypted via Android Keystore. The file itself is readable by the storage provider. Do not include secrets in synced notes.
+The journal covers study progress, notes, tasks, DSA marks, reminders, brief preferences and saved sessions. Local books, code caches, profile connections and credentials stay on each device. Signed-in journals are stored on the service with per-user access and gzip compression. They have no end-to-end encryption. Keep the journal under 10 MiB raw and 1.8 MB compressed. Signing out leaves data on the device.
 
-Sync is attempted after journal edits, on app resume and in a network-dependent job requested every 15 minutes. The journal has a 10 MiB limit. A changed ETag triggers another fetch and merge. Disjoint edits merge against the last shared snapshot. When both sides edit the same field differently, the server value wins. **Export recovery copy** saves the latest pre-conflict local journal. Book progress is separate and is excluded from that export. Concurrent edits to a count are field edits, so keep one device as the writer for a running goal. Restore a missing server file from Nextcloud trash if sync pauses. The server must supply a strong ETag and same-origin HTTPS login endpoints.
+### Practice and daily planning
+
+- Open **DSA sheet** for [Fraz's three lists](docs/FRAZ.md). The 1,634 problem placements represent 1,153 distinct problems. Of these, 1,025 link to LeetCode. The rest use the available sources. Search by topic, complete a problem or flag it for review. Marks carry across repeats. USACO Guide, CP31, CSES and Devhints open externally.
+- **Contests** refreshes while open and retains the last schedule for offline viewing. Follow an organizer link to register. Use **Remind me** and allow Android notifications or import the downloaded calendar event. Check the organizer for changes. Android alerts can be delayed by power management.
+- In **Morning brief → Personalize** set a city and reminder time. Review today's tasks, unfinished work, due problems, deadlines, interviews, important email, GitHub activity, learning goals, local weather and renewals. Add entries manually, connect a GitHub profile or opt into [Google and VS Code connections](https://cadence-study-labs.ceruleanray128.chatgpt.site/connections.html). Weather uses Open-Meteo. The daily reminder opens the brief.
+- Save a session with project, branch, files, tabs, tasks, notes and next steps. In a trusted local VS Code workspace use **Cadence: Finish session** for a deliberate checkpoint. Idle and shutdown capture is best effort. The extension reads editor tabs in the first workspace folder. Add browser links manually.
 
 ### Curriculum and sources
 
@@ -58,7 +62,7 @@ For all 979 chapters see [CURRICULUM.md](CURRICULUM.md) and [SOURCES.md](SOURCES
 
 ### Reproduce archive and merge checks
 
-For the new chapter library follow [SETUP.md](SETUP.md). These commands apply to the legacy archive and journal tests. The C++ generator requires g++ and clang-format. The Python packer checks Python example syntax. Prettier formatting makes the displayed JavaScript easier to read. Browser tests require Playwright with a Chromium binary. The merge test uses a JDK and org.json. It exercises simulated local and remote snapshots. A real Nextcloud login and physical Android devices are still required to verify end-to-end sync.
+For the new chapter library follow [SETUP.md](SETUP.md). These commands apply to the legacy archive and journal tests. The C++ generator requires g++ and clang-format. The Python packer checks Python example syntax. Prettier formatting makes the displayed JavaScript easier to read. Browser tests require Playwright with a Chromium binary. The merge test uses a JDK and org.json. It exercises simulated local and remote snapshots. A real ChatGPT sign-in and a physical Android device are still required to verify end-to-end sync.
 
 ```sh
 python3 course/compile.py
@@ -174,7 +178,7 @@ The repository indexer skips some vendor, hidden, binary, generated and sensitiv
 
 ## Privacy and recovery
 
-The journal stays local unless you enable Nextcloud sync or export it. Optional chat uses the external provider described above. There is no advertising or analytics SDK. Cadence contacts selected providers and downloads GitHub archives to local app storage. A public profile needs no password. Optional private GitHub access takes a fine-grained token scoped to selected repositories with read-only Contents and Metadata. It is encrypted via Android Keystore. Use **Change token** with a blank field to remove the token. Disconnect the account to remove its local cache. Revoke the token on GitHub to invalidate it. Cached source and journal data use ordinary app-private storage. Sensitive-line filtering is incomplete by design. Avoid indexing repositories containing secrets.
+The journal stays local unless you enable account sync or export it. Optional chat uses the external provider described above. There is no advertising or analytics SDK. Cadence contacts selected providers and downloads GitHub archives to local app storage. A public profile needs no password. Optional private GitHub access takes a fine-grained token scoped to selected repositories with read-only Contents and Metadata. It is encrypted via Android Keystore. Use **Change token** with a blank field to remove the token. Disconnect the account to remove its local cache. Revoke the token on GitHub to invalidate it. Cached source and journal data use ordinary app-private storage. Sensitive-line filtering is incomplete by design. Avoid indexing repositories containing secrets.
 
 **Accounts → Save backup** exports personal notes, imported code, reviews, tasks, reflections, course progress and track assignments as unencrypted JSON. It excludes tokens, linked handles and downloaded caches. Protect the backup as you would your own code. Restore replaces the journal after confirmation. Reconnect profiles to fetch remote data. Export before uninstalling, clearing storage or installing a build signed with a different key.
 
