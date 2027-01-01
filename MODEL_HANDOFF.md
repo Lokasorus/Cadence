@@ -9,13 +9,16 @@ Continue the explicitly authorized implementation of all 300 chapters in `SDE_EX
 The plan now has 979 topics across 68 modules. All 300 additions are in curriculum order in `course/plan.txt`. Subtract 679 from implemented coverage below for the new article count. The reader shows an expansion route only when its first article is available. An implemented row is distinct from verification.
 
 <!-- expansion-checks:start -->
-Verified through 4210-mern-typed-client. MERN 40/120, DevOps 0/80, Data analysis 0/80 and Product management 0/20. See VALIDATION_REPORT.md for commands, scope and limitations. Cadence-checkpoint.json pins the packaged commit.
+Verified through 4310-mern-timer. MERN 50/120, DevOps 0/80, Data analysis 0/80 and Product management 0/20. See VALIDATION_REPORT.md for commands, scope and limitations. Cadence-checkpoint.json pins the packaged commit.
+
+- React fundamentals in `course/chapters/43??-mern-*.md`. React and React DOM 19.3.1, Vite 8.4.6 and Chrome passed the interaction tests in tests/react_examples.py. The timer used a controlled clock and verified interval cleanup. Updated course dependencies and project harness. The broader python tests/interaction.py regression passed all viewports. IDs in order are `mern-components`, `mern-keys`, `mern-snapshot`, `mern-batch`, `mern-controlled`, `mern-derived`, `mern-effects`, `mern-refs`, `mern-hooks`, `mern-timer`.
 
 - TypeScript and tooling in `course/chapters/42??-mern-*.md`. TypeScript 7.1.2 and Node.js 26.7.0 checked and ran eight programs. npm 11.19 verified lockfile drift and Chrome loaded the Vite 8.4.6 build. Updated course/package.json and lock, tests/chapters.py, tests/projects.py and tests/browser_examples.py. Replaced a deprecated Vite option before the clean rerun. The API client uses six local response fixtures. IDs in order are `mern-inference`, `mern-narrowing`, `mern-interfaces`, `mern-generics`, `mern-ui-states`, `mern-validation`, `mern-strict`, `mern-lock`, `mern-vite`, `mern-typed-client`.
 
 - Browser programming in `course/chapters/41??-mern-*.md`. Playwright and Chrome ran HTML against disposable files and Python 3.12 loopback servers. The tests cover CORS, reversed search completion, IndexedDB rollback, geometry and an offline reload of course/examples/mern-offline. Multi-file rendering and verification live in course/build.cjs, tests/browser_examples.py, tests/chapters.py and tests/projects.py. IDs in order are `mern-loop`, `mern-promises`, `mern-delegation`, `mern-fetch`, `mern-cancel`, `mern-origins`, `mern-idb`, `mern-paint`, `mern-profiling`, `mern-offline`.
 
 - JavaScript fundamentals in `course/chapters/40??-mern-*.md`. Node.js 26.7.0 ran each standalone ES module. Checks include stale history, duplicate credits, shared module state and stable task order. IDs in order are `mern-values`, `mern-scope`, `mern-closures`, `mern-callbacks`, `mern-prototypes`, `mern-arrays`, `mern-immutable`, `mern-collections`, `mern-modules`, `mern-task-filter`.
+- Web and frontend foundations in `course/chapters/39??-mern-*.md`. Chrome and Playwright checked `mern-page`, `mern-landmarks`, `mern-forms`, `mern-keyboard`, `mern-cascade`, `mern-box`, `mern-flex`, `mern-grid`, `mern-responsive` and `mern-reading-list`. See the first checkpoint in VALIDATION_REPORT.md for reader checks.
 <!-- expansion-checks:end -->
 
 The hosted site was last verified at version 2. The web update remains paused. Google Drive holds the original private Android preview from `c330c79` with 679 chapters. Do not treat it as the expanded version. The verified source ZIP and preview are refreshed together at release checkpoints. Between checkpoints a working copy of this brief can be newer than the previous ZIP. Compare the revision and hashes in `Cadence-checkpoint.json` before resuming.
@@ -29,7 +32,7 @@ The original library ends with Agent platform. New chapters start at MERN full s
 <!-- curriculum:start -->
 ## Current checkpoint
 
-**719 of 979 chapters implemented, 260 pending.** Archived readings are excluded.
+**729 of 979 chapters implemented, 250 pending.** Archived readings are excluded.
 
 |Track|Implemented|Pending|First unfinished topic|
 |---|---:|---:|---|
@@ -38,23 +41,23 @@ The original library ends with Agent platform. New chapters start at MERN full s
 |High-level design|161|0|Complete|
 |Generative AI|152|0|Complete|
 |Agentic AI|141|0|Complete|
-|MERN full stack|40|80|React fundamentals → Components JSX and props|
+|MERN full stack|50|70|Advanced React → Reducers and context|
 |DevOps and testing|0|80|Systems for developers → Processes signals and exit status|
 |Data analysis|0|80|Analytical thinking → From a business question to a decision|
 |Product management|0|20|Product discovery and prioritization → Product thinking for software engineers|
 
 ### Next ten in curriculum order
 
-1. MERN full stack / React fundamentals / Components JSX and props
-2. MERN full stack / React fundamentals / Rendering lists and stable keys
-3. MERN full stack / React fundamentals / Events and state snapshots
-4. MERN full stack / React fundamentals / Batching and functional updates
-5. MERN full stack / React fundamentals / Controlled inputs and forms
-6. MERN full stack / React fundamentals / State placement and derived data
-7. MERN full stack / React fundamentals / Effects and cleanup
-8. MERN full stack / React fundamentals / Refs and DOM integration
-9. MERN full stack / React fundamentals / Custom hooks
-10. MERN full stack / React fundamentals / Build a study timer with cleanup
+1. MERN full stack / Advanced React / Reducers and context
+2. MERN full stack / Advanced React / Routing layouts and nested views
+3. MERN full stack / Advanced React / Search parameters and browser history
+4. MERN full stack / Advanced React / Server state and query caching
+5. MERN full stack / Advanced React / Optimistic updates and rollback
+6. MERN full stack / Advanced React / Complex forms and accessible errors
+7. MERN full stack / Advanced React / Error boundaries and loading states
+8. MERN full stack / Advanced React / Code splitting and lazy loading
+9. MERN full stack / Advanced React / Profiling memoization and large lists
+10. MERN full stack / Advanced React / Build a revision dashboard
 
 Generated by `node course/build.cjs`. See CONTENT_PROGRESS.md for every row. Check VALIDATION_REPORT.md separately for tested coverage.
 <!-- curriculum:end -->

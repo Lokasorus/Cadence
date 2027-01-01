@@ -1,6 +1,6 @@
 # Chapter progress
 
-719 implemented out of 979. 260 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
+729 implemented out of 979. 250 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
 
 |Subject|Module|Topic|Status|Article ID|
 |---|---|---|---|---|
@@ -723,16 +723,16 @@
 |MERN full stack|TypeScript and tooling|Package managers and lockfiles|Implemented|mern-lock|
 |MERN full stack|TypeScript and tooling|Vite builds and environment variables|Implemented|mern-vite|
 |MERN full stack|TypeScript and tooling|Build a typed API client|Implemented|mern-typed-client|
-|MERN full stack|React fundamentals|Components JSX and props|Pending||
-|MERN full stack|React fundamentals|Rendering lists and stable keys|Pending||
-|MERN full stack|React fundamentals|Events and state snapshots|Pending||
-|MERN full stack|React fundamentals|Batching and functional updates|Pending||
-|MERN full stack|React fundamentals|Controlled inputs and forms|Pending||
-|MERN full stack|React fundamentals|State placement and derived data|Pending||
-|MERN full stack|React fundamentals|Effects and cleanup|Pending||
-|MERN full stack|React fundamentals|Refs and DOM integration|Pending||
-|MERN full stack|React fundamentals|Custom hooks|Pending||
-|MERN full stack|React fundamentals|Build a study timer with cleanup|Pending||
+|MERN full stack|React fundamentals|Components JSX and props|Implemented|mern-components|
+|MERN full stack|React fundamentals|Rendering lists and stable keys|Implemented|mern-keys|
+|MERN full stack|React fundamentals|Events and state snapshots|Implemented|mern-snapshot|
+|MERN full stack|React fundamentals|Batching and functional updates|Implemented|mern-batch|
+|MERN full stack|React fundamentals|Controlled inputs and forms|Implemented|mern-controlled|
+|MERN full stack|React fundamentals|State placement and derived data|Implemented|mern-derived|
+|MERN full stack|React fundamentals|Effects and cleanup|Implemented|mern-effects|
+|MERN full stack|React fundamentals|Refs and DOM integration|Implemented|mern-refs|
+|MERN full stack|React fundamentals|Custom hooks|Implemented|mern-hooks|
+|MERN full stack|React fundamentals|Build a study timer with cleanup|Implemented|mern-timer|
 |MERN full stack|Advanced React|Reducers and context|Pending||
 |MERN full stack|Advanced React|Routing layouts and nested views|Pending||
 |MERN full stack|Advanced React|Search parameters and browser history|Pending||

@@ -4161,4 +4161,63 @@
 - [TypeScript: Documentation - Narrowing](https://www.typescriptlang.org/docs/handbook/2/narrowing.html)
 - [Using the Fetch API - Web APIs | MDN](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch)
 
+## Components JSX and props
+
+- [Your First Component – React](https://react.dev/learn/your-first-component)
+- [Passing Props to a Component – React](https://react.dev/learn/passing-props-to-a-component)
+- [Writing Markup with JSX – React](https://react.dev/learn/writing-markup-with-jsx)
+- [createRoot – React](https://react.dev/reference/react-dom/client/createRoot)
+
+## Rendering lists and stable keys
+
+- [Rendering Lists – React](https://react.dev/learn/rendering-lists)
+- [Preserving and Resetting State – React](https://react.dev/learn/preserving-and-resetting-state)
+
+## Events and state snapshots
+
+- [State as a Snapshot – React](https://react.dev/learn/state-as-a-snapshot)
+- [Responding to Events – React](https://react.dev/learn/responding-to-events)
+- [useState – React](https://react.dev/reference/react/useState)
+
+## Batching and functional updates
+
+- [Queueing a Series of State Updates – React](https://react.dev/learn/queueing-a-series-of-state-updates)
+- [useState – React](https://react.dev/reference/react/useState)
+
+## Controlled inputs and forms
+
+- [<input> – React](https://react.dev/reference/react-dom/components/input)
+- [Responding to Events – React](https://react.dev/learn/responding-to-events)
+- [useState – React](https://react.dev/reference/react/useState)
+
+## State placement and derived data
+
+- [Choosing the State Structure – React](https://react.dev/learn/choosing-the-state-structure)
+- [Sharing State Between Components – React](https://react.dev/learn/sharing-state-between-components)
+- [You Might Not Need an Effect – React](https://react.dev/learn/you-might-not-need-an-effect)
+
+## Effects and cleanup
+
+- [Synchronizing with Effects – React](https://react.dev/learn/synchronizing-with-effects)
+- [useEffect – React](https://react.dev/reference/react/useEffect)
+- [EventTarget: addEventListener() method - Web APIs | MDN](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener)
+- [<StrictMode> – React](https://react.dev/reference/react/StrictMode)
+
+## Refs and DOM integration
+
+- [Manipulating the DOM with Refs – React](https://react.dev/learn/manipulating-the-dom-with-refs)
+- [useRef – React](https://react.dev/reference/react/useRef)
+- [Synchronizing with Effects – React](https://react.dev/learn/synchronizing-with-effects)
+
+## Custom hooks
+
+- [Reusing Logic with Custom Hooks – React](https://react.dev/learn/reusing-logic-with-custom-hooks)
+- [useState – React](https://react.dev/reference/react/useState)
+
+## Build a study timer with cleanup
+
+- [Window: setInterval() method - Web APIs | MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/setInterval)
+- [Performance: now() method - Web APIs | MDN](https://developer.mozilla.org/en-US/docs/Web/API/Performance/now)
+- [useEffect – React](https://react.dev/reference/react/useEffect)
+
 Historical links are recorded separately in Reading-map.csv and README.md. They have not all been rechecked.

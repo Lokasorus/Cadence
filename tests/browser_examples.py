@@ -58,7 +58,11 @@ def render(root, html, key):
         page.goto(url)
         page.wait_for_function("document.querySelector('#report')?.textContent.trim().length")
         result = page.locator("#report").inner_text().strip()
-        check(page, key)
+        if root.name == "dist" and key != "mern-vite":
+            from react_examples import check as check_react
+            check_react(page, key)
+        else:
+            check(page, key)
         assert not errors, (key, errors)
         return result
     finally:

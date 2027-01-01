@@ -4,6 +4,12 @@
 
 These checks supplement the original release below. The existing examples have not all been re-executed for each incremental change.
 
+### React fundamentals · 729 of 979
+
+- Added ten runnable React projects covering component identity, state, keyboard focus, subscriptions and a study timer. React and React DOM 19.3.1, Vite 8.4.6 and Chrome passed the interaction tests in tests/react_examples.py. The timer used a controlled clock and verified interval cleanup. Updated course dependencies and project harness. The broader python tests/interaction.py regression passed all viewports.
+- All ten passed `python tests/chapters.py --match "43??-mern-*.md"`. Inspected diagrams at 330 px. Ran `node course/build.cjs`, `node tests/locate.cjs`, `python tests/curriculum.py --partial` and `python tests/expansion.py`. Verified 43 module filters, search, note reload, copy, interview view, map and four reader widths with the simulated bridge.
+- Standard and study preview debug builds passed. Preview identity and v2 signature verified. Reader data 13,731,792 bytes, preview APK 6,877,425 bytes. Device and live sync remain untested.
+
 ### TypeScript and tooling · 719 of 979
 
 - Added ten lessons on TypeScript, reproducible dependencies, browser builds and a typed task client. TypeScript 7.1.2 and Node.js 26.7.0 checked and ran eight programs. npm 11.19 verified lockfile drift and Chrome loaded the Vite 8.4.6 build. Updated course/package.json and lock, tests/chapters.py, tests/projects.py and tests/browser_examples.py. Replaced a deprecated Vite option before the clean rerun. The API client uses six local response fixtures.

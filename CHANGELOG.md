@@ -1,5 +1,8 @@
 # Changelog
 
+## MERN full stack · React fundamentals
+- Added ten runnable React projects covering component identity, state, keyboard focus, subscriptions and a study timer.
+
 ## MERN full stack · TypeScript and tooling
 - Added ten lessons on TypeScript, reproducible dependencies, browser builds and a typed task client.
 
