@@ -5821,4 +5821,73 @@
 - [How the alpha phase works - Service Manual - GOV.UK](https://www.gov.uk/service-manual/agile-delivery/how-the-alpha-phase-works)
 - [How to set performance metrics for your service - Service Manual - GOV.UK](https://www.gov.uk/service-manual/measuring-success/how-to-set-performance-metrics-for-your-service)
 
+## Write a product requirements document
+
+- [What is a Product Requirements Document (PRD)?](https://www.atlassian.com/agile/product-management/requirements)
+- [Product Handbook | The GitLab Handbook](https://handbook.gitlab.com/handbook/product/)
+- [Privacy Principles](https://www.w3.org/TR/privacy-principles/)
+- [Using moderated usability testing - Service Manual - GOV.UK](https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing)
+
+## User stories and acceptance criteria
+
+- [Writing user stories - Service Manual - GOV.UK](https://www.gov.uk/service-manual/agile-delivery/writing-user-stories)
+- [User Stories With Examples and a Template | Atlassian](https://www.atlassian.com/agile/project-management/user-stories)
+- [Using moderated usability testing - Service Manual - GOV.UK](https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing)
+
+## Roadmaps dependencies and engineering trade-offs
+
+- [Developing a roadmap - Service Manual - GOV.UK](https://www.gov.uk/service-manual/agile-delivery/developing-a-roadmap)
+- [How the alpha phase works - Service Manual - GOV.UK](https://www.gov.uk/service-manual/agile-delivery/how-the-alpha-phase-works)
+- [Google SRE: Role of Release Engineer and Best Practices](https://sre.google/sre-book/release-engineering/)
+
+## North star metrics and guardrails
+
+- [North Star Playbook - Amplitude | Amplitude](https://amplitude.com/books/north-star)
+- [Every Product Needs a North Star Metric: Here’s How to Find Yours](https://amplitude.com/blog/product-north-star-metric)
+- [How to set performance metrics for your service - Service Manual - GOV.UK](https://www.gov.uk/service-manual/measuring-success/how-to-set-performance-metrics-for-your-service)
+- [Patterns of Trustworthy Experimentation: Pre-Experiment Stage - Microsoft Rese](https://www.microsoft.com/en-us/research/group/experimentation-platform-exp/articles/patterns-of-trustworthy-experimentation-pre-experiment-stage/)
+
+## Event instrumentation and measurement plans
+
+- [Amplitude · Create a tracking plan](https://amplitude.com/docs/data/create-tracking-plan)
+- [Privacy Principles](https://www.w3.org/TR/privacy-principles/)
+- [How to set performance metrics for your service - Service Manual - GOV.UK](https://www.gov.uk/service-manual/measuring-success/how-to-set-performance-metrics-for-your-service)
+- [Getting informed consent for user research - Service Manual - GOV.UK](https://www.gov.uk/service-manual/user-research/getting-users-consent-for-research)
+
+## Experiment design and decision thresholds
+
+- [Patterns of Trustworthy Experimentation: Pre-Experiment Stage - Microsoft Rese](https://www.microsoft.com/en-us/research/group/experimentation-platform-exp/articles/patterns-of-trustworthy-experimentation-pre-experiment-stage/)
+- [Patterns of Trustworthy Experimentation: During-Experiment Stage - Microsoft R](https://www.microsoft.com/en-us/research/group/experimentation-platform-exp/articles/patterns-of-trustworthy-experimentation-during-experiment-stage/)
+- [Diagnosing Sample Ratio Mismatch in A/B Testing - Microsoft Research](https://www.microsoft.com/en-us/research/group/experimentation-platform-exp/articles/diagnosing-sample-ratio-mismatch-in-a-b-testing/)
+- [statsmodels.stats.proportion.confint_proportions_2indep — statsmodels 0.15.0](https://www.statsmodels.org/stable/generated/statsmodels.stats.proportion.confint_proportions_2indep.html)
+- [statsmodels.stats.proportion.samplesize_proportions_2indep_onetail — statsmode](https://www.statsmodels.org/stable/generated/statsmodels.stats.proportion.samplesize_proportions_2indep_onetail.html)
+
+## Launch readiness and staged rollout
+
+- [Google SRE - Canary Release: Deployment Safety and Efficiency](https://sre.google/workbook/canarying-releases/)
+- [Google SRE: Role of Release Engineer and Best Practices](https://sre.google/sre-book/release-engineering/)
+- [Evaluation Context | OpenFeature](https://openfeature.dev/docs/reference/concepts/evaluation-context/)
+- [Data and file storage overview  |  App data and files  |  Android Developers](https://developer.android.com/training/data-storage)
+
+## Investigate a metric regression
+
+- [Patterns of Trustworthy Experimentation: During-Experiment Stage - Microsoft R](https://www.microsoft.com/en-us/research/group/experimentation-platform-exp/articles/patterns-of-trustworthy-experimentation-during-experiment-stage/)
+- [Diagnosing Sample Ratio Mismatch in A/B Testing - Microsoft Research](https://www.microsoft.com/en-us/research/group/experimentation-platform-exp/articles/diagnosing-sample-ratio-mismatch-in-a-b-testing/)
+- [Amplitude · Create a tracking plan](https://amplitude.com/docs/data/create-tracking-plan)
+- [How to set performance metrics for your service - Service Manual - GOV.UK](https://www.gov.uk/service-manual/measuring-success/how-to-set-performance-metrics-for-your-service)
+
+## Run a stakeholder review and product retrospective
+
+- [DACI: A Decision-Making Framework | Atlassian Team Playbook](https://www.atlassian.com/team-playbook/plays/daci)
+- [Sprint Retrospective: How to Hold an Effective Meeting | Atlassian](https://www.atlassian.com/team-playbook/plays/retrospective)
+- [Analyse a research session - Service Manual - GOV.UK](https://www.gov.uk/service-manual/user-research/analyse-a-research-session)
+
+## Defend a build revise or stop decision
+
+- [DACI: A Decision-Making Framework | Atlassian Team Playbook](https://www.atlassian.com/team-playbook/plays/daci)
+- [Patterns of Trustworthy Experimentation: Pre-Experiment Stage - Microsoft Rese](https://www.microsoft.com/en-us/research/group/experimentation-platform-exp/articles/patterns-of-trustworthy-experimentation-pre-experiment-stage/)
+- [Patterns of Trustworthy Experimentation: During-Experiment Stage - Microsoft R](https://www.microsoft.com/en-us/research/group/experimentation-platform-exp/articles/patterns-of-trustworthy-experimentation-during-experiment-stage/)
+- [Google SRE - Canary Release: Deployment Safety and Efficiency](https://sre.google/workbook/canarying-releases/)
+- [How the discovery phase works - Service Manual - GOV.UK](https://www.gov.uk/service-manual/agile-delivery/how-the-discovery-phase-works)
+
 Historical links are recorded separately in Reading-map.csv and README.md. They have not all been rechecked.

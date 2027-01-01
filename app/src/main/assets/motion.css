@@ -91,6 +91,9 @@ aside {
 .nav {
   font-weight: 590;
   letter-spacing: -0.18px;
+  white-space: normal;
+  text-align: left;
+  overflow-wrap: anywhere;
   transition:
     background 0.2s,
     color 0.2s,
@@ -1760,6 +1763,8 @@ body[data-theme="Midnight"] .hero {
   .nav {
     min-width: 76px;
     min-height: 56px;
+    padding-top: 3px;
+    padding-bottom: 3px;
     gap: 5px;
   }
   .nav svg.i {

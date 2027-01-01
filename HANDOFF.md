@@ -2,6 +2,10 @@
 
 Start with [MODEL_HANDOFF.md](MODEL_HANDOFF.md) for the current study branch and its generated coverage summary. The baseline below describes the older Android release.
 
+## Completed Android study preview
+
+The feature branch has 979 chapters across 68 modules and 354 separate archive readings. All 300 additions are complete, ending with `product-decision`. The exact source revision and preview hashes are in `Cadence-checkpoint.json`. Give the next model `MODEL_HANDOFF.md` and `Cadence-source-handoff.zip`. Use [the validation report](VALIDATION_REPORT.md) to distinguish the browser and local example runs from checks requiring a physical device or external services. Web publication remains paused.
+
 ## Version 1.5 baseline
 Native Java Android host plus bundled HTML, CSS and JS. The release includes the planner, coding review, web notes, bookshelf, 307 lesson notes with interactive examples and Nextcloud journal sync. The browser edition is separately hosted; this repository snapshot covers the Android source and shared lesson assets, not a verified web deployment pipeline.
 

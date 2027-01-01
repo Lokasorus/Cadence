@@ -1,8 +1,46 @@
 # Study preview validation
 
+## Final verification · 979 chapters in 68 modules
+
+All 300 additions are implemented. The 354 archive records remain independent. See `Cadence-checkpoint.json` for the commit packaged with the source ZIP, standalone brief and side-by-side debug APK.
+
+| Content | Chapters | Diagrams | Displayed formulas | Answered questions | Example runs |
+|---|---:|---:|---:|---:|---:|
+| Original library | 679 | 839 | 108 | 2,037 | 736 |
+| MERN full stack | 120 | 120 | 3 | 360 | 120 |
+| DevOps and testing | 80 | 80 | 6 | 240 | 80 |
+| Data analysis | 80 | 80 | 20 | 240 | 80 |
+| Product management | 20 | 20 | 6 | 60 | 20 |
+| Total | 979 | 1,139 | 143 | 2,937 | 1,036 |
+
+### Reconciliation and execution
+
+- Ran `node course/build.cjs`, `node tests/locate.cjs` and the strict `python tests/curriculum.py`. The plan, stable IDs, module ordering, filters, cross-subject search and generated checkpoint agreed. Zero pending rows. All 679 baseline Markdown paths listed by `git ls-tree -r --name-only c330c79 course/chapters` were absent from the changed-file list relative to that commit.
+- Replayed the four expansion tracks using `python tests/chapters.py --match "*-mern-*.md"` and the corresponding `devops`, `analysis` and `product` patterns. All 300 matched expected output. They include 217 multi-file projects and 83 standalone examples (34 Python, 22 JavaScript, 19 HTML and 8 TypeScript). A project counts once regardless of the number of internal assertions. The original 736 results are from the earlier run documented below.
+- `python tests/study_audit.py` with the five disjoint stdout logs verified every filename, language and execution count and checked rendered figures, math and interview headings. Omitting and duplicating the product run each caused the expected failure. The optional consolidated `Cadence-979-example-checks.log` in the output directory has SHA-256 `39e5d0caedd7e75549810973a6c2c35ab11ca27804224da8428772a5f792bc2d`. Pass its path as the sole argument to reproduce the comparison. These structural checks cannot judge teaching quality.
+- Host runs included Chrome interactions, React builds, Express APIs, disposable MongoDB, SQLite, Python analytics, notebook execution and Excel 16.0 build 20625 via `./tests/excel.ps1`. Vite warned about dependency directives. Jupyter warned about its Windows selector thread and unencrypted local TCP on synthetic fixtures. The DevOps recovery drill logged 6,059 ms on this host.
+
+### Reader and platform
+
+- `python tests/workshop.py` opened all 1,333 readings and exercised 84,684 numerical inputs. Checked figures, formulas, saved progress, resume, focus, themes and archive notes. `python tests/expansion.py` checked Local caching alongside the first MERN chapter, a Docker failure, a cohort and the final product memo. It tested search, copy, interview mode, Study map, offline reload and article fit at 360, 800, 1160 and 1500 CSS pixels.
+- A subsequent visual review found the longer track names clipped at 1150 px. Updated `motion.css` to wrap labels and reduced phone navigation padding. Reran the expansion test with sidebar and bottom navigation checks at ten widths from 360 through 1500 px. The updated screenshot at 1150 px showed both names in full. A temporary copy of the same test with its ID selection widened to all 979 chapters passed all four article widths again after that adjustment.
+- A local offline file load in Chrome 159 at 390 × 844 recorded 528 ms to the load event. A separate timing loop visited the five chapters above five times each. From route selection through article open, diagram decoding and layout, the median was 17.2 ms and the nearest-rank 95th percentile was 59 ms. This is a small desktop sample with a simulated Device bridge. Android WebView performance can differ.
+- `python tests/interaction.py`, `python tests/chat.py`, `python tests/labs.py`, `node tests/notes.cjs` and `node tests/intuition.test.cjs` passed. The offline Java tests in README passed for MergeTest, ArchiveTest, WebNotesTest and TutorTest with JDK 17. No live account was used.
+- Built `./gradlew.bat :app:assembleDebug` and then `./gradlew.bat -PstudyPreview :app:assembleDebug` with Android SDK 35. Verified `app.cadence.plus.study`, version `1.5-study` and APK v2 signature with aapt and apksigner. Package separately from a clean commit using `python course/handoff.py` and an output directory outside Git. The packager checks each bundled reader asset against the working tree.
+
+### Remaining external checks
+
+No physical Android install, printing, TalkBack, live Nextcloud, Docker engine, Testcontainers, Kubernetes cluster, hosted CI/CD or cloud deployment was exercised in this release. Local parsers, process fixtures and simulated failures are identified per module below. Google Sheets, native Power Query execution, DAX, Power BI and Tableau still require their own environments. The product case is synthetic. Web publication remains paused. The earlier Drive APK is unchanged.
+
 ## SDE expansion checks
 
 These checks supplement the original release below. The existing examples have not all been re-executed for each incremental change.
+
+### Delivery and product decisions · 979 of 979
+
+- Completed the final ten lessons from the PRD to a decision memo, including a measurement plan, experiment, staged rollout and diagnosis of wrong destinations. Python 3.12 with standard-library fixtures. Added release.py, the product note journey in tests/expansion.py and tests/study_audit.py. Updated the setup, handoff and maintenance instructions. All 20 product examples passed. The fictional cue improves timed returns by eight percentage points but fails its destination guardrail. No tracking or actual rollout was added.
+- All ten passed `python tests/chapters.py --match "68??-product-*.md"`. Inspected diagrams at 330 px. Ran `node course/build.cjs`, `node tests/locate.cjs`, `python tests/curriculum.py --partial` and `python tests/expansion.py`. Verified 68 module filters, search, note reload, copy, interview view, map and four reader widths with the simulated bridge.
+- Standard and study preview debug builds passed. Preview identity and v2 signature verified. Reader data 20,761,784 bytes, preview APK 8,623,493 bytes. Device and live sync remain untested.
 
 ### Product discovery and prioritization · 969 of 979
 

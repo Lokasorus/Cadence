@@ -86,8 +86,24 @@ with sync_playwright() as p:
     revisit("Data analysis", "Cohort retention and churn",
             "analysis-cohort", "Week three has an unobserved return window", "LEFT JOIN active",
             "Why keep the cohort denominator fixed")
+    revisit("Product management", "Defend a build revise or stop decision",
+            "product-decision", "Hold for destination safety", "def verdict",
+            "Why defer expansion")
     t.context.set_offline(True)
     t.reload()
+    t.evaluate("go('product')")
+    t.evaluate("document.fonts.ready")
+    for w in [360, 560, 561, 800, 1010, 1011, 1150, 1151, 1160, 1500]:
+        t.set_viewport_size({"width":w,"height":720})
+        # Phone navigation scrolls horizontally. The side rail scrolls vertically.
+        t.wait_for_function("""() => {
+            const rail = document.querySelector('aside');
+            const buttons = [...rail.querySelectorAll('.nav')];
+            const fits = innerWidth <= 560 ? rail.scrollHeight <= rail.clientHeight
+                                         : rail.scrollWidth <= rail.clientWidth;
+            return fits && buttons.length > 0 && buttons.every(b =>
+                b.scrollWidth <= b.clientWidth && b.scrollHeight <= b.clientHeight);
+        }""")
     for w in [360, 800, 1160, 1500]:
         t.set_viewport_size({"width":w,"height":820})
         for ident in t.evaluate("chapters.filter(c=>c.p in workshop.paths).map(c=>c.id)"):

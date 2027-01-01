@@ -4,7 +4,7 @@ A tablet-first planner, coding revision library and study notebook for Android 1
 
 ## Cadence Plus 1.5
 
-[Open Cadence in your browser](https://cadence-study-labs.ceruleanray128.chatgpt.site). The web and Android editions have the same 307 lesson notes. The browser edition has its own storage and account options.
+[Open Cadence in your browser](https://cadence-study-labs.ceruleanray128.chatgpt.site). This link opens the separately hosted edition. The 979-chapter study preview is an Android build. The browser edition has its own storage and account options.
 
 ### Move from Cadence Labs
 
@@ -16,9 +16,9 @@ The original 1.4 signing key was unavailable. The 1.5 installer uses a different
 
 ### Study library preview
 
-Open CS core, Low-level design, System design or AI studio to read the new chapters. Use the module selector to narrow a subject or change the scope to search all subjects. The chapter list, outline and reading controls collapse on small screens. Revision and Interview questions show selected sections without a quiz. Code runs in the development environment described in each chapter. The reader works offline.
+Open CS core, Low-level design, System design, AI studio, MERN full stack, DevOps and testing, Data analysis or Product management from the sidebar or Study map. Use the module selector to narrow a subject or change the scope to search all subjects. The chapter list, outline and reading controls collapse on small screens. Revision and Interview questions show selected sections without a quiz. Code runs in the development environment described in each chapter. The reader works offline.
 
-The [study library](CURRICULUM.md) now has **969 of 979 chapters**. All 679 original chapters across 38 modules remain available. The [SDE expansion](SDE_EXPANSION_PROMPT.md) adds four tracks progressively as their lessons are verified. The 354 archived readings remain available separately.
+The [study library](CURRICULUM.md) now has **979 of 979 chapters**. All 679 original chapters across 38 modules remain available. The [SDE expansion](SDE_EXPANSION_PROMPT.md) adds 300 chapters in 30 modules across four tracks. The combined library contains 1,139 diagrams, 143 displayed formulas and 2,937 answered interview questions. The 354 archived readings remain available separately.
 
 | Track | Chapters | Coverage |
 |---|---:|---|
@@ -30,7 +30,7 @@ The [study library](CURRICULUM.md) now has **969 of 979 chapters**. All 679 orig
 | MERN full stack | 120 | Web and frontend foundations, JavaScript fundamentals, Browser programming, TypeScript and tooling, React fundamentals, Advanced React, Node.js backend, Express and API design, MongoDB and Mongoose, Identity and production backend, Full stack integration, MERN testing and projects |
 | DevOps and testing | 80 | Systems for developers, Docker, Integration testing, Continuous integration, Kubernetes essentials, Kubernetes operations, Continuous delivery and infrastructure, Operations and reliability |
 | Data analysis | 80 | Analytical thinking, Excel and Google Sheets, SQL for analysts, Python for analysts, Statistics and experiments, Business intelligence, Product and business metrics, Analytics portfolio |
-| Product management | 10 | Product discovery and prioritization |
+| Product management | 20 | Product discovery and prioritization, Delivery and product decisions |
 
 Find a topic in the [chapter index](CONTENT_PROGRESS.md), check its [references](SOURCES.md), or inspect the [validation report](VALIDATION_REPORT.md). The [model handoff](MODEL_HANDOFF.md) explains how to maintain the content and produce the preview bundle. The code samples use offline fixtures or local services, including CPU training, SQLite, PostgreSQL via PGlite and local MCP transports.
 
@@ -49,7 +49,7 @@ Sync is attempted after journal edits, on app resume and in a network-dependent 
 
 ### Curriculum and sources
 
-For the 679 chapters see [CURRICULUM.md](CURRICULUM.md) and [SOURCES.md](SOURCES.md). [Coverage.csv](Coverage.csv) documents the earlier activity and video archive. This is an original set of study companions aligned to publicly listed topics. It is a fixed offline snapshot prepared on 31 December 2026. It does not include video transcripts or a mirror of the instructors’ notes. Topic coverage follows the available playlist entries and does not guarantee every spoken aside. Use the video and reference links for deeper discussion and future API changes.
+For all 979 chapters see [CURRICULUM.md](CURRICULUM.md) and [SOURCES.md](SOURCES.md). [Coverage.csv](Coverage.csv) documents the earlier activity and video archive. This is an original set of study companions aligned to publicly listed topics. Each chapter lists its references and review date. It does not include video transcripts or a mirror of the instructors’ notes. Topic coverage follows the available playlist entries and does not guarantee every spoken aside. Use the video and reference links for deeper discussion and future API changes.
 
 - [Coder Army playlist](https://www.youtube.com/playlist?list=PLQEaRBV9gAFvzp6XhcNFpk1WdOcyVo9qT) and [LLD course repository](https://github.com/adityatandon15/Low-Level-Design-Course/tree/e9128270e1669ca45f4fe1c3b73fe46db92110fb)
 - [CampusX LangChain](https://www.youtube.com/playlist?list=PLKnIA16_RmvaTbihpo4MtzVm4XOQa0ER0), [DSwithBappy playlist](https://www.youtube.com/playlist?list=PLkz_y24mlSJZ9SFlc9O4Q4Grli5SQDbrB) and [course repository](https://github.com/entbappy/Complete-Agentic-AI-Course)

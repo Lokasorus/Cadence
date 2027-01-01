@@ -1,5 +1,13 @@
 # Changelog
 
+## Completed Android study library
+
+- Finished all 300 additional chapters. The 979-chapter reader keeps 354 archive readings and the original journal keys.
+- Fixed clipped navigation labels, verified ten widths and added a reproducible example-log audit. See VALIDATION_REPORT.md for the test scope.
+
+## Product management · Delivery and product decisions
+- Completed the final ten lessons from the PRD to a decision memo, including a measurement plan, experiment, staged rollout and diagnosis of wrong destinations.
+
 ## Product management · Product discovery and prioritization
 - Added ten discovery chapters about resuming a long lesson, including an interview guide, a reversible priority decision and a one-page prototype proposal.
 

@@ -1,6 +1,6 @@
 # Chapter progress
 
-969 implemented out of 979. 10 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
+979 implemented out of 979. 0 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
 
 |Subject|Module|Topic|Status|Article ID|
 |---|---|---|---|---|
@@ -973,13 +973,13 @@
 |Product management|Product discovery and prioritization|Prioritization with RICE and impact versus effort|Implemented|product-rice|
 |Product management|Product discovery and prioritization|MVP boundaries and explicit non-goals|Implemented|product-scope|
 |Product management|Product discovery and prioritization|Write a one-page study feature proposal|Implemented|product-proposal|
-|Product management|Delivery and product decisions|Write a product requirements document|Pending||
-|Product management|Delivery and product decisions|User stories and acceptance criteria|Pending||
-|Product management|Delivery and product decisions|Roadmaps dependencies and engineering trade-offs|Pending||
-|Product management|Delivery and product decisions|North star metrics and guardrails|Pending||
-|Product management|Delivery and product decisions|Event instrumentation and measurement plans|Pending||
-|Product management|Delivery and product decisions|Experiment design and decision thresholds|Pending||
-|Product management|Delivery and product decisions|Launch readiness and staged rollout|Pending||
-|Product management|Delivery and product decisions|Investigate a metric regression|Pending||
-|Product management|Delivery and product decisions|Run a stakeholder review and product retrospective|Pending||
-|Product management|Delivery and product decisions|Defend a build revise or stop decision|Pending||
+|Product management|Delivery and product decisions|Write a product requirements document|Implemented|product-requirements|
+|Product management|Delivery and product decisions|User stories and acceptance criteria|Implemented|product-stories|
+|Product management|Delivery and product decisions|Roadmaps dependencies and engineering trade-offs|Implemented|product-roadmap|
+|Product management|Delivery and product decisions|North star metrics and guardrails|Implemented|product-north-star|
+|Product management|Delivery and product decisions|Event instrumentation and measurement plans|Implemented|product-measurement|
+|Product management|Delivery and product decisions|Experiment design and decision thresholds|Implemented|product-experiment|
+|Product management|Delivery and product decisions|Launch readiness and staged rollout|Implemented|product-rollout|
+|Product management|Delivery and product decisions|Investigate a metric regression|Implemented|product-regression|
+|Product management|Delivery and product decisions|Run a stakeholder review and product retrospective|Implemented|product-review|
+|Product management|Delivery and product decisions|Defend a build revise or stop decision|Implemented|product-decision|

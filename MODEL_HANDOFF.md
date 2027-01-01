@@ -2,14 +2,18 @@
 
 ## Paste this instruction into the next model
 
-Continue the explicitly authorized implementation of all 300 chapters in `SDE_EXPANSION_PROMPT.md` on [feature/study-library](https://github.com/Lokasorus/Cadence/tree/feature/study-library). The original 679 chapters are complete. Read this handoff, the entire master prompt, `SETUP.md` and `VALIDATION_REPORT.md`. Fetch the remote, check for local edits and use the first pending row below. Finish the working module and continue across all four tracks. Preserve existing IDs, local journals, unrelated changes, the 354 archive readings and production signing. Keep web publication paused.
+Maintain the completed Cadence Android study library on [feature/study-library](https://github.com/Lokasorus/Cadence/tree/feature/study-library). All 300 requested additions are implemented. There is no unfinished module or chapter. Read this file, `SDE_EXPANSION_PROMPT.md`, `SETUP.md`, `VALIDATION_REPORT.md` and `NEXT_TASKS.md`. Compare the checkpoint commit with the branch and check for local edits before making changes. Preserve all 979 IDs, local journals, unrelated changes, 354 archive readings and production signing. Keep hosted web work paused and leave the earlier Drive APK alone unless the user requests a replacement.
 
-## Expansion in progress
+## Completed expansion
 
-The plan now has 979 topics across 68 modules. All 300 additions are in curriculum order in `course/plan.txt`. Subtract 679 from implemented coverage below for the new article count. The reader shows an expansion route only when its first article is available. An implemented row is distinct from verification.
+The original 679 chapters and 300 additions cover 68 modules. The final chapter is Product management → Delivery and product decisions → Defend a build revise or stop decision (`product-decision`). The case is hypothetical. It introduces no analytics or change to the reader's resume behavior.
+
+All 300 expansion examples passed their local harness. The baseline 736 test results come from the original run over 679 unchanged source files. `tests/study_audit.py` compares the full 1,036 pass records with the sources and rendered counts. The browser workflow in `tests/expansion.py` preserves a Local caching note through all four new paths. The separate preview uses a debug signature. Start any subsequent device validation with `NEXT_TASKS.md`. Physical installs, live sync, container and cluster execution, hosted pipelines, Google Sheets and native BI checks remain outside local verification.
 
 <!-- expansion-checks:start -->
-Verified through 6710-product-proposal. MERN 120/120, DevOps 80/80, Data analysis 80/80 and Product management 10/20. See VALIDATION_REPORT.md for commands, scope and limitations. Cadence-checkpoint.json pins the packaged commit.
+Verified through 6810-product-decision. MERN 120/120, DevOps 80/80, Data analysis 80/80 and Product management 20/20. See VALIDATION_REPORT.md for commands, scope and limitations. Cadence-checkpoint.json pins the packaged commit.
+
+- Delivery and product decisions in `course/chapters/68??-product-*.md`. Python 3.12 with standard-library fixtures. Added release.py, the product note journey in tests/expansion.py and tests/study_audit.py. Fixed clipped sidebar labels in app/src/main/assets/motion.css and verified ten navigation widths. Updated the setup, handoff and maintenance instructions. All 20 product examples passed. The fictional cue improves timed returns by eight percentage points but fails its destination guardrail. No tracking or actual rollout was added. IDs in order are `product-requirements`, `product-stories`, `product-roadmap`, `product-north-star`, `product-measurement`, `product-experiment`, `product-rollout`, `product-regression`, `product-review`, `product-decision`.
 
 - Product discovery and prioritization in `course/chapters/67??-product-*.md`. Python 3.12 with no external packages. Documented the fictional case in SETUP.md. Tested eight fabricated observations, timing boundaries, a RICE reversal at 2,560 possible continuers and stale-location fallback. No real interviews, tracking or changes to the reader's resume behavior. Reran all 120 MERN, 80 DevOps and 80 analysis examples successfully with the previously noted Vite and Jupyter warnings. IDs in order are `product-thinking`, `product-jobs`, `product-interviews`, `product-problem`, `product-alternatives`, `product-hypothesis`, `product-sizing`, `product-rice`, `product-scope`, `product-proposal`.
 
@@ -80,7 +84,7 @@ The original library ends with Agent platform. New chapters start at MERN full s
 <!-- curriculum:start -->
 ## Current checkpoint
 
-**969 of 979 chapters implemented, 10 pending.** Archived readings are excluded.
+**979 of 979 chapters implemented, 0 pending.** Archived readings are excluded.
 
 |Track|Implemented|Pending|First unfinished topic|
 |---|---:|---:|---|
@@ -92,27 +96,14 @@ The original library ends with Agent platform. New chapters start at MERN full s
 |MERN full stack|120|0|Complete|
 |DevOps and testing|80|0|Complete|
 |Data analysis|80|0|Complete|
-|Product management|10|10|Delivery and product decisions → Write a product requirements document|
-
-### Next ten in curriculum order
-
-1. Product management / Delivery and product decisions / Write a product requirements document
-2. Product management / Delivery and product decisions / User stories and acceptance criteria
-3. Product management / Delivery and product decisions / Roadmaps dependencies and engineering trade-offs
-4. Product management / Delivery and product decisions / North star metrics and guardrails
-5. Product management / Delivery and product decisions / Event instrumentation and measurement plans
-6. Product management / Delivery and product decisions / Experiment design and decision thresholds
-7. Product management / Delivery and product decisions / Launch readiness and staged rollout
-8. Product management / Delivery and product decisions / Investigate a metric regression
-9. Product management / Delivery and product decisions / Run a stakeholder review and product retrospective
-10. Product management / Delivery and product decisions / Defend a build revise or stop decision
+|Product management|20|0|Complete|
 
 Generated by `node course/build.cjs`. See CONTENT_PROGRESS.md for every row. Check VALIDATION_REPORT.md separately for tested coverage.
 <!-- curriculum:end -->
 
 ## What changed since Local caching
 
-The continuation from `0830d26` adds 387 chapter files. It finishes high-level design with 98 chapters, adds 150 generative AI chapters and adds 139 agentic AI chapters. Four existing AI articles retain their IDs. Use `git diff --stat 0830d26..HEAD -- course/chapters` in a clone with history to inspect that range. For the complete inventory use [CONTENT_PROGRESS.md](CONTENT_PROGRESS.md). The archive is independent of the new completion count.
+The original continuation from `0830d26` to `c330c79` added 387 chapter files. It finishes high-level design with 98 chapters, adds 150 generative AI chapters and adds 139 agentic AI chapters. Four existing AI articles retain their IDs. Use `git diff --stat 0830d26..c330c79 -- course/chapters` in a clone with history to inspect that range. For the complete inventory use [CONTENT_PROGRESS.md](CONTENT_PROGRESS.md). The archive is independent of the new completion count.
 
 ## How to keep this brief current
 
@@ -141,7 +132,7 @@ Clone with `git clone --branch feature/study-library https://github.com/Lokasoru
 
 The preview was built with a debug key. Device installation, printing, live Nextcloud synchronization and hosted web changes are outside the completed local checks. Refer to VALIDATION_REPORT.md for the exact tested scope.
 
-Shared reader navigation now includes available MERN, DevOps, Data analysis and Product management paths on the dashboard, in the sidebar and on the Study map. Track name goes in `g` and module name in `module` for each new route. Use `tests/curriculum.py` without flags only for the full release. The compiler checks for at least one diagram, an executable block with expected output, and three questions with answers per article. It does not certify that explanations are correct. Extend both course/build.cjs and tests/chapters.py before introducing more runnable languages. Use the generated checkpoint above in preference to historical release notes.
+Shared reader navigation now includes available MERN, DevOps, Data analysis and Product management paths on the dashboard, in the sidebar and on the Study map. Track name goes in `g` and module name in `module` for each new route. Run `python tests/curriculum.py` without flags to check the complete curriculum. The compiler checks for at least one diagram, an executable block with expected output, and three questions with answers per article. It does not certify that explanations are correct. Extend both course/build.cjs and tests/chapters.py before introducing more runnable languages. Use the generated checkpoint above in preference to historical release notes.
 
 ## Editorial contract
 
@@ -165,7 +156,7 @@ A model working from a downloaded bundle can read the standalone brief and unpac
 
 ## Reproduction
 
-Use a clean environment and run commands in the repo root. Tools for this workspace are installed alongside the checkout, outside Git. Other machines should install equivalent dependencies. Node 26, Python 3.12, JDK 17, Android platform 35, build tools 34.0.0 and g++ worked here. Set PYTHONUTF8=1 on Windows. Provide CHROME_BIN, JAVA_HOME, ANDROID_HOME and add the JDK bin directory to PATH. Use the pinned requirements in a fresh Python environment. Install Playwright with `python -m pip install playwright`. Install Git 2.28+ and Bash with sort and uniq. On Windows ensure Git for Windows bin precedes the WSL launcher on PATH. Use a current Chrome executable.
+Use a clean environment and run commands in the repo root. Install the expansion prerequisites in SETUP.md before the full example run, including MongoDB test dependencies, DevOps command-line tools, notebook and analytics packages. Tools for this workspace are installed alongside the checkout, outside Git. Other machines should install equivalent dependencies. Node 26, Python 3.12, JDK 17, Android platform 35, build tools 34.0.0 and g++ worked here. Set PYTHONUTF8=1 on Windows. Provide CHROME_BIN, JAVA_HOME, ANDROID_HOME and add the JDK bin directory to PATH. Use the pinned requirements in a fresh Python environment. Install Playwright with `python -m pip install playwright`. Install Git 2.28+ and Bash with sort and uniq. On Windows ensure Git for Windows bin precedes the WSL launcher on PATH. Use a current Chrome executable.
 
 ```sh
 npm ci --prefix course --ignore-scripts
@@ -174,7 +165,7 @@ node tests/locate.cjs
 python -m pip install -r course/requirements-communication.txt -r course/requirements-caching.txt -r course/requirements-messaging.txt -r course/requirements-production.txt -r course/requirements-ai.txt
 python course/setup_runtimes.py
 python tests/chapters.py
-python tests/curriculum.py --partial
+python tests/curriculum.py
 python tests/expansion.py
 python tests/workshop.py
 python tests/labs.py

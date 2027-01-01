@@ -39,7 +39,7 @@ Without the property the normal application ID stays unchanged. Avoid replacing 
 
 ### Editing chapters
 
-For a complete local run use Python 3.12 in a virtual environment with Playwright, a Chrome installation selected by CHROME_BIN, a C++17 compiler, Git Bash, JDK 17 and Node. Set PYTHONUTF8=1 on Windows. Keep JAVA_HOME and ANDROID_HOME pointed to the local JDK and Android SDK. Use separate virtual environments for the SDK examples via the setup script below.
+Install the per-module prerequisites below before running all 979 examples. For a complete local run use Python 3.12 in a virtual environment with Playwright, a Chrome installation selected by CHROME_BIN, a C++17 compiler, Git Bash, JDK 17 and Node. Set PYTHONUTF8=1 on Windows. Keep JAVA_HOME and ANDROID_HOME pointed to the local JDK and Android SDK. Use separate virtual environments for the SDK examples via the setup script below.
 
 Use a recent Node release (tested with Node 26). Start a file in course/chapters with JSON metadata on one line followed by Markdown. Use a unique permanent ID, match the exact title from course/plan.txt and set g to the module or subject name. Use level-two headings. Declare prerequisites and related IDs in metadata. Use fenced dot for Graphviz and math for KaTeX. No raw HTML or external images. Rebuild from the root:
 
@@ -51,7 +51,7 @@ node tests/locate.cjs
 python -m pip install -r course/requirements-communication.txt -r course/requirements-caching.txt -r course/requirements-messaging.txt -r course/requirements-production.txt -r course/requirements-ai.txt
 python course/setup_runtimes.py
 python tests/chapters.py
-python tests/curriculum.py --partial
+python tests/curriculum.py
 python tests/expansion.py
 python tests/workshop.py
 python tests/labs.py
@@ -59,7 +59,7 @@ python tests/interaction.py
 python tests/chat.py
 ```
 
-Use `python tests/curriculum.py` without the partial flag for all 979 articles at release. The partial check verifies the original 679 identities and the complete set of implemented rows against the plan and handoff. `python tests/expansion.py` tests the cross-subject note workflow, reload, code copy, Study map and four reader widths. `python tests/chapters.py --match "39??-mern-*.md"` selects the first module. Self-contained HTML examples run in a fresh Chromium context and expose their initial result in `#report`. Browser actions live in tests/browser_examples.py. Browser programming exercises use temporary loopback servers with free ports for Fetch, CORS and storage. No external account or network service is needed. JavaScript examples use Node.js 26 ES modules. The reader renders source as escaped highlighted text. For a multi-file chapter set `project` to true in the first-line JSON, add a standalone `@@project` line under Implementation and put a `lesson.json` manifest in `course/examples/<id>/`. Its files map gives copy order, filenames and highlight languages. See `mern-offline` for the browser entry point. The compiler embeds those files and tests/projects.py stages only listed files in a temporary directory. The catalogue test reloads with the network disabled and verifies the response came from its service worker.
+Use `python tests/curriculum.py` without the partial flag for all 979 articles at release. The partial check verifies the original 679 identities and the complete set of implemented rows against the plan and handoff. `python tests/expansion.py` tests the cross-subject note workflow, reload, code copy, Study map, navigation at ten widths and article layouts at four widths. `python tests/chapters.py --match "39??-mern-*.md"` selects the first module. Self-contained HTML examples run in a fresh Chromium context and expose their initial result in `#report`. Browser actions live in tests/browser_examples.py. Browser programming exercises use temporary loopback servers with free ports for Fetch, CORS and storage. No external account or network service is needed. JavaScript examples use Node.js 26 ES modules. The reader renders source as escaped highlighted text. For a multi-file chapter set `project` to true in the first-line JSON, add a standalone `@@project` line under Implementation and put a `lesson.json` manifest in `course/examples/<id>/`. Its files map gives copy order, filenames and highlight languages. See `mern-offline` for the browser entry point. The compiler embeds those files and tests/projects.py stages only listed files in a temporary directory. The catalogue test reloads with the network disabled and verifies the response came from its service worker.
 
 For TypeScript and tooling use Node.js 26.7.0 with npm 11.19.0 and run `npm ci --prefix course` before the chapter harness. The lock pins TypeScript 7.1.2 and Vite 8.4.6. The harness checks .mts files with strict, exactOptionalPropertyTypes and noUncheckedIndexedAccess before Node runs them. The npm lesson installs only its local dependency in a temporary copy, including a deliberate manifest mismatch. Vite lessons build in a temporary directory under course so dependencies resolve from the locked install. Browser checks serve the production output from a loopback server. Run `python tests/chapters.py --match "42??-mern-*.md"` for this module.
 
@@ -110,6 +110,10 @@ Product and business metrics uses Python 3.12 and SQLite 3.45.3. Sessionization 
 For Analytics portfolio use the data analysis environment and `python tests/chapters.py --match "66??-analysis-*.md"`. The experiment review uses NumPy 2.5.4 and SciPy 1.18.1. Other labs use Python 3.12 with bundled SQLite 3.45.3. In a fresh copy of the usage study with its shared files, `python check.py` writes `study/weekly.csv`, `study/memo.txt` and a versioned snapshot. The final malformed version is an intentional hold test.
 
 Product management begins with `python tests/chapters.py --match "67??-product-*.md"` using Python 3.12. The mock discovery records in resume.py and the policy in suggestion.py are local teaching fixtures. The lessons do not instrument the reader or modify real notes. Use the staged example files or copy the chapter examples into a fresh directory.
+
+The final delivery module uses the same Python 3.12 environment and only the standard library. The shared `course/examples/_shared/release.py` evaluates a fictional study. Run `python tests/chapters.py --match "68??-product-*.md"` for these ten chapters or `python tests/chapters.py --match "*-product-*.md"` for all twenty. Run `python tests/expansion.py` to check that the final decision memo and a Local caching note survive a reload in the simulated reader.
+
+To reconcile an entire library run, save standard output with `python tests/chapters.py > ../examples.log` and confirm a successful exit. Then run `python tests/study_audit.py ../examples.log`. The audit also accepts multiple non-overlapping logs, one per argument. It checks filenames, languages and multiplicity alongside rendered figure, formula and question counts. It cannot identify a stale run of an edited file. Keep logs tied to their tested revisions and rerun every changed example.
 
 The complete-library test compares the reader with course/plan.txt and the generated checkpoint. It checks chapter IDs and order in every module at a 390 px viewport, including repeated titles across the two AI tracks. Use tests/locate.cjs for resolver checks during incremental editing.
 
