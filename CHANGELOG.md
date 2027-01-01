@@ -1,5 +1,8 @@
 # Changelog
 
+## Agentic AI MCP
+- Added 19 MCP chapters, tool and resource handlers, tested transport examples, authentication and authorization exercises and a dedicated SDK environment.
+
 ## Agentic AI LangGraph
 - Completed LangGraph with 15 new tested programs, 15 diagrams and 45 interview answers. Preserved the earlier checkpoint and approval article.
 

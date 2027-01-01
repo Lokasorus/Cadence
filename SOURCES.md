@@ -3546,4 +3546,128 @@
 - [LangChain · Subagents](https://docs.langchain.com/oss/python/langchain/multi-agent/subagents)
 - [LangGraph · Workflows and agents](https://docs.langchain.com/oss/python/langgraph/workflows-agents)
 
+## Fundamentals
+
+- [MCP · Introduction](https://modelcontextprotocol.io/docs/getting-started/intro)
+- [MCP · July 2026 specification](https://modelcontextprotocol.io/specification/2026-07-28)
+- [MCP Python SDK · Servers and clients](https://modelcontextprotocol.github.io/python-sdk/)
+- [MCP · July 2026 changes](https://modelcontextprotocol.io/specification/2026-07-28/changelog)
+
+## Motivation
+
+- [MCP · Introduction](https://modelcontextprotocol.io/docs/getting-started/intro)
+- [MCP · Architecture](https://modelcontextprotocol.io/docs/learn/architecture)
+- [MCP Python SDK · Servers and clients](https://modelcontextprotocol.github.io/python-sdk/)
+- [MCP · Tools, July 2026](https://modelcontextprotocol.io/specification/2026-07-28/server/tools)
+
+## Architecture
+
+- [MCP · Architecture](https://modelcontextprotocol.io/docs/learn/architecture)
+- [MCP · Client concepts](https://modelcontextprotocol.io/docs/learn/client-concepts)
+- [MCP · Versioning and compatibility](https://modelcontextprotocol.io/specification/2026-07-28/basic/lifecycle)
+- [MCP Python SDK · Building a client](https://modelcontextprotocol.github.io/python-sdk/client/)
+
+## Hosts
+
+- [MCP · Architecture](https://modelcontextprotocol.io/docs/learn/architecture)
+- [MCP · Client concepts](https://modelcontextprotocol.io/docs/learn/client-concepts)
+- [MCP · Security best practices, July 2026](https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices)
+
+## Clients
+
+- [MCP Python SDK · Building a client](https://modelcontextprotocol.github.io/python-sdk/client/)
+- [MCP · Versioning and compatibility](https://modelcontextprotocol.io/specification/2026-07-28/basic/lifecycle)
+- [MCP · Tools, July 2026](https://modelcontextprotocol.io/specification/2026-07-28/server/tools)
+
+## Servers
+
+- [MCP Python SDK · Servers and clients](https://modelcontextprotocol.github.io/python-sdk/)
+- [MCP · Build a server](https://modelcontextprotocol.io/docs/develop/build-server)
+- [MCP · Server features, July 2026](https://modelcontextprotocol.io/specification/2026-07-28/server)
+
+## Tools
+
+- [MCP · Tools, July 2026](https://modelcontextprotocol.io/specification/2026-07-28/server/tools)
+- [MCP Python SDK · Servers and clients](https://modelcontextprotocol.github.io/python-sdk/)
+- [Pydantic · Model validation](https://docs.pydantic.dev/latest/concepts/models/)
+
+## Resources
+
+- [MCP · Resources, July 2026](https://modelcontextprotocol.io/specification/2026-07-28/server/resources)
+- [MCP Python SDK · Servers and clients](https://modelcontextprotocol.github.io/python-sdk/)
+- [MCP · Server concepts](https://modelcontextprotocol.io/docs/learn/server-concepts)
+
+## Prompts
+
+- [MCP · Prompts, July 2026](https://modelcontextprotocol.io/specification/2026-07-28/server/prompts)
+- [MCP Python SDK · Servers and clients](https://modelcontextprotocol.github.io/python-sdk/)
+- [MCP · Server concepts](https://modelcontextprotocol.io/docs/learn/server-concepts)
+
+## Transports
+
+- [MCP · Transport overview](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports)
+- [JSON-RPC 2.0 · Specification](https://www.jsonrpc.org/specification)
+- [MCP · July 2026 changes](https://modelcontextprotocol.io/specification/2026-07-28/changelog)
+
+## STDIO
+
+- [MCP · Standard input and output transport](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/stdio)
+- [MCP Python SDK · Building a client](https://modelcontextprotocol.github.io/python-sdk/client/)
+- [MCP · Build a server](https://modelcontextprotocol.io/docs/develop/build-server)
+
+## Streamable HTTP
+
+- [MCP · Streamable HTTP transport](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http)
+- [MCP · Transport overview](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports)
+- [MCP · July 2026 changes](https://modelcontextprotocol.io/specification/2026-07-28/changelog)
+- [MCP Python SDK · Building a client](https://modelcontextprotocol.github.io/python-sdk/client/)
+
+## Authentication
+
+- [MCP · Authorization, July 2026](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization)
+- [MCP · Security best practices, July 2026](https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices)
+- [PyJWT · Usage examples](https://pyjwt.readthedocs.io/en/stable/usage.html)
+- [IETF RFC 9700 · OAuth 2.0 security best practice](https://datatracker.ietf.org/doc/html/rfc9700)
+
+## Authorization
+
+- [MCP · Authorization, July 2026](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization)
+- [IETF · RFC8707](https://www.rfc-editor.org/rfc/rfc8707.html)
+- [IETF RFC 9728 · OAuth protected resource metadata](https://datatracker.ietf.org/doc/html/rfc9728)
+- [MCP · Security best practices, July 2026](https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices)
+
+## Server implementation
+
+- [MCP · Build a server](https://modelcontextprotocol.io/docs/develop/build-server)
+- [MCP Python SDK · Servers and clients](https://modelcontextprotocol.github.io/python-sdk/)
+- [MCP · Tools, July 2026](https://modelcontextprotocol.io/specification/2026-07-28/server/tools)
+- [MCP · Python SDK 2.4.1](https://pypi.org/project/mcp/2.4.1/)
+
+## Client implementation
+
+- [MCP Python SDK · Building a client](https://modelcontextprotocol.github.io/python-sdk/client/)
+- [MCP · Tools, July 2026](https://modelcontextprotocol.io/specification/2026-07-28/server/tools)
+- [MCP · Python SDK 2.4.1](https://pypi.org/project/mcp/2.4.1/)
+
+## Connecting agents
+
+- [MCP · Build a client](https://modelcontextprotocol.io/docs/develop/build-client)
+- [MCP Python SDK · Building a client](https://modelcontextprotocol.github.io/python-sdk/client/)
+- [Anthropic · Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
+- [MCP · Tools, July 2026](https://modelcontextprotocol.io/specification/2026-07-28/server/tools)
+
+## Security
+
+- [MCP · Security best practices, July 2026](https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices)
+- [MCP · Authorization, July 2026](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization)
+- [MCP · Tools, July 2026](https://modelcontextprotocol.io/specification/2026-07-28/server/tools)
+- [OWASP · Authorization guidance](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html)
+
+## Production
+
+- [MCP Python SDK · Building a client](https://modelcontextprotocol.github.io/python-sdk/client/)
+- [Python · Coroutines and tasks](https://docs.python.org/3/library/asyncio-task.html)
+- [Python · Async synchronization primitives](https://docs.python.org/3/library/asyncio-sync.html)
+- [AWS · Timeouts, retries, and backoff with jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)
+
 Historical links are recorded separately in Reading-map.csv and README.md. They have not all been rechecked.

@@ -24,5 +24,5 @@ def setup(group):
 
 
 if __name__ == "__main__":
-    for name in ("agents", "adk", "crew"):
+    for name in ("agents", "adk", "crew", "mcp"):
         setup(name)

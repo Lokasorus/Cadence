@@ -1,6 +1,6 @@
 # Chapter progress
 
-615 implemented out of 679. 64 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
+634 implemented out of 679. 45 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
 
 |Subject|Module|Topic|Status|Article ID|
 |---|---|---|---|---|
@@ -619,25 +619,25 @@
 |Agentic AI|LangGraph|Streaming|Implemented|lg-stream|
 |Agentic AI|LangGraph|Durable execution|Implemented|lg-durable|
 |Agentic AI|LangGraph|Multi-agent workflows|Implemented|lg-multi|
-|Agentic AI|MCP|Fundamentals|Pending||
-|Agentic AI|MCP|Motivation|Pending||
-|Agentic AI|MCP|Architecture|Pending||
-|Agentic AI|MCP|Hosts|Pending||
-|Agentic AI|MCP|Clients|Pending||
-|Agentic AI|MCP|Servers|Pending||
-|Agentic AI|MCP|Tools|Pending||
-|Agentic AI|MCP|Resources|Pending||
-|Agentic AI|MCP|Prompts|Pending||
-|Agentic AI|MCP|Transports|Pending||
-|Agentic AI|MCP|STDIO|Pending||
-|Agentic AI|MCP|Streamable HTTP|Pending||
-|Agentic AI|MCP|Authentication|Pending||
-|Agentic AI|MCP|Authorization|Pending||
-|Agentic AI|MCP|Server implementation|Pending||
-|Agentic AI|MCP|Client implementation|Pending||
-|Agentic AI|MCP|Connecting agents|Pending||
-|Agentic AI|MCP|Security|Pending||
-|Agentic AI|MCP|Production|Pending||
+|Agentic AI|MCP|Fundamentals|Implemented|mcp-fundamentals|
+|Agentic AI|MCP|Motivation|Implemented|mcp-motivation|
+|Agentic AI|MCP|Architecture|Implemented|mcp-architecture|
+|Agentic AI|MCP|Hosts|Implemented|mcp-hosts|
+|Agentic AI|MCP|Clients|Implemented|mcp-clients|
+|Agentic AI|MCP|Servers|Implemented|mcp-servers|
+|Agentic AI|MCP|Tools|Implemented|mcp-tools|
+|Agentic AI|MCP|Resources|Implemented|mcp-resources|
+|Agentic AI|MCP|Prompts|Implemented|mcp-prompts|
+|Agentic AI|MCP|Transports|Implemented|mcp-transports|
+|Agentic AI|MCP|STDIO|Implemented|mcp-stdio|
+|Agentic AI|MCP|Streamable HTTP|Implemented|mcp-http|
+|Agentic AI|MCP|Authentication|Implemented|mcp-authentication|
+|Agentic AI|MCP|Authorization|Implemented|mcp-authorization|
+|Agentic AI|MCP|Server implementation|Implemented|mcp-implementation|
+|Agentic AI|MCP|Client implementation|Implemented|mcp-client-implementation|
+|Agentic AI|MCP|Connecting agents|Implemented|mcp-agent|
+|Agentic AI|MCP|Security|Implemented|mcp-security|
+|Agentic AI|MCP|Production|Implemented|mcp-production|
 |Agentic AI|Multi-agent|Communication|Pending||
 |Agentic AI|Multi-agent|Delegation|Pending||
 |Agentic AI|Multi-agent|Distribution|Pending||
