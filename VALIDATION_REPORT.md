@@ -4,6 +4,12 @@
 
 These checks supplement the original release below. The existing examples have not all been re-executed for each incremental change.
 
+### JavaScript fundamentals · 699 of 979
+
+- Added ten JavaScript chapters from input coercion through a tested planner filter. Node.js 26.7.0 ran each standalone ES module. Checks include stale history, duplicate credits, shared module state and stable task order.
+- All ten passed `python tests/chapters.py --match "40??-mern-*.md"`. Inspected diagrams at 330 px. Ran `node course/build.cjs`, `node tests/locate.cjs`, `python tests/curriculum.py --partial` and `python tests/expansion.py`. Verified 40 module filters, search, note reload, copy, interview view, map and four reader widths with the simulated bridge.
+- Standard and study preview debug builds passed. Preview identity and v2 signature verified. Reader data 13,137,535 bytes, preview APK 6,725,921 bytes. Device and live sync remain untested.
+
 ### Web and frontend foundations · 689 of 979
 
 - All ten files 3901–3910 passed `python tests/chapters.py --match "39??-mern-*.md"`. Inspected ten diagrams at 330 px. Browser exercises cover native form validity, keyboard toggles, responsive boundaries and focus after removal.

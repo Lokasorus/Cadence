@@ -1,6 +1,6 @@
 # Chapter progress
 
-689 implemented out of 979. 290 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
+699 implemented out of 979. 280 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
 
 |Subject|Module|Topic|Status|Article ID|
 |---|---|---|---|---|
@@ -693,16 +693,16 @@
 |MERN full stack|Web and frontend foundations|Grid layouts|Implemented|mern-grid|
 |MERN full stack|Web and frontend foundations|Responsive layouts and media queries|Implemented|mern-responsive|
 |MERN full stack|Web and frontend foundations|Build an accessible reading list|Implemented|mern-reading-list|
-|MERN full stack|JavaScript fundamentals|Values types and coercion|Pending||
-|MERN full stack|JavaScript fundamentals|Scope hoisting and the temporal dead zone|Pending||
-|MERN full stack|JavaScript fundamentals|Closures and private state|Pending||
-|MERN full stack|JavaScript fundamentals|Functions callbacks and this|Pending||
-|MERN full stack|JavaScript fundamentals|Prototypes and classes|Pending||
-|MERN full stack|JavaScript fundamentals|Arrays objects and transformations|Pending||
-|MERN full stack|JavaScript fundamentals|References and immutable updates|Pending||
-|MERN full stack|JavaScript fundamentals|Maps sets and iteration|Pending||
-|MERN full stack|JavaScript fundamentals|Modules and dependency boundaries|Pending||
-|MERN full stack|JavaScript fundamentals|Build a task filtering engine|Pending||
+|MERN full stack|JavaScript fundamentals|Values types and coercion|Implemented|mern-values|
+|MERN full stack|JavaScript fundamentals|Scope hoisting and the temporal dead zone|Implemented|mern-scope|
+|MERN full stack|JavaScript fundamentals|Closures and private state|Implemented|mern-closures|
+|MERN full stack|JavaScript fundamentals|Functions callbacks and this|Implemented|mern-callbacks|
+|MERN full stack|JavaScript fundamentals|Prototypes and classes|Implemented|mern-prototypes|
+|MERN full stack|JavaScript fundamentals|Arrays objects and transformations|Implemented|mern-arrays|
+|MERN full stack|JavaScript fundamentals|References and immutable updates|Implemented|mern-immutable|
+|MERN full stack|JavaScript fundamentals|Maps sets and iteration|Implemented|mern-collections|
+|MERN full stack|JavaScript fundamentals|Modules and dependency boundaries|Implemented|mern-modules|
+|MERN full stack|JavaScript fundamentals|Build a task filtering engine|Implemented|mern-task-filter|
 |MERN full stack|Browser programming|Event loop tasks and microtasks|Pending||
 |MERN full stack|Browser programming|Promises and async control flow|Pending||
 |MERN full stack|Browser programming|DOM updates and event delegation|Pending||

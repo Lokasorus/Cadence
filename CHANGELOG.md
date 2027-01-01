@@ -1,5 +1,8 @@
 # Changelog
 
+## MERN full stack · JavaScript fundamentals
+- Added ten JavaScript chapters from input coercion through a tested planner filter.
+
 ## MERN · Web and frontend foundations
 - Added the first ten HTML and CSS chapters with rendered diagrams and browser-tested programs. Added progressive learning routes, Study map entries, a partial coverage check and an offline reload journey. Registered all 300 planned titles without adding placeholders.
 
