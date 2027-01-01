@@ -3022,6 +3022,65 @@
 - [MLflow · Prompt registry](https://mlflow.org/docs/latest/genai/prompt-registry/)
 - [OpenAI API · Evaluation best practices](https://platform.openai.com/docs/guides/evaluation-best-practices)
 
+## Chatbot
+
+- [LangChain · Short-term memory](https://docs.langchain.com/oss/python/langchain/short-term-memory)
+- [Ollama · Generate a chat message](https://docs.ollama.com/api/chat)
+
+## PDF Q&A
+
+- [pypdf · Extract text from a PDF](https://pypdf.readthedocs.io/en/stable/user/extract-text.html)
+- [ReportLab · Graphics and text with pdfgen](https://docs.reportlab.com/reportlab/userguide/ch2_graphics/)
+- [Gao et al. · Enabling large language models to generate text with citations](https://arxiv.org/abs/2305.14627)
+
+## Knowledge base
+
+- [SQLite · FTS5 extension](https://www.sqlite.org/fts5.html)
+- [SQLite · Upsert](https://www.sqlite.org/lang_upsert.html)
+- [LangChain · Retrieval](https://docs.langchain.com/oss/python/langchain/retrieval)
+
+## Semantic search
+
+- [Sentence Transformers · Semantic search](https://www.sbert.net/examples/sentence_transformer/applications/semantic-search/README.html)
+- [PyTorch · EmbeddingBag](https://docs.pytorch.org/docs/2.16/generated/torch.nn.EmbeddingBag.html)
+- [Ollama · Generate embeddings](https://docs.ollama.com/api/embed)
+
+## Research papers
+
+- [Crossref · Retrieving metadata through the REST API](https://www.crossref.org/documentation/retrieve-metadata/rest-api/)
+- [Maynez et al. · Faithfulness and factuality in abstractive summarization](https://arxiv.org/abs/2005.00661)
+- [Gao et al. · Enabling large language models to generate text with citations](https://arxiv.org/abs/2305.14627)
+
+## Resume analyzer
+
+- [NIST · Privacy Framework](https://www.nist.gov/privacy-framework)
+- [NIST · Generative artificial intelligence profile](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence)
+- [Python · Regular expression operations](https://docs.python.org/3/library/re.html)
+
+## Coding assistant
+
+- [Python · Abstract syntax trees](https://docs.python.org/3/library/ast.html)
+- [Python · Tokenizer for source code](https://docs.python.org/3/library/tokenize.html)
+- [Python · Unit testing](https://docs.python.org/3/library/unittest.html)
+
+## Multimodal documents
+
+- [Pillow · Image module](https://pillow.readthedocs.io/en/stable/reference/Image.html)
+- [Chen et al. · MuRAG](https://arxiv.org/abs/2210.02928)
+- [pypdf · Extract text from a PDF](https://pypdf.readthedocs.io/en/stable/user/extract-text.html)
+
+## Production RAG
+
+- [Gao et al. · Retrieval-augmented generation for large language models](https://arxiv.org/abs/2312.10997)
+- [Gao et al. · Enabling large language models to generate text with citations](https://arxiv.org/abs/2305.14627)
+- [NIST · Privacy Framework](https://www.nist.gov/privacy-framework)
+
+## Fine-tuned assistant
+
+- [Hugging Face TRL · SFT Trainer](https://huggingface.co/docs/trl/en/sft_trainer)
+- [PyTorch · GRU](https://docs.pytorch.org/docs/2.16/generated/torch.nn.GRU.html)
+- [Hugging Face · Fine-tuning](https://huggingface.co/docs/transformers/en/training)
+
 ## Parallel calls
 
 - [Python · Tasks and cancellation](https://docs.python.org/3/library/asyncio-task.html)

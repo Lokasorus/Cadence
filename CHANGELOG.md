@@ -1,5 +1,9 @@
 # Changelog
 
+## Generative AI projects
+- Completed the ten projects and the full 152-chapter track. Exercises include a bounded tutor, real PDF extraction, a revisioned index, learned retrieval, evidence review, source documentation, chart measurements, RAG consistency and CPU fine-tuning.
+- Allowed ampersands in approved chapter titles and escaped them in figure alternative text.
+
 ## Generative AI production
 - Added 18 chapters covering model APIs, streaming, routing, operations, evaluation, privacy, serving and release management. Added 18 diagrams, 54 interview answers and tested Python programs.
 - Isolated the Python sample working directory to contain generated files.

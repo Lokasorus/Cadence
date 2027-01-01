@@ -48,7 +48,7 @@ async function build() {
       file,
     );
     assert.equal((md.match(/^```/gm) || []).length % 2, 0, file);
-    assert(/^[\p{L}0-9 ,·'/?+-]+$/u.test(c.title), file);
+    assert(/^[\p{L}0-9 ,·'/?&+-]+$/u.test(c.title), file);
     assert(md.trim().startsWith("## "), file);
     assert(/^```dot\n/m.test(md), file + " needs a diagram");
     const interview = md.split(/^## Interview questions\n/m)[1]?.split(/^## /m)[0];
@@ -86,7 +86,7 @@ async function build() {
             );
             return (
               '<figure><img alt="' +
-              c.title +
+              c.title.replaceAll("&", "&amp;") +
               '" src="data:image/svg+xml;base64,' +
               Buffer.from(svg).toString("base64") +
               '"></figure>'

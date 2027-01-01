@@ -1,6 +1,6 @@
 # Chapter progress
 
-530 implemented out of 679. 149 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
+540 implemented out of 679. 139 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
 
 |Subject|Module|Topic|Status|Article ID|
 |---|---|---|---|---|
@@ -532,16 +532,16 @@
 |Generative AI|Production|Docker|Implemented|ai-docker|
 |Generative AI|Production|FastAPI|Implemented|ai-fastapi|
 |Generative AI|Production|LLMOps|Implemented|ai-llmops|
-|Generative AI|Projects|Chatbot|Pending||
-|Generative AI|Projects|PDF Q&A|Pending||
-|Generative AI|Projects|Knowledge base|Pending||
-|Generative AI|Projects|Semantic search|Pending||
-|Generative AI|Projects|Research papers|Pending||
-|Generative AI|Projects|Resume analyzer|Pending||
-|Generative AI|Projects|Coding assistant|Pending||
-|Generative AI|Projects|Multimodal documents|Pending||
-|Generative AI|Projects|Production RAG|Pending||
-|Generative AI|Projects|Fine-tuned assistant|Pending||
+|Generative AI|Projects|Chatbot|Implemented|project-chatbot|
+|Generative AI|Projects|PDF Q&A|Implemented|project-pdf|
+|Generative AI|Projects|Knowledge base|Implemented|project-knowledge|
+|Generative AI|Projects|Semantic search|Implemented|project-semantic|
+|Generative AI|Projects|Research papers|Implemented|project-papers|
+|Generative AI|Projects|Resume analyzer|Implemented|project-resume|
+|Generative AI|Projects|Coding assistant|Implemented|project-code|
+|Generative AI|Projects|Multimodal documents|Implemented|project-multimodal|
+|Generative AI|Projects|Production RAG|Implemented|project-production-rag|
+|Generative AI|Projects|Fine-tuned assistant|Implemented|project-finetuned|
 |Agentic AI|Foundations|Agents|Pending||
 |Agentic AI|Foundations|LLMs versus agents|Pending||
 |Agentic AI|Foundations|Generative versus agentic|Pending||
