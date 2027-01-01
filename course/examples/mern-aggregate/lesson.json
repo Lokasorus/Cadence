@@ -1,0 +1,8 @@
+{
+  "entry": "main.mjs",
+  "runtime": "node",
+  "files": {
+    "package.json": "json",
+    "main.mjs": "javascript"
+  }
+}

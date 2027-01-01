@@ -1,0 +1,12 @@
+{
+  "name": "mern-embedding",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node main.mjs"
+  },
+  "dependencies": {
+    "mongodb-memory-server-core": "12.1.0",
+    "mongodb": "8.0.0"
+  }
+}

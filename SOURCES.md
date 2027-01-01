@@ -4408,4 +4408,73 @@
 - [Basic usage | Zod](https://zod.dev/basics)
 - [If-Match header - HTTP | MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/If-Match)
 
+## BSON documents and identifiers
+
+- [MongoDB BSON Types - Database Manual - MongoDB Docs](https://www.mongodb.com/docs/manual/reference/bson-types/)
+- [Create a MongoClient - Node.js Driver - MongoDB Docs](https://www.mongodb.com/docs/drivers/node/current/connect/mongoclient/)
+- [MongoMemoryServer | mongodb-memory-server](https://typegoose.github.io/mongodb-memory-server/docs/api/classes/mongo-memory-server/)
+
+## Modeling access patterns
+
+- [Data Modeling in MongoDB - Database Manual - MongoDB Docs](https://www.mongodb.com/docs/manual/data-modeling/)
+- [Compound Indexes - Database Manual - MongoDB Docs](https://www.mongodb.com/docs/manual/core/indexes/index-types/index-compound/)
+- [cursor.sort() (mongosh method) - Database Manual - MongoDB Docs](https://www.mongodb.com/docs/manual/reference/method/cursor.sort/)
+- [MongoMemoryServer | mongodb-memory-server](https://typegoose.github.io/mongodb-memory-server/docs/api/classes/mongo-memory-server/)
+
+## Embedding versus references
+
+- [Embedded Data in Your MongoDB Schema - Database Manual - MongoDB Docs](https://www.mongodb.com/docs/manual/data-modeling/embedding/)
+- [Reference Data in Your MongoDB Schema - Database Manual - MongoDB Docs](https://www.mongodb.com/docs/manual/data-modeling/referencing/)
+- [Data Modeling in MongoDB - Database Manual - MongoDB Docs](https://www.mongodb.com/docs/manual/data-modeling/)
+- [MongoMemoryServer | mongodb-memory-server](https://typegoose.github.io/mongodb-memory-server/docs/api/classes/mongo-memory-server/)
+
+## Schema validation and migrations
+
+- [Maintain Different Schema Versions - Database Manual - MongoDB Docs](https://www.mongodb.com/docs/manual/data-modeling/design-patterns/data-versioning/schema-versioning/)
+- [Schema Validation - Database Manual - MongoDB Docs](https://www.mongodb.com/docs/manual/core/schema-validation/)
+- [Specify JSON Schema Validation - Database Manual - MongoDB Docs](https://www.mongodb.com/docs/manual/core/schema-validation/specify-json-schema/)
+- [MongoMemoryServer | mongodb-memory-server](https://typegoose.github.io/mongodb-memory-server/docs/api/classes/mongo-memory-server/)
+
+## Mongoose schemas and middleware
+
+- [Schemas - Mongoose v9.14.2](https://mongoosejs.com/docs/guide.html)
+- [Middleware - Mongoose v9.14.2](https://mongoosejs.com/docs/middleware.html)
+- [Validation - Mongoose v9.14.2](https://mongoosejs.com/docs/validation.html)
+- [MongoMemoryServer | mongodb-memory-server](https://typegoose.github.io/mongodb-memory-server/docs/api/classes/mongo-memory-server/)
+
+## Atomic updates and concurrency
+
+- [Atomicity and Transactions - Database Manual - MongoDB Docs](https://www.mongodb.com/docs/manual/core/write-operations-atomicity/)
+- [How to Use `findOneAndUpdate()` in Mongoose - Mongoose v9.14.2](https://mongoosejs.com/docs/tutorials/findoneandupdate.html)
+- [MongoMemoryServer | mongodb-memory-server](https://typegoose.github.io/mongodb-memory-server/docs/api/classes/mongo-memory-server/)
+
+## Compound indexes and explain plans
+
+- [Compound Indexes - Database Manual - MongoDB Docs](https://www.mongodb.com/docs/manual/core/indexes/index-types/index-compound/)
+- [Explain Results - Database Manual - MongoDB Docs](https://www.mongodb.com/docs/manual/reference/explain-results/)
+- [cursor.sort() (mongosh method) - Database Manual - MongoDB Docs](https://www.mongodb.com/docs/manual/reference/method/cursor.sort/)
+- [MongoMemoryServer | mongodb-memory-server](https://typegoose.github.io/mongodb-memory-server/docs/api/classes/mongo-memory-server/)
+
+## Aggregation pipelines
+
+- [Aggregation Pipeline - Database Manual - MongoDB Docs](https://www.mongodb.com/docs/manual/core/aggregation-pipeline/)
+- [$group (aggregation stage) - Database Manual - MongoDB Docs](https://www.mongodb.com/docs/manual/reference/operator/aggregation/group/)
+- [$match (aggregation stage) - Database Manual - MongoDB Docs](https://www.mongodb.com/docs/manual/reference/operator/aggregation/match/)
+- [MongoMemoryServer | mongodb-memory-server](https://typegoose.github.io/mongodb-memory-server/docs/api/classes/mongo-memory-server/)
+
+## Sessions and transaction boundaries
+
+- [Transactions - Database Manual - MongoDB Docs](https://www.mongodb.com/docs/manual/core/transactions/)
+- [Transactions - Node.js Driver - MongoDB Docs](https://www.mongodb.com/docs/drivers/node/current/crud/transactions/)
+- [Atomicity and Transactions - Database Manual - MongoDB Docs](https://www.mongodb.com/docs/manual/core/write-operations-atomicity/)
+- [MongoMemoryReplSet | mongodb-memory-server](https://typegoose.github.io/mongodb-memory-server/docs/api/classes/mongo-memory-replset/)
+
+## Build a searchable notes repository
+
+- [Compound Indexes - Database Manual - MongoDB Docs](https://www.mongodb.com/docs/manual/core/indexes/index-types/index-compound/)
+- [cursor.sort() (mongosh method) - Database Manual - MongoDB Docs](https://www.mongodb.com/docs/manual/reference/method/cursor.sort/)
+- [Atomicity and Transactions - Database Manual - MongoDB Docs](https://www.mongodb.com/docs/manual/core/write-operations-atomicity/)
+- [Data Modeling in MongoDB - Database Manual - MongoDB Docs](https://www.mongodb.com/docs/manual/data-modeling/)
+- [MongoMemoryServer | mongodb-memory-server](https://typegoose.github.io/mongodb-memory-server/docs/api/classes/mongo-memory-server/)
+
 Historical links are recorded separately in Reading-map.csv and README.md. They have not all been rechecked.

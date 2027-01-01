@@ -1,6 +1,6 @@
 # Chapter progress
 
-759 implemented out of 979. 220 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
+769 implemented out of 979. 210 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
 
 |Subject|Module|Topic|Status|Article ID|
 |---|---|---|---|---|
@@ -763,16 +763,16 @@
 |MERN full stack|Express and API design|Idempotent writes and conditional updates|Implemented|mern-conditional|
 |MERN full stack|Express and API design|OpenAPI contracts and evolution|Implemented|mern-openapi|
 |MERN full stack|Express and API design|Build a versioned notes API|Implemented|mern-notes-api|
-|MERN full stack|MongoDB and Mongoose|BSON documents and identifiers|Pending||
-|MERN full stack|MongoDB and Mongoose|Modeling access patterns|Pending||
-|MERN full stack|MongoDB and Mongoose|Embedding versus references|Pending||
-|MERN full stack|MongoDB and Mongoose|Schema validation and migrations|Pending||
-|MERN full stack|MongoDB and Mongoose|Mongoose schemas and middleware|Pending||
-|MERN full stack|MongoDB and Mongoose|Atomic updates and concurrency|Pending||
-|MERN full stack|MongoDB and Mongoose|Compound indexes and explain plans|Pending||
-|MERN full stack|MongoDB and Mongoose|Aggregation pipelines|Pending||
-|MERN full stack|MongoDB and Mongoose|Sessions and transaction boundaries|Pending||
-|MERN full stack|MongoDB and Mongoose|Build a searchable notes repository|Pending||
+|MERN full stack|MongoDB and Mongoose|BSON documents and identifiers|Implemented|mern-bson|
+|MERN full stack|MongoDB and Mongoose|Modeling access patterns|Implemented|mern-access-patterns|
+|MERN full stack|MongoDB and Mongoose|Embedding versus references|Implemented|mern-embedding|
+|MERN full stack|MongoDB and Mongoose|Schema validation and migrations|Implemented|mern-migration|
+|MERN full stack|MongoDB and Mongoose|Mongoose schemas and middleware|Implemented|mern-mongoose|
+|MERN full stack|MongoDB and Mongoose|Atomic updates and concurrency|Implemented|mern-atomic|
+|MERN full stack|MongoDB and Mongoose|Compound indexes and explain plans|Implemented|mern-explain|
+|MERN full stack|MongoDB and Mongoose|Aggregation pipelines|Implemented|mern-aggregate|
+|MERN full stack|MongoDB and Mongoose|Sessions and transaction boundaries|Implemented|mern-transactions|
+|MERN full stack|MongoDB and Mongoose|Build a searchable notes repository|Implemented|mern-notes-repository|
 |MERN full stack|Identity and production backend|Registration with established password libraries|Pending||
 |MERN full stack|Identity and production backend|Sign in and session lifecycle|Pending||
 |MERN full stack|Identity and production backend|Secure browser cookies and CSRF protection|Pending||

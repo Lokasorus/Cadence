@@ -7,6 +7,20 @@ from pathlib import Path
 from browser_examples import render
 
 
+_prepared = False
+
+
+def prepare_database():
+    """Separate a potentially slow first binary download from expected output."""
+    global _prepared
+    if not _prepared:
+        subprocess.run(["node", "--input-type=module", "-e",
+            'import { MongoBinary } from "mongodb-memory-server-core";'
+            'await MongoBinary.getPath({version:"8.3.16"});'],
+            cwd="course", check=True, timeout=1800)
+        _prepared = True
+
+
 def exercise(root, key):
     base = Path("course/examples") / key
     manifest = json.loads((base / "lesson.json").read_text("utf8"))
@@ -31,6 +45,8 @@ def exercise(root, key):
             for dep, version in (package.get("dependencies", {}) | package.get("devDependencies", {})).items():
                 info = work.parent / "node_modules" / dep / "package.json"
                 assert json.loads(info.read_text("utf8"))["version"] == version, dep
+            if "mongodb-memory-server-core" in package.get("dependencies", {}):
+                prepare_database()
             if manifest["runtime"] == "node":
                 return subprocess.check_output(["node", entry], cwd=work, text=True, timeout=60).strip()
             command = ["node", entry]

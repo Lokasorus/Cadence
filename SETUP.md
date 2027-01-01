@@ -69,6 +69,8 @@ Node backend programs run locally with Node.js 26.7.0. The lab manifest uses run
 
 The Express labs use Express 5.3.0, Supertest 7.3.2, Zod 4.6.7 and Swagger Parser 13.1.1. Run `python tests/chapters.py --match "46??-mern-*.md"`. Each test makes local requests to its own app. In-memory records exist only for that process.
 
+MongoDB examples use mongodb 8.0.0, Mongoose 9.14.2 and mongodb-memory-server-core 12.1.0. After `npm ci --prefix course` run `python tests/chapters.py --match "47??-mern-*.md"`. The first database test downloads the official MongoDB 8.3.16 server for the host platform into the tool cache, around 882 MB compressed on this Windows host. Allow network access, local loopback listeners, child processes, disk space for extraction and up to 30 minutes for the initial download. Subsequent examples reuse the binary with separate temporary storage. No external connection string is necessary. Transaction examples run a disposable one-member replica set.
+
 The complete-library test compares the reader with course/plan.txt and the generated checkpoint. It checks chapter IDs and order in every module at a 390 px viewport, including repeated titles across the two AI tracks. Use tests/locate.cjs for resolver checks during incremental editing.
 
 ### SDK examples

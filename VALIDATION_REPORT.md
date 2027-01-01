@@ -4,6 +4,12 @@
 
 These checks supplement the original release below. The existing examples have not all been re-executed for each incremental change.
 
+### MongoDB and Mongoose · 769 of 979
+
+- Added ten MongoDB and Mongoose projects ending with an owner-scoped searchable notes repository. MongoDB 8.3.16, mongodb 8.0.0, Mongoose 9.14.2 and mongodb-memory-server-core 12.1.0 ran locally. Updated course dependencies and tests/projects.py. The one-seat race yielded one acceptance and seven rejections. The forced plans examined 1000 versus five documents for five results. Verified rollback and commit on a single-member replica set. No replica failover test. npm retried downloads before succeeding.
+- All ten passed `python tests/chapters.py --match "47??-mern-*.md"`. Inspected diagrams at 330 px. Ran `node course/build.cjs`, `node tests/locate.cjs`, `python tests/curriculum.py --partial` and `python tests/expansion.py`. Verified 47 module filters, search, note reload, copy, interview view, map and four reader widths with the simulated bridge.
+- Standard and study preview debug builds passed. Preview identity and v2 signature verified. Reader data 14,634,600 bytes, preview APK 7,097,425 bytes. Device and live sync remain untested.
+
 ### Express and API design · 759 of 979
 
 - Added ten Express and API design projects from HTTP resources to a versioned notes service. Express 5.3.0, Supertest 7.3.2, Zod 4.6.7 and Swagger Parser 13.1.1 passed in local Node projects. Updated course dependencies. The two competing edits returned 200 and 412. Persistence is process-local and the OpenAPI response assertion covers the exercise subset. npm retried tarball downloads before installation succeeded.

@@ -1,5 +1,8 @@
 # Changelog
 
+## MERN full stack · MongoDB and Mongoose
+- Added ten MongoDB and Mongoose projects ending with an owner-scoped searchable notes repository.
+
 ## MERN full stack · Express and API design
 - Added ten Express and API design projects from HTTP resources to a versioned notes service.
 
