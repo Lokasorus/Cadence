@@ -1,5 +1,8 @@
 # Changelog
 
+## Agentic AI Multi-agent
+- Added 14 multi-agent lessons including contract tests, scoped delegation, research, plan scheduling, A2A clarifications and paired evaluation.
+
 ## Agentic AI MCP
 - Added 19 MCP chapters, tool and resource handlers, tested transport examples, authentication and authorization exercises and a dedicated SDK environment.
 

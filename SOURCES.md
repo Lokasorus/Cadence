@@ -3670,4 +3670,88 @@
 - [Python · Async synchronization primitives](https://docs.python.org/3/library/asyncio-sync.html)
 - [AWS · Timeouts, retries, and backoff with jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)
 
+## Communication
+
+- [LangChain · Multi-agent systems](https://docs.langchain.com/oss/python/langchain/multi-agent)
+- [OpenAI Agents SDK · Handoffs](https://openai.github.io/openai-agents-python/handoffs/)
+- [Python · Data classes](https://docs.python.org/3/library/dataclasses.html)
+
+## Delegation
+
+- [LangChain · Subagents](https://docs.langchain.com/oss/python/langchain/multi-agent/subagents)
+- [OpenAI Agents SDK · Handoffs](https://openai.github.io/openai-agents-python/handoffs/)
+- [OWASP · Authorization guidance](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html)
+
+## Distribution
+
+- [Anthropic · Building a multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)
+- [Python · Heap queues](https://docs.python.org/3/library/heapq.html)
+- [LangChain · Multi-agent systems](https://docs.langchain.com/oss/python/langchain/multi-agent)
+
+## Shared state
+
+- [LangGraph · Graph API](https://docs.langchain.com/oss/python/langgraph/graph-api)
+- [LangGraph · Persistence](https://docs.langchain.com/oss/python/langgraph/persistence)
+- [LangGraph · Persistence and durable execution](https://docs.langchain.com/oss/python/langgraph/durable-execution)
+
+## Shared memory
+
+- [LangChain · Long-term memory](https://docs.langchain.com/oss/python/langchain/long-term-memory)
+- [LangChain · Memory overview](https://docs.langchain.com/oss/python/concepts/memory)
+- [OWASP · Authorization guidance](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html)
+
+## Coordination
+
+- [Python · Async queues](https://docs.python.org/3/library/asyncio-queue.html)
+- [Python · Coroutines and tasks](https://docs.python.org/3/library/asyncio-task.html)
+- [Python · Async synchronization primitives](https://docs.python.org/3/library/asyncio-sync.html)
+
+## Supervisors
+
+- [LangChain · Subagents](https://docs.langchain.com/oss/python/langchain/multi-agent/subagents)
+- [Anthropic · Building a multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)
+- [Cemri et al. · Why do multi-agent LLM systems fail?](https://arxiv.org/abs/2503.13657)
+
+## Workers
+
+- [Anthropic · Building a multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)
+- [LangChain · Subagents](https://docs.langchain.com/oss/python/langchain/multi-agent/subagents)
+- [Anthropic · Writing effective tools for agents](https://www.anthropic.com/engineering/writing-tools-for-agents)
+
+## Research
+
+- [Anthropic · Building a multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)
+- [Anthropic · Effective context engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
+- [Cemri et al. · Why do multi-agent LLM systems fail?](https://arxiv.org/abs/2503.13657)
+
+## Planning
+
+- [Python · Topological sorting with graphlib](https://docs.python.org/3/library/graphlib.html)
+- [Wang et al. · Plan-and-Solve prompting](https://arxiv.org/abs/2305.04091)
+- [Anthropic · Building a multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)
+
+## Evaluation
+
+- [Zheng et al. · Evaluating LLM judges with MT-Bench](https://arxiv.org/abs/2306.05685)
+- [Anthropic · Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
+- [LangSmith · Evaluation concepts](https://docs.langchain.com/langsmith/evaluation-concepts)
+
+## Conflict resolution
+
+- [Cemri et al. · Why do multi-agent LLM systems fail?](https://arxiv.org/abs/2503.13657)
+- [Anthropic · Building a multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)
+- [Huang et al. · Limits of self-correction in reasoning](https://arxiv.org/abs/2310.01798)
+
+## A2A
+
+- [A2A Protocol · Specification](https://a2a-protocol.org/latest/specification/)
+- [A2A Protocol · Life of a task](https://a2a-protocol.org/latest/topics/life-of-a-task/)
+- [A2A Protocol · Core concepts](https://a2a-protocol.org/latest/topics/key-concepts/)
+
+## Evaluation across agents
+
+- [Anthropic · Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
+- [Cemri et al. · Why do multi-agent LLM systems fail?](https://arxiv.org/abs/2503.13657)
+- [LangSmith · Trajectory evaluations](https://docs.langchain.com/langsmith/trajectory-evals)
+
 Historical links are recorded separately in Reading-map.csv and README.md. They have not all been rechecked.

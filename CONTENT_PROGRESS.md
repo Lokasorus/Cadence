@@ -1,6 +1,6 @@
 # Chapter progress
 
-634 implemented out of 679. 45 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
+648 implemented out of 679. 31 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
 
 |Subject|Module|Topic|Status|Article ID|
 |---|---|---|---|---|
@@ -638,20 +638,20 @@
 |Agentic AI|MCP|Connecting agents|Implemented|mcp-agent|
 |Agentic AI|MCP|Security|Implemented|mcp-security|
 |Agentic AI|MCP|Production|Implemented|mcp-production|
-|Agentic AI|Multi-agent|Communication|Pending||
-|Agentic AI|Multi-agent|Delegation|Pending||
-|Agentic AI|Multi-agent|Distribution|Pending||
-|Agentic AI|Multi-agent|Shared state|Pending||
-|Agentic AI|Multi-agent|Shared memory|Pending||
-|Agentic AI|Multi-agent|Coordination|Pending||
-|Agentic AI|Multi-agent|Supervisors|Pending||
-|Agentic AI|Multi-agent|Workers|Pending||
-|Agentic AI|Multi-agent|Research|Pending||
-|Agentic AI|Multi-agent|Planning|Pending||
-|Agentic AI|Multi-agent|Evaluation|Pending||
-|Agentic AI|Multi-agent|Conflict resolution|Pending||
-|Agentic AI|Multi-agent|A2A|Pending||
-|Agentic AI|Multi-agent|Evaluation across agents|Pending||
+|Agentic AI|Multi-agent|Communication|Implemented|multi-communication|
+|Agentic AI|Multi-agent|Delegation|Implemented|multi-delegation|
+|Agentic AI|Multi-agent|Distribution|Implemented|multi-distribution|
+|Agentic AI|Multi-agent|Shared state|Implemented|multi-state|
+|Agentic AI|Multi-agent|Shared memory|Implemented|multi-memory|
+|Agentic AI|Multi-agent|Coordination|Implemented|multi-coordination|
+|Agentic AI|Multi-agent|Supervisors|Implemented|multi-supervisors|
+|Agentic AI|Multi-agent|Workers|Implemented|multi-workers|
+|Agentic AI|Multi-agent|Research|Implemented|multi-research|
+|Agentic AI|Multi-agent|Planning|Implemented|multi-planning|
+|Agentic AI|Multi-agent|Evaluation|Implemented|multi-evaluation|
+|Agentic AI|Multi-agent|Conflict resolution|Implemented|multi-conflict|
+|Agentic AI|Multi-agent|A2A|Implemented|multi-a2a|
+|Agentic AI|Multi-agent|Evaluation across agents|Implemented|multi-team-eval|
 |Agentic AI|Production|Reliability|Pending||
 |Agentic AI|Production|Determinism|Pending||
 |Agentic AI|Production|Guardrails|Pending||

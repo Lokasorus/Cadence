@@ -1,12 +1,12 @@
 # Study preview validation
 
-## Agentic AI MCP checkpoint
+## Agentic AI Multi-agent checkpoint
 
-The build contains 634 of 679 planned chapters, with all 131 CS core topics, all 94 low-level design topics, 161 high-level design chapters, 152 generative AI chapters and 96 agentic AI chapters. The reader also retains 354 archive readings. They comprise 307 historical lessons, 31 quick notes, five design cases and eleven interview readings. No archive item counts toward the rewrite.
+The build contains 648 of 679 planned chapters, with all 131 CS core topics, all 94 low-level design topics, 161 high-level design chapters, 152 generative AI chapters and 110 agentic AI chapters. The reader also retains 354 archive readings. They comprise 307 historical lessons, 31 quick notes, five design cases and eleven interview readings. No archive item counts toward the rewrite.
 
-- Node compiled 634 Markdown articles. It validated IDs, inventory membership, HTTPS reference format, required sections, cross-links, fenced examples, equations and Graphviz diagrams. The sources contain 794 diagrams, 105 displayed formulas and 1,902 answered interview questions.
-- The sample harness executed 691 examples across a fresh full 540-chapter run plus 94 Agentic AI additions and matched their published outputs. These include 505 Python, 22 SQL, 107 C++17 and 57 Java programs or queries. The tests use fresh SQLite databases and PGlite for the PostgreSQL procedure and pgvector example. The Git program creates a temporary repository. The shell pipeline ran with Git Bash. Network traces use local fixtures.
-- Chrome with Playwright and a simulated Device bridge opened all 988 readings. The reader test checked new articles at 360, 800, 1160 and 1500 px, including image decoding, horizontal fit, search, notes, completion, saved items, position and resume, focus, course tracker, archive data and MathML.
+- Node compiled 648 Markdown articles. It validated IDs, inventory membership, HTTPS reference format, required sections, cross-links, fenced examples, equations and Graphviz diagrams. The sources contain 808 diagrams, 105 displayed formulas and 1,944 answered interview questions.
+- The sample harness executed 705 examples across a fresh full 540-chapter run plus 108 Agentic AI additions and matched their published outputs. These include 519 Python, 22 SQL, 107 C++17 and 57 Java programs or queries. The tests use fresh SQLite databases and PGlite for the PostgreSQL procedure and pgvector example. The Git program creates a temporary repository. The shell pipeline ran with Git Bash. Network traces use local fixtures.
+- Chrome with Playwright and a simulated Device bridge opened all 1002 readings. The reader test checked new articles at 360, 800, 1160 and 1500 px, including image decoding, horizontal fit, search, notes, completion, saved items, position and resume, focus, course tracker, archive data and MathML.
 - The historical checks covered 84,684 numerical inputs, 300 HLD examples, five archived capacity models, 40 HLD diagrams, search, completion and code. Legacy Node tests passed for 307 lesson identities, 921 comparison and prediction cycles, 76 AI calculation guides and code intuition.
 - Planner, focus, appearance, Study map, layout and simulated chat checks passed. Java JournalMerge tests passed for local merge cases.
 - Gradle 8.9 with JDK 17, Android SDK 35 and build tools 34.0.0 assembled the standard debug and side-by-side preview packages. Android tooling verified preview package `app.cadence.plus.study` and the v2 debug signature. The preview archive passed its integrity check. Its bundled chapters.js matched the compiled file byte for byte.
@@ -35,4 +35,6 @@ The eight Frameworks programs passed against installed libraries, with all diagr
 
 All 15 new LangGraph examples passed on LangGraph 1.3.6. Inspected all 16 figures including the existing checkpoint chapter. Tests include a SQLite saver reopened on disk, interrupt re-entry, conflicting approvals, subgraph isolation, version-one streaming and task replay. These tests use local fixtures and do not simulate a machine failure.
 
-Ran 19 MCP programs with in-memory clients, loopback JSON and SSE, a separate STDIO process and local token validation with temporary keys. No live OAuth server or remote MCP service was used. Inspected the 19 diagrams at 330 px. The generated handoff reports coverage independently of the checks above.
+Ran 19 MCP programs with in-memory clients, loopback JSON and SSE, a separate STDIO process and local token validation with temporary keys. No live OAuth server or remote MCP service was used. Inspected the 19 diagrams at 330 px.
+
+All 14 multi-agent programs passed and all 14 diagrams were inspected at phone width. The A2A exercise uses local task snapshots. Scheduling, role permissions, correlated outcomes, evidence verification and comparison against a baseline use synthetic cases. The generated handoff reports coverage independently of the checks above.
