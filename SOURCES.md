@@ -2725,6 +2725,128 @@
 - [Reimers and Gurevych · Sentence-BERT](https://arxiv.org/abs/1908.10084)
 - [Elasticsearch · Reciprocal rank fusion](https://www.elastic.co/guide/en/elasticsearch/reference/current/rrf.html)
 
+## Architecture
+
+- [Lewis et al. · Retrieval-augmented generation](https://arxiv.org/abs/2005.11401)
+- [LangChain · Retrieval](https://docs.langchain.com/oss/python/langchain/retrieval)
+- [Gao et al. · Retrieval-augmented generation for large language models](https://arxiv.org/abs/2312.10997)
+
+## Loading
+
+- [LangChain · Document loader integrations](https://docs.langchain.com/oss/python/integrations/document_loaders)
+- [Python · CSV file reading and writing](https://docs.python.org/3/library/csv.html)
+
+## Cleaning
+
+- [Python · Unicode database](https://docs.python.org/3/library/unicodedata.html)
+- [LangChain · Document loader integrations](https://docs.langchain.com/oss/python/integrations/document_loaders)
+- [Anthropic · Contextual retrieval](https://www.anthropic.com/news/contextual-retrieval)
+
+## Chunking
+
+- [LangChain · Splitting recursively](https://docs.langchain.com/oss/python/integrations/splitters/recursive_text_splitter)
+- [Anthropic · Contextual retrieval](https://www.anthropic.com/news/contextual-retrieval)
+- [Liu et al. · Lost in the Middle](https://arxiv.org/abs/2307.03172)
+
+## Embedding
+
+- [Karpukhin et al. · Dense passage retrieval](https://arxiv.org/abs/2004.04906)
+- [Sentence Transformers · Semantic search](https://www.sbert.net/examples/sentence_transformer/applications/semantic-search/README.html)
+- [Anthropic · Contextual retrieval](https://www.anthropic.com/news/contextual-retrieval)
+
+## Storage
+
+- [Python · SQLite database interface](https://docs.python.org/3/library/sqlite3.html)
+- [LangChain · Retrieval](https://docs.langchain.com/oss/python/langchain/retrieval)
+
+## Retrieval
+
+- [Karpukhin et al. · Dense passage retrieval](https://arxiv.org/abs/2004.04906)
+- [LangChain · Retrieval](https://docs.langchain.com/oss/python/langchain/retrieval)
+- [Sentence Transformers · Semantic search](https://www.sbert.net/examples/sentence_transformer/applications/semantic-search/README.html)
+
+## Context construction
+
+- [Liu et al. · Lost in the Middle](https://arxiv.org/abs/2307.03172)
+- [Anthropic · Contextual retrieval](https://www.anthropic.com/news/contextual-retrieval)
+- [Anthropic · Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
+
+## Answer generation
+
+- [Lewis et al. · Retrieval-augmented generation](https://arxiv.org/abs/2005.11401)
+- [Gao et al. · Enabling large language models to generate text with citations](https://arxiv.org/abs/2305.14627)
+- [OpenAI API · Prompt engineering](https://platform.openai.com/docs/guides/prompt-engineering)
+
+## Citations
+
+- [Gao et al. · Enabling large language models to generate text with citations](https://arxiv.org/abs/2305.14627)
+- [Lin et al. · TruthfulQA](https://arxiv.org/abs/2109.07958)
+
+## Query transformation
+
+- [Gao et al. · Precise zero-shot dense retrieval without relevance labels](https://arxiv.org/abs/2212.10496)
+- [Gao et al. · Retrieval-augmented generation for large language models](https://arxiv.org/abs/2312.10997)
+- [LangChain · Retrieval](https://docs.langchain.com/oss/python/langchain/retrieval)
+
+## Multi-query
+
+- [Rackauckas · RAG-Fusion](https://arxiv.org/abs/2402.03367)
+- [Elasticsearch · Reciprocal rank fusion](https://www.elastic.co/guide/en/elasticsearch/reference/current/rrf.html)
+
+## Hybrid
+
+- [Elasticsearch · Reciprocal rank fusion](https://www.elastic.co/guide/en/elasticsearch/reference/current/rrf.html)
+- [Anthropic · Contextual retrieval](https://www.anthropic.com/news/contextual-retrieval)
+- [Gao et al. · Retrieval-augmented generation for large language models](https://arxiv.org/abs/2312.10997)
+
+## Advanced RAG
+
+- [Gao et al. · Retrieval-augmented generation for large language models](https://arxiv.org/abs/2312.10997)
+- [Anthropic · Contextual retrieval](https://www.anthropic.com/news/contextual-retrieval)
+- [Asai et al. · Self-RAG](https://arxiv.org/abs/2310.11511)
+
+## Graph RAG
+
+- [Edge et al. · From local to global with graph RAG](https://arxiv.org/abs/2404.16130)
+- [Gao et al. · Retrieval-augmented generation for large language models](https://arxiv.org/abs/2312.10997)
+
+## Multimodal RAG
+
+- [Chen et al. · MuRAG](https://arxiv.org/abs/2210.02928)
+- [Radford et al. · CLIP and natural language supervision](https://arxiv.org/abs/2103.00020)
+- [Liu et al. · Visual instruction tuning](https://arxiv.org/abs/2304.08485)
+
+## Agentic RAG
+
+- [LangGraph · Build a custom RAG agent](https://docs.langchain.com/oss/python/langgraph/agentic-rag)
+- [Anthropic · Building effective AI agents](https://www.anthropic.com/engineering/building-effective-agents)
+- [Asai et al. · Self-RAG](https://arxiv.org/abs/2310.11511)
+
+## Corrective RAG
+
+- [Yan et al. · Corrective retrieval augmented generation](https://arxiv.org/abs/2401.15884)
+- [Asai et al. · Self-RAG](https://arxiv.org/abs/2310.11511)
+
+## Evaluation
+
+- [Es et al. · Ragas](https://arxiv.org/abs/2309.15217)
+- [Gao et al. · Enabling large language models to generate text with citations](https://arxiv.org/abs/2305.14627)
+- [OpenAI API · Evaluation best practices](https://platform.openai.com/docs/guides/evaluation-best-practices)
+
+## RAGAS
+
+- [Es et al. · Ragas](https://arxiv.org/abs/2309.15217)
+- [Ragas · Available metrics](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/)
+- [Ragas · Context precision](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_precision/)
+- [Ragas · Context recall](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_recall/)
+- [Ragas · Faithfulness](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/faithfulness/)
+
+## Production
+
+- [LangChain · Retrieval](https://docs.langchain.com/oss/python/langchain/retrieval)
+- [Gao et al. · Retrieval-augmented generation for large language models](https://arxiv.org/abs/2312.10997)
+- [Anthropic · Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
+
 ## Parallel calls
 
 - [Python · Tasks and cancellation](https://docs.python.org/3/library/asyncio-task.html)

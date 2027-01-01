@@ -1,6 +1,6 @@
 # Chapter progress
 
-478 implemented out of 679. 201 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
+499 implemented out of 679. 180 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
 
 |Subject|Module|Topic|Status|Article ID|
 |---|---|---|---|---|
@@ -480,27 +480,27 @@
 |Generative AI|Vector search|Hybrid search|Implemented|vec-hybrid|
 |Generative AI|Vector search|Metadata filters|Implemented|vec-filters|
 |Generative AI|Vector search|Reranking|Implemented|vec-rerank|
-|Generative AI|RAG|Architecture|Pending||
-|Generative AI|RAG|Loading|Pending||
-|Generative AI|RAG|Cleaning|Pending||
-|Generative AI|RAG|Chunking|Pending||
-|Generative AI|RAG|Embedding|Pending||
-|Generative AI|RAG|Storage|Pending||
-|Generative AI|RAG|Retrieval|Pending||
-|Generative AI|RAG|Context construction|Pending||
-|Generative AI|RAG|Answer generation|Pending||
-|Generative AI|RAG|Citations|Pending||
-|Generative AI|RAG|Query transformation|Pending||
-|Generative AI|RAG|Multi-query|Pending||
-|Generative AI|RAG|Hybrid|Pending||
-|Generative AI|RAG|Advanced RAG|Pending||
-|Generative AI|RAG|Graph RAG|Pending||
-|Generative AI|RAG|Multimodal RAG|Pending||
-|Generative AI|RAG|Agentic RAG|Pending||
-|Generative AI|RAG|Corrective RAG|Pending||
-|Generative AI|RAG|Evaluation|Pending||
-|Generative AI|RAG|RAGAS|Pending||
-|Generative AI|RAG|Production|Pending||
+|Generative AI|RAG|Architecture|Implemented|rag-architecture|
+|Generative AI|RAG|Loading|Implemented|rag-loading|
+|Generative AI|RAG|Cleaning|Implemented|rag-clean|
+|Generative AI|RAG|Chunking|Implemented|rag-chunking|
+|Generative AI|RAG|Embedding|Implemented|rag-embedding|
+|Generative AI|RAG|Storage|Implemented|rag-storage|
+|Generative AI|RAG|Retrieval|Implemented|rag-retrieval|
+|Generative AI|RAG|Context construction|Implemented|rag-context|
+|Generative AI|RAG|Answer generation|Implemented|rag-answer|
+|Generative AI|RAG|Citations|Implemented|rag-citations|
+|Generative AI|RAG|Query transformation|Implemented|rag-transform|
+|Generative AI|RAG|Multi-query|Implemented|rag-multi|
+|Generative AI|RAG|Hybrid|Implemented|rag-hybrid|
+|Generative AI|RAG|Advanced RAG|Implemented|rag-advanced|
+|Generative AI|RAG|Graph RAG|Implemented|rag-graph|
+|Generative AI|RAG|Multimodal RAG|Implemented|rag-multimodal|
+|Generative AI|RAG|Agentic RAG|Implemented|rag-agentic|
+|Generative AI|RAG|Corrective RAG|Implemented|rag-corrective|
+|Generative AI|RAG|Evaluation|Implemented|rag-evaluation|
+|Generative AI|RAG|RAGAS|Implemented|rag-ragas|
+|Generative AI|RAG|Production|Implemented|rag-production|
 |Generative AI|Optimization|Full tuning|Pending||
 |Generative AI|Optimization|PEFT|Pending||
 |Generative AI|Optimization|LoRA|Pending||

@@ -6,3 +6,4 @@ jsonschema==4.26.0
 faiss-cpu==1.16.1
 chromadb==1.5.9
 qdrant-client==1.21.0
+ragas==0.4.4

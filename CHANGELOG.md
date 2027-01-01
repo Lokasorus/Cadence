@@ -1,5 +1,8 @@
 # Changelog
 
+## Generative AI retrieval-augmented generation
+- Added 21 RAG chapters, 21 runnable programs, 21 diagrams, five equations and 63 answered questions. The programs cover ingestion, provenance, graph and multimodal evidence, bounded retrieval, corrections, Ragas metrics and production safeguards.
+
 ## Generative AI vector search
 - Added all 17 chapters with 16 Python examples, an executable PostgreSQL vector query, 17 diagrams, seven equations and 51 answered questions. Added the pgvector test dependency and local FAISS, Chroma and Qdrant exercises.
 
