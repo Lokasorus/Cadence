@@ -1,6 +1,6 @@
 # Chapter progress
 
-579 implemented out of 679. 100 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
+592 implemented out of 679. 87 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
 
 |Subject|Module|Topic|Status|Article ID|
 |---|---|---|---|---|
@@ -582,19 +582,19 @@
 |Agentic AI|Patterns|Collaboration|Implemented|pattern-collaboration|
 |Agentic AI|Patterns|Human in the loop|Implemented|pattern-human|
 |Agentic AI|Patterns|Agentic RAG|Implemented|pattern-rag|
-|Agentic AI|Memory|Short term|Pending||
-|Agentic AI|Memory|Long term|Pending||
-|Agentic AI|Memory|Working|Pending||
-|Agentic AI|Memory|Episodic|Pending||
-|Agentic AI|Memory|Semantic|Pending||
-|Agentic AI|Memory|Procedural|Pending||
-|Agentic AI|Memory|History|Pending||
-|Agentic AI|Memory|Summarization|Pending||
-|Agentic AI|Memory|Vector memory|Pending||
-|Agentic AI|Memory|State management|Pending||
-|Agentic AI|Memory|Persistence|Pending||
-|Agentic AI|Memory|Context engineering|Pending||
-|Agentic AI|Memory|Retrieval|Pending||
+|Agentic AI|Memory|Short term|Implemented|mem-short|
+|Agentic AI|Memory|Long term|Implemented|mem-long|
+|Agentic AI|Memory|Working|Implemented|mem-working|
+|Agentic AI|Memory|Episodic|Implemented|mem-episodic|
+|Agentic AI|Memory|Semantic|Implemented|mem-semantic|
+|Agentic AI|Memory|Procedural|Implemented|mem-procedural|
+|Agentic AI|Memory|History|Implemented|mem-history|
+|Agentic AI|Memory|Summarization|Implemented|mem-summary|
+|Agentic AI|Memory|Vector memory|Implemented|mem-vector|
+|Agentic AI|Memory|State management|Implemented|mem-state|
+|Agentic AI|Memory|Persistence|Implemented|mem-persistence|
+|Agentic AI|Memory|Context engineering|Implemented|mem-context|
+|Agentic AI|Memory|Retrieval|Implemented|mem-retrieval|
 |Agentic AI|Frameworks|LangChain|Pending||
 |Agentic AI|Frameworks|LangGraph|Pending||
 |Agentic AI|Frameworks|OpenAI Agents SDK|Pending||

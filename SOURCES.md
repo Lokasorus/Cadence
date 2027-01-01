@@ -3321,6 +3321,88 @@
 - [Lewis et al. · Retrieval-augmented generation](https://arxiv.org/abs/2005.11401)
 - [Gao et al. · Enabling large language models to generate text with citations](https://arxiv.org/abs/2305.14627)
 
+## Short term
+
+- [LangChain · Short-term memory](https://docs.langchain.com/oss/python/langchain/short-term-memory)
+- [LangGraph · Memory](https://docs.langchain.com/oss/python/langgraph/add-memory)
+- [Python · Collection types](https://docs.python.org/3/library/collections.html)
+
+## Long term
+
+- [LangChain · Long-term memory](https://docs.langchain.com/oss/python/langchain/long-term-memory)
+- [LangChain · Memory overview](https://docs.langchain.com/oss/python/concepts/memory)
+- [NIST · Privacy Framework](https://www.nist.gov/privacy-framework)
+
+## Working
+
+- [LangChain · Context engineering in agents](https://docs.langchain.com/oss/python/langchain/context-engineering)
+- [Anthropic · Effective context engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
+- [Packer et al. · MemGPT](https://arxiv.org/abs/2310.08560)
+
+## Episodic
+
+- [LangChain · Memory overview](https://docs.langchain.com/oss/python/concepts/memory)
+- [Park et al. · Generative Agents](https://arxiv.org/abs/2304.03442)
+- [Zhong et al. · MemoryBank](https://arxiv.org/abs/2305.10250)
+
+## Semantic
+
+- [LangChain · Memory overview](https://docs.langchain.com/oss/python/concepts/memory)
+- [LangChain · Long-term memory](https://docs.langchain.com/oss/python/langchain/long-term-memory)
+- [Park et al. · Generative Agents](https://arxiv.org/abs/2304.03442)
+
+## Procedural
+
+- [LangChain · Memory overview](https://docs.langchain.com/oss/python/concepts/memory)
+- [LangChain · Context engineering in agents](https://docs.langchain.com/oss/python/langchain/context-engineering)
+- [LangGraph · Persistence and durable execution](https://docs.langchain.com/oss/python/langgraph/durable-execution)
+
+## History
+
+- [LangChain · Short-term memory](https://docs.langchain.com/oss/python/langchain/short-term-memory)
+- [LangGraph · Persistence](https://docs.langchain.com/oss/python/langgraph/persistence)
+- [Python · Collection types](https://docs.python.org/3/library/collections.html)
+
+## Summarization
+
+- [LangChain · Short-term memory](https://docs.langchain.com/oss/python/langchain/short-term-memory)
+- [Anthropic · Effective context engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
+- [Liu et al. · Lost in the Middle](https://arxiv.org/abs/2307.03172)
+- [Maynez et al. · Faithfulness and factuality in abstractive summarization](https://arxiv.org/abs/2005.00661)
+
+## Vector memory
+
+- [Sentence Transformers · Semantic search](https://www.sbert.net/examples/sentence_transformer/applications/semantic-search/README.html)
+- [LangChain · Long-term memory](https://docs.langchain.com/oss/python/langchain/long-term-memory)
+- [Faiss · Getting started](https://github.com/facebookresearch/faiss/wiki/Getting-started)
+
+## State management
+
+- [LangGraph · Graph API](https://docs.langchain.com/oss/python/langgraph/graph-api)
+- [Python · Shallow and deep copying](https://docs.python.org/3/library/copy.html)
+- [LangGraph · Persistence](https://docs.langchain.com/oss/python/langgraph/persistence)
+
+## Persistence
+
+- [LangGraph · Persistence](https://docs.langchain.com/oss/python/langgraph/persistence)
+- [LangGraph · Persistence and durable execution](https://docs.langchain.com/oss/python/langgraph/durable-execution)
+- [Python · SQLite progress handler](https://docs.python.org/3/library/sqlite3.html#sqlite3.Connection.set_progress_handler)
+
+## Context engineering
+
+- [CP-Algorithms · Knapsack problem](https://cp-algorithms.com/dynamic_programming/knapsack.html)
+- [Anthropic · Effective context engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
+- [LangChain · Context engineering in agents](https://docs.langchain.com/oss/python/langchain/context-engineering)
+- [Liu et al. · Lost in the Middle](https://arxiv.org/abs/2307.03172)
+
+## Retrieval
+
+- [Carbonell and Goldstein · Diversity-based reranking with MMR](https://www.cs.cmu.edu/~jgc/publication/The_Use_MMR_Diversity_Based_LTMIR_1998.pdf)
+- [LangChain · Long-term memory](https://docs.langchain.com/oss/python/langchain/long-term-memory)
+- [LangChain · Context engineering in agents](https://docs.langchain.com/oss/python/langchain/context-engineering)
+- [Sentence Transformers · Semantic search](https://www.sbert.net/examples/sentence_transformer/applications/semantic-search/README.html)
+- [Sentence Transformers · Retrieve and re-rank](https://www.sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html)
+
 ## Checkpoints, approval and safe resumption
 
 - [LangGraph · Persistence](https://docs.langchain.com/oss/python/langgraph/persistence)

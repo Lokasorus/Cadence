@@ -1,5 +1,8 @@
 # Changelog
 
+## Agentic AI Memory
+- Added 13 chapters on short-term and long-term memory, history, safe updates, persistence, context budgeting and retrieval, including 39 interview answers and three displayed formulas.
+
 ## Agentic AI Patterns
 - Added 14 agent patterns with 42 interview answers. Tested concurrent reviews, replanning, budget and evidence checks and kept Prompt chaining separate from the Chain of Responsibility lesson.
 
