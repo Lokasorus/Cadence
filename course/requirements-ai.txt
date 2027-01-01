@@ -3,3 +3,6 @@
 numpy==2.5.4
 torch==2.16.0
 jsonschema==4.26.0
+faiss-cpu==1.16.1
+chromadb==1.5.9
+qdrant-client==1.21.0

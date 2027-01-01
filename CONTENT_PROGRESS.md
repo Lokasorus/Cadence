@@ -1,6 +1,6 @@
 # Chapter progress
 
-461 implemented out of 679. 218 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
+478 implemented out of 679. 201 pending. Implementation means an offline article exists. See VALIDATION_REPORT.md for checks. The archive is excluded.
 
 |Subject|Module|Topic|Status|Article ID|
 |---|---|---|---|---|
@@ -463,23 +463,23 @@
 |Generative AI|Prompting|Evaluation|Implemented|prompt-eval|
 |Generative AI|Prompting|Versioning|Implemented|prompt-version|
 |Generative AI|Prompting|Defensive prompt injection mitigation|Implemented|prompt-defense|
-|Generative AI|Vector search|Embedding models|Pending||
-|Generative AI|Vector search|Semantic search|Pending||
-|Generative AI|Vector search|Vector representation|Pending||
-|Generative AI|Vector search|Similarity metrics|Pending||
-|Generative AI|Vector search|Nearest neighbors|Pending||
-|Generative AI|Vector search|Approximate neighbors|Pending||
-|Generative AI|Vector search|HNSW|Pending||
-|Generative AI|Vector search|IVF|Pending||
-|Generative AI|Vector search|FAISS|Pending||
-|Generative AI|Vector search|Chroma|Pending||
-|Generative AI|Vector search|Qdrant|Pending||
-|Generative AI|Vector search|Pinecone|Pending||
-|Generative AI|Vector search|Weaviate|Pending||
-|Generative AI|Vector search|pgvector|Pending||
-|Generative AI|Vector search|Hybrid search|Pending||
-|Generative AI|Vector search|Metadata filters|Pending||
-|Generative AI|Vector search|Reranking|Pending||
+|Generative AI|Vector search|Embedding models|Implemented|vec-model|
+|Generative AI|Vector search|Semantic search|Implemented|vec-semantic|
+|Generative AI|Vector search|Vector representation|Implemented|vec-representation|
+|Generative AI|Vector search|Similarity metrics|Implemented|vec-metrics|
+|Generative AI|Vector search|Nearest neighbors|Implemented|vec-knn|
+|Generative AI|Vector search|Approximate neighbors|Implemented|vec-ann|
+|Generative AI|Vector search|HNSW|Implemented|vec-hnsw|
+|Generative AI|Vector search|IVF|Implemented|vec-ivf|
+|Generative AI|Vector search|FAISS|Implemented|vec-faiss|
+|Generative AI|Vector search|Chroma|Implemented|vec-chroma|
+|Generative AI|Vector search|Qdrant|Implemented|vec-qdrant|
+|Generative AI|Vector search|Pinecone|Implemented|vec-pinecone|
+|Generative AI|Vector search|Weaviate|Implemented|vec-weaviate|
+|Generative AI|Vector search|pgvector|Implemented|vec-pgvector|
+|Generative AI|Vector search|Hybrid search|Implemented|vec-hybrid|
+|Generative AI|Vector search|Metadata filters|Implemented|vec-filters|
+|Generative AI|Vector search|Reranking|Implemented|vec-rerank|
 |Generative AI|RAG|Architecture|Pending||
 |Generative AI|RAG|Loading|Pending||
 |Generative AI|RAG|Cleaning|Pending||

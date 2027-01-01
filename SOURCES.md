@@ -2630,6 +2630,101 @@
 - [OpenAI API · Safety for agent workflows](https://platform.openai.com/docs/guides/agent-builder-safety)
 - [OWASP · LLM prompt injection prevention](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html)
 
+## Embedding models
+
+- [Reimers and Gurevych · Sentence-BERT](https://arxiv.org/abs/1908.10084)
+- [Sentence Transformers · Semantic search](https://www.sbert.net/examples/sentence_transformer/applications/semantic-search/README.html)
+
+## Semantic search
+
+- [Sentence Transformers · Semantic search](https://www.sbert.net/examples/sentence_transformer/applications/semantic-search/README.html)
+- [Reimers and Gurevych · Sentence-BERT](https://arxiv.org/abs/1908.10084)
+- [Scikit-learn · Nearest neighbors](https://scikit-learn.org/stable/modules/neighbors.html)
+
+## Vector representation
+
+- [Scikit-learn · Pairwise metrics and distances](https://scikit-learn.org/stable/modules/metrics.html)
+- [Faiss · Metric types and distances](https://github.com/facebookresearch/faiss/wiki/MetricType-and-distances)
+- [Scikit-learn · Nearest neighbors](https://scikit-learn.org/stable/modules/neighbors.html)
+
+## Similarity metrics
+
+- [Faiss · Metric types and distances](https://github.com/facebookresearch/faiss/wiki/MetricType-and-distances)
+- [Scikit-learn · Pairwise metrics and distances](https://scikit-learn.org/stable/modules/metrics.html)
+
+## Nearest neighbors
+
+- [Scikit-learn · Nearest neighbors](https://scikit-learn.org/stable/modules/neighbors.html)
+- [Faiss · Getting started](https://github.com/facebookresearch/faiss/wiki/Getting-started)
+
+## Approximate neighbors
+
+- [ANN-Benchmarks · Recall and throughput](https://ann-benchmarks.com/)
+- [Faiss · Index types](https://github.com/facebookresearch/faiss/wiki/Faiss-indexes)
+
+## HNSW
+
+- [Malkov and Yashunin · Hierarchical navigable small world graphs](https://arxiv.org/abs/1603.09320)
+- [Faiss · Index types](https://github.com/facebookresearch/faiss/wiki/Faiss-indexes)
+- [Faiss · Metric types and distances](https://github.com/facebookresearch/faiss/wiki/MetricType-and-distances)
+
+## IVF
+
+- [Faiss · Index types](https://github.com/facebookresearch/faiss/wiki/Faiss-indexes)
+- [Scikit-learn · Clustering](https://scikit-learn.org/stable/modules/clustering.html)
+
+## FAISS
+
+- [Faiss · Getting started](https://github.com/facebookresearch/faiss/wiki/Getting-started)
+- [Faiss · Metric types and distances](https://github.com/facebookresearch/faiss/wiki/MetricType-and-distances)
+- [Faiss · Index types](https://github.com/facebookresearch/faiss/wiki/Faiss-indexes)
+
+## Chroma
+
+- [Chroma · Getting started](https://docs.trychroma.com/docs/overview/getting-started)
+- [Chroma · Query and get](https://docs.trychroma.com/docs/querying-collections/query-and-get)
+
+## Qdrant
+
+- [Qdrant · Python client](https://python-client.qdrant.tech/)
+- [Qdrant · Search](https://qdrant.tech/documentation/concepts/search/)
+- [Qdrant · Filtering](https://qdrant.tech/documentation/concepts/filtering/)
+
+## Pinecone
+
+- [Pinecone · Semantic search](https://docs.pinecone.io/guides/search/semantic-search)
+- [Pinecone · Search with a vector](https://docs.pinecone.io/reference/api/latest/data-plane/query)
+- [Pinecone · Mock the API for testing](https://docs.pinecone.io/guides/operations/local-development)
+
+## Weaviate
+
+- [Weaviate · Vector similarity search](https://docs.weaviate.io/weaviate/search/similarity)
+- [Weaviate · REST reference and search availability](https://docs.weaviate.io/weaviate/api/rest)
+- [Weaviate · REST API schema](https://docs.weaviate.io/openapi.json)
+
+## pgvector
+
+- [pgvector · Vector search for PostgreSQL](https://github.com/pgvector/pgvector)
+- [Faiss · Metric types and distances](https://github.com/facebookresearch/faiss/wiki/MetricType-and-distances)
+
+## Hybrid search
+
+- [Elasticsearch · Reciprocal rank fusion](https://www.elastic.co/guide/en/elasticsearch/reference/current/rrf.html)
+- [Weaviate · Hybrid search](https://docs.weaviate.io/weaviate/search/hybrid)
+- [Sentence Transformers · Semantic search](https://www.sbert.net/examples/sentence_transformer/applications/semantic-search/README.html)
+
+## Metadata filters
+
+- [Qdrant · Filtering](https://qdrant.tech/documentation/concepts/filtering/)
+- [Qdrant · Search](https://qdrant.tech/documentation/concepts/search/)
+- [pgvector · Vector search for PostgreSQL](https://github.com/pgvector/pgvector)
+
+## Reranking
+
+- [Sentence Transformers · Retrieve and re-rank](https://www.sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html)
+- [Reimers and Gurevych · Sentence-BERT](https://arxiv.org/abs/1908.10084)
+- [Elasticsearch · Reciprocal rank fusion](https://www.elastic.co/guide/en/elasticsearch/reference/current/rrf.html)
+
 ## Parallel calls
 
 - [Python · Tasks and cancellation](https://docs.python.org/3/library/asyncio-task.html)

@@ -1,5 +1,8 @@
 # Changelog
 
+## Generative AI vector search
+- Added all 17 chapters with 16 Python examples, an executable PostgreSQL vector query, 17 diagrams, seven equations and 51 answered questions. Added the pgvector test dependency and local FAISS, Chroma and Qdrant exercises.
+
 ## Generative AI prompting
 - Added 11 Prompting chapters with 11 runnable programs, 11 diagrams and 33 answered questions. The examples build and grade requests, validate source evidence, test version rollback and keep document reading separate from permission to act. Added the tested CPU example dependencies to the setup guide.
 
