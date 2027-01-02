@@ -1,4 +1,13 @@
-# Cadence 1.11 · interviews, sync and Morning Brief
+# Cadence 1.12 · final handoff
+
+The owner closed feature work at this milestone. Restore from [GitHub release v1.12](https://github.com/Lokasorus/Cadence/releases/tag/v1.12) on `main`. The work originated on `feature/study-library`. Android, `web/`, `runner/`, the tests, chapter source, authoring tools and guides are included. Use [SETUP.md](SETUP.md) for rebuilds. No local working folder or old handoff ZIP is required.
+
+[Cadence Interviews](https://cadence-interviews.onwardflea256.chatgpt.site/#practice) is on Sites version 7, commit `0364bfadeec178c799be95a933e94fa70875d1a8`. Keep project `appgprj_6b38bb738d248191b6fbc55ed0a7d018` and its existing database. No migration. The 1.12 APK is non-debuggable with the same signing identity as 1.11. The release digest is `45f172424ab252011d59e07adfa95bba4d47c7c8bbf52dc5355df8d7002a3d83`. The owner keeps the certificate separately. The public repository and APK exclude owner data and credentials.
+
+New work covers evidence-linked text follow-ups, design notes and diagrams, worksheet functions, 24 new graded items, custom and history-based assessments, frozen test records and comparisons. See [validation](VALIDATION_REPORT.md) for verification and limitations. No new paid inference was used in this release. The previous handoff below records older release details and private audit counters. Do not treat the prior in-progress notes as open instructions.
+
+## 1.11 baseline
+
 
 ## Start here
 

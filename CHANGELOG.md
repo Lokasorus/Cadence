@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.12 · final release
+
+Added evidence-bound text interview actions, the design workspace, formula support, seeded assessments and history-based practice. Included the web source in the same repository as Android. Published a non-debuggable upgrade for Cadence Interviews.
+
+
 ## 1.11 · interviews and Morning Brief
 
 - Fixed chapter text and controls in all themes, including Midnight. Isolated web PDF controls so chapter width follows the available space. Fixed opening new PDFs and verified page restoration.

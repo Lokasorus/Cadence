@@ -1,0 +1,57 @@
+.cadenceTools {font-size:1rem;line-height:1.5}
+.cadenceTools :is(label,small,.btn,.badge),.briefStrip small{font-size:.875rem}
+.cadenceTools :is(h2,h3,p,small,b,strong),.briefStrip strong{overflow-wrap:anywhere}
+.cadenceTools button:focus-visible,.briefStrip button:focus-visible{outline:3px solid var(--tone);outline-offset:2px}
+.cadenceTools select{appearance:none;padding-right:2rem;background-image:linear-gradient(45deg,transparent 50%,var(--sub) 50%),linear-gradient(135deg,var(--sub) 50%,transparent 50%);background-position:calc(100% - 18px) center,calc(100% - 13px) center;background-size:5px 5px;background-repeat:no-repeat}
+.dsTabs,.briefStrip,.briefLaunch,.dsGroupHead,.race{display:flex;align-items:center;gap:12px}
+.dsTabs,.briefStrip,.race{flex-wrap:wrap}
+.dsTabs .btn{min-height:42px}
+.dsSummary{display:grid;gap:14px}
+.dsFilters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
+.dsList,.briefStrip{border-radius:18px;border:1px solid var(--line);background:var(--panel)}
+.dsGroup+.dsGroup,.race+.race,.dsRow,.briefLine+.briefLine{border-top:1px solid var(--line)}
+.dsGroupHead{padding:18px 20px;width:100%;text-align:left;min-height:64px}
+.dsGroupHead b{flex:1;font-size:1rem}
+.dsGroupHead span:not(.track span){font-size:.875rem;font-variant-numeric:tabular-nums;color:var(--sub);min-width:74px;text-align:right}
+.dsGroupHead .track{width:18%}
+.dsGroupHead:hover,.briefLine:hover,.dsRow:hover{background:var(--faint)}
+.dsRow{padding:12px 18px;display:grid;grid-template-columns:32px minmax(0,1fr) auto 72px 40px;align-items:center;gap:10px}
+.dsRow .dsProblem,.briefLine,.briefLaunch{text-align:left;min-width:0}
+.dsProblem small,.briefLine small,.briefLaunch small{display:block;color:var(--sub);margin-top:3px}
+.dsProblem small svg.i{width:14px;height:14px;vertical-align:middle}
+.dsProblem strong,.briefLine strong{font-size:1rem;color:var(--ink);line-height:1.45}
+.dsProblem:hover strong,.dsStar,.dsReview,.nextTask{color:var(--green)}
+.dsReview{min-height:40px;text-align:center;font-size:.875rem}
+.dsReview.due{border-radius:10px;background:var(--wash)}
+.dsStar svg{fill:currentColor}
+.cpLinks summary,.continueWork summary{cursor:pointer;font-weight:700}
+.cpLinks p,.continueWork details>*+*{margin:12px 0}
+.race{padding:20px;gap:20px}
+.raceTime{flex-basis:160px}
+.race h3{font-size:1.05rem;margin-top:8px;max-width:44ch}
+.race small{display:block}
+.briefStrip{padding:12px 16px;justify-content:space-between;gap:8px;margin-bottom:18px}
+.briefLaunch>svg.i{color:var(--green);width:26px;height:26px}
+.briefGrid{display:grid;grid-template-columns:1.1fr 1fr;align-items:start;gap:20px}
+.briefGrid>.stack,.briefGrid .card,.dsFilters>*{min-width:0}
+.briefLine{width:100%;padding:12px 0;display:block}
+.briefBlock>.between:first-child{margin-bottom:10px}
+.briefBlock h2,.continueWork h2{font-size:1.22rem}
+.briefBlock .row{flex-wrap:wrap}
+.briefBlock .taskname{overflow-wrap:anywhere}
+.continueWork{border-left:4px solid var(--tone)}
+.continueWork p{white-space:pre-wrap}
+.nextTask{padding:12px;background:var(--wash);border-radius:12px}
+.continueWork .text{overflow-wrap:anywhere;max-width:100%}
+@media(max-width:890px){.briefGrid{grid-template-columns:minmax(0,1fr)}.dsFilters{grid-template-columns:1fr 1fr}.dsFilters label:first-child{grid-column:1/-1}.raceTime{flex-basis:100%}}
+@media(max-width:600px){
+.dsTabs{gap:6px}.dsTabs .btn{padding:8px 10px;flex:1}
+.dsGroupHead{padding:14px 10px;gap:7px}.dsGroupHead .track{display:none}
+.dsRow{grid-template-columns:26px 1fr 54px 34px;padding:12px 8px;gap:5px}
+.dsProblem{grid-row:span 2}.dsLevel{grid-row:2;grid-column:3/5;text-align:center}
+.dsRow .square{width:34px}.briefStrip .btn{font-size:.875rem;padding:8px}
+.race{padding:15px;gap:10px}.race .grow{flex-basis:100%}
+}
+@media(max-width:1010px){aside .nav{font-size:10.5px}}
+@media(max-width:560px){body aside{overflow-y:hidden}aside .nav{min-width:88px}}
+

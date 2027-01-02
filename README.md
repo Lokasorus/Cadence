@@ -1,6 +1,11 @@
-# Cadence for Android and web
+# Cadence Interviews 1.12
 
-## Cadence 1.11 · [Interview practice](https://cadence-interviews.onwardflea256.chatgpt.site/#practice)
+[Install the Android release](https://github.com/Lokasorus/Cadence/releases/tag/v1.12) · [Open Practice](https://cadence-interviews.onwardflea256.chatgpt.site/#practice) · [Model handoff](MODEL_HANDOFF.md) · [Validation](VALIDATION_REPORT.md)
+
+The Android project lives at the repository root. The matching deployed website is in [web](web/) and the optional local coding service is in [runner](runner/). Source downloads include all three. The signing key, virtual machine images, local practice data and private company collection are excluded.
+
+
+## Cadence 1.12 · [Interview practice](https://cadence-interviews.onwardflea256.chatgpt.site/#practice)
 
 Choose **Practice → Interview → Start live AI interview**. Try the local microphone check and choose hands-free or push-to-talk. Allow audio and supply a Gemini key inside the join dialog. Try the [desktop companion](runner/README.md) for Python 3, Java 17 and C++17. [Coverage](docs/PRACTICE.md) and [validation](VALIDATION_REPORT.md) distinguish local, simulated and outstanding tests. The Interviews app connects to the separate public interview site. Original web version 5 remains unchanged.
 

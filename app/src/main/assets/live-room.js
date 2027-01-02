@@ -693,6 +693,7 @@ const cadenceRoom = (() => {
       files: t.edits,
       run: t.run,
       diagram: t.diagram,
+      designNotes: studioLabs.evidence(t),
       sheet: t.sheet,
       metrics: caseLabs.evidence(t),
       rates: [t.rate0, t.rate1],
@@ -704,6 +705,7 @@ const cadenceRoom = (() => {
       );
     if (
       t.run ||
+      studioLabs.evidence(t) ||
       t.diagram ||
       caseLabs.evidence(t) ||
       t.sheet?.some(Boolean) ||

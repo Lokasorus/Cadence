@@ -25,6 +25,11 @@ const interviewStudio = (() => {
     language: "JavaScript",
     locked: false,
     preset: "SDE",
+    subject: "All subjects",
+    format: "All formats",
+    quantity: "5",
+    budget: "15",
+    seed: "",
     blind: false,
     context: "",
     round: "Full round",
@@ -240,6 +245,7 @@ const interviewStudio = (() => {
       job = null;
       contextSources = [];
       cfg.specialization = cfg.context = cfg.company = cfg.search = "";
+      cfg.seed = "";
       cfg.ai = false;
       tab = "Interview";
       focus = null;
@@ -556,6 +562,12 @@ const interviewStudio = (() => {
   }
 
   const rehearsals = {
+    "Engineering reasoning":["Which collection retrieves the smallest entry first?",["Min-heap","Stack","FIFO queue"],"The minimum is at the root of a min-heap."],
+    "Business decisions":["Revenue rises from 80 to 100. What is the relative increase?",["25%","20%","125%"],"The gain is 20 on a base of 80. Divide 20 by 80."],
+    "AI and logic":["Which data should be reserved for a final independent check?",["Held-out test data","Training data","Data used for threshold tuning"],"Reserve unseen examples to estimate performance."],
+    "Custom test":["Which data structure removes the newest item first?",["Stack","Queue","Sorted set"],"A stack uses last-in first-out order."],
+    "Adaptive practice":["Which value is the median of 5, 1 and 9?",["5","1","9"],"After sorting, 5 is in the middle."],
+    "Revision set":["What is 30% of 90?",["27","30","60"],"Multiply 90 by 0.30."],
     "Checkout incident": [
       "Two concurrent retries of one checkout both see no existing order. Which change prevents duplicate writes?",
       [
@@ -692,12 +704,12 @@ const interviewStudio = (() => {
   }
   function outlineRules() {
     return (
-      "<details><summary>Scoring and timing rules</summary><p>Each section splits its points equally among its questions. A blank earns zero. A correct choice or exact numeric answer earns full credit. " +
+      "<details><summary>Scoring and timing rules</summary><p>Each section splits its points equally among its questions. A blank earns zero. Numerical items state the allowed tolerance. Output predictions ignore extra whitespace. Select-all questions earn the fraction of correct selections if you choose no distractors. Any distractor makes that response incorrect. " +
       (cfg.negative
         ? "An incorrect choice costs 25% of the item. The total cannot fall below zero."
         : "Wrong answers earn zero.") +
       "</p><p>Code earns partial credit for passed checks. The latest saved work is locked at submission and graded even if the run finishes later. Unavailable checks and unrated written responses stay pending. Only reviewed points count.</p><p>Local timing uses this device’s clock. The test keeps running if the app closes. Server timing applies only after a connection is confirmed. " +
-      (cfg.locked && cfg.time !== "Untimed" && cfg.preset !== "Chapter mix"
+      (cfg.locked && cfg.time !== "Untimed" && cfg.preset !== "Chapter mix" && !assessment.isBuilder(cfg.preset)
         ? "Only the current section is open. Expired sections cannot be revisited."
         : "Move freely between questions until submission.") +
       "</p></details>" +
@@ -770,8 +782,11 @@ const interviewStudio = (() => {
       isLib = interview
         ? cfg.role === "Library drill"
         : cfg.preset === "Chapter mix";
+    const builder=!interview&&assessment.isBuilder(cfg.preset);
     let rows = interview
       ? plan().map((t) => t.title)
+      : builder
+        ? [cfg.quantity+" questions · "+cfg.subject, cfg.format+" · equal points"]
       : isLib
         ? []
         : presets[cfg.preset].map(
@@ -864,14 +879,15 @@ const interviewStudio = (() => {
               (cfg.blind
                 ? ""
                 : field("Target company (optional)", "px_company", cfg.company))
-            : selectField("Test", "preset", [...keys(presets), "Chapter mix"]) +
+            : selectField("Test", "preset", [...keys(presets), ...assessment.modes, "Chapter mix"]) +
               selectField("Timing", "time", [
                 "Standard",
                 "Extra 50%",
                 "Untimed",
               ])) +
           "</div>" +
-          (isLib
+          (!interview ? assessment.seedField(cfg) : "") +
+          (builder ? assessment.builder(cfg,history,selectField) : isLib
             ? bankSetup()
             : selectField("Coding language", "language", [
                 "JavaScript",
@@ -900,7 +916,7 @@ const interviewStudio = (() => {
                 "negative",
                 "Deduct 25% of item points for incorrect multiple choice answers",
               ) +
-              (!isLib && cfg.time !== "Untimed"
+              (!isLib && !builder && cfg.time !== "Untimed"
                 ? toggle(
                     "locked",
                     "Lock sections when their time ends. You cannot go back or skip ahead.",
@@ -929,6 +945,8 @@ const interviewStudio = (() => {
             interview ? cfg.role : cfg.preset,
             interview
               ? descriptions[cfg.role] || "Draw from the entire study library"
+              : builder
+                ? (cfg.time==="Untimed"?"Untimed": Number(cfg.budget)*(cfg.time==="Extra 50%"?1.5:1)+" minutes")+" · 100 points"
               : isLib
                 ? "Two minutes per prompt."
                 : presets[cfg.preset].reduce((n, r) => n + r[1], 0) +
@@ -970,6 +988,9 @@ const interviewStudio = (() => {
     if (realtime && (!iv || privateRound)) return;
     if (!realtime && iv && cfg.ai && !privateRound && !aiReady())
       return aiSetup();
+    const builder=!iv && !custom && assessment.isBuilder(cfg.preset);
+    const seed=(!iv&&!custom&&cfg.seed.trim())||uid();
+    const random=assessment.generator(seed+"/choices");
     let minutes = 0,
       items = [];
     const add = (task, section, weight) =>
@@ -979,7 +1000,7 @@ const interviewStudio = (() => {
         done: false,
         section,
         weight,
-        choices: task.options ? shuffled(task.options) : null,
+        choices: task.options ? assessment.shuffle(task.options,random) : null,
         draft: "",
         turns: [],
         notes: "",
@@ -992,8 +1013,14 @@ const interviewStudio = (() => {
         add(t, t.company || (round ? loop.role : "Retry"), 100 / custom.length),
       );
       minutes = iv ? Number(cfg.minutes) || 0 : custom.length * 3;
+    } else if (builder) {
+      const {picked}=assessment.choose(cfg,history,seed);
+      if(picked.length<Number(cfg.quantity))return notice("Only "+picked.length+" match. Choose a smaller test or broaden the filters.");
+      picked.forEach(t=>add(t,cfg.preset,100/picked.length));
+      minutes=Number(cfg.budget);
     } else if (isLib) {
-      const pool = shuffled(library()).slice(0, +cfg.size);
+      const pool = assessment.shuffle(library(),assessment.generator(seed+"/draw")).slice(0, +cfg.size);
+      if(!iv&&pool.length<+cfg.size)return notice("Only "+pool.length+" chapter questions match. Reduce the count or change the filters.");
       if (!pool.length)
         return notice("No matching questions. Change the filters.");
       pool.forEach((t) => add(t, t.group, 100 / pool.length));
@@ -1053,7 +1080,7 @@ const interviewStudio = (() => {
       mode: iv ? cfg.mode : "Simulation",
       version: 2,
     };
-    if (!iv && cfg.locked && !custom && !isLib && minutes) {
+    if (!iv && cfg.locked && !custom && !isLib && !builder && minutes) {
       let until = now;
       active.locks = presets[cfg.preset].map(([section, m]) => ({
         section,
@@ -1061,6 +1088,7 @@ const interviewStudio = (() => {
       }));
       active.sectionIndex = 0;
     }
+    if (!iv && !privateRound) active.manifest=assessment.manifest(active,minutes,seed);
     if (!persist()) {
       active = null;
       return;
@@ -1092,9 +1120,11 @@ const interviewStudio = (() => {
       t.dialog?.some(interviewReview.candidate) ||
       t.turns.length ||
       t.draft.trim() ||
+      t.selected?.length ||
       t.choice ||
       t.run ||
       t.notes ||
+      studioLabs.evidence(t) ||
       t.diagram ||
       t.points ||
       caseLabs.evidence(t) ||
@@ -1234,6 +1264,7 @@ const interviewStudio = (() => {
     refresh();
   }
   function recordRun(t, r, full, custom) {
+    t.runEventId = uid();
     if (r.error) {
       t.run = r.error;
       t.unavailable = true;
@@ -1329,10 +1360,14 @@ const interviewStudio = (() => {
       .filter((t) => result(t) === null || result(t) < 0.75)
       .sort((x, y) => (result(x) ?? -1) - (result(y) ?? -1))
       .slice(0, 3);
-    const comparable = history.find(
+    const comparable = a.kind==="Interview" && history.find(
       (x) =>
         x !== a &&
         x.label === a.label &&
+        x.mode === a.mode && x.level === a.level && x.depth === a.depth &&
+        x.callMinutes === a.callMinutes && x.realtime === a.realtime &&
+        a.items.every((t,i)=>!t.company&&!t.hint&&!x.items[i]?.hint&&t.lang===x.items[i]?.lang&&
+          t.prompt===x.items[i]?.prompt&&typeof t.grade==="number"&&typeof x.items[i].grade==="number") &&
         x.kind === a.kind &&
         x.started < a.started &&
         x.items.map((t) => t.id).join("|") ===
@@ -1540,6 +1575,8 @@ const interviewStudio = (() => {
           '<div id="pxFlow">' +
           practiceBench.canvas(t) +
           "</div>" +
+          studioLabs.section(t) +
+          btn("Export design",()=>studioLabs.exportDesign(t),"soft") +
           btn(
             "Reset layout",
             () => {
@@ -1593,6 +1630,8 @@ const interviewStudio = (() => {
     }
     if (t.id === "sql" && /distinct/i.test(reply))
       return "Two different orders both cost 100. Trace your DISTINCT expression on those rows.";
+    const designPrompt=interviewActions.probe(t);
+    if (designPrompt) return designPrompt;
     if (t.labCase) return t.probe;
     if (t.id === "launch" && /stage|rollout|pilot/i.test(reply))
       return "For your staged rollout, what threshold triggers rollback and who owns that decision?";
@@ -1612,6 +1651,7 @@ const interviewStudio = (() => {
     const id = uid();
     const input = {
       action: kind,
+      ...(kind==="probe"?interviewActions.frame(t,attempt):{}),
       role: attempt.label,
       level: attempt.level,
       remaining: saved ? 0 : remaining(),
@@ -1633,6 +1673,7 @@ const interviewStudio = (() => {
       run: t.run,
       code: t.edits,
       diagram: t.diagram,
+      designNotes: studioLabs.evidence(t),
       worksheet: t.sheet,
       caseData: caseLabs.context(t),
       metrics: caseLabs.evidence(t),
@@ -1641,7 +1682,7 @@ const interviewStudio = (() => {
     };
     const req =
       kind === "probe"
-        ? "Ask one new targeted follow-up about this candidate's actual answer. Never give the solution. Return only JSON {turnId,action:'probe',text} with a single question."
+        ? interviewActions.instruction
         : "Review against each supplied criterion separately, without inferring unseen facts. Return only JSON {turnId,action:'review',items:[{score:0..4,quote:'exact substring of answer',feedback:'specific next step'}]}. Exactly one item per criterion, -1 and empty quote when unobserved. Do not judge voice or identity.";
     const text = JSON.stringify(input);
     if (text.length > 15500) return false;
@@ -1651,6 +1692,7 @@ const interviewStudio = (() => {
       kind,
       saved,
       session: attempt.id,
+      input: JSON.parse(text),
       deadline: Date.now() + 35000,
     };
     const sent = Device.askAI(
@@ -1681,7 +1723,7 @@ const interviewStudio = (() => {
       const data = JSON.parse(
         response.text.replace(/^```(?:json)?\s*|\s*```$/g, ""),
       );
-      if (data.turnId !== id || data.action !== kind) throw Error();
+      if (data.turnId !== id || (kind !== "probe" && data.action !== kind)) throw Error();
       if (kind === "round") {
         const evaluation = interviewReview.parse(input, data);
         const old = saved.evaluation;
@@ -1691,15 +1733,18 @@ const interviewStudio = (() => {
         return true;
       }
       if (kind === "probe") {
-        if (
-          typeof data.text !== "string" ||
-          data.text.length > 450 ||
-          !data.text.includes("?") ||
-          t.turns.some((r) => r.question === data.text)
-        )
+        const decision = interviewActions.validate(input,data);
+        if (current()!==t || active.finishing || remaining()===0 ||
+            input.turns.at(-1).eventId!==t.turns.at(-1)?.eventId ||
+            input.runEventId!==(!t.unavailable && t.run ? t.runEventId : undefined) ||
+            JSON.stringify([input.code,input.diagram,input.designNotes,input.worksheet,input.metrics])!==
+            JSON.stringify([t.edits,t.diagram,studioLabs.evidence(t),t.sheet,caseLabs.evidence(t)]))
           throw Error();
-        t.follow = data.text;
+        (t.decisions??=[]).push(decision);
+        t.fallback = false;
+        t.follow = decision.text;
         t.aiPrompt = true;
+        if (decision.action==="transition" || decision.action==="finish") t.done=true;
       } else {
         if (
           !Array.isArray(data.items) ||
@@ -1754,14 +1799,19 @@ const interviewStudio = (() => {
     halt();
     t.turns.push({
       question: prompt(t),
+      eventId: uid(),
       reply,
       at: Date.now(),
       source: t.aiPrompt ? "AI" : "Guided",
     });
     t.draft = "";
     t.aiPrompt = false;
-    const more = t.turns.length < 2;
-    if (more) t.follow = localProbe(t, reply);
+    const lastDecision=t.decisions?.at(-1)?.action;
+    const more = t.turns.length < (["wait","offer_hint","open_task"].includes(lastDecision) ? 3 : 2);
+    if (more) {
+      t.follow = localProbe(t, reply);
+      if(t.turns.some(r=>r.question===t.follow))t.follow="Which assumption would you test first, and how?";
+    }
     else {
       t.done = true;
       t.follow = "";
@@ -1868,13 +1918,14 @@ const interviewStudio = (() => {
         }
         recordRun(t, r, true, false);
       }
-      if (t.options)
+      if (t.id.startsWith("flex-") && !t.company) t.grade=assessment.grade(t,a.negative);
+      else if (t.options)
         t.grade =
           t.choice === t.options[0] ? 1 : a.negative && t.choice ? -0.25 : 0;
       if (caseLabs.has(t)) t.grade = caseLabs.grade(t);
       if (t.number != null)
         t.grade = t.draft.trim() !== "" && +t.draft === t.number ? 1 : 0;
-      if (!answered(t) && a.kind === "Assessment") t.grade = 0;
+      if (!answered(t) && !t.unavailable && a.kind === "Assessment") t.grade = 0;
     }
     runningFinish = false;
     a.finishing = false;
@@ -2455,7 +2506,7 @@ const interviewStudio = (() => {
           ? '<p role="status">Waiting for the interviewer…</p>' +
             btn("Continue locally", () => receive(job.id, "{}"))
           : t.done
-            ? "<p>Response saved. Continue when ready.</p>"
+            ? "<p>"+E(t.follow || "Response saved. Continue when ready.")+"</p>"
             : '<p class="pxPrompt" aria-live="polite">' +
               E(prompt(t)) +
               "</p>") +
@@ -2471,7 +2522,7 @@ const interviewStudio = (() => {
                     '">Speak</button>',
                 )
               : "") +
-            (t.choices
+            (t.id.startsWith("flex-") && !t.company ? assessment.renderAnswer(t) : t.choices
               ? t.choices
                   .map((v) =>
                     button(
@@ -2505,6 +2556,7 @@ const interviewStudio = (() => {
                   : btn("Clear answer", () => {
                       t.metrics = [];
                       t.choice = null;
+                      t.selected = [];
                       t.draft = "";
                       persist();
                       refresh();
@@ -2925,6 +2977,7 @@ const interviewStudio = (() => {
               btn("Remove saved context", () => removeContext(a), "danger") +
               "</details>"
             : "") +
+          assessment.report(a,history) +
           oaReport(a) +
           roundReview(a) +
           practicePriorities(a) +
@@ -2974,8 +3027,11 @@ const interviewStudio = (() => {
                 )
                 .join("") +
               "<p>" +
-              E(t.draft || t.choice || (!answered(t) ? "Skipped" : "")) +
+              E(t.draft || t.selected?.join(" · ") || t.choice || (!answered(t) ? "Skipped" : "")) +
               "</p>" +
+              (t.decisions?.length ? "<details><summary>Interviewer decisions</summary>"+
+                t.decisions.map(d=>"<p>"+E(d.action.replaceAll("_"," "))+" · "+E(d.text)+"</p><small>"+
+                  E(d.eventIds.map(id=>id===t.runEventId?"Run":t.turns.some(r=>r.eventId===id)?"Answer "+(1+t.turns.findIndex(r=>r.eventId===id)):"Prior run").join(" · "))+"</small>").join("")+"</details>" : "")+
               (t.hint ? "<small>Hint used</small>" : "") +
               (t.lang
                 ? "<details><summary>Submitted files</summary>" +
@@ -2999,6 +3055,8 @@ const interviewStudio = (() => {
                   "</div>" +
                   practiceBench.canvas(t)
                 : "") +
+              studioLabs.section(t,true) +
+              (t.design && (t.diagram || t.points || studioLabs.evidence(t)) ? btn("Export design",()=>studioLabs.exportDesign(t),"soft") : "") +
               caseLabs.panel(t, true) +
               (t.sheet ? practiceBench.grid(t, true) : "") +
               (t.chart
@@ -3008,6 +3066,7 @@ const interviewStudio = (() => {
                   E(t.rate1) +
                   "%</p>"
                 : "") +
+              (t.type==="Select all" ? "<h3>Correct selections</h3><ul>"+t.key.map(k=>"<li>"+E(k)+"</li>").join("")+"</ul>" : "") +
               (t.answer
                 ? "<h3>Reference</h3><p>" + E(t.answer) + "</p>"
                 : "<small>Private source · no verified key</small>") +
@@ -3037,7 +3096,7 @@ const interviewStudio = (() => {
               "</ul>" +
               (!t.company &&
               (t.dialog?.some(interviewReview.candidate) || t.draft?.trim()) &&
-              !t.number &&
+              !t.id.startsWith("flex-") && t.number==null &&
               !t.options
                 ? job?.t === t
                   ? tag("Reviewing…")
@@ -3496,7 +3555,9 @@ const interviewStudio = (() => {
       };
     const t = current();
     if (!t) return;
+    assessment.bind(t,persist);
     practiceBench.bindLab(t, persist);
+    studioLabs.bind(t, persist);
     caseLabs.bind(t, persist);
     if ($("#pxLanguage"))
       $("#pxLanguage").onchange = (e) => {

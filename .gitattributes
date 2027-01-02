@@ -8,3 +8,7 @@ gradlew text eol=lf
 app/src/main/assets/practice-worker.js binary
 
 app/src/main/assets/pdf*.mjs binary
+
+web/public/*.mjs binary
+web/public/practice-worker.js binary
+*.vsix binary

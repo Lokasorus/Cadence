@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Connect your tools · Cadence</title>
+<style>body{font:1.05rem/1.65 system-ui;color:#212342;max-width:46rem;padding:4vw;margin:auto;background:#f5f6fc}a{color:#4c2ac9}li{margin:.6em 0}h2{margin-top:2em}code{overflow-wrap:anywhere}</style>
+<a href="/#account">Cadence accounts</a><h1>Connect your tools</h1>
+<p>Sign in with ChatGPT on the web. Each key belongs to your account. Keep keys private, even when sharing a project. No connection is needed to enter tasks and notes yourself.</p>
+<h2>Android</h2><p>Use the Cadence Interviews app for this site. The older Study Preview connects to its original journal.</p><p>Choose <b>Link Android</b> in Accounts, copy the five-minute code and paste it into Accounts on your device. Sync merges existing local progress into this account. Export a backup first. Return to this page to revoke access from Accounts if you lose a device.</p>
+<h2>VS Code</h2><ol>
+<li>Download the <a href="/Cadence-Session.vsix" download>Cadence Session extension</a>. In VS Code run <b>Extensions: Install from VSIX</b>. Use a trusted local workspace with Git enabled.</li>
+<li>In Cadence Accounts expand <b>Devices and connected tools</b>. Choose Create key beside VS Code. In the editor run <b>Cadence Interviews: Connect workspace</b> and paste the key. Only connect projects whose metadata you want on Cadence.</li>
+<li>Run <b>Cadence: Finish session</b> to add pending tasks, notes and next steps. Your first workspace folder’s name, branch, changed file paths and open editor paths are captured. After file or tab changes it also saves after 15 idle minutes or on orderly exit. Shutdown can interrupt delivery. It never reads browser history or uploads file contents.</li></ol>
+<h2 id="google">Gmail and Google Calendar</h2>
+<p>The optional connector stores up to eight unread, important inbox subjects, thread identifiers and dates plus up to fifteen interview titles and times in your private brief. It scans the first 250 primary calendar events in the next 30 days for interview, phone screen, technical round or hiring manager. It does not send email, read message bodies or change events.</p>
+<ol><li>Create an unshared project in <a href="https://script.google.com/">Google Apps Script</a>. Enable the manifest under Project Settings. Replace the default files with <a href="/cadence-google.txt">Code.gs</a> and <a href="/cadence-manifest.txt">appsscript.json</a>. Set your own time zone. The manifest enables Gmail and Calendar advanced services.</li>
+<li>In Cadence Accounts open <b>Devices and connected tools</b> and create a Gmail and Calendar key. In Google Apps Script Project Settings add the script property <code>CADENCE_KEY</code> with that value.</li>
+<li>Run <b>cadenceBrief</b> once and review Google's permission prompt. Add a daily time-driven trigger before your morning reminder. Return to Cadence and refresh your brief.</li></ol>
+<p>Tool keys expire in 90 days. Creating another key for the same tool replaces the old one. To disconnect, revoke it in Accounts and remove the Google trigger or run Cadence Interviews: Disconnect workspace. Revocation removes the latest server feed. Existing local copies refresh on the next sync.</p></html>

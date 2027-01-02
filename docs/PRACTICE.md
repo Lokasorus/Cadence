@@ -1,4 +1,8 @@
-# Practice in Cadence 1.11
+# Practice in Cadence 1.12
+
+The assessment menu contains 18 fixed presets, Chapter mix, Custom test, Adaptive practice and Revision set. New short problems include select-all, numeric tolerance, output prediction and missing code. The three test builders use a 44-item short-question pool. A seed reproduces the selection with the same history and filters. A shortage blocks launch instead of duplicating questions. See the test record in each report.
+
+The design lab accepts a text flow and draggable layout. Add one message or state transition per line, for example `Client -> Service | Create`. The capacity calculator derives rates and storage from six inputs. Only entered notes are evidence. Export design saves a JSON copy. The worksheet supports references to B2 through D3, basic arithmetic, ranges, SUM, AVERAGE, ROUND, COUNT, MIN and MAX.
 
 ## Control interview context
 
@@ -39,7 +43,7 @@ Protocol references include [Gemini Live WebSockets](https://ai.google.dev/gemin
 | SDE | JavaScript, project discussion, design, database behavior, ownership | Pasted excerpts only, no file parser |
 | DSA and CP | Repeated events, sliding windows, graph traversal, alternate tasks and custom arguments | Desktop companion supports stdin, Python, C++ and Java on selected tasks. Contest coverage is partial. |
 | CS core | Transaction races, network latency, bounded queues, 10 objective items | More incident variants and graded traces needed |
-| System design | Notification service, feeds, booking model and text-to-flow preview | Draggable nodes and labeled paths. Separate state and sequence editors pending. |
+| System design | Notification service, feeds, booking model and text-to-flow preview | Draggable nodes and labeled paths. Sequence and state previews, interface notes, capacity estimates and JSON design export. |
 | LLD and machine coding | Booking state and order retry exercise | No multi-language class runner |
 | Full stack and DevOps | Two editable debugging projects, UI state and migration discussion | Bounded project commands, no live application server or CI |
 | Data Analyst | SQL result fixtures, cleaning, conversion comparison and decision memo | Limited cell formulas and charts. No general workbook or pandas. |
@@ -48,7 +52,7 @@ Protocol references include [Gemini Live WebSockets](https://ai.google.dev/gemin
 | HR and behavioral | Ownership, disagreement and learning with follow-ups | No hiring prediction or automated personality score |
 | Mixed interview | Engineering, analytics, product, AI and behavioral topics | No weighted cross-round calibration |
 
-The authoring bank has 77 items, including 20 multiple choice and 17 executable tasks. Variants and reused items do not increase coverage. Library drill and Chapter mix parse 2,937 Q&A pairs from 979 chapters. Some prompts require their linked chapter for context. The 354 archived readings remain separate. Text-only evaluations without enough observed evidence stay pending. The preview uses item weights and reviewed points. Whole-interview weights and evidence rules are described above. Calibration against real interviews is still pending.
+The authoring bank has 101 items, including 20 single choice and 17 executable tasks. Variants and reused items do not increase coverage. Library drill and Chapter mix parse 2,937 Q&A pairs from 979 chapters. Some prompts require their linked chapter for context. The 354 archived readings remain separate. Text-only evaluations without enough observed evidence stay pending. The preview uses item weights and reviewed points. Whole-interview weights and evidence rules are described above. Calibration against real interviews is still pending.
 
 | Assessment | Standard minutes | Items |
 |---|---:|---:|
@@ -68,7 +72,7 @@ The authoring bank has 77 items, including 20 multiple choice and 17 executable 
 | Product practical | 40 | 2 |
 | AI practical | 40 | 2 |
 
-Chapter mix adds a configurable sixteenth option. Each option has a separate, unscored practice question. Select Try a sample question to check a response without creating an attempt, starting a timer or sending data. These 16 examples are excluded from the authored bank counts. Scoring and timing rules reflect the selected negative marking and section settings. During a test use Next unanswered and Next flagged within the open sections. The report shows reviewed points and pending responses by section. A negative section contribution reduces the overall score, which is floored at zero. Timed presets can lock sections automatically. The default uses a shared deadline. Presets total 100 points. Optional negative marks deduct a quarter of an incorrect MCQ's weight. Open responses have explicit review status. The worker runs JavaScript in QuickJS and SQL in a fresh SQLite database with an outer timeout. The [desktop companion](../runner/README.md) adds independent checks and isolated compiler runs. Client-side tests remain inspectable. Treat results as personal practice. Only the limited project console commands are supported. No host shell is exposed.
+Chapter mix adds a configurable additional option. Each option has a separate, unscored practice question. Select Try a sample question to check a response without creating an attempt, starting a timer or sending data. These 22 examples are excluded from the authored bank counts. Scoring and timing rules reflect the selected negative marking and section settings. During a test use Next unanswered and Next flagged within the open sections. The report shows reviewed points and pending responses by section. A negative section contribution reduces the overall score, which is floored at zero. Timed presets can lock sections automatically. The default uses a shared deadline. Presets total 100 points. Optional negative marks deduct a quarter of an incorrect MCQ's weight. Open responses have explicit review status. The worker runs JavaScript in QuickJS and SQL in a fresh SQLite database with an outer timeout. The [desktop companion](../runner/README.md) adds independent checks and isolated compiler runs. Client-side tests remain inspectable. Treat results as personal practice. Only the limited project console commands are supported. No host shell is exposed.
 
 The practical assessments use two independent data sets per track. Four numeric measures per case contribute equal partial credit. Reports retain submitted values and show the expected figures after submission. The narrative recommendation is reviewed separately. The AI cases distinguish marginal rates from overlap bounds. The product cases use different support guardrail outcomes. Ledger cases include repeated amounts, item counts and refunds.
 

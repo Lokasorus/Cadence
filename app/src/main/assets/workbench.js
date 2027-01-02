@@ -2,20 +2,12 @@
 const practiceBench = (() => {
   const rows = { B2: 1000, C2: 400, D2: 5, B3: 1000, C3: 440, D3: 9 };
   function evalRate(text) {
-    const m = text
-      .toUpperCase()
-      .replace(/\s/g, "")
-      .match(/^=([B-D][23])([*/+-])([B-D][23])(\*100)?$/);
-    if (!m) return null;
-    const a = rows[m[1]],
-      b = rows[m[3]],
-      n = { "+": a + b, "-": a - b, "*": a * b, "/": a / b }[m[2]];
-    return Math.round(n * (m[4] ? 100 : 1) * 10000) / 10000;
+    return studioLabs.calculate(text,rows);
   }
   function grid(t, readonly = false) {
     const values = t.sheet || ["", ""];
     return (
-      '<div class="stack"><strong>Experiment worksheet</strong><small>B = eligible users · C = activations · D = support requests per 1,000. Calculate activation as a percentage in column E. Use two cell references, one operator and optional *100.</small>' +
+      '<div class="stack"><strong>Experiment worksheet</strong><small>B = eligible users · C = activations · D = support requests per 1,000. Calculate activation as a percentage in column E. Use B2 to D3, arithmetic, parentheses, ranges, SUM, COUNT, AVERAGE, MIN, MAX and ROUND. Try =SUM(D2:D3).</small>' +
       '<table class="pxData"><thead><tr><th>Group</th><th>B</th><th>C</th><th>D</th></tr></thead><tbody>' +
       [2, 3]
         .map(
@@ -42,7 +34,7 @@ const practiceBench = (() => {
                 (i + 2) +
                 ' formula" id="pxCalc' +
                 i +
-                '" maxlength="32" placeholder="E' +
+                '" maxlength="160" placeholder="E' +
                 (i + 2) +
                 ' formula" value="' +
                 E(v) +

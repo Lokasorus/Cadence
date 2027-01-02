@@ -9,8 +9,8 @@ android {
         minSdk 29
         targetSdk 35
         manifestPlaceholders = [cadenceLabel: 'Cadence Plus']
-        versionCode 12
-        versionName '1.11'
+        versionCode 13
+        versionName '1.12'
     }
     if (project.hasProperty("interviewPreview")) {
         buildTypes {
@@ -19,6 +19,16 @@ android {
                 applicationIdSuffix ".interviews"
                 versionNameSuffix "-interviews"
                 buildConfigField 'String', 'CADENCE_SITE', '"https://cadence-interviews.onwardflea256.chatgpt.site"'
+            }
+        }
+        buildTypes.release {
+            manifestPlaceholders = [cadenceLabel: 'Cadence Interviews']
+            applicationIdSuffix ".interviews"
+            buildConfigField 'String', 'CADENCE_SITE', '"https://cadence-interviews.onwardflea256.chatgpt.site"'
+            debuggable false
+            // Preserve the sideloaded preview's signing identity only on its original build machine.
+            if (project.hasProperty("usePreviewCertificate")) {
+                signingConfig signingConfigs.debug
             }
         }
     } else if (project.hasProperty("studyPreview")) {

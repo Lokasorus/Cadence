@@ -1,4 +1,26 @@
-# Study preview validation
+# Cadence release validation
+
+## 1.12 · final Android and web release
+
+The Android release build completed and passed signature verification. Its application ID and signing certificate match the Interviews 1.11 installation. The manifest has no debuggable flag. All bundled top-level assets matched the working source. The Sites version 7 worker was packaged from the same web tree. No database changes were needed.
+
+The browser suites passed with the web assets and simulated Android bridge. Coverage includes saved diagrams, capacity calculations, invalid transitions, a guided follow-up, restoring an attempt, assessment selection and shortage reporting, select-all partial marks, numeric tolerance, code fragments, output prediction, section locks and comparable retakes. Voice transport was simulated. The new text actions were checked offline. No physical handset or live evaluator calibration was tested in 1.12. Prior live checks belong to the versions below.
+
+Run these checks from the repository root with Node 26, Python 3.12, Playwright and CHROME_BIN configured.
+
+```text
+node tests/studio-labs.cjs
+node tests/assessment.cjs
+node tests/round-review.cjs
+python tests/serve_practice.py web
+python tests/serve_practice.py
+python tests/live_voice.py web
+python tests/live_voice.py
+python tests/paired.py web
+```
+
+Run `node scripts/pack.mjs`, `node scripts/validate-artifact.mjs`, `node scripts/test.mjs`, `node scripts/check-sync.mjs` and `node scripts/test-weather.mjs` from web/ before checking pairing.
+
 
 ## 1.11 · Interviews site version 6
 

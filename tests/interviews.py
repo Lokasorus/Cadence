@@ -61,7 +61,32 @@ with sync_playwright() as pw:
     t.mouse.move(box["x"]+5,box["y"]+5);t.mouse.down()
     t.mouse.move(box["x"]+20,box["y"]+85);t.mouse.up()
     assert t.locator("#pxFlow svg g").first.get_attribute("transform")!="translate(76 60)"
+    for label in ["Message sequence","State transitions","Interface contract","Capacity estimate"]:
+        t.get_by_text(label,exact=True).first.click()
+    t.fill("#design_sequence","Client -> API | Book seat\nAPI -> DB | Update")
+    t.fill("#design_states","New -> Booked | Paid\nNew -> Cancelled | Paid\nIsolated -> Gone | Archive")
+    assert "Unreachable" in t.locator('[data-preview="states"]').inner_text()
+    assert "conflicting" in t.locator('[data-preview="states"]').inner_text()
+    assert t.locator(".designSequence svg").count()==1
+    t.fill("#design_contract","PUT /seats/{id} returns 409 on conflict")
+    for k,v in dict(requests=864000,peak=5,writePct=20,bytes=1000,days=30,copies=3).items():
+        t.fill("#design_"+k,str(v))
+    assert t.locator(".designMetrics strong").all_inner_texts()==["10","50","10","15.552"]
+    t.fill("#pxAnswer","I persist every booking and use a conditional write.")
+    click("Send answer")
+    assert "guard" in t.locator(".pxPrompt").inner_text()
+    t.reload();t.wait_for_selector("aside .nav");t.evaluate("go('practice')")
+    assert t.locator("#design_contract").input_value().startswith("PUT")
+    for width in [320,517,1366]:
+        t.set_viewport_size({"width":width,"height":820})
+        assert t.evaluate("document.documentElement.scrollWidth<=innerWidth"),width
     finish()
+    assert "409 on conflict" in t.locator("main").inner_text()
+    if len(sys.argv)==2:
+        with t.expect_download() as export:click("Export design")
+        doc=json.loads(export.value.path().read_text(encoding='utf8'))
+        assert doc["estimates"]["peak"]==50 and "turns" not in doc
+    print("Design, state diagnostics, capacity, guided probe, reload and report passed",flush=True)
     start("DSA & CP")
     t.fill("#pxAnswer","I will use a hash map.")
     click("Send answer")
@@ -156,6 +181,55 @@ with sync_playwright() as pw:
             assert "10 / 100" in t.locator("main").inner_text()
         click("Assessment")
     print("All role launches, timed tests, expiry, starter bug and working fix passed",flush=True)
+    for preset in ["Engineering reasoning","Business decisions","AI and logic","Custom test","Adaptive practice","Revision set"]:
+        t.select_option("#px_preset",preset)
+        click("Try a sample question");click("Back to setup")
+    def custom(preset,subject,fmt,n):
+        t.select_option("#px_preset",preset)
+        t.select_option("#px_subject",subject)
+        t.select_option("#px_format",fmt)
+        t.select_option("#px_quantity",str(n))
+        t.fill("#px_seed","repeatable")
+    custom("Revision set","Algorithms","Select all",1)
+    assert "0 eligible" in t.inner_text("#oaPool")
+    click("Start assessment");assert t.locator("#px_preset").count()
+    custom("Custom test","Algorithms","Select all",1)
+    click("Start assessment")
+    labels=t.locator(".oaCheck").all_inner_texts()
+    t.get_by_text("The minimum is at the root",exact=True).click()
+    t.reload();t.wait_for_selector("aside .nav");t.evaluate("go('practice')")
+    assert t.locator(".oaCheck input:checked").count()==1
+    finish()
+    assert "50 / 100 reviewed points" in t.inner_text("main")
+    assert "repeatable" in t.inner_text("main")
+    click("Assessment")
+    custom("Revision set","Algorithms","Select all",1)
+    assert "1 eligible" in t.inner_text("#oaPool")
+    custom("Custom test","Algorithms","Select all",1)
+    click("Start assessment")
+    assert labels==t.locator(".oaCheck").all_inner_texts()
+    for value in ["The minimum is at the root","Every parent is smaller than each of its children"]:
+        t.get_by_text(value,exact=True).click()
+    finish()
+    assert "Since the last comparable test · +50 points" in t.inner_text("main")
+    for subject,fmt,answer in [("Data analysis","Number","22.51"),("Data analysis","Fill in code","HAVING"),("Systems","Predict output","A  D C B")]:
+        click("Assessment")
+        custom("Custom test",subject,fmt,1)
+        click("Start assessment");t.fill("#pxAnswer",answer)
+        finish()
+        assert "100 / 100 reviewed points" in t.inner_text("main"),t.inner_text("main")[:410]
+    click("Assessment");t.select_option("#px_preset","Engineering reasoning")
+    t.select_option("#px_time","Standard")
+    t.check("#px_locked");t.check("#px_negative")
+    click("Start assessment")
+    assert "Locked" in t.inner_text("main")
+    t.get_by_text("The backing array is sorted",exact=True).click()
+    click("Clear answer")
+    assert not t.locator(".oaCheck input:checked").count()
+    t.get_by_text("The backing array is sorted",exact=True).click()
+    finish()
+    assert "-25%" in t.inner_text("main")
+    print("Seeded tests, shortage checks, partial credit, comparison, formats, clear and lock passed",flush=True)
     click("Companies")
     t.evaluate("""interviewStudio.importBank({format:'cadence-company-v1',items:[{id:'sample',company:'Demo',title:'Example',prompt:'Discuss this example.'}]})""")
     click("Import");click("Mark reviewed");click("Bookmark")
@@ -172,7 +246,7 @@ with sync_playwright() as pw:
     click("Interview")
     t.evaluate("""()=>{Device.hasAiKey=()=>true;Device.askAI=(id,input)=>{
       const evidence=JSON.parse(JSON.parse(input).context)
-      const reply=evidence.action==='probe'?{action:'probe',turnId:id,text:'What evidence supports your hypothesis?'}:
+      const reply=evidence.action==='probe'?{action:'clarify',turnId:id,objectiveId:evidence.objectiveId,eventIds:[evidence.turns.at(-1).eventId],text:'What evidence supports your hypothesis?'}:
       {action:'review',turnId:id,items:evidence.criteria.map(c=>({score:3,quote:'observed',feedback:'Add evidence for '+c}))}
       setTimeout(()=>receiveAI(id,JSON.stringify({text:JSON.stringify(reply)})),20);return true
     }}""")

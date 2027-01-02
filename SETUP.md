@@ -1,4 +1,13 @@
-# Cadence 1.11 preview setup
+# Cadence 1.12 setup
+
+## Final release
+
+Download the APK and checksum from [v1.12](https://github.com/Lokasorus/Cadence/releases/tag/v1.12). On Windows run `Get-FileHash .\Cadence-Interviews-1.12.apk` and compare with SHA256SUMS.txt before installing. Cadence Interviews uses `app.cadence.plus.interviews`, version code 13 and Android API 29 or newer. The original signing certificate from the 1.11 preview was retained for sideload updates. It is a development certificate. The final APK has debugging disabled.
+
+Clone this repository and check out `v1.12` to reproduce this checkpoint. Use JDK 17, Android SDK 35 and the included Gradle wrapper. From the root, `./gradlew -PinterviewPreview :app:assembleRelease` produces an unsigned build for your own signing identity. Only the original signer can reproduce the upgrade path with `./gradlew -PinterviewPreview -PusePreviewCertificate :app:assembleRelease` on the machine that retains its original preview keystore. Never commit the keystore.
+
+For web development, use Node 26 and run `node scripts/pack.mjs` then `node scripts/validate-artifact.mjs` in `web/`. Run `node scripts/dev.mjs` for guest practice. For VM-backed tasks, rebuild the images with `python runner/image.py` and run `python runner/judge.py --web web/public` from the repository root after setting up QEMU as documented in runner/README.md. Use `web` instead of `../Cadence-web` for tests in this combined checkout. Older sections describe earlier preview layouts.
+
 
 ## Interview installation
 
@@ -21,7 +30,7 @@ Run `node tests/round-review.cjs` for local scoring contracts. Run `python tests
 
 The worker and its licenses are bundled. To rebuild them run `npm ci` then `npm run build` inside `practice` with Node 26. Copy shared changes in `live-input.js`, `live-room.js`, `interview-tools.js`, `interview-review.js`, `pdf.min.mjs`, `pdf.worker.min.mjs`, `PDFjs-LICENSE.txt`, `computer-lab.js`, `case-labs.js`, `workbench.js`, `interviews.js`, `practice-bank.js`, `practice-worker.js`, `practice.css` and `Practice-Licenses.txt` from Android assets to the web `public` folder. Preserve platform-specific HTML, boot, account and bridge code.
 
-Build `./gradlew -PstudyPreview :app:assembleDebug` last to produce `app.cadence.plus.study` version 12 (1.11-study). Back up existing data first. A debug key from another machine may differ. Preserve older installations if Android refuses an update. Never uninstall to work around a certificate mismatch without a tested backup.
+Build `./gradlew -PstudyPreview :app:assembleDebug` last to produce `app.cadence.plus.study` version 13 (1.12-study). Back up existing data first. A debug key from another machine may differ. Preserve older installations if Android refuses an update. Never uninstall to work around a certificate mismatch without a tested backup.
 
 Run the commands below from the Android source root with Python 3.12, Playwright, CHROME_BIN pointing to Chrome, Node 26 and the separate web folder beside it.
 

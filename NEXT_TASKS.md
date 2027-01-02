@@ -1,5 +1,10 @@
 # Cadence follow-up
 
+## Release closed
+
+Feature work stopped at 1.12 at the owner’s request. These are residual limitations for future reference. Physical device testing, independently calibrated scoring, a managed grading service, full draft sync and human approval of private questions remain outside this release.
+
+
 ## Phase 2 · after 1.11
 
 - Keep the four-palette reader checks in the release suite. Verify the OS roles chapter in Midnight on a physical WebView.

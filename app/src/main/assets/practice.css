@@ -494,3 +494,23 @@
   width: 100%;
   min-width: 0;
 }
+
+.designPart { border-top: 1px solid var(--line); padding: 12px 0; }
+.designPart > summary { font-weight: 650; cursor: pointer; }
+.designPart[open] > summary { margin-bottom: 12px; }
+.designPart textarea { min-height: 128px; }
+.designStates > div, .designMetrics { display: grid; gap: 8px; margin: 12px 0; }
+.designStates > div { grid-template-columns: 1fr 1fr 1fr; align-items: center; }
+.designStates b,.designMetrics > div { padding: 10px; background: var(--faint); border-radius: 10px; }
+.designStates span { text-align: center; color: var(--sub); font-size: .88rem; }
+.designMetrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.designMetrics strong { display: block; margin-top: 4px; font-size: 1.2rem; }
+.designSequence { max-width: 100%; overflow: auto; padding: 8px 0; }
+.designSequence svg { max-width: none; }
+.designSequence text { fill: var(--ink); font: 13px system-ui; text-anchor: middle; }
+@media(max-width:420px){ .designPart .pxGrid { grid-template-columns: minmax(0,1fr); } }
+
+.pxPage .oaCheck { border:1px solid var(--line); border-radius:12px; margin:8px 0; padding:12px; }
+.pxPage .oaCheck:has(input:checked) { background:var(--wash); color:var(--ink); border-color:var(--tone); }
+.pxPage .oaCheck input { accent-color: var(--tone); margin:0; }
+.pxPage .pxPrompt { white-space:pre-wrap; }

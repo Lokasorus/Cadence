@@ -150,6 +150,9 @@ const interviewReview = (() => {
               .join("\n"),
           );
         }
+        if (t.designNotes)
+          for (const [field,value] of Object.entries(t.designNotes))
+            put("design · "+field,value);
         if (t.diagram)
           put(
             "diagram",

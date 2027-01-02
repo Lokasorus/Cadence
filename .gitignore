@@ -50,3 +50,7 @@ journal
 *.sqlite*
 
 /runner/.cache/
+
+*.private.jsonl
+Cadence-company-private/
+Cadence-Company-Questions-PRIVATE.zip
