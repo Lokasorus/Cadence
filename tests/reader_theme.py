@@ -6,6 +6,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 class Handler(SimpleHTTPRequestHandler):
+    extensions_map={**SimpleHTTPRequestHandler.extensions_map,".mjs":"text/javascript"}
     def log_message(self,*args): pass
     def do_GET(self):
         if self.path.startswith("/api/"):
@@ -59,6 +60,27 @@ def run(browser,root,native):
                     page.locator("#rd0").evaluate("e=>window.scrollTo(0, e.getBoundingClientRect().top+scrollY-150)")
                     page.wait_for_timeout(300)
                     page.screenshot(path=str(Path(os.environ["READER_SNAPSHOTS"])/(theme+".png")))
+        if not native:
+            page.set_viewport_size({"width":517,"height":485})
+            page.evaluate("()=>{db.theme='Midnight';colorSet();go('shelf')}")
+            fixture=browser.new_page()
+            fixture.set_content("<h1>First</h1><h1 style='break-before:page'>Second</h1>")
+            pdf=fixture.pdf()
+            fixture.close()
+            for attempt in range(2):
+                with page.expect_file_chooser() as chooser:
+                    page.get_by_role("button",name="Add PDF").click()
+                chooser.value.set_files({"name":"Fixture.pdf","mimeType":"application/pdf","buffer":pdf})
+                page.locator("dialog.pdfReader[open] canvas").wait_for(timeout=9500)
+                assert page.locator("dialog.pdfReader header").evaluate("e=>getComputedStyle(e).backgroundColor")=="rgb(30, 33, 54)"
+                page.locator("dialog .paper [role=status]:empty").wait_for(state="attached",timeout=6500)
+                if not attempt:
+                    page.locator("#rNext").click()
+                    page.locator("#rNext:disabled").wait_for(timeout=5500)
+                assert page.locator("dialog input").input_value()=="2"
+                page.locator("#rClose").click()
+                page.locator("dialog.pdfReader").wait_for(state="detached")
+            print("PDF open, render, page change, close and resume passed.",flush=True)
         assert not errors,errors
     finally:
         page.close()

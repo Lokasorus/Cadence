@@ -1,8 +1,8 @@
 # Study preview validation
 
-## 1.11 · Interviews site version 5
+## 1.11 · Interviews site version 6
 
-- The OS roles and types chapter passed all 24 combinations of browser and Android assets, theme and width. Checked 320, 517 and 1366 px. The marked heading measured 14.53 to 1 in Midnight and all sampled text measured at least 5.2 to 1. The document fit the viewport. A fresh live guest with direct weather requests blocked displayed the labelled Dhanbad forecast.
+- The OS roles and types chapter passed all 24 combinations of browser and Android assets, theme and width. Checked 320, 517 and 1366 px. The marked heading measured 14.53 to 1 in Midnight and all sampled text measured at least 5.2 to 1. The document fit the viewport. A generated two-page PDF opened on the web, rendered both pages and resumed on page two after close and reimport. A fresh live guest with direct weather requests blocked displayed the labelled Dhanbad forecast.
 
 - Hosted weather changed from HTTP 503 to 200 in Dhanbad, Mumbai and London. MET Norway supplied the hourly forecast. A blank city returned 400. The local worker test also covers invalid values, stale forecasts and rate limits. The UI suite verifies the complete Morning Brief, backup attribution, warning on refresh failure, no cross-city leakage and zero readings.
 - OpenRouter listed the three supported free models. An unauthenticated request returned 401. A local masked input test using the owner's key received HTTP 200 and nonempty content for a greeting from `openrouter/free`. The key was transient. Seven browser requests to a simulated provider covered the three models and invalid key, quota, provider error inside HTTP 200 and empty content. Key removal and reload cleared the session. No live interview scoring or paid service was tested.

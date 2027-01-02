@@ -2,7 +2,7 @@
 
 ## 1.11 · interviews and Morning Brief
 
-- Fixed chapter text and controls in all themes, including Midnight. Isolated web PDF controls so chapter width follows the available space.
+- Fixed chapter text and controls in all themes, including Midnight. Isolated web PDF controls so chapter width follows the available space. Fixed opening new PDFs and verified page restoration.
 - Added a signed-in sync test with device pairing, a read-only journal comparison, temporary assessment, duplicate submission check, deletion and revocation.
 - Added forecast fallback, hourly forecast labels, a stale reading warning and a shorter retry interval on failure. Restored the full Morning Brief layout and added a browser regression check.
 - Improved OpenRouter response handling and connection-test output budget. Added explicit scoring criteria for DSA, low-level design and full-stack delivery. Included twelve role fixtures with four answer styles each.
