@@ -1,4 +1,4 @@
-# Practice in Cadence 1.9
+# Practice in Cadence 1.10
 
 ## Live AI interview
 
@@ -42,7 +42,7 @@ Protocol references include [Gemini Live WebSockets](https://ai.google.dev/gemin
 | HR and behavioral | Ownership, disagreement and learning with follow-ups | No hiring prediction or automated personality score |
 | Mixed interview | Engineering, analytics, product, AI and behavioral topics | No weighted cross-round calibration |
 
-The authoring bank has 70 items, including 20 multiple choice and 16 executable tasks. Variants and reused items do not increase coverage. Library drill and Chapter mix parse 2,937 Q&A pairs from 979 chapters. Some prompts require their linked chapter for context. The 354 archived readings remain separate. Text-only evaluations without enough observed evidence stay pending. The preview uses item weights and reviewed points. Whole-interview weights and evidence rules are described above. Calibration against real interviews is still pending.
+The authoring bank has 77 items, including 20 multiple choice and 17 executable tasks. Variants and reused items do not increase coverage. Library drill and Chapter mix parse 2,937 Q&A pairs from 979 chapters. Some prompts require their linked chapter for context. The 354 archived readings remain separate. Text-only evaluations without enough observed evidence stay pending. The preview uses item weights and reviewed points. Whole-interview weights and evidence rules are described above. Calibration against real interviews is still pending.
 
 | Assessment | Standard minutes | Items |
 |---|---:|---:|
@@ -57,8 +57,16 @@ The authoring bank has 70 items, including 20 multiple choice and 16 executable 
 | Aptitude | 15 | 10 |
 | CP lab | 75 | 3 |
 | AI pipeline | 75 | 3 |
+| Checkout incident | 45 | 1 |
+| Analyst practical | 40 | 2 |
+| Product practical | 40 | 2 |
+| AI practical | 40 | 2 |
 
-Chapter mix adds a configurable twelfth option. Each option has a separate, unscored practice question. Select Try a sample question to check a response without creating an attempt, starting a timer or sending data. These 12 examples are excluded from the authored bank counts. Scoring and timing rules reflect the selected negative marking and section settings. During a test use Next unanswered and Next flagged within the open sections. The report shows reviewed points and pending responses by section. A negative section contribution reduces the overall score, which is floored at zero. Timed presets can lock sections automatically. The default uses a shared deadline. Presets total 100 points. Optional negative marks deduct a quarter of an incorrect MCQ's weight. Open responses have explicit review status. The worker runs JavaScript in QuickJS and SQL in a fresh SQLite database with an outer timeout. The [desktop companion](../runner/README.md) adds independent checks and isolated compiler runs. Client-side tests remain inspectable. Treat results as personal practice. Only the limited project console commands are supported. No host shell is exposed.
+Chapter mix adds a configurable sixteenth option. Each option has a separate, unscored practice question. Select Try a sample question to check a response without creating an attempt, starting a timer or sending data. These 16 examples are excluded from the authored bank counts. Scoring and timing rules reflect the selected negative marking and section settings. During a test use Next unanswered and Next flagged within the open sections. The report shows reviewed points and pending responses by section. A negative section contribution reduces the overall score, which is floored at zero. Timed presets can lock sections automatically. The default uses a shared deadline. Presets total 100 points. Optional negative marks deduct a quarter of an incorrect MCQ's weight. Open responses have explicit review status. The worker runs JavaScript in QuickJS and SQL in a fresh SQLite database with an outer timeout. The [desktop companion](../runner/README.md) adds independent checks and isolated compiler runs. Client-side tests remain inspectable. Treat results as personal practice. Only the limited project console commands are supported. No host shell is exposed.
+
+The practical assessments use two independent data sets per track. Four numeric measures per case contribute equal partial credit. Reports retain submitted values and show the expected figures after submission. The narrative recommendation is reviewed separately. The AI cases distinguish marginal rates from overlap bounds. The product cases use different support guardrail outcomes. Ledger cases include repeated amounts, item counts and refunds.
+
+Checkout incident has six behavior groups at 15% each and a separate regression check worth 10%. Run the sample to see the lost response, use `find submit` to search, edit orders.py and check.py, then run checks. Removing a test cannot disable the independent cases. The companion requires a recent local release.
 
 ## Data and recovery
 
@@ -71,9 +79,10 @@ Use Windows, English OCR, Python 3.12, Pillow, pillow-heif, PyMuPDF and the Pyth
 ```sh
 python course/extract_company.py ../private/Cadence-company-sources.private.json ../private/checkpoint
 python course/company_packs.py ../private/checkpoint ../private/review
+python course/audit_company.py ../private/review
 python course/review_company.py ../private/review
 ```
 
-Open `Review.private.html` locally. Inspect the original before approving any text. Check names, private details, attribution, overlapping screenshots, symbols, bounds and answer leakage. Exclude active or restricted assessments. Export reviewed prompts frequently. Browser decisions are tied to local storage. Use **Practice → Companies → Import pack** with the exported JSON. Raw company packs are also supported as drafts. Review is required for practice. Retained corrections take precedence on reimport. Filter by company, topic and progress, bookmark, take notes, mark solved, start an interview or assemble a timed set of up to five reviewed items. Attempted and due filters depend on local history.
+Open `Review-audited.private.html` locally. The similarity review compares overlapping three-word phrases without automatic merging. Earlier browser decisions may be tied to the previous file, so keep the original page and export those decisions separately. Inspect the original before approving any text. Check names, private details, attribution, overlapping screenshots, symbols, bounds and answer leakage. Exclude active or restricted assessments. Export reviewed prompts frequently. Browser decisions are tied to local storage. Use **Practice → Companies → Import pack** with the exported JSON. Raw company packs are also supported as drafts. Review is required for practice. Retained corrections take precedence on reimport. Filter by company, topic and progress, bookmark, take notes, mark solved, start an interview or assemble a timed set of up to five reviewed items. Attempted and due filters depend on local history.
 
 Folder names and OCR do not verify employers. The importer deduplicates exact files and matching normalized segments. Similar images, split questions, employer ambiguity, and corrections to labels or formulas require review. Full metadata filters, rights verification and approved-item sync remain outstanding. Keep private materials and exported reports out of version control and third-party services.

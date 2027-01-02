@@ -1,4 +1,8 @@
-# Cadence 1.9 preview setup
+# Cadence 1.10 preview setup
+
+## Interview installation
+
+Use [the new Practice page](https://cadence-interviews.onwardflea256.chatgpt.site/#practice). Build `./gradlew -PinterviewPreview :app:assembleDebug` for the separate Cadence Interviews app. Keep a copy before building the other variants. The original Study Preview and the new Interviews app use different application IDs and journals. Pair through Accounts → Link Android on the corresponding site. Do not enter credentials in chat. Enter a fresh Gemini key in the join dialog and configure optional OpenRouter feedback through Set up OpenRouter → Add key. Keep browser tabs open while using session-only keys.
 
 ## Live audio and guest practice
 
@@ -8,9 +12,9 @@ Run `node tests/round-review.cjs` for local scoring contracts. Run `python tests
 
 ## Interview and assessment preview
 
-The worker and its licenses are bundled. To rebuild them run `npm ci` then `npm run build` inside `practice` with Node 26. Copy shared changes in `live-input.js`, `live-room.js`, `interview-tools.js`, `interview-review.js`, `pdf.min.mjs`, `pdf.worker.min.mjs`, `PDFjs-LICENSE.txt`, `computer-lab.js`, `workbench.js`, `interviews.js`, `practice-bank.js`, `practice-worker.js`, `practice.css` and `Practice-Licenses.txt` from Android assets to the web `public` folder. Preserve platform-specific HTML, boot, account and bridge code.
+The worker and its licenses are bundled. To rebuild them run `npm ci` then `npm run build` inside `practice` with Node 26. Copy shared changes in `live-input.js`, `live-room.js`, `interview-tools.js`, `interview-review.js`, `pdf.min.mjs`, `pdf.worker.min.mjs`, `PDFjs-LICENSE.txt`, `computer-lab.js`, `case-labs.js`, `workbench.js`, `interviews.js`, `practice-bank.js`, `practice-worker.js`, `practice.css` and `Practice-Licenses.txt` from Android assets to the web `public` folder. Preserve platform-specific HTML, boot, account and bridge code.
 
-Build `./gradlew -PstudyPreview :app:assembleDebug` last to produce `app.cadence.plus.study` version 10 (1.9-study). Back up existing data first. A debug key from another machine may differ. Preserve older installations if Android refuses an update. Never uninstall to work around a certificate mismatch without a tested backup.
+Build `./gradlew -PstudyPreview :app:assembleDebug` last to produce `app.cadence.plus.study` version 11 (1.10-study). Back up existing data first. A debug key from another machine may differ. Preserve older installations if Android refuses an update. Never uninstall to work around a certificate mismatch without a tested backup.
 
 Run the commands below from the Android source root with Python 3.12, Playwright, CHROME_BIN pointing to Chrome, Node 26 and the separate web folder beside it.
 

@@ -1,5 +1,13 @@
 # Study preview validation
 
+## 1.10 · hosted interview release
+
+- Three Gradle builds passed and Android Build Tools verified the debug signatures. Version code 11. The Interviews variant uses its own ID and site. Physical Android installation and microphone permissions remain untested.
+- Both asset trees passed the browser practice suites, six new case scores, saved metrics after refresh, CSV download and checkout project search. Voice fixtures passed on both trees. The owner separately reported that a local Gemini interview worked. No real OpenRouter request was made for verification.
+- Twelve scoring contract plans passed. The checkout exercise failed on the supplied starter and the browser reference passed six independent groups plus the regression test. VM results were 15% for a broken implementation with a deleted test, 90% for correct code with a weak test and 100% with a detecting test. These are practice checks on an owner-controlled VM.
+- Web packaging, asset round-trip, per-user SQLite isolation, conflict handling, revocation, simulated Android pairing, offline expiry and summary deletion passed. Public version 1 deployed at [https://cadence-interviews.onwardflea256.chatgpt.site](https://cadence-interviews.onwardflea256.chatgpt.site/#practice). The hosted interview scripts, app logic, styling and chapter assets matched local SHA-256 values. Sign-in redirected, journal and practice endpoints rejected unauthenticated reads, and contests returned HTTP 200. Real signed-in synchronization and a live hosted AI session are still unverified. Weather lookup from the device worked for Dhanbad, but the server fallback returned HTTP 503.
+- The offline company audit accounted for every indexed source. Local Chrome checks verified the similarity filter and comparison view without changing review decisions. Source labels, transcription and rights still need human review. No private sources were bundled.
+
 ## 1.9 · adaptive interview and assessment preview
 
 The standard and study debug builds passed with JDK 17 and SDK 35. Android Build Tools confirmed the v2 signature, package `app.cadence.plus.study`, version 10 and name `1.9-study`.

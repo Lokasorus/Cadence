@@ -82,7 +82,7 @@ const cloudUI = (() => {
     conflicts.push(path);
     return remote;
   }
-  const origin="https://cadence-study-labs.ceruleanray128.chatgpt.site";
+  const origin=typeof Device.cadenceSite==="function"?Device.cadenceSite():"https://cadence-study-labs.ceruleanray128.chatgpt.site";
   const native=()=>typeof Device.exchange==="function";
   const web=()=>typeof Device.selectJournal==="function";
   let me=null, busy=false, timer, status="", pending=new Map(), feeds={}, last=0;

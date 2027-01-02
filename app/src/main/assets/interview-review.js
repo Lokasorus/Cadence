@@ -141,11 +141,13 @@ const interviewReview = (() => {
               ? t.diagram
               : JSON.stringify(t.diagram),
           );
+        if (t.labCase) put("metrics", caseLabs.evidence(t));
         if (t.sheet?.some(Boolean)) put("worksheet", t.sheet.join(" | "));
         if (!records.length) return null;
         return {
           topic: t.title,
           task: t.prompt?.slice(0, 320),
+          caseData: t.labCase ? caseLabs.context(t) : undefined,
           hintUsed: !!t.hint,
           testFraction:
             t.lang && typeof t.grade === "number" ? t.grade : undefined,

@@ -238,6 +238,7 @@ const interviewStudio = (() => {
     if (owner) {
       stop();
       job = null;
+      contextSources = [];
       cfg.specialization = cfg.context = cfg.company = cfg.search = "";
       cfg.ai = false;
       tab = "Interview";
@@ -555,6 +556,30 @@ const interviewStudio = (() => {
   }
 
   const rehearsals = {
+    "Checkout incident": [
+      "Two concurrent retries of one checkout both see no existing order. Which change prevents duplicate writes?",
+      [
+        "Enforce a unique user and request pair with atomic insertion",
+        "Retry the read without a lock",
+        "Increase the timeout",
+      ],
+      "Coordinate the check and the write. A separate read cannot guarantee uniqueness.",
+    ],
+    "Analyst practical": [
+      "An order has four items. How often does its total occur after a matching inner join with the items table?",
+      ["Four times", "Once", "Never"],
+      "The join produces one row for every matching item.",
+    ],
+    "Product practical": [
+      "Three contacts among 500 users corresponds to how many per thousand?",
+      ["6", "3", "1.5"],
+      "Scale the rate by 1,000.",
+    ],
+    "AI practical": [
+      "Two sets of 80 and 70 queries drawn from the same 100 must overlap by at least how many?",
+      ["50", "70", "0"],
+      "Their union can contain at most 100 queries.",
+    ],
     SDE: [
       "An initially empty FIFO queue receives A then B. Remove one item and add C. Which item leaves next?",
       ["B", "A", "C"],
@@ -771,7 +796,20 @@ const interviewStudio = (() => {
         ? '<div class="lvIntro"><strong>Talk with Mira · ' +
           E(cfg.role) +
           "</strong><p>Two-way voice with follow-up questions. Choose your round below, then join with a Gemini key.</p>" +
-          btn("Start live AI interview", () => callSetup(), "primary", "play") +
+          actions(
+            btn(
+              "Start live AI interview",
+              () => callSetup(),
+              "primary",
+              "play",
+            ) +
+              btn(
+                aiReady() ? "OpenRouter settings" : "Set up OpenRouter",
+                aiSetup,
+                "soft",
+              ),
+          ) +
+          "<small>Gemini powers the voice call. OpenRouter is optional for text prompts and post-interview feedback.</small>" +
           "</div>"
         : "") +
       card(
@@ -974,7 +1012,8 @@ const interviewStudio = (() => {
       if (cadenceVM.specs[t.id] && !t.company) {
         if (
           !t.remoteOnly ||
-          (cfg.language !== "JavaScript" && t.id !== "pipeline")
+          (cfg.language !== "JavaScript" &&
+            !["pipeline", "checkout"].includes(t.id))
         )
           cadenceVM.selectLang(t, cfg.language);
       }
@@ -1002,6 +1041,7 @@ const interviewStudio = (() => {
       callMinutes: minutes,
       callCloud: cfg.cloud && owner !== "guest" && cfg.mode === "Simulation",
       ai: !realtime && iv && cfg.ai && !privateRound,
+      sources: iv && !privateRound ? sourceReceipt() : [],
       blind: iv && cfg.blind,
       context: iv && !privateRound && !cfg.blind ? cfg.context : "",
       role: cfg.role,
@@ -1034,6 +1074,7 @@ const interviewStudio = (() => {
       active.mode === "Simulation"
     )
       startClock(active, minutes);
+    contextSources = [];
     cfg.context = "";
     stop();
     render();
@@ -1056,6 +1097,7 @@ const interviewStudio = (() => {
       t.notes ||
       t.diagram ||
       t.points ||
+      caseLabs.evidence(t) ||
       t.sheet?.some(Boolean) ||
       t.rate0 ||
       t.rate1 ||
@@ -1230,9 +1272,10 @@ const interviewStudio = (() => {
     if (full) t.grade = passes / t.cases.length;
   }
   function ticketConsole(t) {
-    if (!["ticket", "cacheBug"].includes(t.id)) return "";
+    if (!["ticket", "cacheBug", "pipeline", "checkout"].includes(t.id))
+      return "";
     return (
-      '<details open><summary>Project console</summary><small>Available commands · ls, cat filename, test, test custom, diff. Only project commands run here.</small><div class="pxPlan"><input id="pxCommand" aria-label="Project command" autocomplete="off" placeholder="test">' +
+      '<details open><summary>Project console</summary><small>Available commands · ls, cat filename, find text, test, test custom, diff. Only project commands run here.</small><div class="pxPlan"><input id="pxCommand" aria-label="Project command" autocomplete="off" placeholder="test">' +
       btn("Execute", () => command(t), "soft") +
       '</div><pre class="pxOutput" id="pxLog">' +
       E(t.log || "Ready · run test to reproduce the ticket") +
@@ -1251,6 +1294,25 @@ const interviewStudio = (() => {
       execute(cmd === "test", cmd !== "test");
       return;
     }
+    if (cmd.startsWith("find ") && cmd.slice(5).trim()) {
+      const term = cmd.slice(5).trim().toLowerCase();
+      t.log =
+        keys(t.edits)
+          .flatMap((f) =>
+            t.edits[f]
+              .split("\n")
+              .flatMap((l, i) =>
+                l.toLowerCase().includes(term)
+                  ? [f + ":" + (i + 1) + " " + l]
+                  : [],
+              ),
+          )
+          .join("\n")
+          .slice(0, 5000) || "No matching lines";
+      out.textContent = t.log;
+      persist();
+      return;
+    }
     t.log =
       cmd === "ls"
         ? keys(t.files).join("\n")
@@ -1258,7 +1320,7 @@ const interviewStudio = (() => {
           ? diff || "No edits"
           : cmd.startsWith("cat ") && Object.hasOwn(t.edits, file)
             ? t.edits[file]
-            : "Use ls, cat filename, test, test custom or diff.";
+            : "Use ls, cat filename, find text, test, test custom or diff.";
     out.textContent = t.log;
     persist();
   }
@@ -1379,7 +1441,7 @@ const interviewStudio = (() => {
   }
 
   function lab(t) {
-    let out = "";
+    let out = caseLabs.panel(t,false,card);
     if (t.lang) {
       const diff = keys(t.files)
         .filter((f) => t.edits[f] !== t.files[f])
@@ -1422,7 +1484,7 @@ const interviewStudio = (() => {
           actions(
             btn("Run sample", () => execute(), "primary", "play") +
               btn("Run checks", () => execute(true), "soft") +
-              (t.id === "pipeline"
+              (["pipeline", "checkout"].includes(t.id)
                 ? btn("Run check.py", () => execute(false, "project"))
                 : "") +
               btn("Reset file", () =>
@@ -1531,6 +1593,7 @@ const interviewStudio = (() => {
     }
     if (t.id === "sql" && /distinct/i.test(reply))
       return "Two different orders both cost 100. Trace your DISTINCT expression on those rows.";
+    if (t.labCase) return t.probe;
     if (t.id === "launch" && /stage|rollout|pilot/i.test(reply))
       return "For your staged rollout, what threshold triggers rollback and who owns that decision?";
     if (t.id === "rag" && /retriev/i.test(reply))
@@ -1571,6 +1634,8 @@ const interviewStudio = (() => {
       code: t.edits,
       diagram: t.diagram,
       worksheet: t.sheet,
+      caseData: caseLabs.context(t),
+      metrics: caseLabs.evidence(t),
       turnId: id,
       criteria: t.criteria,
     };
@@ -1806,6 +1871,7 @@ const interviewStudio = (() => {
       if (t.options)
         t.grade =
           t.choice === t.options[0] ? 1 : a.negative && t.choice ? -0.25 : 0;
+      if (caseLabs.has(t)) t.grade = caseLabs.grade(t);
       if (t.number != null)
         t.grade = t.draft.trim() !== "" && +t.draft === t.number ? 1 : 0;
       if (!answered(t) && a.kind === "Assessment") t.grade = 0;
@@ -1853,11 +1919,39 @@ const interviewStudio = (() => {
     persist();
     refresh();
   }
+  let contextSources = [];
+  function sourceReceipt() {
+    const text = cfg.context.trim();
+    if (!text || cfg.blind) return [];
+    const lines = text.split("\n").filter((l) => l.trim());
+    return [
+      ...new Set(
+        lines.map(
+          (l) =>
+            contextSources.find((x) => x.line === l)?.type || "Edited notes",
+        ),
+      ),
+    ].map((type) => ({
+      type,
+      at: Date.now(),
+      lines: lines.filter(
+        (l) =>
+          (contextSources.find((x) => x.line === l)?.type || "Edited notes") ===
+          type,
+      ).length,
+    }));
+  }
   function reviewSource() {
     modal(
       "Choose interview context",
       () =>
         '<div class="stack"><p>Paste a résumé, job description or project notes. Only the lines you choose are added to your interview. Leave out names, phone numbers and confidential details.</p><textarea id="sourceMaterial" maxlength="30000" aria-label="Source text"></textarea>' +
+        select(
+          "Source",
+          "sourceType",
+          ["Résumé", "Job description", "Project notes"],
+          "Résumé",
+        ) +
         actions(btn("Open PDF or text file", interviewTools.pick, "soft")) +
         '<small id="sourceStatus" role="status">Files are read on this device. Choose only the lines you want to use.</small>' +
         btn("Find relevant lines", () => {
@@ -1906,6 +2000,10 @@ const interviewStudio = (() => {
               return notice(
                 "Choose fewer details. Context is limited to 1,600 characters.",
               );
+            for (const e of document.querySelectorAll(
+              "input[name=chosenLine]:checked",
+            ))
+              contextSources.push({ line: e.value, type: val("sourceType") });
             cfg.context = text;
             closeSheet();
             refresh();
@@ -1996,7 +2094,17 @@ const interviewStudio = (() => {
           active?.inputMode || "Hands-free",
         ) +
         (ctx
-          ? '<details open><summary>Context you selected</summary><p class="pxPre">' +
+          ? (resume ? active.sources || [] : sourceReceipt())
+              .map(
+                (x) =>
+                  "<small>" +
+                  E(x.type) +
+                  " · " +
+                  x.lines +
+                  " selected lines</small>",
+              )
+              .join("") +
+            '<details open><summary>Context you selected</summary><p class="pxPre">' +
             E(ctx) +
             "</p></details>"
           : "") +
@@ -2225,7 +2333,8 @@ const interviewStudio = (() => {
       card(
         tag("Topic " + (a.index + 1) + " of " + a.items.length) +
           title(t.title) +
-          (t.lang ||
+          (t.labCase ||
+          t.lang ||
           t.chart ||
           t.design ||
           ["experiment", "launch"].includes(t.id)
@@ -2234,7 +2343,8 @@ const interviewStudio = (() => {
           (joined
             ? actions(
                 (a.phase !== "questions" &&
-                (t.lang ||
+                (t.labCase ||
+                  t.lang ||
                   t.design ||
                   t.chart ||
                   ["experiment", "launch"].includes(t.id))
@@ -2393,6 +2503,7 @@ const interviewStudio = (() => {
                       refresh();
                     })
                   : btn("Clear answer", () => {
+                      t.metrics = [];
                       t.choice = null;
                       t.draft = "";
                       persist();
@@ -2445,7 +2556,11 @@ const interviewStudio = (() => {
         )
         .join("") +
       '</div><div class="' +
-      (t.lang || t.design || t.chart || ["experiment", "launch"].includes(t.id)
+      (t.labCase ||
+      t.lang ||
+      t.design ||
+      t.chart ||
+      ["experiment", "launch"].includes(t.id)
         ? "pxRoom"
         : "stack") +
       '">' +
@@ -2770,6 +2885,22 @@ const interviewStudio = (() => {
                 "soft",
               )
             : "") +
+          (a.sources?.length
+            ? "<details><summary>Interview context history</summary>" +
+              a.sources
+                .map(
+                  (x) =>
+                    "<p>" +
+                    E(x.type) +
+                    " · " +
+                    x.lines +
+                    " lines selected · " +
+                    E(new Date(x.at).toLocaleString()) +
+                    "</p>",
+                )
+                .join("") +
+              "<small>Only selected lines were retained for this attempt. Delete the attempt to remove local context.</small></details>"
+            : "") +
           oaReport(a) +
           roundReview(a) +
           practicePriorities(a) +
@@ -2844,6 +2975,7 @@ const interviewStudio = (() => {
                   "</div>" +
                   practiceBench.canvas(t)
                 : "") +
+              caseLabs.panel(t, true) +
               (t.sheet ? practiceBench.grid(t, true) : "") +
               (t.chart
                 ? "<p>Control " +
@@ -3341,6 +3473,7 @@ const interviewStudio = (() => {
     const t = current();
     if (!t) return;
     practiceBench.bindLab(t, persist);
+    caseLabs.bind(t, persist);
     if ($("#pxLanguage"))
       $("#pxLanguage").onchange = (e) => {
         if (t.pending) {

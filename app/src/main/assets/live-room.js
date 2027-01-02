@@ -231,6 +231,7 @@ const cadenceRoom = (() => {
     hintAlreadyGiven: !!t.hint,
     language: t.lang,
     scenario: t.prompt.slice(0, 1600),
+    caseData: caseLabs.context(t),
     format: cadenceVM.is(t) ? cadenceVM.specs[t.id]?.[0] : undefined,
   });
   function frame(s) {
@@ -693,6 +694,7 @@ const cadenceRoom = (() => {
       run: t.run,
       diagram: t.diagram,
       sheet: t.sheet,
+      metrics: caseLabs.evidence(t),
       rates: [t.rate0, t.rate1],
     };
     const body = JSON.stringify(data);
@@ -703,6 +705,7 @@ const cadenceRoom = (() => {
     if (
       t.run ||
       t.diagram ||
+      caseLabs.evidence(t) ||
       t.sheet?.some(Boolean) ||
       t.rate0 ||
       t.rate1 ||

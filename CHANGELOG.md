@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.10 · interview release
+
+- Published a separate interview site with a matching Android app and extension. The earlier journal and Android apps retain their original endpoint.
+- Added six scored cases, CSV export, a concurrent checkout debugging project and project file search.
+- Added source selection summaries, a visible OpenRouter setup button and local duplicate comparison for private review.
+
 ## 1.9 · interview controls and evidence review
 
 - Added microphone and speaker preflight, push-to-talk, correction, role-specific probing and interrupted-session recovery. Phone tabs and a resizable desktop split retain drafts.

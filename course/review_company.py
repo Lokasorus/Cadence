@@ -5,7 +5,10 @@ folder=Path(sys.argv[1]).resolve()
 if folder.is_relative_to(Path(__file__).resolve().parents[1]):raise ValueError('Use private directory')
 rows=[json.loads(l) for l in (folder/'questions.private.jsonl').read_text(encoding='utf8').splitlines()]
 refs=json.loads((folder/'evidence.private.json').read_bytes())
+similar=folder/"similar.private.json"
+near=json.loads(similar.read_bytes()) if similar.exists() else {}
 for item in rows:
+ item["matches"]=near.get(item["id"],[])
  item['sources']=[dict(path=r['path'],page=e['page']) for e in item.pop('evidence') for r in refs[e['file']]]
 html="""<!doctype html><html lang="en"><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
@@ -14,13 +17,13 @@ html="""<!doctype html><html lang="en"><meta charset="utf-8"><meta name=viewport
 <header><strong>Cadence • Private collection</strong><button class=go id=export>Export reviewed prompts</button></header>
 <h1>Company question review</h1>
 <p>These are OCR drafts. Compare each against the original, repair missing context and remove personal details before approving. Employer labels are provisional. Changes stay in this browser. Export periodically for backup.</p>
-<nav><select id=company aria-label=Company></select><select id=topic aria-label=Topic></select><select id=filter aria-label=Status><option>All statuses</option><option>Drafts</option><option>Reviewed</option><option>Excluded</option></select><input id=find type=search placeholder="Find words from a question" aria-label=Search></nav>
+<nav><select id=company aria-label=Company></select><select id=topic aria-label=Topic></select><select id=filter aria-label=Status><option>All statuses</option><option>Drafts</option><option>Reviewed</option><option>Excluded</option></select><select id=near aria-label="Similarity"><option value="">All matches</option><option value="similar">Possible duplicates</option><option value="single">No close match found</option></select><input id=find type=search placeholder="Find words from a question" aria-label=Search></nav>
 <div id=note></div><main><section><div id=list></div><nav><button id=prev>Previous</button><span id=page></span><button id=next>Next</button></nav></section>
 <section><div id=edit hidden><strong id=meta></strong><label>Company<input id=org maxlength=90></label><label>Title<input id=title maxlength=140></label><label>Question<textarea id=body maxlength=4900></textarea></label><nav><button id=approve class=go>Approve</button><button id=draft>Keep draft</button><button id=exclude>Exclude</button></nav><p role=status id=status></p>
-<details open><summary>Source files on H:</summary><div id=refs></div></details></div></section></main>
+<div id=matches></div><details open><summary>Source files on H:</summary><div id=refs></div></details></div></section></main>
 <script>
 const rows=DATASET,el=id=>document.getElementById(id),prefix="cadence.review.v1.";
-let page=0,selected=null,shown=[],n=20;
+const byId=new Map(rows.map(r=>[r.id,r]));let page=0,selected=null,shown=[],n=20;
 for(const r of rows){try{Object.assign(r,JSON.parse(localStorage.getItem(prefix+r.id)||"{}"))}catch{}}
 for(const k of ["company","topic"]){
  el(k).add(new Option(k==="company"?"All companies":"All topics",""));
@@ -29,19 +32,29 @@ for(const k of ["company","topic"]){
 function show(r){
  selected=r; el("edit").hidden=!r;if(!r)return;
  el("meta").textContent=r.topic+" · "+(r.status||"Drafts");el("org").value=r.company;el("title").value=r.title;el("body").value=r.prompt;
+ const panel=el("matches");panel.replaceChildren();
+ if(r.matches.length){
+   const info=document.createElement("p");info.textContent="Possible duplicates. Compare the constraints, numbers and employer attribution before deciding. No automatic merge.";panel.append(info);
+   for(const match of r.matches){
+    const other=byId.get(match.id);if(!other)continue;
+    const d=document.createElement("details"),h=document.createElement("summary"),p=document.createElement("p");
+    h.textContent=match.similarity+"% overlap · "+other.company+" · "+other.title;
+    p.textContent=other.prompt;d.append(h,p);panel.append(d);
+   }
+ }
  el("refs").replaceChildren();for(const s of r.sources){const a=document.createElement("a");a.href="file:///H:/"+s.path.split(String.fromCharCode(92)).map(encodeURIComponent).join("/");a.textContent=s.path+" · "+s.page;a.target="_blank";a.rel="noopener";el("refs").append(a)}
  for(const b of el("list").children)b.setAttribute("aria-current",b.dataset.id===r.id)
 }
 function draw(){
  const q=el("find").value.trim().toLowerCase(),f=el("filter").value;
- shown=rows.filter(r=>(!el("company").value||r.company===el("company").value)&&(!el("topic").value||r.topic===el("topic").value)&&(f==="All statuses"||f===(r.status||"Drafts"))&&(!q||(r.company+" "+r.title+" "+r.prompt).toLowerCase().includes(q)));
+ shown=rows.filter(r=>(!el("near").value||(el("near").value==="similar")===!!r.matches.length)&&(!el("company").value||r.company===el("company").value)&&(!el("topic").value||r.topic===el("topic").value)&&(f==="All statuses"||f===(r.status||"Drafts"))&&(!q||(r.company+" "+r.title+" "+r.prompt).toLowerCase().includes(q)));
  page=Math.max(0,Math.min(page,Math.ceil(shown.length/n)-1));el("list").replaceChildren();
  const view=shown.slice(page*n,(page+1)*n);
  for(const r of view){const b=document.createElement("button");b.dataset.id=r.id;b.textContent=r.title;const info=document.createElement("small");info.textContent=r.company+" · "+r.topic+" · "+(r.status||"Drafts");b.append(info);b.onclick=()=>show(r);el("list").append(b)}
  el("note").textContent=shown.length+" matching drafts and decisions · "+rows.filter(r=>r.status==="Reviewed").length+" approved across all companies";
  el("page").textContent=(shown.length?page+1:0)+" / "+Math.ceil(shown.length/n);el("prev").disabled=!page;el("next").disabled=(page+1)*n>=shown.length;show(view.includes(selected)?selected:view[0])
 }
-for(const id of ["company","topic","filter","find"])el(id).oninput=()=>{page=0;draw()}
+for(const id of ["company","topic","filter","find","near"])el(id).oninput=()=>{page=0;draw()}
 el("next").onclick=()=>{page++;draw()};el("prev").onclick=()=>{page--;draw()};
 for(const [k,status] of [["approve","Reviewed"],["draft","Drafts"],["exclude","Excluded"]])el(k).onclick=()=>{
  const r={company:el("org").value.trim(),title:el("title").value.trim(),prompt:el("body").value.trim(),status};
@@ -56,5 +69,5 @@ el("export").onclick=()=>{
 }
 draw()
 </script></html>"""
-(folder/'Review.private.html').write_bytes(html.replace('DATASET',json.dumps(rows,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')).encode())
+(folder/('Review-audited.private.html' if similar.exists() else 'Review.private.html')).write_bytes(html.replace('DATASET',json.dumps(rows,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')).encode())
 print(len(rows))

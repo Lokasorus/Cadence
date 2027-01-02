@@ -79,6 +79,36 @@ with sync_playwright() as pw:
         assert t.locator(".pxTurn").count()==1
         finish()
     click("Assessment")
+    practicals={
+        "Analyst practical":[[350,250,150,250],[730,370,250,260]],
+        "Product practical":[[4,10,9,2],[5,10,6,-1]],
+        "AI practical":[[90,63,27,37],[75,52.5,18,38]]}
+    for preset,cases in practicals.items():
+        t.select_option("#px_preset",preset);click("Try a sample question");click("Back to setup")
+        click("Start assessment")
+        for idx,values in enumerate(cases):
+            if idx:click("Next")
+            fields=t.locator(".caseMetric")
+            assert fields.count()==4
+            if not idx:
+                with t.expect_download() as download:click("Export case CSV")
+                assert download.value.suggested_filename=="Cadence-case.csv"
+                assert len(download.value.path().read_bytes().splitlines())>=3
+            for j,v in enumerate(values):fields.nth(j).fill(str(v))
+            t.fill("#pxAnswer","Consider an equally valid alternative and a threshold.")
+            if not idx:
+                t.reload();t.wait_for_selector("aside .nav");t.evaluate("go('practice')")
+                assert t.locator(".caseMetric").first.input_value()==str(values[0])
+        finish()
+        assert "100 / 100 reviewed points" in t.inner_text("main"), (preset,t.inner_text("main")[:720])
+        assert t.locator(".caseScroll").count()==2
+        click("Assessment")
+    print("All six practicals, CSV, autosave, objective scores and report checks passed",flush=True)
+    t.select_option("#px_preset","Checkout incident");click("Try a sample question");click("Back to setup")
+    click("Start assessment")
+    t.fill("#pxCommand","find submit");click("Execute")
+    assert "orders.py:" in t.inner_text("#pxLog")
+    finish();click("Assessment")
     for preset in ["Development","Developer sprint","Product Manager","AI Engineer","Data Analyst","DSA & CP","SDE","Mixed campus","Chapter mix","CP lab","AI pipeline","Aptitude"]:
         t.select_option("#px_preset",preset)
         click("Try a sample question")

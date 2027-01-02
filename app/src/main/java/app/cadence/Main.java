@@ -485,6 +485,9 @@ public final class Main extends Activity {
     public void clearLink(){ Cloud.clear(Main.this); }
 
     @JavascriptInterface
+    public String cadenceSite(){ return BuildConfig.CADENCE_SITE; }
+
+    @JavascriptInterface
     public void exchange(String id,String path,String body){
       Cloud.network.execute(()->{
         String result=Cloud.exchange(getApplicationContext(),path,body);
@@ -508,6 +511,16 @@ public final class Main extends Activity {
             new Intent(Intent.ACTION_OPEN_DOCUMENT)
                 .addCategory(Intent.CATEGORY_OPENABLE)
                 .setType("*/*"));
+    }
+
+    @JavascriptInterface
+    public void caseCsv(String text) {
+      if (text == null || text.length() > 65536) return;
+      export = text;
+      openFile(3, new Intent(Intent.ACTION_CREATE_DOCUMENT)
+          .addCategory(Intent.CATEGORY_OPENABLE)
+          .setType("text/csv")
+          .putExtra(Intent.EXTRA_TITLE, "Cadence-case.csv"));
     }
 
     @JavascriptInterface

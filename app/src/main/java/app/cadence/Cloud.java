@@ -9,7 +9,7 @@ import org.json.*;
 
 // The bridge talks only to the Cadence API. Never return the device token to JavaScript.
 final class Cloud {
-  static final String HOME="https://cadence-study-labs.ceruleanray128.chatgpt.site/api/";
+  static final String HOME=BuildConfig.CADENCE_SITE + "/api/";
   static final String KEY="cadence.device.v1", OWNER="cadence.owner.v1";
   static final Object lock=new Object();
   static final ExecutorService network=Executors.newFixedThreadPool(3);

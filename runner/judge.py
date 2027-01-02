@@ -21,6 +21,9 @@ FIXTURES={
 }
 MAIN={"python":"main.py","java":"Main.java","cpp":"main.cpp"}
 def grade(req):
+    if req.get('id')=='checkout':
+        from checkout import grade as checkout_grade
+        return checkout_grade(req)
     lang,task,mode=req['lang'],req['id'],req['mode']
     files=req['files']
     if req.get("version")!=1 or lang not in MAIN or task not in FIXTURES or mode not in ['sample','checks','custom']: raise ValueError()
@@ -42,7 +45,7 @@ def grade(req):
     if mode=="checks":output+="\n"+" · ".join("Group "+str(i+1)+(" passed" if ok else " failed") for i,ok in enumerate(checks))
     return {"output":output,"grade":sum(checks)/len(checks) if mode=="checks" else None}
 
-origins={"http://127.0.0.1:8769","https://appassets.androidplatform.net","https://cadence-study-labs.ceruleanray128.chatgpt.site"}
+origins={"http://127.0.0.1:8769","https://appassets.androidplatform.net","https://cadence-study-labs.ceruleanray128.chatgpt.site","https://cadence-interviews.onwardflea256.chatgpt.site"}
 slot=threading.BoundedSemaphore(1)
 class Handler(BaseHTTPRequestHandler):
     def log_message(self,*args):pass

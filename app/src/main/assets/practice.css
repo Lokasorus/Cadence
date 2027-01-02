@@ -468,3 +468,29 @@
     font-size: 13px;
   }
 }
+
+.caseScroll {
+  overflow: auto;
+  max-width: 100%;
+  margin: 12px 0;
+}
+.caseScroll table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+.caseScroll th,
+.caseScroll td {
+  font-size: 13px;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.caseScroll th {
+  color: var(--sub);
+}
+.caseMetric {
+  width: 100%;
+  min-width: 0;
+}

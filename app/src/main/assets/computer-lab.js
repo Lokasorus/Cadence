@@ -1,6 +1,11 @@
 "use strict";
 const cadenceVM = (() => {
   const specs = {
+    checkout: [
+      "Each line contains user, request key, integer amount and simultaneous request count (1–12). The API adapter returns response IDs in order plus stored rows. Run check.py to test your own regression.",
+      "a k 10 1\na k 10 1",
+      "Both requests return 1, with one row.",
+    ],
     code: [
       "n then n space-separated IDs. Print the first repeated ID or null.",
       "4\n8 4 4 8",
@@ -143,6 +148,25 @@ const cadenceVM = (() => {
     "How would you combine three periods safely?",
     "GCD|Overflow|Equal periods",
   );
+  add(
+    "checkout",
+    "Ticket 617 · lost checkout response",
+    "A retry creates a second order. Repair Orders.submit(user, key, amount). For each user and key return the same 1-based insertion ID on a retry. A changed amount must return the string conflict. Keep rows as a list of (user, key, amount) in insertion order. Concurrent requests must persist only once. Edit check.py so an assertion catches the original bug. Six behavior checks are worth 15% each. A regression that fails on the starter and passes on the reference earns 10%. Explain how to extend the fix to several processes.",
+    "Protect lookup and insertion with the same lock. Store the ID and amount under a tuple of user and key. Across processes use a transaction and a unique constraint. A replay must return the stored result, while a different payload must leave state untouched.",
+    "Which interleaving duplicates the order? How do you handle an ambiguous timeout after commit?",
+    "Atomicity|Independent users|Retry safety|Detecting regression",
+  );
+  practiceBank.tasks.checkout.files = {
+    "orders.py":
+      "from time import sleep\n\nclass Orders:\n    def __init__(self):\n        self.rows = []\n\n    def submit(self, user, key, amount):\n        sleep(0.002)  # model a storage round trip\n        order = (user, key, amount)\n        self.rows.append(order)\n        return len(self.rows)\n",
+    "check.py":
+      'from orders import Orders\nstore = Orders()\nassert store.submit("A", "k", 10) == 1\n# Add an assertion for a retry after a lost response.\nprint("Regression passed")\n',
+  };
+  practiceBank.presets["Checkout incident"] = [
+    ["Repair and test", 45, 100, "checkout"],
+  ];
+  practiceBank.roles["Full stack & DevOps"].push("checkout");
+  practiceBank.variants.checkout = "ticket";
   practiceBank.presets["CP lab"] = [
     ["Number theory", 15, 20, "period"],
     ["Greedy", 25, 35, "meetings"],
@@ -161,7 +185,7 @@ const cadenceVM = (() => {
     if (!t.remoteOnly) langs.unshift("JavaScript");
     const [format, example, output] = specs[t.id];
     return (
-      (t.id === "pipeline"
+      (["pipeline", "checkout"].includes(t.id)
         ? tag("Python project")
         : select("Language", "pxLanguage", langs, t.lang)) +
       (is(t)
@@ -183,6 +207,10 @@ const cadenceVM = (() => {
       mode,
       input: custom ? t.custom || specs[t.id][1] : "",
     };
+    if (custom === "project" && t.id === "checkout") {
+      body.mode = "regression";
+      body.input = "";
+    }
     if (custom === "project" && t.id === "pipeline") {
       body.files = { ...t.edits, "main.py": t.edits["check.py"] };
       body.input = "";
