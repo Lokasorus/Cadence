@@ -9,6 +9,27 @@ const interviewReview = (() => {
       ["Testing", 15],
       ["Communication", 10],
     ],
+    "DSA & CP": [
+      ["Algorithm correctness", 30],
+      ["Invariant or proof", 25],
+      ["Time and space bounds", 20],
+      ["Boundary cases", 15],
+      ["Explanation", 10],
+    ],
+    "LLD & machine coding": [
+      ["Domain model", 20],
+      ["Interfaces and responsibilities", 20],
+      ["Invariants and state transitions", 25],
+      ["Implementation and tests", 20],
+      ["Extensibility and trade-offs", 15],
+    ],
+    "Full stack & DevOps": [
+      ["API and data contracts", 20],
+      ["Client behavior", 15],
+      ["Delivery and rollback", 25],
+      ["Observability and reliability", 20],
+      ["Integration tests", 20],
+    ],
     "System design": [
       ["Requirements", 15],
       ["Model and contracts", 20],
@@ -71,13 +92,8 @@ const interviewReview = (() => {
     ],
   };
   function rubric(role) {
-    return (
-      role === "LLD & machine coding"
-        ? rubrics["System design"]
-        : Object.hasOwn(rubrics, role)
-          ? rubrics[role]
-          : rubrics.SDE
-    ).map(([name, weight], i) => ({ key: "d" + (i + 1), name, weight }));
+    return (Object.hasOwn(rubrics, role) ? rubrics[role] : rubrics.SDE)
+      .map(([name, weight], i) => ({ key: "d" + (i + 1), name, weight }));
   }
   const candidate = (l) =>
     l.who === "You" &&
@@ -252,7 +268,7 @@ const interviewReview = (() => {
     });
     if (!count) throw Error("No verifiable evidence");
     return {
-      version: 1,
+      version: 2,
       rows,
       coverage,
       score:

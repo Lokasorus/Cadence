@@ -65,10 +65,23 @@
   margin-bottom: 20px;
 }
 .reader {
+  --rd-accent: var(--shade);
+  color: var(--ink);
   display: grid;
   grid-template-columns: minmax(155px, 1fr) minmax(0, 3.8fr) minmax(145px, 1fr);
   gap: 18px;
   align-items: start;
+}
+body[data-theme="Midnight"] .reader {
+  --rd-accent: var(--green);
+}
+.reader :is(.rdMeta, .soft, .text, a, .rdJump:hover),
+.reader nav button:is([aria-current], .current, :hover) {
+  color: var(--rd-accent);
+}
+.reader :is(.primary, .pill.on) {
+  background: var(--shade);
+  color: white;
 }
 .rdTools {
   grid-column: 1/-1;
@@ -122,6 +135,7 @@
   outline-offset: -2px;
 }
 .rdPaper {
+  color: var(--ink);
   background: var(--panel);
   font-size: 17px;
   padding: clamp(16px, 3vw, 44px);

@@ -188,7 +188,18 @@ const rhythm=(()=>{
    const place=(await read("https://geocoding-api.open-meteo.com/v1/search?count=1&name="+encodeURIComponent(city))).results?.[0];
    if(!place)throw Error("City not found");
    const conditions=(await read("https://api.open-meteo.com/v1/forecast?current=temperature_2m,precipitation&latitude="+Number(place.latitude)+"&longitude="+Number(place.longitude))).current;
-   return {city:place.name+", "+place.country,temperature:conditions.temperature_2m,rain:conditions.precipitation};
+   if(!Number.isFinite(conditions.temperature_2m)||!Number.isFinite(conditions.precipitation)||conditions.precipitation<0)throw Error("Weather unavailable");
+   return {city:place.name+", "+place.country,temperature:conditions.temperature_2m,rain:conditions.precipitation,source:"Open-Meteo"};
+ }
+ function weatherBlock(city){
+   if(!city)return link("Choose city",settings);
+   if(!weather?.city || weather.term!==city)return '<p>'+E(city)+(weather?.error?" · Unavailable. Refresh to retry.":" · Checking…")+'</p>';
+   const met=weather.source==="MET Norway";
+   const until=met?" mm forecast over the next hour":" mm precipitation";
+   return "<h3>"+E(weather.temperature)+" °C · "+E(weather.city)+"</h3><p>"+E(weather.rain)+until+" · "+E(dateTime(met&&weather.time?Date.parse(weather.time):weather.at))+"</p>"+
+   (weather.stale?"<small>Last available reading. Refresh failed.</small>":"")+
+   (met?link("Forecast by MET Norway",()=>Device.browse("https://www.met.no/en"))+" · "+link("CC BY 4.0",()=>Device.browse("https://creativecommons.org/licenses/by/4.0/"))+" · ":"")+
+   link(met?"City lookup by Open-Meteo":"Open-Meteo",()=>Device.browse("https://open-meteo.com/"));
  }
  async function loadBrief(force=false){
    if(fetching)return;
@@ -196,12 +207,15 @@ const rhythm=(()=>{
    const city=db.briefSettings?.city,user=handle();
    async function get(path,term,previous){
      if(!term)return null;
-     if(!force&&previous?.term===term&&Date.now()-previous.at<3600000)return previous;
+     if(!force&&previous?.term===term&&Date.now()-(previous.retryAt||previous.at)<(previous.error||previous.stale?60000:3600000))return previous;
      try{
         const fallback=()=>cloudUI.request(path+encodeURIComponent(term));
         const value=path.startsWith("weather")?await forecast(term).catch(fallback):await fallback();
         return {...value,term,at:Date.now()};
-      }catch{return {error:true,term,at:Date.now()}}
+      }catch{
+         if(path.startsWith("weather")&&previous?.term===term&&previous.city&&Date.now()-previous.at<10800000)return {...previous,stale:true,retryAt:Date.now()};
+         return {error:true,term,at:Date.now()}
+      }
    }
    [weather,activity]=await Promise.all([get("weather?city=",city,weather),get("activity?user=",user,activity)]);
    fetching=false;
@@ -244,7 +258,7 @@ const rhythm=(()=>{
    block("Yesterday’s unfinished work",pending.map(t=>line(t.title,"Move to today",()=>{db.checks[keyFor(t,today())]=checked(t,yesterday);delete db.checks[keyFor(t,yesterday)];t.start=today();commit()})).join("")||"<p>No unfinished tasks.</p>")+
    group(types[1],"Upcoming deadlines")+group(types[0],"Scheduled interviews")+group(types[2],"Important emails")+
    group(types[4],"Subscription renewals")+'</div><div class="stack">'+resume()+
-   block("Weather",!city?link("Choose city",settings):weather?.city?'<h3>'+E(weather.temperature)+' °C · '+E(weather.city)+'</h3><p>'+E(weather.rain)+' mm precipitation · '+E(dateTime(weather.at))+'</p>'+link("Open-Meteo",()=>Device.browse("https://open-meteo.com/")):'<p>'+E(city)+(weather?.error?" · Unavailable, refresh to retry.":" · Checking…")+"</p>")+
+   block("Weather",weatherBlock(city))+
    block("DSA due for revision",dueItems.join("")||"<p>No reviews due today.</p>",link("Sheet",()=>go("dsa")))+
    group(types[3],"Learning goals")+
    block("GitHub activity",gh||(!handle()?link("Connect GitHub",addAccount):"<p>"+(activity?.error?"Refresh unavailable":"No recent public events")+"</p>"),link("Repos",()=>go("repo")))+

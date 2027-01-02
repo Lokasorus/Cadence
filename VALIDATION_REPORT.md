@@ -1,5 +1,33 @@
 # Study preview validation
 
+## 1.11 · Interviews site version 5
+
+- The OS roles and types chapter passed all 24 combinations of browser and Android assets, theme and width. Checked 320, 517 and 1366 px. The marked heading measured 14.53 to 1 in Midnight and all sampled text measured at least 5.2 to 1. The document fit the viewport. A fresh live guest with direct weather requests blocked displayed the labelled Dhanbad forecast.
+
+- Hosted weather changed from HTTP 503 to 200 in Dhanbad, Mumbai and London. MET Norway supplied the hourly forecast. A blank city returned 400. The local worker test also covers invalid values, stale forecasts and rate limits. The UI suite verifies the complete Morning Brief, backup attribution, warning on refresh failure, no cross-city leakage and zero readings.
+- OpenRouter listed the three supported free models. An unauthenticated request returned 401. A local masked input test using the owner's key received HTTP 200 and nonempty content for a greeting from `openrouter/free`. The key was transient. Seven browser requests to a simulated provider covered the three models and invalid key, quota, provider error inside HTTP 200 and empty content. Key removal and reload cleared the session. No live interview scoring or paid service was tested.
+- The owner reported a successful live signed-in check with journal equality, pairing, two-way assessment sync and confirmed cleanup. This uses a browser device client. Separately, the local test used packaged web code, an in-memory database and a simulated Android bridge. DSA changes, chapter changes, offline expiry, exactly one submission and removal passed. Anonymous live journal and practice reads returned 401. No physical handset was attached.
+- All three Android debug builds and signature checks passed. Both practice suites and both live voice fixtures passed. The latter verified that removing the selected source prevented another topic review from receiving its stored context. Private company records were excluded. Forty-eight synthetic responses passed offline ingestion and citation checks. Model accuracy remains unmeasured.
+
+### Reproduce
+
+In the web checkout run `node scripts/pack.mjs`, `node scripts/validate-artifact.mjs`, `node scripts/test.mjs`, `node scripts/check-sync.mjs` and `node scripts/test-weather.mjs`. From Cadence, with Playwright and CHROME_BIN configured, run the following commands. For the original checkout substitute `../Cadence-interview-web` for `../Cadence-web`.
+
+```text
+node tests/round-review.cjs
+node tests/calibrate.cjs
+python tests/reader_theme.py ../Cadence-web
+python tests/provider.py ../Cadence-web
+python tests/brief_weather.py ../Cadence-web
+python tests/paired.py ../Cadence-web
+python tests/serve_practice.py ../Cadence-web
+python tests/serve_practice.py
+python tests/live_voice.py ../Cadence-web
+python tests/live_voice.py
+```
+
+For a separate optional model check, use a temporary OPENROUTER_API_KEY environment variable and `node tests/calibrate.cjs --live --role="Data Analyst"`. This sends four synthetic cases. `--all` sends 48. Requests consume quota. Pin one supported free model with `--model=google/gemma-4-31b-it:free` for repeatability and record the returned model. Expected score bands are provisional. Inspect each miss and unobserved dimension before changing the evaluator.
+
 ## 1.10 · hosted interview release
 
 - Three Gradle builds passed and Android Build Tools verified the debug signatures. Version code 11. The Interviews variant uses its own ID and site. Physical Android installation and microphone permissions remain untested.

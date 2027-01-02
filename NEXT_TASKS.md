@@ -1,11 +1,12 @@
 # Cadence follow-up
 
-## Phase 2 · after 1.10
+## Phase 2 · after 1.11
 
-- The owner has tested Gemini locally. Verify the published call and OpenRouter review with fresh keys on a real phone. Check token creation, low latency, interruptions, transcript accuracy, tool calling, long-session recovery, speech overlap, bilingual support and provider errors. Use a disposable statement and no personal material. Do not put a key in chat. Test the Android microphone, authenticated pairing, USB-forwarded VM and phone lock.
-- Monitor the separate Interviews site, test authenticated pairing with its own app and check the optional weather fallback. Only update the original site after confirming access. Preserve each site's journal.
+- Keep the four-palette reader checks in the release suite. Verify the OS roles chapter in Midnight on a physical WebView.
+- The owner tested Gemini locally and the short live OpenRouter request succeeded. Verify the published call and OpenRouter review with fresh keys on a real phone. Check token creation, low latency, interruptions, transcript accuracy, tool calling, long-session recovery, speech overlap, bilingual support and provider errors. Use a disposable statement and no personal material. Do not put a key in chat. Test the Android microphone, authenticated pairing, USB-forwarded VM and phone lock.
+- Monitor the separate Interviews site, repeat the signed-in diagnostic with a physical Android device alongside it and monitor the repaired weather fallback. Only update the original site after confirming access. Preserve each site's journal.
 - Move from personal desktop VMs to a separately administered service with a queue, authentication, server-only fixture versions and authoritative grading. Extend the Python checkout and split-audit projects with full React, Node, SQL and CI repositories, service previews, calibration and additional item types. Add variant-specific test groups.
-- Calibrate weighted ratings with strong, partial, incorrect and alternative-correct answers for every role. Existing contract tests check arithmetic and quotation matching only. Verify on-device PDF import, extend the current source-selection summary with revocation controls and extend spreadsheets, dashboards, data science libraries, diagrams and comparisons. Full cross-device attempt drafts and approved private sync remain pending.
+- Calibrate weighted ratings with strong, partial, incorrect and alternative-correct answers for every role. The 48 offline examples validate inputs, evidence references and withholding. Review the target ranges independently and run live calibration per model. Verify on-device PDF import, test the new saved-context removal on a real phone and extend spreadsheets, dashboards, data science libraries, diagrams and comparisons. Full cross-device attempt drafts and approved private sync remain pending.
 - Continue human review of the private OCR appendix. Check near duplicates, missing screenshots, attribution, labels and formulas. Maintain separate private/public rights decisions. No OCR drafts in public assets or provider calls.
 
 All 979 planned chapters are implemented. Start with [MODEL_HANDOFF.md](MODEL_HANDOFF.md) and check [VALIDATION_REPORT.md](VALIDATION_REPORT.md) for what has actually been tested.

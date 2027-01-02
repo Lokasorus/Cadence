@@ -1,6 +1,6 @@
 # Cadence for Android and web
 
-## Cadence 1.10 · [Interview practice](https://cadence-interviews.onwardflea256.chatgpt.site/#practice)
+## Cadence 1.11 · [Interview practice](https://cadence-interviews.onwardflea256.chatgpt.site/#practice)
 
 Choose **Practice → Interview → Start live AI interview**. Try the local microphone check and choose hands-free or push-to-talk. Allow audio and supply a Gemini key inside the join dialog. Try the [desktop companion](runner/README.md) for Python 3, Java 17 and C++17. [Coverage](docs/PRACTICE.md) and [validation](VALIDATION_REPORT.md) distinguish local, simulated and outstanding tests. The Interviews app connects to the separate public interview site. Original web version 5 remains unchanged.
 

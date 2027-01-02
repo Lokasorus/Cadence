@@ -2718,6 +2718,26 @@ const interviewStudio = (() => {
         ),
     );
   }
+  function removeContext(a) {
+    ask(
+      "Remove saved context?",
+      "Delete the selected notes and source details from this local attempt and stop attaching them to future topic reviews. Your transcript, answers and existing feedback may still mention them. This cannot recall earlier provider requests or exported copies.",
+      "Remove context",
+      () => {
+        load();
+        closeSheet();
+        if (!history.includes(a)) return notice("Reopen this attempt to continue.");
+        if (job?.saved === a) return notice("Wait for the pending review to finish.");
+        const updated = history.map((item) =>
+          item === a ? { ...a, sources: [], context: "" } : item,
+        );
+        if (!write("history", updated)) return;
+        history = updated;
+        refresh();
+        notice("Saved context removed from this attempt.");
+      },
+    );
+  }
   function eraseEvidence(a, transcript) {
     ask(
       transcript ? "Delete live transcript?" : "Remove interview review?",
@@ -2885,9 +2905,9 @@ const interviewStudio = (() => {
                 "soft",
               )
             : "") +
-          (a.sources?.length
+          (a.sources?.length || a.context
             ? "<details><summary>Interview context history</summary>" +
-              a.sources
+              (a.sources || [])
                 .map(
                   (x) =>
                     "<p>" +
@@ -2899,7 +2919,11 @@ const interviewStudio = (() => {
                     "</p>",
                 )
                 .join("") +
-              "<small>Only selected lines were retained for this attempt. Delete the attempt to remove local context.</small></details>"
+              '<pre class="pxPre" style="white-space:pre-wrap;overflow-wrap:anywhere">' +
+              E(a.context || "") +
+              "</pre>" +
+              btn("Remove saved context", () => removeContext(a), "danger") +
+              "</details>"
             : "") +
           oaReport(a) +
           roundReview(a) +

@@ -12,6 +12,12 @@ try:
   web=b.new_page()
   web.on("pageerror",lambda e:errors.append(str(e)))
   web.goto(url+"#account")
+  web.get_by_text("Test app and web sync",exact=True).click()
+  web.locator("#syncProbe").click()
+  web.locator("#syncProbe:enabled").wait_for(timeout=10000)
+  result=web.locator("#cadenceSyncReport").inner_text()
+  assert "passed" in result and "No test record or connection remains" in result,result
+  assert not web.request.get(url+"api/practice").json()["items"]
   web.get_by_text("Link Android",exact=True).click()
   code=web.get_by_label("Connection code").input_value()
   web.get_by_role("button",name="Close",exact=True).click()

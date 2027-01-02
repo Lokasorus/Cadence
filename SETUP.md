@@ -1,8 +1,15 @@
-# Cadence 1.10 preview setup
+# Cadence 1.11 preview setup
 
 ## Interview installation
 
 Use [the new Practice page](https://cadence-interviews.onwardflea256.chatgpt.site/#practice). Build `./gradlew -PinterviewPreview :app:assembleDebug` for the separate Cadence Interviews app. Keep a copy before building the other variants. The original Study Preview and the new Interviews app use different application IDs and journals. Pair through Accounts → Link Android on the corresponding site. Do not enter credentials in chat. Enter a fresh Gemini key in the join dialog and configure optional OpenRouter feedback through Set up OpenRouter → Add key. Keep browser tabs open while using session-only keys.
+
+## Check the installation
+
+1. Refresh the Interviews site after deployment. If an older tab still shows dark text in Midnight, close and reopen it to activate the latest cached styles. Use Appearance to change palettes. In Morning brief → Personalize, save a city and verify Weather. MET Norway readings give the precipitation forecast for the next hour. If a refresh fails, the time of the last available reading stays visible.
+2. In Practice → Interview → Set up OpenRouter, supply a fresh key, select Auto (free) and test the connection. Use the app setup on Android. A browser reload forgets the browser key. The test sends a greeting. Reviewing actual evidence is a separate choice.
+3. Sign in and open Accounts → Test app and web sync → Run sync check. This replaces unused pairing codes. Wait for cleanup confirmation before creating a new Android code. Check History and device access if interrupted. Existing device tokens are independent.
+4. For a real device test install Cadence Interviews. Pair through Link Android, change one disposable study item on each side, sync and confirm both. Restore the test values. Never mix pairing codes or journals across Cadence sites.
 
 ## Live audio and guest practice
 
@@ -14,7 +21,7 @@ Run `node tests/round-review.cjs` for local scoring contracts. Run `python tests
 
 The worker and its licenses are bundled. To rebuild them run `npm ci` then `npm run build` inside `practice` with Node 26. Copy shared changes in `live-input.js`, `live-room.js`, `interview-tools.js`, `interview-review.js`, `pdf.min.mjs`, `pdf.worker.min.mjs`, `PDFjs-LICENSE.txt`, `computer-lab.js`, `case-labs.js`, `workbench.js`, `interviews.js`, `practice-bank.js`, `practice-worker.js`, `practice.css` and `Practice-Licenses.txt` from Android assets to the web `public` folder. Preserve platform-specific HTML, boot, account and bridge code.
 
-Build `./gradlew -PstudyPreview :app:assembleDebug` last to produce `app.cadence.plus.study` version 11 (1.10-study). Back up existing data first. A debug key from another machine may differ. Preserve older installations if Android refuses an update. Never uninstall to work around a certificate mismatch without a tested backup.
+Build `./gradlew -PstudyPreview :app:assembleDebug` last to produce `app.cadence.plus.study` version 12 (1.11-study). Back up existing data first. A debug key from another machine may differ. Preserve older installations if Android refuses an update. Never uninstall to work around a certificate mismatch without a tested backup.
 
 Run the commands below from the Android source root with Python 3.12, Playwright, CHROME_BIN pointing to Chrome, Node 26 and the separate web folder beside it.
 

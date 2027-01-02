@@ -151,12 +151,19 @@ with sync_playwright() as pw:
  })};
  setTimeout(()=>receiveAI(id,JSON.stringify({text:JSON.stringify(result)})),20);return true;
  }
+ window.topicContext=JSON.stringify(request);
  const result={action:"review",turnId:id,items:request.criteria.map(c=>({score:2,quote:"hash map",feedback:"Explain the size bound."}))};
  setTimeout(()=>receiveAI(id,JSON.stringify({text:JSON.stringify(result)})),20);return true
  }
  }""")
+ p.get_by_text("Interview context history",exact=True).click()
+ assert "scheduling service" in p.inner_text("main")
+ click("Remove saved context");click("Remove context")
+ assert not p.get_by_text("Interview context history",exact=True).count()
+ assert "with counts" in p.inner_text("main")
  click("Get AI feedback");click("Review topic")
  p.get_by_text("Explain the size bound.",exact=False).first.wait_for()
+ assert "scheduling service" not in p.evaluate("topicContext")
  click("Review whole interview");click("Send for review")
  p.get_by_text("75 / 100",exact=False).first.wait_for()
  assert "with counts" in p.evaluate("reviewContext")

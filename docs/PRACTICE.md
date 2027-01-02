@@ -1,4 +1,10 @@
-# Practice in Cadence 1.10
+# Practice in Cadence 1.11
+
+## Control interview context
+
+Open a completed interview, expand **Interview context history** and inspect the saved lines. **Remove saved context** deletes those notes and their source labels from that attempt. Later topic reviews stop attaching those notes. Responses, prior feedback and transcripts can contain the same details. Delete those separately as needed. Provider requests and exported reports cannot be recalled.
+
+New DSA reviews look for correctness, proof, bounds and boundary cases. Low-level design checks interfaces, invariants, transitions and tests. Full-stack interviews include client behavior, release safety, observability and integration tests. The setup displays weights before the round. Saved reviews retain their original rows.
 
 ## Live AI interview
 

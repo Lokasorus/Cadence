@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.11 · interviews and Morning Brief
+
+- Fixed chapter text and controls in all themes, including Midnight. Isolated web PDF controls so chapter width follows the available space.
+- Added a signed-in sync test with device pairing, a read-only journal comparison, temporary assessment, duplicate submission check, deletion and revocation.
+- Added forecast fallback, hourly forecast labels, a stale reading warning and a shorter retry interval on failure. Restored the full Morning Brief layout and added a browser regression check.
+- Improved OpenRouter response handling and connection-test output budget. Added explicit scoring criteria for DSA, low-level design and full-stack delivery. Included twelve role fixtures with four answer styles each.
+- Let learners inspect and remove their saved context while retaining the rest of the interview. The published site and the Interviews APK use the same database as the previous Interviews release.
+
 ## 1.10 · interview release
 
 - Published a separate interview site with a matching Android app and extension. The earlier journal and Android apps retain their original endpoint.
